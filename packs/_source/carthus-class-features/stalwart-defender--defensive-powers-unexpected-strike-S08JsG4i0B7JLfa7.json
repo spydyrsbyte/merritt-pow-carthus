@@ -1,0 +1,83 @@
+{
+  "_id": "S08JsG4i0B7JLfa7",
+  "_key": "!items!S08JsG4i0B7JLfa7",
+  "name": "Unexpected Strike",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "52A97b1ukUTFeuIN",
+  "sort": 6015000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stalwart Defender"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "vjE7EraSGKkgWoHo": {
+        "_id": "vjE7EraSGKkgWoHo",
+        "name": "Attack of Opportunity",
+        "sort": 0,
+        "activation": {
+          "type": "aoo"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "a foe that moves into a threatened square"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "1WFGHCcL": {
+        "_id": "1WFGHCcL",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The stalwart defender can make an attack of opportunity against a foe that moves into any square threatened by the stalwart defender, regardless of whether or not that movement would normally provoke an attack of opportunity. This power can only be used once per stance. A stalwart defender must be at least 4th level before selecting this power.</p>"
+    },
+    "tag": "defensivePowersUnexpectedStrike",
+    "tags": [
+      "Defensive Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "vjE7EraSGKkgWoHo": {
+          "needs": {
+            "tag": "defensiveStanceBuff",
+            "name": "Defensive Stance"
+          },
+          "note": "Once in each stance."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

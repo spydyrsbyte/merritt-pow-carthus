@@ -1,0 +1,75 @@
+{
+  "_id": "2CU9UfQFd3D1IVGQ",
+  "_key": "!items!2CU9UfQFd3D1IVGQ",
+  "name": "Gut Blow",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "nsSOHCPiYuL1AxaQ",
+  "sort": 6004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Brawler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "jT2EvAWJyNETffTW": {
+        "_id": "jT2EvAWJyNETffTW",
+        "name": "Gut Blow",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + max(@abilities.str.mod, @abilities.dex.mod)",
+          "description": "negates"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + gte(@class.unlevel, 10) + gte(@class.unlevel, 16)"
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 4th level, once per day, the brawler can perform a powerful strike that nauseates their target. They must announce their intent before making their attack roll. If the brawler hits and the target takes damage from the blow, the target must succeed at a Fortitude saving throw (DC = 10 + ½ the brawler’s level + the higher of the brawler’s Strength and Dexterity modifiers) or become nauseated for 1d6 rounds. Each round on its turn, the nauseated target receives 1 dexterity damage and can attempt a new saving throw to end the condition as a move action that does not provoke actions of opportunity. Creatures immune to critical hits or nonlethal damage are immune to this ability. At 10th level, the brawler can use this ability twice per day, and at 16th they can use it three times per day. This brawler art replaces knockout.</p>"
+    },
+    "tag": "gutBlow",
+    "tags": [
+      "Brawler Art"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

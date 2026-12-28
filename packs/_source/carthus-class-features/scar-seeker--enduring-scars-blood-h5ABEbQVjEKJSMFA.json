@@ -1,0 +1,128 @@
+{
+  "_id": "h5ABEbQVjEKJSMFA",
+  "_key": "!items!h5ABEbQVjEKJSMFA",
+  "name": "Blood",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "3rbNjMxBA5E3wo1u",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Scar Seeker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "h4QxCnKm7WBw0jEq": {
+        "_id": "h4QxCnKm7WBw0jEq",
+        "name": "Vicious Weapon",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "max(1, max(@abilities.wis.mod, @abilities.cha.mod))",
+          "units": "round"
+        }
+      },
+      "53IzYX75VbPiDVoR": {
+        "_id": "53IzYX75VbPiDVoR",
+        "name": "Damage You Take",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(1)d(4 + 2 * @item.uses.value)",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "3AcDQt7Y": {
+        "_id": "3AcDQt7Y",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 1,
+      "maxFormula": "3"
+    },
+    "description": {
+      "value": "<p>As a swift action, the scar seeker can imbue a melee weapon he wields with the vicious weapon special ability for a number of rounds equal to his Charisma or Wisdom modifier (minimum 1 round). At 5th level, he can select this scar a second time to increase the extra damage to 2d8 and the damage received to 1d8. At 9th level, he can select the scar a third time to increase the extra damage to 2d10 and damage received to 1d10.</p>"
+    },
+    "tag": "enduringScarsBlood",
+    "tags": [
+      "Enduring Scars"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "h4QxCnKm7WBw0jEq": {
+          "spend": {
+            "tag": "enduringScar",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.kRg6p2dDHEsNZD59",
+              "level": "@item.uses.value",
+              "duration": "max(1, max(@abilities.wis.mod, @abilities.cha.mod))"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": true,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

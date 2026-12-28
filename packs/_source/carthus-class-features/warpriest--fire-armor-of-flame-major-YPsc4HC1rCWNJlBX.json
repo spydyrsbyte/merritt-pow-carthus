@@ -1,0 +1,72 @@
+{
+  "_id": "YPsc4HC1rCWNJlBX",
+  "_key": "!items!YPsc4HC1rCWNJlBX",
+  "name": "Armor of Flame (major)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6040000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "hBvni9H7QuyXdyj6": {
+        "_id": "hBvni9H7QuyXdyj6",
+        "name": "Armor of Flame",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "JgjHiq2A": {
+        "_id": "JgjHiq2A",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 10th level, you can touch an ally to wreath it in flames. This works as fire shield (warm shield only) with a duration of 1 minute.</p>"
+    },
+    "tag": "fireArmorOfFlameMajor",
+    "tags": [
+      "Fire"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "hBvni9H7QuyXdyj6": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "_id": "0bVZ8EfiZBeGTlYb",
+  "_key": "!items!0bVZ8EfiZBeGTlYb",
+  "name": "Sacred Rush",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "RRMUr5RTzpArVc2n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "silver-crane",
+    "level": 6,
+    "prerequisite": 2,
+    "descriptors": [
+      "Good"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Silver Crane (Strike) [Good]</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> Two Silver Crane maneuvers</p>\n<p><strong>Initiation Action</strong> 1 full round action</p>\n<p><strong>Range</strong> see text</p>\n<p><strong>Target</strong> see text</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>As part of initiating this maneuver you may move in a straight line up to twice your movement speed without provoking attacks of opportunity. Each ally between you and your destination heals 6d6 hp which increases by 1d6 at 14th level and every 2 levels after. In addition each enemy in that area suffers 12d6 sacred damage which increases by 1d6 at 13th level and every level after. Such a creature can make a reflex save for half damage.</p>",
+      "summary": "Rush in a straight line and heal allies you pass by"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "full",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "uTQhH63TEiaBuJ29": {
+        "_id": "uTQhH63TEiaBuJ29",
+        "name": "Initiate",
+        "activation": {
+          "type": "full",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 3
+          }
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(12+max(0,@initiator.level-12))d6",
+              "types": [
+                "sacred"
+              ]
+            }
+          ]
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "see text"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "ref",
+          "dc": "@initiator.dc",
+          "description": "half"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "gKuLsexT": {
+        "name": "Heal",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "((6 + max(0, 1 + floor((@initiator - 14) / 2))))d6",
+        "temporary": "",
+        "buff": {}
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "pwunvpb9"
+    },
+    "merritt-pow": {}
+  }
+}

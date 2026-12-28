@@ -1,0 +1,79 @@
+{
+  "_id": "Sy18rJFemyYLp758",
+  "_key": "!items!Sy18rJFemyYLp758",
+  "name": "Hand of the Acolyte (minor)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6066000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "s6UshaRuTWuQqMC9": {
+        "target": "attack",
+        "text": "Hand of the Acolyte: You can make a single attack using a melee weapon at a range of 30 feet."
+      }
+    },
+    "actions": {
+      "kIbdTJvBNUlSx2RE": {
+        "_id": "kIbdTJvBNUlSx2RE",
+        "name": "Hand of the Acolyte",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "0my0Bs5g": {
+        "_id": "0my0Bs5g",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 1st level, you can cause your melee weapon to fly from your grasp and strike an opponent, then instantly return to you. You can make a single attack using a melee weapon at a range of 30 feet. This attack is treated as a ranged attack with a thrown weapon, except that you add your Wisdom modifier to the attack roll instead of your Dexterity modifier (you still add your Strength modifier to the damage roll as normal). This ability cannot be used to perform a combat maneuver.</p>"
+    },
+    "tag": "magicHandOfTheAcolyteMinor",
+    "tags": [
+      "Magic"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "kIbdTJvBNUlSx2RE": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

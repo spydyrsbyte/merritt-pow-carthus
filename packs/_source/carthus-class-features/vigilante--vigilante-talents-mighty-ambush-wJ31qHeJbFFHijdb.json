@@ -1,0 +1,89 @@
+{
+  "_id": "wJ31qHeJbFFHijdb",
+  "_key": "!items!wJ31qHeJbFFHijdb",
+  "name": "Mighty Ambush",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "w6PjZY3TSLGuQydb",
+  "sort": 6083000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Vigilante"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "RBGzBJgIhO7paBij": {
+        "_id": "RBGzBJgIhO7paBij",
+        "name": "Mighty Ambush",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0",
+          "self": {
+            "value": 1,
+            "maxFormula": "1",
+            "per": "round"
+          }
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "negates"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d4",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Once per round, when the vigilante succeeds at a hidden strike, he can instantly drop the damaged enemy unconscious for 1d4 rounds. A successful Fortitude saving throw negates this effect (DC = 10 + 1/2 the vigilante’s class level + the higher of the vigilante’s Strength and Dexterity modifiers). Whether or not a creature’s saving throw is successful, it can’t be affected by that vigilante’s mighty ambush again for 24 hours.</p>\n<p>Only a stalker vigilante of at least 10th level can select this talent.</p>"
+    },
+    "tag": "vigilanteTalentsMightyAmbush",
+    "tags": [
+      "Vigilante Talents",
+      "Vigilante Talent (Warlock)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

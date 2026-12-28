@@ -1,0 +1,70 @@
+{
+  "_id": "WGdQmPtXf3hj53Xh",
+  "_key": "!items!WGdQmPtXf3hj53Xh",
+  "name": "Water Stride",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fbOXiwA9ppqzDdd7",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ZjstozKayCjYhazZ": {
+        "_id": "ZjstozKayCjYhazZ",
+        "name": "Water Stride",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "BWQA483e": {
+        "_id": "BWQA483e",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "waterStride",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 12th level, a water dancer can leap from one source of water to another as per dimension door as a move action by expending 1 point of ki from his ki pool. He must begin and end his movement in a space of water equal to his size. He cannot take other creatures with him when he uses this ability.</p><p><em>This replaces 12th-level ki power.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ZjstozKayCjYhazZ": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

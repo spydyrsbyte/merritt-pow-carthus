@@ -1,0 +1,74 @@
+{
+  "_id": "rARiWPqYQaPuJ205",
+  "_key": "!items!rARiWPqYQaPuJ205",
+  "name": "Solar Reflection",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "GjNjrUysnldRtNfh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "solar-wind",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Solar Wind (Strike)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One Solar Wind maneuver</p>\n<p><strong>Initiation Action</strong> 1 full round action</p>\n<p><strong>Range</strong> Ranged attack</p>\n<p><strong>Target</strong> One or more targets, see description</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>As reflective surfaces bounce the rays of the sun, so can the Solar Wind disciple ricochet a missile weapon from one target to another. The initiator makes a single ranged attack roll  which deals an additional 3d6 fire damage which improves by 1d6 at 8th level and every 2 levels after. If you hit the attack bounces to another valid target within 20ft using the same attack roll. You may repeat this bounce to new targets until you miss or you hit 3 targets.</p><p>For every 4 Initiator Levels beyond 6, the attack may bounce against an extra target and you increase the maximum distance between each target by 5 feet.</p>",
+      "summary": "Make a ranged attack at a foe with a +2d6 damage bonus, if this attack is successful you can ricochet the shot to another enemy within 20 ft. using the same attack roll (no bonus damage)."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "ranged",
+      "attackBonus": "",
+      "damage": "((3 + max(0, 1 + floor((@initiator.level - 8) / 2))))d6",
+      "damageTypes": [
+        "fire"
+      ],
+      "activation": "full",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "CJTkBrjv": {
+        "text": "On a hit the same roll strikes another target within [[20+5*max(0,floor((@initiator.level-6)/4))]] ft., up to [[3+max(0,floor((@initiator.level-6)/4))]] targets.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnu386fn00ek03hcfedmtqby"
+    },
+    "merritt-pow": {}
+  }
+}

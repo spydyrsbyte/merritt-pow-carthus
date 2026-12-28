@@ -1,0 +1,100 @@
+{
+  "_id": "37HJxzgXEwevpRu6",
+  "_key": "!items!37HJxzgXEwevpRu6",
+  "name": "Penetrating Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6126000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "09OP3VhCsM3yMq3F": {
+        "target": "damage",
+        "text": "Penetrating Infusion: Treat your foe's cold, electricity, or fire resistance as if it were 5 lower for the purpose of determining the infused blast's damage;"
+      }
+    },
+    "actions": {
+      "GDQXjCGJ28X7GcpG": {
+        "_id": "GDQXjCGJ28X7GcpG",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "kxECfMwf": {
+        "_id": "kxECfMwf",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> air, fire, water; <strong>Type</strong> substance infusion; <strong>Level</strong> 2; <strong>Burn</strong> 2<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.EigExN26IFgDVJgS]{blue flame}, @UUID[Compendium.pf1.class-abilities.Item.nCYMi6znklN57vCz]{cold}, @UUID[Compendium.pf1.class-abilities.Item.xnjjIPQZ7hBsE8uB]{electric}, @UUID[Compendium.pf1.class-abilities.Item.EE6S0y5Cv5hahL4V]{fire}<br><strong>Saving Throw</strong> none</p><hr><p>The intensity of your blasts allows you to break through your foes’ resistances. Treat your foe’s cold, electricity, or fire resistance as if it were 5 lower for the purpose of determining the infused blast’s damage; this doesn’t stack with the reduction from searing flame.</p><p>You can increase the burn cost of this infusion to further reduce the foe’s resistance against the infused blast by 5 per additional point of burn accepted. This has no effect on creatures with immunity.</p>"
+    },
+    "tag": "infusionPenetratingInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "GDQXjCGJ28X7GcpG": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "2",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Ea1EyJTPZ6U4dc9q",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.vOoDFCJVAFrPmWDC",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

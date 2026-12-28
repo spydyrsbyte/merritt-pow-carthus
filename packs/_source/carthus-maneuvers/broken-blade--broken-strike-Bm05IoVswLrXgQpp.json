@@ -1,0 +1,77 @@
+{
+  "_id": "Bm05IoVswLrXgQpp",
+  "_key": "!items!Bm05IoVswLrXgQpp",
+  "name": "Broken Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "4tRy5goo6gg8Ra3B",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "broken-blade",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Broken Blade (Strike)</p>\n<p><strong>Level</strong> 0</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>Make a melee attack that deals an additional 1d4 damage plus 1d4 damage for every 5 initiator levels you possess.</p><p><strong>Close Quarters: </strong>In addition to the normal bonus damage you deal an extra 1d4 plus 1d4 for every 10 initiator levels you possess.</p><p>After initiating this strike you may immediately re-prepare it.</p>",
+      "summary": "Make an attack for extra damage"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(1+floor(@initiator.level/5))d4",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "u8v1par9"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "LkTfBJLj": {
+          "any": true,
+          "label": "Close Quarters",
+          "dice": {
+            "count": "(1+floor(@initiator/10))",
+            "size": "4"
+          }
+        }
+      }
+    }
+  }
+}

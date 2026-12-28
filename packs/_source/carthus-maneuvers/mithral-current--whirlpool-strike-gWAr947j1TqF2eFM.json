@@ -1,0 +1,81 @@
+{
+  "_id": "gWAr947j1TqF2eFM",
+  "_key": "!items!gWAr947j1TqF2eFM",
+  "name": "Whirlpool Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "dfBTfzAPdxUxdrFh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "mithral-current",
+    "level": 4,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Mithral Current (Strike)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> Two Mithral Current maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> Adjacent opponents or opponents in reach (see text)</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>With a spinning slash, you strike down all foes near you. Make a melee attack roll and compare it to the AC of each creature within your reach. If the attack roll hits a target, it deals weapon damage as normal plus an additional 1d10 points of damage. This damage increases by 1d10 at 12th and 18th level. Use the same damage roll for each target. </p><p><strong>Iaijutsu</strong>: Each target is denied their dexterity bonus to AC as if they were flat-footed for the duration of this attack.</p>",
+      "summary": "You attack all opponents within your reach, dealing bonus damage. If you drew your weapon as part of this strike, you're opponents are denied their Dex for this attack."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(1+gte(@initiator.level, 12)+gte(@initiator.level, 18))d10",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "TVvGLGw9": {
+        "text": "Compare the attack roll with each creature within reach.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvlnjzq043003hc4lueyspi"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "2TTdprEe": {
+          "any": true,
+          "label": "Iaijutsu",
+          "attack": "0",
+          "note": "flat-footed"
+        }
+      }
+    }
+  }
+}

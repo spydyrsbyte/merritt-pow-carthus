@@ -1,0 +1,91 @@
+{
+  "_id": "N4YmqgwZQL6NwwGf",
+  "_key": "!items!N4YmqgwZQL6NwwGf",
+  "name": "Draconic Breath",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "VkBxnx771QraCkAc",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "w6zyVCW4LyqQh2Ox": {
+        "_id": "w6zyVCW4LyqQh2Ox",
+        "name": "Draconic Breath",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "creatures in the area"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "negates"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(@class.unlevel)d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "cone",
+          "size": "30"
+        }
+      }
+    },
+    "scriptCalls": {
+      "BuMc1vlu": {
+        "_id": "BuMc1vlu",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "draconicBreath",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 12th level, a scaled fist can spend 3 points from her ki pool to make a breath weapon attack as a standard action. This breath weapon deals 1d6 points of damage of her energy type per monk level in a 30-foot cone. Those caught in the area of the breath can attempt a Reflex save (DC = 10 + 1/2 the scaled fist’s monk level + her Charisma modifier) to halve the normal damage.</p><p><em>This ability replaces the ki power gained at 12th level.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "w6zyVCW4LyqQh2Ox": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 3
+          }
+        }
+      }
+    }
+  }
+}

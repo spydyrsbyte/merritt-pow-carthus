@@ -1,0 +1,135 @@
+{
+  "_id": "lobCuQ6f6bUyKbE0",
+  "_key": "!items!lobCuQ6f6bUyKbE0",
+  "name": "Rage (Barbarian)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "wRWgyQg1WXijGikZ",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A barbarian can call upon inner reserves of strength and ferocity, granting her additional combat prowess. At 1st level, a barbarian can rage for a number of rounds per day equal to 4 + her Constitution modifier. For each level after 1st she possesses, the barbarian can rage for 2 additional rounds per day. Temporary increases to Constitution, such as that gained from <em>bear’s endurance</em>, do not increase the total number of rounds that a barbarian can rage per day. A barbarian can enter a rage as a free action. The total number of rounds of rage per day is renewed after resting for 8 hours, although these hours need not be consecutive.</p><p>While in a rage, a barbarian gains a +2 bonus on melee attack rolls, melee damage rolls, thrown weapon damage rolls, Fortitude, and Will saving throws. In addition, she takes a –2 penalty to Armor Class. She also gains 2 temporary hit points per Hit Die. These temporary hit points are lost first when a character takes damage, disappear when the rage ends, and are not replenished if the barbarian enters a rage again within 1 minute of her previous rage. While in a rage, a barbarian cannot use any Charisma-, Dexterity-, or Intelligence-based skill (except Acrobatics, Fly, Intimidate, and Ride) or any ability that requires patience or concentration (such as spellcasting).</p><p>A barbarian can end her rage as a free action, and is fatigued for 1 minute after a rage ends. A barbarian can’t enter a new rage while fatigued or exhausted, but can otherwise enter a rage multiple times per day. If a barbarian falls unconscious, her rage immediately ends.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Barbarian"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "dPKbrl8CkxwTvcZX": {
+        "_id": "dPKbrl8CkxwTvcZX",
+        "name": "Start Raging",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "y0BOwZ0Srw9yJZ5y": {
+        "_id": "y0BOwZ0Srw9yJZ5y",
+        "name": "Rage for Another Round",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "LWEfH7ape0QngAIr": {
+        "_id": "LWEfH7ape0QngAIr",
+        "name": "End the Rage",
+        "sort": 200000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "DDoyuQw8": {
+        "_id": "DDoyuQw8",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "4 + @abilities.con.mod + 2 * (@class.unlevel - 1)"
+    },
+    "tag": "rageRounds",
+    "showInCombat": true
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv7m1pcz0iss3j6gx0wt4w2w"
+    },
+    "merritt-pow": {
+      "use": {
+        "dPKbrl8CkxwTvcZX": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.qondoXXxBu1OUhe4",
+              "values": {
+                "raging": "1",
+                "mighty": "@dFlags.mightyRage.on"
+              }
+            }
+          ],
+          "temporary": {
+            "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.libH0mQApkFCxj1P",
+            "amount": "(2 + gte(@classLevel, 11) + @dFlags.mightyRage.on) * @attributes.hd.total"
+          },
+          "note": "No temporary hit points within 1 minute of the previous rage."
+        },
+        "LWEfH7ape0QngAIr": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.qondoXXxBu1OUhe4",
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.libH0mQApkFCxj1P"
+          ],
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.3I3x1skjXjCsRt3r",
+              "belowLevel": 17
+            }
+          ]
+        }
+      }
+    }
+  }
+}

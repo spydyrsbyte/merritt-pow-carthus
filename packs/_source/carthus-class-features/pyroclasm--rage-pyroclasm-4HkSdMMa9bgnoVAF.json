@@ -1,0 +1,136 @@
+{
+  "_id": "4HkSdMMa9bgnoVAF",
+  "_key": "!items!4HkSdMMa9bgnoVAF",
+  "name": "Rage (Pyroclasm)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "iCjagIXz0wPyxw5G",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 1<sup>st</sup> level, a Pyroclasm gains Rage, as a barbarian. This lasts for a number of rounds per day equal to 4 + her Constitution modifier, plus an additional 2 rounds for every level after first. Levels in Pyroclasm stack with Barbarian levels for the rage feature and for purposes of gaining greater rage.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pyroclasm"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "VA0o80aizO6002K8": {
+        "_id": "VA0o80aizO6002K8",
+        "name": "Start Raging",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "G4BOPfbFmOOQzJqC": {
+        "_id": "G4BOPfbFmOOQzJqC",
+        "name": "Rage for Another Round",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "rw6PBBcmZ1q89qL1": {
+        "_id": "rw6PBBcmZ1q89qL1",
+        "name": "End the Rage",
+        "sort": 200000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "jhJeimsQ": {
+        "_id": "jhJeimsQ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "4 + @abilities.con.mod + 2 * (@class.unlevel - 1)"
+    },
+    "tag": "rageRounds",
+    "showInCombat": true
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "n4xonseg"
+    },
+    "merritt-pow": {
+      "use": {
+        "VA0o80aizO6002K8": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.qondoXXxBu1OUhe4",
+              "values": {
+                "raging": "1",
+                "mighty": "@dFlags.mightyRage.on"
+              },
+              "level": "(@classLevel + 4 * gte(@classLevel, 7))"
+            }
+          ],
+          "temporary": {
+            "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.libH0mQApkFCxj1P",
+            "amount": "(2 + gte(@classLevel, 7)) * @attributes.hd.total"
+          },
+          "note": "No temporary hit points within 1 minute of the previous rage."
+        },
+        "rw6PBBcmZ1q89qL1": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.qondoXXxBu1OUhe4",
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.libH0mQApkFCxj1P"
+          ],
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.3I3x1skjXjCsRt3r",
+              "belowLevel": 17
+            }
+          ]
+        }
+      }
+    }
+  }
+}

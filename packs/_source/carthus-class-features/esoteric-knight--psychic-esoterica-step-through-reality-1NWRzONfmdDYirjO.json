@@ -1,0 +1,73 @@
+{
+  "_id": "1NWRzONfmdDYirjO",
+  "_key": "!items!1NWRzONfmdDYirjO",
+  "name": "Step through Reality",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0k5sKTdMJXI0gtdR",
+  "sort": 6016000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Esoteric Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "HxatHHEGE4yDGBTz": {
+        "_id": "HxatHHEGE4yDGBTz",
+        "name": "Teleport",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "76Ovwq03": {
+        "_id": "76Ovwq03",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>By expending a 3rd-level spell slot as a swift action, the esoteric knight can teleport to a space within 30 feet as if using dimension door. This movement does not provoke attacks of opportunity. The esoteric knight cannot bring other creatures with her.</p>"
+    },
+    "tag": "psychicEsotericaStepThroughReality",
+    "tags": [
+      "Psychic Esoterica"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "HxatHHEGE4yDGBTz": {
+          "slot": {
+            "min": "3"
+          }
+        }
+      }
+    }
+  }
+}

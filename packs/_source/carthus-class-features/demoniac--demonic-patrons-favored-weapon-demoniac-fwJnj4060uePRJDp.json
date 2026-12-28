@@ -1,0 +1,75 @@
+{
+  "_id": "fwJnj4060uePRJDp",
+  "_key": "!items!fwJnj4060uePRJDp",
+  "name": "Demonic Patron's Favored Weapon (Demoniac)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BkER6rqkDqO3vHhC",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "class": "demoniac",
+    "tag": "demonicPatronsFavoredWeapon",
+    "description": {
+      "value": "<p>Proficiency with the demonic patron's favored weapon.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Demoniac"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "WY3rLAgYDMDc4K1Z": {
+        "_id": "WY3rLAgYDMDc4K1Z",
+        "name": "Choose",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        }
+      }
+    },
+    "scriptCalls": {
+      "XSxdkmKn": {
+        "_id": "XSxdkmKn",
+        "name": "Choose",
+        "value": "if (action.name !== \"Choose\") return;\nshared.reject = true;\ngame.modules.get(\"merritt-pow\").api.openChoices(item);",
+        "category": "use"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5f9xao0wan3j6ial7lgdvp"
+    },
+    "merritt-pow": {
+      "classChoices": {
+        "fields": [
+          {
+            "key": "favoredWeapon",
+            "kind": "weapon",
+            "label": "Demonic patron's favored weapon",
+            "proficient": true
+          }
+        ]
+      }
+    }
+  }
+}

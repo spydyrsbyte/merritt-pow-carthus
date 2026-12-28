@@ -1,0 +1,104 @@
+{
+  "_id": "Xv1kkEMWjDFqhUMS",
+  "_key": "!items!Xv1kkEMWjDFqhUMS",
+  "name": "Minor Form (Mantis)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6068000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "UlGaxTNihm6FLAcI": {
+        "_id": "UlGaxTNihm6FLAcI",
+        "name": "Take the Minor Form",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "CzIGwH3tbzEu4lDF": {
+        "_id": "CzIGwH3tbzEu4lDF",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "9bH1W2cm": {
+        "_id": "9bH1W2cm",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You gain Lunge as a bonus feat. At 12th level, your reach increases by 5 feet.</p>"
+    },
+    "tag": "mantisMinorFormMantis",
+    "tags": [
+      "Mantis"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "UlGaxTNihm6FLAcI": {
+          "spend": {
+            "tag": "shifterAspect",
+            "cost": 1
+          },
+          "group": {
+            "name": "minorForm",
+            "max": "1 + gte(@classLevel, 9) + gte(@classLevel, 14)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.xCmmkHqRozj5bOfc",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "CzIGwH3tbzEu4lDF": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.xCmmkHqRozj5bOfc"
+          ]
+        }
+      }
+    }
+  }
+}

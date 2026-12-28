@@ -1,0 +1,119 @@
+{
+  "_id": "rKzkqAv3BvFStpnx",
+  "_key": "!items!rKzkqAv3BvFStpnx",
+  "name": "Defending Doll",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "YVHVW3SXtllHAAGf",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "doll-judgement",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Doll Judgement (Strike)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> Immediate Action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> personal.</p>\n<p><strong>Duration</strong> instantaneous</p>\n<hr>\n<p>You command a doll adjacent to you to block a strike. Make a Craft (carpentry) check opposed to a attack directed at a creature adjacent to one of your dolls, if your check exceeds the attack roll the target of the attack gains +3 AC, +1 per 5 Initiator Levels and + 1 per 5 you beat the attack roll against the triggering attack.</p>",
+      "summary": "Your doll counters an attack"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "hh62hCRJGACunMFf": {
+        "_id": "hh62hCRJGACunMFf",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "personal."
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "craft",
+      "bonus": ""
+    },
+    "effects": {
+      "4g12rq7Q": {
+        "name": "Armor class on a success (+1 per 5 above)",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Armor class on a success (+1 per 5 above)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "QbfVWnHw": {
+                "_id": "QbfVWnHw",
+                "formula": "3+floor(@initiator/5)",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "iofybo5v"
+    },
+    "merritt-pow": {}
+  }
+}

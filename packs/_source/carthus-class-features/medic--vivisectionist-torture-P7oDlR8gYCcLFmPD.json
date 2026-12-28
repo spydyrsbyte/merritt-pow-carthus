@@ -1,0 +1,70 @@
+{
+  "_id": "P7oDlR8gYCcLFmPD",
+  "_key": "!items!P7oDlR8gYCcLFmPD",
+  "name": "Torture",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "5pwG4jKlH7gGEQCa",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Medic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "pokWkWkZwa0wIv2m": {
+        "_id": "pokWkWkZwa0wIv2m",
+        "name": "Torture",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.wis.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "@class.unlevel",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "tag": "torture",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 4th level, a vivisectionist can spend one minute to cause a helpless target an extreme amount of pain and anguish. The vivisectionist must have adequate tools on hand to use this ability, such as knives, fire, whips, and other grisly torture implements. At the end of this minute, the target takes 1 point of damage per medic level and must make a Will save with a DC of 10 + half of the medic’s level + his Wisdom modifier. The DC of this saving throw increases by +1 for each consecutive use of this ability.</p><p>If the target fails his saving throw, he must truthfully answer any one question asked by the vivisectionist that can be answered with a few words or less. If the save is successful, the target can refuse to answer the question or even give a false answer. If the target has given a false answer previously they may continue to give that answer even if the same question is asked later and they fail their save.</p><p><em>This ability replaces the 4th level medical practice.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

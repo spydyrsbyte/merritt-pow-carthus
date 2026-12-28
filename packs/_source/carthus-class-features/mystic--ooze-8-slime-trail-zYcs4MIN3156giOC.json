@@ -1,0 +1,76 @@
+{
+  "_id": "zYcs4MIN3156giOC",
+  "_key": "!items!zYcs4MIN3156giOC",
+  "name": "Slime Trail",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5233000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 8th level, as a free action while bloodraging you may leave a trail of slippery slime behind you as you walk. Creatures who walk within or through your slime trail are flat-footed, must move at half speed, and must make an Acrobatics check (DC = 10 + your Constitution modifier). Failure means they can’t move that round (and must then make a Reflex save or fall), while failure by 5 or more means they fall (see the Acrobatics skill for details). Creatures that do not move on their turn do not need to make this check and are not considered flat-footed. Your slime trail lasts for one minute.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "actions": {
+      "kFSP04NZFcMKwuvp": {
+        "_id": "kFSP04NZFcMKwuvp",
+        "sort": 0,
+        "name": "Slime Trail",
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "creatures in the trail"
+        },
+        "duration": {
+          "units": "minute",
+          "value": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + @abilities.con.mod",
+          "description": "Acrobatics first, then Reflex or fall"
+        }
+      }
+    },
+    "tags": [
+      "8th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.IcOyqM1Vfc8g1kkp"
+        ],
+        "not": []
+      }
+    }
+  }
+}

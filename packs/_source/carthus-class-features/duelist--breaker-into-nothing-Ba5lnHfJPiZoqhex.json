@@ -1,0 +1,76 @@
+{
+  "_id": "Ba5lnHfJPiZoqhex",
+  "_key": "!items!Ba5lnHfJPiZoqhex",
+  "name": "Into Nothing",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "PfWiZktnib3Um8uX",
+  "sort": 6040000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "MWW67slHXSKt9FG5": {
+        "_id": "MWW67slHXSKt9FG5",
+        "name": "Discard",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "88RyIHUy": {
+        "_id": "88RyIHUy",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>As a free action you may discard any number of cards from your hand. You may use this ability even outside of your turn</p>"
+    },
+    "tag": "breakerIntoNothing",
+    "tags": [
+      "Razor Cards"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "MWW67slHXSKt9FG5": {
+          "amount": {
+            "min": 1,
+            "max": "@held",
+            "label": "cards"
+          },
+          "expend": {
+            "count": "@amount"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "_id": "iyDq0h7KGtfWyFsW",
+  "_key": "!items!iyDq0h7KGtfWyFsW",
+  "name": "Discard March",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "noNI8Ht0IhBkH9sg",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 1st level, for every card in your discard, you gain a +1 competence bonus to damage rolls on the first attack you make each round, to a maximum of 1 + your duelist level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "discardMarch"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ql573f6h"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "march": {
+          "label": "Discard March: first attack this round",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "first": true,
+          "checked": true,
+          "type": "competence",
+          "damage": "min(@expended, 1 + @classLevel)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "_id": "Pzv9Wdb8lxVdqJVp",
+  "_key": "!items!Pzv9Wdb8lxVdqJVp",
+  "name": "Diseased",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "HtgKE1Mu1sBevDCa",
+  "sort": 6038000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Antipaladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "nunMnQy1rKxpEGE3": {
+        "_id": "nunMnQy1rKxpEGE3",
+        "name": "Afflict the Touched Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "creature touched"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Fortitude negates (contagion)"
+        }
+      }
+    },
+    "description": {
+      "value": "<p>The antipaladin’s lay on hands ability also acts as remove disease, using the paladin’s level as the caster level.</p>"
+    },
+    "tag": "crueltyDiseased",
+    "tags": [
+      "Cruelty"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

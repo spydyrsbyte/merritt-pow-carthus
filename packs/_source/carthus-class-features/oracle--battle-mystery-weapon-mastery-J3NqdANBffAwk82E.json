@@ -1,0 +1,55 @@
+{
+  "_id": "J3NqdANBffAwk82E",
+  "_key": "!items!J3NqdANBffAwk82E",
+  "name": "Weapon Mastery",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6122000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Select one weapon with which you are proficient. You gain Weapon Focus with that weapon. At 8th level, you gain Improved Critical with that weapon. At 12th level, you gain Greater Weapon Focus with that weapon. You do not need to meet the prerequisites to receive these feats.</p>"
+    },
+    "changes": {
+      "A3dbx0Jd": {
+        "_id": "A3dbx0Jd",
+        "formula": "1 + clamp(floor((@class.unlevel - 4) / 4), 0, 2)",
+        "target": "bonusFeats",
+        "type": "untyped"
+      }
+    },
+    "tag": "battleMysteryWeaponMastery",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Bj9V2CM9to9kNEVE"
+        ],
+        "not": []
+      }
+    }
+  }
+}

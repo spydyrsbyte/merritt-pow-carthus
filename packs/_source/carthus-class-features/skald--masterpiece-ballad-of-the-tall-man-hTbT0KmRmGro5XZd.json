@@ -1,0 +1,78 @@
+{
+  "_id": "hTbT0KmRmGro5XZd",
+  "_key": "!items!hTbT0KmRmGro5XZd",
+  "name": "Ballad of the Tall Man",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6273000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "d3pkkJpdzoixU5Om": {
+        "_id": "d3pkkJpdzoixU5Om",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "RAUpg8rO": {
+        "_id": "RAUpg8rO",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Ballad of the Tall Man (Oratory, Sing)</strong></p><p>You recite an ancient poem that causes others to be unable to see you during your performance.</p><p>Prerequisite: Perform (Oratory) 7 ranks or Perform (Sing) 7 ranks.</p><p>Cost: Feat or 2nd-level bard spell known.</p><p>Effect: You perform an ancient lyric that distorts the senses of those who hear it, filling their ears with a confusing melody that makes the performer undetectable by sight. Upon completing the performance, you turn invisible (as per the invisibility spell) with respect to one creature for every 3 bard levels you possess for as long as you maintain the performance. You choose which creatures. Other creatures can still see you. You can attack affected creatures without ending the invisibility effect on you. However, if you attack any other creature, the effect ends. Creatures that cannot see you also cannot hear your rendition of the Ballad of the Tall Man, though they can be alerted to your presence by other means as normal.</p><p>Use: 1 bardic performance round per round.</p><p>Action: 1 full round</p>"
+    },
+    "tag": "masterpieceBalladOfTheTallMan",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "d3pkkJpdzoixU5Om": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 1
+          },
+          "note": "Action: 1 full round."
+        }
+      }
+    }
+  }
+}

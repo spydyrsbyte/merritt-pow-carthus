@@ -1,0 +1,84 @@
+{
+  "_id": "jUtuPF7Aj0Fa4EHB",
+  "_key": "!items!jUtuPF7Aj0Fa4EHB",
+  "name": "Infected Wound",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "z97canfh0qXFCi4V",
+  "sort": 606000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Once per day per class level beginning at 6th level, a cancer mage can infect his foe with an infectious taint after making a successful melee attack. The foe takes 1 point of Constitution damage and must make a Fortitude save (DC 10 + cancer mage's class level + cancer mage's Wis modifier) 1 hour later or take a further 1d6 points of Constitution damage.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Cancer Mage"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "upQ5RznkkNn0bEhD": {
+        "_id": "upQ5RznkkNn0bEhD",
+        "name": "Infect after a Melee Hit",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "the foe that was hit"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + @class.unlevel + @abilities.wis.mod",
+          "description": "after 1 hour: 1d6 more Constitution damage"
+        }
+      }
+    },
+    "scriptCalls": {
+      "kLKOSqTu": {
+        "_id": "kLKOSqTu",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "@class.unlevel"
+    },
+    "tag": "infectedWound"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clxi4hajc026x3j6iqvx3t5cv"
+    },
+    "merritt-pow": {
+      "use": {
+        "upQ5RznkkNn0bEhD": {
+          "note": "1 point of Constitution damage at once. Failed save after 1 hour: [[1d6]] more."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "_id": "hU3JMQ16XyleJQKI",
+  "_key": "!items!hU3JMQ16XyleJQKI",
+  "name": "Blade Rush Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6098000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "KU4gsSJlRJIjJPSL": {
+        "target": "attack",
+        "text": "You gain a +2 bonus on the attack roll and take a -2 penalty to your AC until the start of your next turn."
+      },
+      "BoKh32fJNjLGPp6B": {
+        "target": "ac",
+        "text": "You gain a +2 bonus on the attack roll and take a -2 penalty to your AC until the start of your next turn."
+      }
+    },
+    "actions": {
+      "aqGHvw0WyczUKQ46": {
+        "_id": "aqGHvw0WyczUKQ46",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "I9hYanAA": {
+        "_id": "I9hYanAA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> universal; <strong>Type</strong> form infusion; <strong>Level</strong> 2; <strong>Burn</strong> 2<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.nt1WGEuycyBpCuYk]{kinetic blade}<br><strong>Associated Blasts</strong> any<br><strong>Saving Throw</strong> none</p><hr><p>You use your element’s power to instantly move 30 feet in any direction (even straight up), manifest a kinetic blade, and attack once. You gain a +2 bonus on the attack roll and take a –2 penalty to your AC until the start of your next turn. The movement doesn’t provoke attacks of opportunity, though activating blade rush does.</p><p>If you have the kinetic whip infusion, you can manifest a kinetic whip instead of a kinetic blade at the end of your movement by increasing the burn cost of this infusion by 1.</p><p>The blade or whip vanishes instantly after the rush.</p>"
+    },
+    "tag": "infusionBladeRushInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "aqGHvw0WyczUKQ46": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "2",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

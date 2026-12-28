@@ -1,0 +1,99 @@
+{
+  "_id": "ziYnzRERF0i8Wkst",
+  "_key": "!items!ziYnzRERF0i8Wkst",
+  "name": "Cloud Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6085000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "GFkxP8GHMe6R9f7T": {
+        "target": "damage",
+        "text": "Cloud Infusion: All creatures and objects within the cloud when you create it automatically take 1/4 the normal amount of damage from your blast with no saving throw."
+      }
+    },
+    "actions": {
+      "Gstxv97DbRgn1Hgu": {
+        "_id": "Gstxv97DbRgn1Hgu",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "gKeHqFvL": {
+        "_id": "gKeHqFvL",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> air, water; <strong>Type</strong> form infusion; <strong>Level</strong> 7; <strong>Burn</strong> 4<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.fhte9PquTF3A9srJ]{extended range}<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.oUfXiYRD49xjMyS4]{blizzard}, @UUID[Compendium.pf1.class-abilities.Item.PEJdja2ThXXArdbd]{sandstorm}, @UUID[Compendium.pf1.class-abilities.Item.nz33vWWSRZIWiDKb]{steam}, @UUID[Compendium.pf1.class-abilities.Item.uw3gyMEiEhG3rWqQ]{thunderstorm}<br><strong>Saving Throw</strong> none</p><hr><p>You release your power in a diffuse cloud. You can center this 20-foot-radius spread anywhere within 120 feet of you. All creatures and objects within the cloud when you create it automatically take 1/4 the normal amount of damage from your blast with no saving throw. Any time a creature enters the cloud, it takes half the normal amount of damage from your blast, as do creatures that end their turns in the cloud. Your cloud obscures vision as obscuring mist. It lasts for a number of rounds equal to your Constitution modifier or until you use the cloud infusion again.</p>"
+    },
+    "tag": "infusionCloudInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Gstxv97DbRgn1Hgu": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "4",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 14,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Ea1EyJTPZ6U4dc9q",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "_id": "YLja8ilM7JPtYHNc",
+  "_key": "!items!YLja8ilM7JPtYHNc",
+  "name": "Blackstar Bomb",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Swdek9ZSMSVbUdpt",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Alchemist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>(Drow only) This bomb crushes the target like a void bomb, then repels nearby creatures with a burst of gravity. The target takes damage as if hit by a void bomb. All other creatures within 5 feet of the target are subject to a bull rush. The alchemist uses his alchemist class level in place of his Combat Maneuver Bonus, and adds his Intelligence modifier in place of his Strength or Dexterity modifier to resolve the bull rush attempts. Creatures moved by a blackstar bomb are pushed directly away from the target’s square.</p><p>An alchemist must have the void bomb discovery to create blackstar bombs.</p>"
+    },
+    "actions": {
+      "F52sJA742uPV6JR2": {
+        "_id": "F52sJA742uPV6JR2",
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20,
+          "damage": "int",
+          "damageMult": 1
+        },
+        "actionType": "twak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "size": "5",
+          "type": "circle"
+        },
+        "damage": {
+          "nonCritParts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2) - 1)d4",
+              "types": [
+                "bludgeoning"
+              ]
+            }
+          ],
+          "parts": [
+            {
+              "formula": "1d4",
+              "types": [
+                "bludgeoning"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "img": "systems/pf1/icons/items/inventory/bomb.jpg",
+        "name": "Throw",
+        "range": {
+          "units": "ft",
+          "value": "20"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Reflex half",
+          "type": "ref"
+        },
+        "sort": 0,
+        "touch": true,
+        "uses": {}
+      },
+      "Ymbts8Z5JgMW09Dt": {
+        "_id": "Ymbts8Z5JgMW09Dt",
+        "ability": {
+          "attack": "int",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "actionType": "mcman",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "name": "Bull Rush",
+        "sort": 100000,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "discoveriesBlackstarBomb",
+    "tags": [
+      "Discoveries"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

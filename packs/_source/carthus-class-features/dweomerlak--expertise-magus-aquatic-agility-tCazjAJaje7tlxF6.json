@@ -1,0 +1,89 @@
+{
+  "_id": "tCazjAJaje7tlxF6",
+  "_key": "!items!tCazjAJaje7tlxF6",
+  "name": "Aquatic Agility",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6074000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "0xgNQUg8": {
+        "_id": "0xgNQUg8",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As an immediate action, the magus can spend 1 point from his arcane pool to gain the benefits of water breathing for 1 round per level. During this time, he can ignore the effects of rough water and underwater combat on his attacks and movement. The magus must be at least 6th level before selecting this magus arcana.</p>"
+    },
+    "actions": {
+      "x2tijj7ig3gdipfa": {
+        "_id": "x2tijj7ig3gdipfa",
+        "activation": {
+          "type": "immediate",
+          "unchained": {
+            "type": "reaction"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "@class.level"
+        },
+        "name": null,
+        "range": {
+          "units": "personal"
+        },
+        "sort": 0,
+        "target": {
+          "value": "self"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "magusArcanaAquaticAgility",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "x2tijj7ig3gdipfa": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

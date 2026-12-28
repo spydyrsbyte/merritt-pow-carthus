@@ -1,0 +1,75 @@
+{
+  "_id": "zdrUifB41TdTIMm8",
+  "_key": "!items!zdrUifB41TdTIMm8",
+  "name": "Spirit Burst",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "8GGx3xzJLXhGC6ED",
+  "sort": 6004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Z1vmSgWgTEibFBAj": {
+        "_id": "Z1vmSgWgTEibFBAj",
+        "name": "Spirit Burst",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "ft",
+          "value": "15"
+        },
+        "target": {
+          "value": "creatures in the area"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "15"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Y1OeFUWd": {
+        "_id": "Y1OeFUWd",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "spiritBurst",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 7th level, whenever a spirit master destroys an undead creature with a melee attack, he may as a free action expend 2 points from his ki pool to release an 15-foot-radius burst of positive energy centered on the destroyed creature. Undead creatures in the affected area each take a number of points of damage equal the number of Hit Dice of the destroyed creature. Living creatures in the area are healed by the same amount.</p><p><em>This ability replaces the ki power gained at 8th level.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Z1vmSgWgTEibFBAj": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

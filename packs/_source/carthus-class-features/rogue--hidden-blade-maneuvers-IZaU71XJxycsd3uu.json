@@ -1,0 +1,113 @@
+{
+  "_id": "IZaU71XJxycsd3uu",
+  "_key": "!items!IZaU71XJxycsd3uu",
+  "name": "Maneuvers (Hidden Blade)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "jVtMO0Qgqd49vfj0",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Rogue"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "CSFEljzF93KffkWZ": {
+        "_id": "CSFEljzF93KffkWZ",
+        "name": "Choose",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "06F5gisfyG9elc92": {
+        "_id": "06F5gisfyG9elc92",
+        "name": "Recover a Maneuver",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "VaLQ6mUX": {
+        "_id": "VaLQ6mUX",
+        "name": "Choose",
+        "value": "if (action.name !== \"Choose\") return;\nshared.reject = true;\ngame.modules.get(\"merritt-pow\").api.openChoices(item);",
+        "category": "use"
+      },
+      "0cKnqOfU": {
+        "_id": "0cKnqOfU",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "maneuvers",
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Maneuvers</strong></p><p>A hidden blade begins her career with knowledge of three martial maneuvers. The disciplines available to her are Mithral Current, Thrashing Dragon, and Veiled Moon.</p><p>Once the hidden blade knows a maneuver, she must ready it before she can use it (see Maneuvers Readied, below). A maneuver usable by hidden blades is considered an extraordinary ability unless otherwise noted in it or its discipline's description. A hidden blade's maneuvers are not affected by spell resistance, and she does not provoke attacks of opportunity when she initiates one.</p><p>The hidden blade learns additional maneuvers at higher levels, as indicated on Table: Archetype Maneuver Progression. The maximum level of maneuvers gained through hidden blade levels is limited by those listed in that table as well, although this restriction does not apply to maneuvers added to her maneuvers known through other methods, such as prestige classes or the Advanced Study feat. A hidden blade must meet a maneuver's prerequisite to learn it. See the Systems and Use chapter in Path of War for more details on how maneuvers are used.</p><table><tr><th>Level</th><th>Maximum Maneuver Level</th><th>Maneuvers Known</th><th>Maneuvers Readied</th></tr><tr><td>1st</td><td>1</td><td>3</td><td>3</td></tr><tr><td>2nd</td><td>1</td><td>4</td><td>3</td></tr><tr><td>3rd</td><td>1</td><td>5</td><td>3</td></tr><tr><td>4th</td><td>2</td><td>6</td><td>4</td></tr><tr><td>5th</td><td>2</td><td>6</td><td>4</td></tr><tr><td>6th</td><td>2</td><td>6</td><td>4</td></tr><tr><td>7th</td><td>3</td><td>7</td><td>4</td></tr><tr><td>8th</td><td>3</td><td>7</td><td>4</td></tr><tr><td>9th</td><td>4</td><td>8</td><td>4</td></tr><tr><td>10th</td><td>4</td><td>8</td><td>5</td></tr><tr><td>11th</td><td>5</td><td>9</td><td>5</td></tr><tr><td>12th</td><td>5</td><td>9</td><td>5</td></tr><tr><td>13th</td><td>6</td><td>10</td><td>5</td></tr><tr><td>14th</td><td>6</td><td>11</td><td>5</td></tr><tr><td>15th</td><td>6</td><td>11</td><td>6</td></tr><tr><td>16th</td><td>6</td><td>12</td><td>6</td></tr><tr><td>17th</td><td>6</td><td>13</td><td>6</td></tr><tr><td>18th</td><td>6</td><td>14</td><td>6</td></tr><tr><td>19th</td><td>7</td><td>14</td><td>6</td></tr><tr><td>20th</td><td>7</td><td>15</td><td>7</td></tr></table><p>Upon reaching 4th level, and at every even numbered initiator level thereafter (6th, 8th, 10th, and so on), the hidden blade can choose to learn a new maneuver in place of one she already knows. In effect, she loses the old maneuver in exchange for the new one. She can choose a new maneuver of any level she likes, as long as she observes the restriction on the highest-level maneuvers she knows; the hidden blade need not replace the old maneuver with a maneuver of the same level. She can swap only a single maneuver at any given level. A hidden blade's initiation modifier is Intelligence, and each hidden blade level is counted as a full initiator level.</p><p><strong>Maneuvers Readied</strong></p><p>A hidden blade can ready all three of her maneuvers known at 1st level, and as she advances in level and learns more maneuvers, she is able to ready more, but must still choose which maneuvers to ready. A hidden blade must always ready her maximum number of maneuvers readied. She readies her maneuvers by meditating or performing martial katas for ten minutes. The maneuvers she chooses remain readied until she decides to meditate again and change them. The hidden blade does not need to sleep or rest for any long period of time in order to ready her maneuvers; any time she spends ten minutes in meditation, she can change her readied maneuvers.</p><p>A hidden blade begins an encounter with all her readied maneuvers unexpended, regardless of how many times she might have already used them since she chose them. When she initiates a maneuver, she expends it for the current encounter, so each of her readied maneuvers can be used once per encounter (unless she recovers them, as described below).</p><p>In order for the hidden blade to recover maneuvers, she must play a gambit (see below). Alternately, the hidden blade may take a moment to analyze the battlefield, recovering a single maneuver as a standard action.</p><p><em>This replaces Martial Path and your Rogue Racket.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "disciplines": {
+        "list": [
+          "steel-blade",
+          "mithral-current",
+          "thrashing-dragon",
+          "veiled-moon"
+        ],
+        "choice": [
+          {
+            "count": 1,
+            "options": [
+              "broken-blade",
+              "shattered-mirror",
+              "tempest-gale"
+            ],
+            "alignment": ""
+          }
+        ]
+      },
+      "use": {
+        "06F5gisfyG9elc92": {
+          "recover": 1,
+          "recoverOnly": true
+        }
+      }
+    }
+  }
+}

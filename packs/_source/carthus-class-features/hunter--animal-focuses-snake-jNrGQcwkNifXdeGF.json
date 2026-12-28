@@ -1,0 +1,104 @@
+{
+  "_id": "jNrGQcwkNifXdeGF",
+  "_key": "!items!jNrGQcwkNifXdeGF",
+  "name": "Snake",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "02pAc4hTyX6iBVW8",
+  "sort": 6018000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Hunter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Q0prClfjMiwFeYmO": {
+        "_id": "Q0prClfjMiwFeYmO",
+        "name": "Take the Focus",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "vuRswZyTKIzP5bQG": {
+        "_id": "vuRswZyTKIzP5bQG",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "zNKRt9NC": {
+        "_id": "zNKRt9NC",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The creature gains a +2 bonus on attack rolls when making attacks of opportunity and a +2 dodge bonus to AC against attacks of opportunity. These bonuses increase to +4 at 8th level and +6 at 15th level.</p>"
+    },
+    "tag": "animalFocusesSnake",
+    "tags": [
+      "Animal Focuses"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Q0prClfjMiwFeYmO": {
+          "spend": {
+            "tag": "animalFocus",
+            "cost": 1
+          },
+          "group": {
+            "name": "animalFocus",
+            "max": "1 + gte(@classLevel, 8)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.enNQ8btPECutHneL",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "vuRswZyTKIzP5bQG": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.enNQ8btPECutHneL"
+          ]
+        }
+      }
+    }
+  }
+}

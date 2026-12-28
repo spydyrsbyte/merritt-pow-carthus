@@ -1,0 +1,69 @@
+{
+  "_id": "DTGvMNJVR1H2PSbH",
+  "_key": "!items!DTGvMNJVR1H2PSbH",
+  "name": "Lightning Lord",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "OU4A8PbNoFGfWxMA",
+  "sort": 6269000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Cleric"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 8th level, you can call down a number of bolts of lightning per day equal to your cleric level. You can call down as many bolts as you want with a single standard action, but no creature can be the target of more than one bolt and no two targets can be more than 30 feet apart. This ability otherwise functions as call lightning.</p>"
+    },
+    "actions": {
+      "te1mt54jg5xchnjc": {
+        "_id": "te1mt54jg5xchnjc",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "size": "15",
+          "type": "circle"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "100 + (10 * @class.level)"
+        },
+        "sort": 0,
+        "target": {
+          "value": "one or more creatures"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "@class.unlevel",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "weatherLightningLord",
+    "tags": [
+      "Weather"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

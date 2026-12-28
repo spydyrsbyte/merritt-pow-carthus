@@ -1,0 +1,67 @@
+{
+  "_id": "dqE1l3dURWxLnecZ",
+  "_key": "!items!dqE1l3dURWxLnecZ",
+  "name": "Terrain Dominance (Cold)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NJIZ8mCrdZiErziL",
+  "sort": 6016000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Horizon Walker Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "eres": [
+      {
+        "formula": "20",
+        "types": [
+          "cold"
+        ]
+      }
+    ],
+    "description": {
+      "value": "<p>The Horizon Walker gains cold resistance 20 (this replaces the character's cold resistance from mastery of the cold terrain) and a +1 competence bonus on all attack and damage rolls against creatures of the cold subtype.</p>"
+    },
+    "tag": "terrainDominanceCold",
+    "tags": [
+      "Terrain Dominance",
+      "Terrain Dominance or Mastery"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "native": {
+          "label": "Terrain Dominance: native of the terrain (Cold)",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "attack": "2 * @resources.favoredTerrainCold.value",
+          "damage": "2 * @resources.favoredTerrainCold.value"
+        },
+        "cold": {
+          "label": "Terrain Dominance: cold subtype",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "attack": "1",
+          "damage": "1",
+          "type": "competence"
+        }
+      }
+    }
+  }
+}

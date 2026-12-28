@@ -1,0 +1,67 @@
+{
+  "_id": "vBT2aQNH9mG0d8gD",
+  "_key": "!items!vBT2aQNH9mG0d8gD",
+  "name": "Confusing Critical",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5118000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 1st level, fey power courses through your attacks. Each time you confirm a critical hit, the target must succeed at a Will saving throw or be confused for 1 round. The DC of this save is equal to 10 + 1/2 your bloodrager level + your Constitution modifier. This is a mind-affecting compulsion effect.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "actions": {
+      "VEeIeuPTDXz6GvGz": {
+        "_id": "VEeIeuPTDXz6GvGz",
+        "sort": 0,
+        "name": "Confusing Critical",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "creature critically hit"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "negates; confused for 1 round"
+        }
+      }
+    },
+    "contextNotes": {
+      "FsMvAg4PlKwaKA93": {
+        "target": "critical",
+        "text": "The target makes the save of Confusing Critical or is confused for 1 round."
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    }
+  }
+}

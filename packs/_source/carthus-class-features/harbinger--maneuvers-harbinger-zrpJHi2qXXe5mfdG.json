@@ -1,0 +1,85 @@
+{
+  "_id": "zrpJHi2qXXe5mfdG",
+  "_key": "!items!zrpJHi2qXXe5mfdG",
+  "name": "Maneuvers (Harbinger)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "r1KqluEyJKlY97Oq",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A harbinger begins her career with knowledge of five martial maneuvers. The disciplines available to her are Iron Blade, Black Seraph, Cursed Razor, Scarlet Throne, Shattered Mirror, and Veiled Moon. A harbinger's initiation modifier is Intelligence. See Path of War for how maneuvers work.</p><p>In order for the harbinger to recover maneuvers, she must tap into her sorcerous malice by activating her dark claim class feature; the harbinger recovers a single expended maneuver whenever she a creature she has claimed is reduced to 0 ore less hit points, and she recovers a number of expended maneuvers equal to her harbinger initiation modifier (minimum 1) whenever she reduces a creature she has Claimed is reduced to 0 or less hit points. Alternately, the harbinger may concentrate on her inner negativity and recover a single maneuver as a standard action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Harbinger"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "showInCombat": true,
+    "actions": {
+      "T6wSLN5dhqnkUavM": {
+        "_id": "T6wSLN5dhqnkUavM",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        }
+      }
+    },
+    "scriptCalls": {
+      "5FFPiIiP": {
+        "_id": "5FFPiIiP",
+        "name": "Recover a maneuver",
+        "value": "const recovered = await item.$meta.initiator?.system.recover(1);\nif (!recovered?.length) shared.reject = true;",
+        "category": "use"
+      },
+      "NunOiiUT": {
+        "_id": "NunOiiUT",
+        "name": "Recover when a Claimed creature drops",
+        "value": "const [, { source, attacker }] = args;\nconst initiator = item.$meta.initiator;\nif (source.actor !== actor || source.system.tag !== \"darkClaim\" || !initiator?.system.maneuvers.expended.length) return;\nconst byHarbinger = attacker ? attacker === actor.uuid : game.combat?.combatant?.actor === actor;\nawait initiator.system.recover(byHarbinger ? Math.max(1, initiator.system.settings.modifier.value) : 1);",
+        "category": "merritt-qol-custom"
+      }
+    },
+    "tag": "maneuvers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cly11fh4304wz3j6htdciauo4"
+    },
+    "merritt-qol": {
+      "scriptHooks": {
+        "NunOiiUT": {
+          "hook": "merritt-pow.placedBuffDropped",
+          "runOn": "user"
+        }
+      }
+    },
+    "merritt-pow": {
+      "disciplines": {
+        "list": [
+          "black-seraph",
+          "cursed-razor",
+          "scarlet-throne",
+          "shattered-mirror",
+          "veiled-moon"
+        ]
+      }
+    }
+  }
+}

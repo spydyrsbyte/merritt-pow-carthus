@@ -1,0 +1,98 @@
+{
+  "_id": "xqko6bTcWxbqjIEC",
+  "_key": "!items!xqko6bTcWxbqjIEC",
+  "name": "Maelstrom Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6077000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "9iVEC0rAKH7PtXyJ": {
+        "_id": "9iVEC0rAKH7PtXyJ",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Reflex partial"
+        }
+      }
+    },
+    "scriptCalls": {
+      "UlFMNp1A": {
+        "_id": "UlFMNp1A",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> water; <strong>Type</strong> substance infusion; <strong>Level</strong> 8; <strong>Burn</strong> 4<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.fhte9PquTF3A9srJ]{extended range}<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.9k4kcdwciP2fuw0A]{charged water}, @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water}<br><strong>Saving Throw</strong> Reflex partial</p><hr><p>You create a 20-foot-radius whirling maelstrom in a body of water within 120 feet (the area of the maelstrom does not include any squares in the radius that aren’t in the water). Any creature in the maelstrom immediately takes one-quarter your blast’s normal damage regardless of whether it succeeds at its save. A creature that succeeds at its Reflex save can choose to exit the area at the closest space.</p><p>A creature in the maelstrom must succeed at a DC 35 Swim check in order to swim, and any creature that enters the maelstrom or ends its turn in the maelstrom takes half your blast’s normal damage. As a free action at the beginning of your turn, you can position each creature in the maelstrom anywhere you choose within the affected area.</p><p>This effect lasts for a number of rounds equal to your Constitution modifier or until you use this infusion again. You can use grappling infusion with this infusion.</p>"
+    },
+    "tag": "infusionMaelstromInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "9iVEC0rAKH7PtXyJ": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "4",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 16,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

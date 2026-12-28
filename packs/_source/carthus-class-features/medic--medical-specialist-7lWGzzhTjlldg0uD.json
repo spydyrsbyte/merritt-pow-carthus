@@ -1,0 +1,44 @@
+{
+  "_id": "7lWGzzhTjlldg0uD",
+  "_key": "!items!7lWGzzhTjlldg0uD",
+  "name": "Medical Specialist",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sYzrDcL8wWTSrZqb",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The medic receives a competence bonus equal to half her medic level to her Heal skill (minimum +1).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Medic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "1yzSJtud": {
+        "_id": "1yzSJtud",
+        "formula": "max(1, floor(@class.unlevel / 2))",
+        "target": "skill.heal",
+        "type": "competence"
+      }
+    },
+    "tag": "medicalSpecialist"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "k042bm8u"
+    }
+  }
+}

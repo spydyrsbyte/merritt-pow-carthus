@@ -1,0 +1,70 @@
+{
+  "_id": "05oWIgLHqexg59ga",
+  "_key": "!items!05oWIgLHqexg59ga",
+  "name": "Fortissimo",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "mzXlhU45gRQAzgx2",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "CzZ1LdUw6UTXDJZ3": {
+        "_id": "CzZ1LdUw6UTXDJZ3",
+        "name": "Fortissimo",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Hwm1tyv9": {
+        "_id": "Hwm1tyv9",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "fortissimo",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 6th level, a rubato learns toempower his maneuvers with tempo. Unlike other bardic performances, he may activate this performance while maintaining another performance. When the rubato initiates a strike with an initiation action of 1 standard action, he can expend 3 rounds of bardic performance and 2 points of tempo to increase the damage (including ability damage, if appropriate) dealt by that strike by 50%. He can activate this performance after rolling his attack roll and determining if it hit or missed, but must activate it before damage is rolled. The rubato must wait 3 rounds after performing a fortissimo before he may perform it again. This ability replaces suggestion.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "CzZ1LdUw6UTXDJZ3": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 3
+          }
+        }
+      }
+    }
+  }
+}

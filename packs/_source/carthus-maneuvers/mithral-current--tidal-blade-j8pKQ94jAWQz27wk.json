@@ -1,0 +1,80 @@
+{
+  "_id": "j8pKQ94jAWQz27wk",
+  "_key": "!items!j8pKQ94jAWQz27wk",
+  "name": "Tidal Blade",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "dfBTfzAPdxUxdrFh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "mithral-current",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Mithral Current (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> Up to two creatures</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>As a disciple of the Mithral Current discipline, your skill and grace comes from your flowing movements and lightning-quick attacks. You make a swift slash, striking through multiple enemies with your swing. </p><p>Make a melee attack roll and compare it to the AC of two creatures within your reach. If the attack roll hits a target, the attack deals weapon damage as normal. Use the same damage roll for each target. This strike deals +1d10 damage at 5th level and every 5 levels afterwards.</p><p><strong>Iaijutsu</strong>: You gain a +2 bonus on your attack roll.</p><p>At Initiator Level 12, the bonus damage from this strike increases to +4d10, +1d10 per 3 levels thereafter, and the bonus on attack rolls from Iaijutsu increases to +4</p>",
+      "summary": "Your melee attack targets two creatures within your reach. If you drew your weapon as part of this strike, you gain a bonus on your attack roll."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(floor(@initiator.level/5)*(1-gte(@initiator.level, 12))+(4+floor((@initiator.level-12)/3))*gte(@initiator.level, 12))d10",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "gDSPEOyL": {
+        "text": "Compare the attack roll with two creatures within reach.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvlmg7q040703hcu3nzxd63"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "6vOBr03M": {
+          "any": true,
+          "label": "Iaijutsu",
+          "attack": "2+2*gte(@initiator, 12)"
+        }
+      }
+    }
+  }
+}

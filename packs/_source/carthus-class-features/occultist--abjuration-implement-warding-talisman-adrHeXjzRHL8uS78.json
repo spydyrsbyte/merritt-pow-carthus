@@ -1,0 +1,82 @@
+{
+  "_id": "adrHeXjzRHL8uS78",
+  "_key": "!items!adrHeXjzRHL8uS78",
+  "name": "Warding Talisman",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "DzM7TTL0gz7glS1k": {
+        "target": "allSavingThrows",
+        "text": "Warding Talisman: +1 resist bonus"
+      }
+    },
+    "actions": {
+      "Ma43mHLHTZCrgdds": {
+        "_id": "Ma43mHLHTZCrgdds",
+        "name": "Warding Talisman",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "UKQxACCv": {
+        "_id": "UKQxACCv",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The implement wards against adverse effects. Whoever wears (or holds, for bells) the implement gains a +1 resistance bonus on saving throws for every 2 points of mental focus invested in the implement, to a maximum bonus of 1 + 1 for every 4 occultist levels you possess.</p>"
+    },
+    "tag": "abjurationImplementWardingTalisman",
+    "tags": [
+      "Abjuration Implement"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Ma43mHLHTZCrgdds": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

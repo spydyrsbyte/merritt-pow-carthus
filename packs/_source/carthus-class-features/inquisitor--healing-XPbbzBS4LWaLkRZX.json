@@ -1,0 +1,130 @@
+{
+  "_id": "XPbbzBS4LWaLkRZX",
+  "_key": "!items!XPbbzBS4LWaLkRZX",
+  "name": "Healing",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XSCYQY9cQOBjkIzo",
+  "sort": 6016000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "bTMlWvKHgHqXTSWJ": {
+        "_id": "bTMlWvKHgHqXTSWJ",
+        "name": "Pronounce Judgment",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "A1QjVZzqOjasLQjk": {
+        "_id": "A1QjVZzqOjasLQjk",
+        "name": "Change or Add",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "X29PLgIyujQYAEjU": {
+        "_id": "X29PLgIyujQYAEjU",
+        "name": "End",
+        "sort": 200000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "nEMbPQ8o": {
+        "_id": "nEMbPQ8o",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The inquisitor is surrounded by a healing light, gaining fast healing 1. This causes the inquisitor to heal 1 point of damage each round as long as the inquisitor is alive and the judgment lasts. The amount of healing increases by 1 point for every three inquisitor levels she possesses.</p>"
+    },
+    "tag": "healing"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "bTMlWvKHgHqXTSWJ": {
+          "spend": {
+            "tag": "judgment",
+            "cost": 1
+          },
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 8) + gte(@classLevel, 16)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.rBAjD4q84Mjvc7an",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "A1QjVZzqOjasLQjk": {
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 8) + gte(@classLevel, 16)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.rBAjD4q84Mjvc7an",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "X29PLgIyujQYAEjU": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.rBAjD4q84Mjvc7an"
+          ]
+        }
+      }
+    }
+  }
+}

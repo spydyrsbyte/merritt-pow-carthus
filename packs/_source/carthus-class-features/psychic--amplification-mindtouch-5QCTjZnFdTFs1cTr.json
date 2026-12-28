@@ -1,0 +1,70 @@
+{
+  "_id": "5QCTjZnFdTFs1cTr",
+  "_key": "!items!5QCTjZnFdTFs1cTr",
+  "name": "Mindtouch",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "MGCndodcKBVjo5gM",
+  "sort": 6109000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Psychic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "v0CIVaci": {
+        "_id": "v0CIVaci",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The psychic can spend 1 point from her phrenic pool to probe one target’s mind if that creature is affected by the linked spell. If the target of the linked spell fails its saving throw or is hit by the spell, the psychic detects its surface thoughts (as the 3rd-round effect of detect thoughts). If the linked spell doesn’t already require an attack roll or allow a saving throw, the target can attempt a Will saving throw to avoid the thought-detection effect only; the DC is calculated using the linked spell’s level (and all other bonuses that would apply if the linked spell allowed a Will save). This amplification can be linked only to spells that affect a target or an area.</p>\n<p>If the linked spell can affect more than one creature, the psychic can attempt to detect more than one target’s thoughts by spending 1 additional point per creature beyond the first. She must select these targets when she casts the spell and spends the points. This is a mind-affecting effect.</p>"
+    },
+    "actions": {
+      "koa31805yzpwrpap": {
+        "_id": "koa31805yzpwrpap",
+        "activation": {
+          "type": "free",
+          "unchained": {
+            "type": "free"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "amplificationMindtouch",
+    "tags": [
+      "Phrenic Amplifications"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "koa31805yzpwrpap": {
+          "spend": {
+            "tag": "phrenicPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

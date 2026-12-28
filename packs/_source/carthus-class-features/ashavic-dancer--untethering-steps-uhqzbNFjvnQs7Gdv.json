@@ -1,0 +1,83 @@
+{
+  "_id": "uhqzbNFjvnQs7Gdv",
+  "_key": "!items!uhqzbNFjvnQs7Gdv",
+  "name": "Untethering steps",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XCg3w3QoHwy2bNo9",
+  "sort": 305000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 3rd level, an Ashavic dancer can use his performance to hinder one or more undead creatures within 30 feet to which the dancer has line of sight. For every 2 class levels the Ashavic dancer has attained beyond 3rd, he can target one additional creature. Each round he maintains the performance, the Ashavic dancer attempts a Perform (dance) skill check and compares the result to all of the targets’ CMD scores. Any target whose CMD is equaled or exceeded by the result of the Perform (dance) check becomes sickened by the dancer’s movements for 1 round. Any target with a CMD that is exceeded by 10 or more also becomes staggered for 1 round.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Ashavic Dancer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "uhW2GGdFdgbfNvHU": {
+        "_id": "uhW2GGdFdgbfNvHU",
+        "name": "Untethering Steps",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "[[1 + max(0, floor((@class.unlevel - 3) / 2))]] undead within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "BRYBZu5i": {
+        "_id": "BRYBZu5i",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "tag": "untetheringSteps"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5b2ini0fa73j6iebu0uum6"
+    },
+    "merritt-pow": {
+      "use": {
+        "uhW2GGdFdgbfNvHU": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "to": "targets",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Mf49T1YR56NB2ckh",
+              "level": "@classLevel"
+            }
+          ],
+          "max": "1 + max(0, floor((@classLevel - 3) / 2))",
+          "note": "Perform (dance) check against the CMD of each target."
+        }
+      }
+    }
+  }
+}

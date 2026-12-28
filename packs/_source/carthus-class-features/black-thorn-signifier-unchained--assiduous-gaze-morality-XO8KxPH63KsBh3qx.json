@@ -1,0 +1,78 @@
+{
+  "_id": "XO8KxPH63KsBh3qx",
+  "_key": "!items!XO8KxPH63KsBh3qx",
+  "name": "Morality",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ClxP597ApuCXeAC6",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Black Thorn Signifier Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ITF8UWdcHAOgAmGB": {
+        "_id": "ITF8UWdcHAOgAmGB",
+        "name": "Examine",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature, object or 5-foot square"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "J6eP4vpS": {
+        "_id": "J6eP4vpS",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>The Black Thorn signifer can determine whether the target is chaotic, evil, good, or lawful, as well as the strength of its aura as if he had studied it for 3 rounds using detect chaos, detect evil, detect good, and detect law.</p>"
+    },
+    "tag": "assiduousGazeMorality",
+    "tags": [
+      "Assiduous Gaze"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ITF8UWdcHAOgAmGB": {
+          "spend": {
+            "tag": "assiduousGaze",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "_id": "freTYXhCzoyO9Qi3",
+  "_key": "!items!freTYXhCzoyO9Qi3",
+  "name": "Vengeful Riposte",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "rSwAKTQQmUH4ERlz",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "black-seraph",
+    "level": 4,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Black Seraph (Counter)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> One Black Seraph maneuver</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>Disciples of the Black Seraph have trained themselves to look for openings while enemies attack, then respond with agonizing retorts, as vengeance is a creed the Black Seraph embraces. </p><p>The disciple makes an attack at his full base attack bonus against his attacker which if successful sends a cascade of pain through the target. This attack deals an additional 1d6 profane damage for every 3 initiator levels and the target must make a fortitude save or be staggered for 1 round.</p>",
+      "summary": "Make a free counterattack at target and target is staggered with agony."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(floor(@initiator.level/3))d6",
+      "damageTypes": [
+        "profane"
+      ],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "fort",
+        "dc": "",
+        "description": "negates"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "q9psWKOo": {
+        "name": "Staggered, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Staggered (Vengeful Riposte)",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "staggered"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnv6ffgz023y03hcvddk18cm"
+    },
+    "merritt-pow": {}
+  }
+}

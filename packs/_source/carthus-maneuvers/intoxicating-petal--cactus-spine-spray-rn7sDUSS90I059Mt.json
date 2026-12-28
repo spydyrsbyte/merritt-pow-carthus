@@ -1,0 +1,94 @@
+{
+  "_id": "rn7sDUSS90I059Mt",
+  "_key": "!items!rn7sDUSS90I059Mt",
+  "name": "Cactus Spine Spray",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "75zDbLZ702mUJTJ7",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "intoxicating-petal",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Intoxicating Petal (Counter)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Your skin sprouts long, thin needles that fly out and pierce the flesh of attackers. When a creature within Close range attacks you, make a Knowledge (nature) check against a DC equal to the attack roll.  If you succeed, you take half damage from their attack and the creature must make a reflex save. On a failure they take half damage from that attack, up to a maximum of 4x your Initiator Level.</p><p>For every 4 Initiator levels beyond 4, increase the maximum damage from this counter by your initiator level again.</p>",
+      "summary": "Attacker takes damage from their own attack"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "A4f6vFatEHD4qoRb": {
+        "_id": "A4f6vFatEHD4qoRb",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "save",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "ref",
+          "dc": "@initiator.dc",
+          "description": "negates half of the attack's damage, at most [[4*@initiator.level+@initiator.level*max(0,floor((@initiator.level-4)/4))]]"
+        }
+      }
+    },
+    "check": {
+      "skill": "knowledge.nature",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "dx64szhw"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "_id": "MXVgHA11Xh7iQtsK",
+  "_key": "!items!MXVgHA11Xh7iQtsK",
+  "name": "Derring-Do",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "MlFJLLBfXeBDu5j7",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "Nt2boZ1S": {
+        "_id": "Nt2boZ1S",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 1st level, a swashbuckler can spend 1 panache point when she makes an Acrobatics, Climb, Escape Artist, Fly, Ride, or Swim check to roll 1d6 and add the result to the check. She can do this after she makes the check but before the result is revealed. If the result of the d6 roll is a natural 6, she rolls another 1d6 and adds it to the check. She can continue to do this as long as she rolls natural 6s, up to a number of times equal to her Dexterity modifier (minimum 1).</p>"
+    },
+    "actions": {
+      "AeUf8LO6jDxfYmOf": {
+        "_id": "AeUf8LO6jDxfYmOf",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "deedsDerringDo",
+    "tags": [
+      "Deeds"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "AeUf8LO6jDxfYmOf": {
+          "spend": {
+            "tag": "panache",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "_id": "6Gsd8fqVvBwhEwtB",
+  "_key": "!items!6Gsd8fqVvBwhEwtB",
+  "name": "Inspiring Command",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1gIEbf1Xc4vmPHCX",
+  "sort": 400000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A battle herald uses her keen tactical acumen and decisive judgment to lead others to victory, as well as her mastery of command to assist herself and her allies in battle.</p><p>All battle heralds may use inspiring command to inspire courage (as the bardic performance ability); bard and battle herald levels stack to determine the bonuses provided by inspire courage.</p><p>At 1st level, and every two levels thereafter, the battle herald chooses one command to learn. Unless otherwise noted, these abilities provide a competence bonus equal to the battle herald's inspiring command bonus to her and to all allies within 60 feet able to see or hear her. Commands marked with an asterisk have the same range as above but only affect a certain number of allies (which can include the battle herald).</p><p>Issuing an inspiring command is a move action. At 5th level, this becomes a swift action, and at 10th level, it becomes an immediate action. Maintaining an inspiring command is a free action that cannot be disrupted, but its effects end immediately if the battle herald is killed or otherwise prevented from taking actions (such as being dazed, helpless, or stunned). The battle herald cannot have more than one command in effect at a time. She may use this ability for a number of rounds per day equal to 4 + her Charisma modifier, plus 2 additional rounds per level after 1st. She may use rounds of bardic performance to issue inspiring commands, but not vice versa. Inspiring commands are language-dependent, mind-affecting effects. The battle herald cannot maintain an inspiring command and a bardic performance at the same time (this does not preclude abilities such as persistent command or the Lingering Performance feat, which continue an inspiring command or bardic performance after the battle herald stops maintaining it).</p><ul><li><em>Battle Magic</em>: One ally gains a bonus on caster level checks and concentration checks equal to the battle herald's command bonus.</li><li><em>Inspire Hardiness</em>: Allies gain DR/— equal to the battle herald's inspiring command bonus.</li><li><em>Inspired Tactics</em>: Allies apply the battle herald's inspiring command bonus on critical hit confirmation rolls, on combat maneuver checks, and as a dodge bonus to AC against any attacks of opportunity provoked by combat maneuvers.</li><li><em>Keep Your Heads</em>: Allies apply the battle herald's inspiring command bonus on Will saves and concentration checks.</li><li><em>None Shall Fall</em>: A number of allies equal to the battle herald's inspiring command bonus heal 1d6 points of damage. Targeted allies who are poisoned may attempt a new poison saving throw with a bonus equal to the battle herald's inspiring command bonus; a failed save has no additional effect, but a successful save counts toward curing the poison. This healing is not positive energy and can heal undead creatures.</li><li><em>Pincer Maneuver</em>: Allies apply the battle herald's inspiring command bonus to attack and damage rolls when flanking and as a dodge bonus to AC against attacks of opportunity provoked by movement (including standing from prone).</li><li><em>Rally</em>: Allies affected by a fear effect may attempt a new saving throw against each fear effect on them; this new save has a bonus equal to the battle herald's inspiring command bonus.</li><li><em>Reveille</em>: Allies affected by exhaustion, fatigue, or sleep effects may attempt a new saving throw against each such effect; this new save has a bonus equal to the battle herald's inspiring command bonus. Allies who are sleeping normally automatically awaken when this ability is used.</li><li><em>Scatter</em>: A number of allies equal to the battle herald's inspiring command bonus gain the benefits of the Wind Stance feat.</li><li><em>Shake It Off</em>: One ally subject to an ongoing condition may attempt a new saving throw to negate the effects with a bonus equal to the battle herald's inspiring command bonus. This ability does not help against instantaneous effects, effects that require recurring saving throws to avoid additional penalties (such as diseases and poisons), or effects that do not allow a saving throw.</li><li><em>Sound the Charge</em>: Allies apply the battle herald's inspiring command bonus to attack and damage rolls. Charging allies increase their speed by 5 feet times the battle herald's inspiring command bonus.</li><li><em>Sound the Retreat</em>: Allies gain the benefit of the Lightning Stance feat. The battle herald must have the scatter ability to select this ability.</li><li><em>Stand Firm</em>: Allies apply the battle herald's inspiring command bonus to CMD and on Fortitude saves.</li><li><em>Teamwork</em>: Allies add the battle herald's inspiring command bonus on skill checks or attack rolls made when using the aid another action, and if successful, the assisted ally increases the aid another bonus by an amount equal to the battle herald's inspiring command bonus.</li><li><em>Tuck and Roll</em>: Allies apply the battle herald's inspiring command bonus on Reflex saves and Acrobatics checks.</li></ul>"
+    },
+    "associations": {
+      "classes": [
+        "Battle Herald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "PSFyLzJbscHlFFUY": {
+        "target": "effect",
+        "text": "Issuing a command: move action, from 5th level a swift action, from 10th an immediate action. Command bonus [[1 + floor((@class.unlevel - 1) / 3)]]."
+      }
+    },
+    "actions": {
+      "HRO9RuD0nuGOTagg": {
+        "_id": "HRO9RuD0nuGOTagg",
+        "name": "Maintain for Another Round",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "lsU1IQITQnVgeHQz": {
+        "_id": "lsU1IQITQnVgeHQz",
+        "name": "Inspire Courage",
+        "sort": 100000,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "allies within 60 ft."
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "M5BwTX9H": {
+        "_id": "M5BwTX9H",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 4 + @abilities.cha.mod + 2 * (@class.unlevel - 1))"
+    },
+    "tag": "inspiringCommand",
+    "showInCombat": true
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5j3k0z091m3j6irugetfsx"
+    },
+    "merritt-pow": {
+      "use": {
+        "lsU1IQITQnVgeHQz": {
+          "to": "allies",
+          "feet": 60,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Al09PKgq2yQ6Nzur",
+              "level": "@classLevel + @classes.bard.level"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "picks": [
+        {
+          "id": "CEezwehZ00baufOl",
+          "level": 1,
+          "name": "Inspiring Command",
+          "filters": {
+            "tag": [
+              "Inspiring Commands"
+            ],
+            "class": [
+              "Battle Herald"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "Ke4pdz8imA2AbTuz",
+          "level": 3,
+          "name": "Inspiring Command",
+          "filters": {
+            "tag": [
+              "Inspiring Commands"
+            ],
+            "class": [
+              "Battle Herald"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "eFmy89EX4dlqEc4X",
+          "level": 5,
+          "name": "Inspiring Command",
+          "filters": {
+            "tag": [
+              "Inspiring Commands"
+            ],
+            "class": [
+              "Battle Herald"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "cplUfn2FEO0UT9Ae",
+          "level": 7,
+          "name": "Inspiring Command",
+          "filters": {
+            "tag": [
+              "Inspiring Commands"
+            ],
+            "class": [
+              "Battle Herald"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "6GUIZLcOkOEVSmu2",
+          "level": 9,
+          "name": "Inspiring Command",
+          "filters": {
+            "tag": [
+              "Inspiring Commands"
+            ],
+            "class": [
+              "Battle Herald"
+            ],
+            "pack": []
+          }
+        }
+      ]
+    }
+  }
+}

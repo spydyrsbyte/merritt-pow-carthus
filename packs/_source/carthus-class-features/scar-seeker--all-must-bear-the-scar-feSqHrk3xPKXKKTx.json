@@ -1,0 +1,83 @@
+{
+  "_id": "feSqHrk3xPKXKKTx",
+  "_key": "!items!feSqHrk3xPKXKKTx",
+  "name": "All must bear the scar",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "zohw40pbEUpmm6Iv",
+  "sort": 1006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 10th level, whenever a scar seeker inflicts damage upon himself with a class feature (except spells) or a vicious weapon quality, all enemies within 10 feet take half of the amount of damage taken by a scar seeker. This ability deals full damage to swarms.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Scar Seeker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "3dA41jbxHVSkDNGA": {
+        "_id": "3dA41jbxHVSkDNGA",
+        "name": "Share the Wound",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "10"
+        },
+        "target": {
+          "value": "all enemies within 10 ft."
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "10"
+        }
+      }
+    },
+    "scriptCalls": {
+      "57QmuMTL": {
+        "_id": "57QmuMTL",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "allMustBearTheScar"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5kztr10my63j6i2a4xuqkx"
+    },
+    "merritt-pow": {
+      "use": {
+        "3dA41jbxHVSkDNGA": {
+          "amount": {
+            "min": 1,
+            "max": "200",
+            "label": "damage you took"
+          },
+          "note": "Each enemy takes [[floor(@amount / 2)]] damage; swarms take [[@amount]]."
+        }
+      }
+    }
+  }
+}

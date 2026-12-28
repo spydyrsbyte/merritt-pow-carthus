@@ -1,0 +1,75 @@
+{
+  "_id": "XG5UNmPqt9RRIuv7",
+  "_key": "!items!XG5UNmPqt9RRIuv7",
+  "name": "Rift Fog",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6063000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "O02KrAxi": {
+        "_id": "O02KrAxi",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, the arcanist can spend 1 point from his arcane reservoir to create a 5-foot-radius vortex of chilling fog adjacent to him. Hints of leering, fiendish faces whirl within the mist. As a move action, the arcanist can direct the cloud of rift fog to move in any direction at a speed of 30 feet to a maximum range of 60 feet from the arcanist. The fog may ascend or jump up to 30 feet to strike a target. Once the fog ends its movement, coils of its otherworldly mist surround any targets that are wholly or partially in its area. The fog’s supernaturally cold temperature causes 1d6 points of cold damage to affected creatures. A creature damaged by rift fog becomes slowed (as per theslow spell) for the following round if it fails a Will save. Once created, rift fog persists for 1 round per 2 arcanist levels (minimum of 1 round), or until the arcanist activates a new exploit.</p>"
+    },
+    "actions": {
+      "zn72z8u8sxjhnynu": {
+        "_id": "zn72z8u8sxjhnynu",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "max(1, floor(@class.unlevel / 2))"
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "arcanistExploitsRiftFog",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "zn72z8u8sxjhnynu": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

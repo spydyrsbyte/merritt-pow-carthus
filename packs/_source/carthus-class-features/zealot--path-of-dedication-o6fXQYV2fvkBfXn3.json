@@ -1,0 +1,82 @@
+{
+  "_id": "o6fXQYV2fvkBfXn3",
+  "_key": "!items!o6fXQYV2fvkBfXn3",
+  "name": "Path of Dedication",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "dCq3ugSLTmj9AkIX",
+  "sort": 6013000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Zealot"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "uky1C3KrQ9uFRDYa": {
+        "_id": "uky1C3KrQ9uFRDYa",
+        "name": "Path of Dedication",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "unlimited"
+        },
+        "target": {
+          "value": "one member of your collective"
+        },
+        "uses": {
+          "cost": "0",
+          "self": {
+            "value": 1,
+            "maxFormula": "1",
+            "per": "round"
+          }
+        }
+      }
+    },
+    "scriptCalls": {
+      "SjoScGJ3": {
+        "_id": "SjoScGJ3",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a move action, the zealot can grant one willing member of his collective a move action to move (even if it isn’t their turn). This movement must be taken immediately, and provokes attacks of opportunity as normal. The zealot can use this ability only once per round. The ally suffers from Rules Updates if they make a full attack on their turn after moving.</p>"
+    },
+    "tag": "pathOfDedication",
+    "tags": [
+      "Conviction"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "uky1C3KrQ9uFRDYa": {
+          "to": "bearer",
+          "tag": "collectiveMember",
+          "tagName": "Collective",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.FomvbtCzelpGE8Nk"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

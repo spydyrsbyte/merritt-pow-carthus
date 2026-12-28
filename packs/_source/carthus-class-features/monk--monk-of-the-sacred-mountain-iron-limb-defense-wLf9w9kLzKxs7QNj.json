@@ -1,0 +1,80 @@
+{
+  "_id": "wLf9w9kLzKxs7QNj",
+  "_key": "!items!wLf9w9kLzKxs7QNj",
+  "name": "Iron Limb Defense",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZLjCRkJVwGsLzvCg",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "KQMFZCQTpxmOw7E3": {
+        "target": "cmd",
+        "text": "If the monk starts and ends his turn in the same space, he gains a +2 shield bonus to AC and CMD until the start of his next turn."
+      },
+      "vLKNyMTGUrukZcuQ": {
+        "target": "ac",
+        "text": "If the monk starts and ends his turn in the same space, he gains a +2 shield bonus to AC and CMD until the start of his next turn."
+      }
+    },
+    "actions": {
+      "lOjdXUxyUKTzEoEy": {
+        "_id": "lOjdXUxyUKTzEoEy",
+        "name": "Iron Limb Defense",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "mHhYbWdW": {
+        "_id": "mHhYbWdW",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "ironLimbDefense",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 6th level, a monk of the sacred mountain can deflect blows with an active defense that complements his bastion stance. If the monk starts and ends his turn in the same space, he gains a +2 shield bonus to AC and CMD until the start of his next turn. As a swift action, he can spend 1 ki point to increase this bonus to +4.</p><p><em>This ability replaces the ki power gained at 6th level.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "lOjdXUxyUKTzEoEy": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "_id": "GtyRnxE77ok1lspf",
+  "_key": "!items!GtyRnxE77ok1lspf",
+  "name": "Ki",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "4jJbLgBpSPJbYIsI",
+  "sort": 204000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 2nd level, a ninja gains a pool of <em>ki </em>points, supernatural energy she can use to accomplish amazing feats. The number of points in the ninja's <em>ki </em>pool is equal to 1/2 her ninja level + her Charisma modifier. As long as she has at least 1 point in her<em>ki </em>pool, she treats any Acrobatics skill check made to jump as if she had a running start. At 10th level, she also reduces the DC of Acrobatics skill checks made to jump by 1/2 (although she still cannot move farther than her speed allows).</p><p>By spending 1 point from her <em>ki </em>pool, a ninja can make one additional attack at her highest attack bonus, but she can do so only when making a full attack. In addition, she can spend 1 point to increase her speed by 20 feet for 1 round. Finally, a ninja can spend 1 point from her <em>ki </em>pool to give herself a +4 insight bonus on Stealth checks for 1 round. Each of these powers is activated as a swift action. A ninja can gain additional powers that consume points from her <em>ki </em>pool by selecting certain ninja tricks.</p><p>The <em>ki </em>pool is replenished each morning after 8 hours of rest or meditation; these hours do not need to be consecutive. If the ninja possesses levels in another class that grants points to a <em>ki </em>pool, ninja levels stack with the levels of that class to determine the total number of <em>ki </em>points in the combined pool, but only one ability score modifier is added to the total. The choice of which score to use is made when the second class ability is gained, and once made, the choice is set. The ninja can now use <em>ki </em>points from this pool to power the abilities of every class she possesses that grants a <em>ki </em>pool.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "Bv0cLPqgPCiKFY4n": {
+        "target": "skill.acrobatics",
+        "text": "Jumps count as having a running start while 1 ki is left; from 10th level half DC."
+      }
+    },
+    "actions": {
+      "z8KcBA2F7tdmIpvn": {
+        "_id": "z8KcBA2F7tdmIpvn",
+        "name": "Extra Attack",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "AlNtXJbnOkxer1KU": {
+        "_id": "AlNtXJbnOkxer1KU",
+        "name": "Speed Burst",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      },
+      "t1TjbG9fsjBSPDAA": {
+        "_id": "t1TjbG9fsjBSPDAA",
+        "name": "Stealth",
+        "sort": 200000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "yhivBeXL": {
+        "_id": "yhivBeXL",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, floor(@class.unlevel / 2) + @abilities.cha.mod)"
+    },
+    "tag": "kiPool"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kl4te0dnk3j6ihtdbhlrd"
+    },
+    "merritt-pow": {
+      "use": {
+        "z8KcBA2F7tdmIpvn": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          },
+          "note": "One more attack at the highest attack bonus with a full attack."
+        },
+        "AlNtXJbnOkxer1KU": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.P2MzjbcVzRiWkOLz"
+            }
+          ]
+        },
+        "t1TjbG9fsjBSPDAA": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.C36EVyoRFFywwhGj"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

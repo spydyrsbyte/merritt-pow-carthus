@@ -1,0 +1,74 @@
+{
+  "_id": "eBfXwbA41GCmSplr",
+  "_key": "!items!eBfXwbA41GCmSplr",
+  "name": "Guardian of the Faith",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Lb5Uns3HKJkGqtM5",
+  "sort": 506000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 5th level, the battle templar learns to harden his body against all but the toughest of blows. As a standard action a Battle Templar can cast Stoneskin </p>"
+    },
+    "associations": {
+      "classes": [
+        "Battle Templar"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "zKtDDVBIEUUmBtGj": {
+        "_id": "zKtDDVBIEUUmBtGj",
+        "name": "Stoneskin",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Z9wJCxEB": {
+        "_id": "Z9wJCxEB",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "guardianOfTheFaith"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "xax6ic4q"
+    },
+    "merritt-pow": {
+      "use": {
+        "zKtDDVBIEUUmBtGj": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.nO7GDLVbzVFwyg7V",
+              "level": "@initiator"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

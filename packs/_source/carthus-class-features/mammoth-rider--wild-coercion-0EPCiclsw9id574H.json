@@ -1,0 +1,92 @@
+{
+  "_id": "0EPCiclsw9id574H",
+  "_key": "!items!0EPCiclsw9id574H",
+  "name": "Wild Coercion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "r8MkGYovwZmC32S4",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A mammoth rider gains the wild empathy ability; this functions exactly like the druid ability of the same name. For the purposes of this ability, her class level stacks with all other classes that have the wild empathy ability. In addition, a mammoth rider can use her wild empathy to demoralize an animal or magical beast, or force it to be friendly to her, as if using Intimidate rather than Diplomacy. She adds her Strength modifier to these checks in addition to her Charisma modifier.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Mammoth Rider"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "BuYwpYiLmCa8V9de": {
+        "_id": "BuYwpYiLmCa8V9de",
+        "name": "Wild Empathy",
+        "sort": 0,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one animal"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "wHPeXv4YiRpVAot6": {
+        "_id": "wHPeXv4YiRpVAot6",
+        "name": "Coerce",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one animal or magical beast"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "dZX7kbA1": {
+        "_id": "dZX7kbA1",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "wildCoercion"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5nxuom0a8o3j6i5y0ochhp"
+    },
+    "merritt-pow": {
+      "use": {
+        "BuYwpYiLmCa8V9de": {
+          "note": "Wild empathy check: [[1d20 + @classLevel + @classes.druid.level + @classes.ranger.level + @abilities.cha.mod]]"
+        },
+        "wHPeXv4YiRpVAot6": {
+          "note": "Intimidate by wild empathy: [[1d20 + @classLevel + @classes.druid.level + @classes.ranger.level + @abilities.cha.mod + @abilities.str.mod]]"
+        }
+      }
+    }
+  }
+}

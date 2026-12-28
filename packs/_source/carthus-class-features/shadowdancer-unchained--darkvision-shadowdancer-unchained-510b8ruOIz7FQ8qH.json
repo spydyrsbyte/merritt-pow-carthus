@@ -1,0 +1,46 @@
+{
+  "_id": "510b8ruOIz7FQ8qH",
+  "_key": "!items!510b8ruOIz7FQ8qH",
+  "name": "Darkvision (Shadowdancer Unchained)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "bDgHTBFBZAiopJFl",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A shadowdancer gains darkvision out to a range of 60 feet. If she already has darkvision, the range increases by 30 feet.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Shadowdancer Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "REvbqB9b": {
+        "_id": "REvbqB9b",
+        "formula": "max(max(60, @traits.senses.dv.total + 30), @traits.senses.dv.total)",
+        "target": "sensedv",
+        "type": "untyped",
+        "operator": "set",
+        "priority": -1
+      }
+    },
+    "tag": "darkvision"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5lxcue01763j6g6tgivy6d"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "_id": "N1199LvT7siugrxG",
+  "_key": "!items!N1199LvT7siugrxG",
+  "name": "Shield of Wings",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hHCQNquv4cAvc0RD",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 1st level, a crimson templar gains fire resistance 5. This increases to fire resistance 10 at 3rd level, increases to fire resistance 30 at 6th level, and becomes immunity to fire at 9th level. As a swift action, a crimson templar can manifest a set of five burning wings from his back to gain a fly speed of 40 feet (average maneuverability) for a number of minutes equal to his crimson templar level. He can dismiss these wings as a move action, but any remaining duration is lost. While the crimson templar has these wings, and for a number of minutes equal to the number of minutes the crimson templar had wings after the duration ends or the wings are dismissed, the crimson templar does not have the fire resistance or immunity granted by shield of wings.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Crimson Templar"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "JSk1cuzFxrxxJUac": {
+        "target": "effect",
+        "text": "Immune to fire from 9th level, but not while the wings are out and for the same time after."
+      }
+    },
+    "eres": [
+      {
+        "formula": "(5 + 5 * gte(@class.unlevel, 3) + 20 * gte(@class.unlevel, 6)) * (1 - min(1, @dFlags.burningWings.out))",
+        "types": [
+          "fire"
+        ]
+      }
+    ],
+    "actions": {
+      "dJY0BxJnEk6X2rtt": {
+        "_id": "dJY0BxJnEk6X2rtt",
+        "name": "Manifest the Wings",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "jrALeNGJ": {
+        "_id": "jrALeNGJ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "shieldOfWings"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ckz8i0k8l3j6i0ovkrm77"
+    },
+    "merritt-pow": {
+      "use": {
+        "dJY0BxJnEk6X2rtt": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.N1PSKoxsaoNOe3YQ",
+              "level": "@classLevel",
+              "duration": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

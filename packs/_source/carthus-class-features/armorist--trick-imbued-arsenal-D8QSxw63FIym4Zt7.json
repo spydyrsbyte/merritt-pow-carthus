@@ -1,0 +1,53 @@
+{
+  "_id": "D8QSxw63FIym4Zt7",
+  "_key": "!items!D8QSxw63FIym4Zt7",
+  "name": "Imbued Arsenal",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "lS0idEVGatcfznkn",
+  "sort": 6029000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Armorist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "description": {
+      "value": "<p>The armorist can add her Intelligence modifier instead of her Strength or Dexterity modifier to attack rolls when she is wielding a bound or summoned weapon.</p>"
+    },
+    "tag": "trickImbuedArsenal",
+    "tags": [
+      "Arsenal Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "melee": {
+          "label": "Imbued Arsenal (Intelligence in place of Strength)",
+          "types": [
+            "mwak"
+          ],
+          "attack": "max(0, @abilities.int.mod - @abilities.str.mod)"
+        },
+        "ranged": {
+          "label": "Imbued Arsenal (Intelligence in place of Dexterity)",
+          "types": [
+            "rwak"
+          ],
+          "attack": "max(0, @abilities.int.mod - @abilities.dex.mod)"
+        }
+      }
+    }
+  }
+}

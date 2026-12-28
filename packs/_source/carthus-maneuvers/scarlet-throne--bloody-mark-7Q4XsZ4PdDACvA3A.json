@@ -1,0 +1,151 @@
+{
+  "_id": "7Q4XsZ4PdDACvA3A",
+  "_key": "!items!7Q4XsZ4PdDACvA3A",
+  "name": "Bloody Mark",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "LAI6FJUwoPt7CChb",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "scarlet-throne",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Scarlet Throne (Boost)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Your next attack inflicts 1 bleed damage per initiator level. For the next 10 minutes you always know where the target is for as long as they are bleeding.</p><p> At Initiator Level 10 this improves to 2 bleed damage per initiator level and you know the target’s location for 1 hour instead of 10 minutes.</p>",
+      "summary": "Inflict bleed damage on hit."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "GSI6aCN4w3WHvWJd": {
+        "_id": "GSI6aCN4w3WHvWJd",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "FiyMebaB": {
+        "name": "Bloody Mark, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Bloody Mark",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "cuP4Av2V": {
+                  "weaponOnly": true,
+                  "always": true,
+                  "first": true,
+                  "once": true,
+                  "note": "bleed",
+                  "label": "Bloody Mark"
+                }
+              }
+            }
+          }
+        }
+      },
+      "RoR0JaBY": {
+        "name": "Bleed",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Bleed",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Bleeds [[@initiator*(1+gte(@initiator,10))]] points of damage each round.</p>"
+            },
+            "conditions": [
+              "bleed"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "b9yudx1k"
+    },
+    "merritt-pow": {}
+  }
+}

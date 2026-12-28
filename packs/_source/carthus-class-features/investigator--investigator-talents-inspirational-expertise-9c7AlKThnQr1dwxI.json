@@ -1,0 +1,89 @@
+{
+  "_id": "9c7AlKThnQr1dwxI",
+  "_key": "!items!9c7AlKThnQr1dwxI",
+  "name": "Inspirational Expertise",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XFfT5yWtId571sDA",
+  "sort": 6043000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Investigator"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "uHR4A6gC": {
+        "_id": "uHR4A6gC",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When an investigator succeeds at a Knowledge check to identify a monster’s special powers or vulnerabilities, he can expend one use of inspiration as a swift action to grant allies within 30 feet that can hear him a +4 insight bonus on attack rolls against that monster or type of monster for 1 round. An investigator must be at least 7th level to take this talent.</p>"
+    },
+    "actions": {
+      "qob4v33rgj642rd6": {
+        "_id": "qob4v33rgj642rd6",
+        "activation": {
+          "type": "swift",
+          "unchained": {
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "1"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "sort": 0,
+        "target": {
+          "value": "allies"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "investigatorTalentsInspirationalExpertise",
+    "tags": [
+      "Investigator Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "qob4v33rgj642rd6": {
+          "spend": {
+            "tag": "inspiration",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 7,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

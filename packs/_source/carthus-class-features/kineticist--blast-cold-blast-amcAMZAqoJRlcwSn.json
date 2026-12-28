@@ -1,0 +1,84 @@
+{
+  "_id": "amcAMZAqoJRlcwSn",
+  "_key": "!items!amcAMZAqoJRlcwSn",
+  "name": "Cold Blast",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1r9qp9D4MJBhrNXg",
+  "sort": 6022000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "OiFGVaGOLTn7OCEN": {
+        "_id": "OiFGVaGOLTn7OCEN",
+        "name": "Blast",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one target"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "rsak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2))d6 + max(0, floor(@abilities.con.mod / 2)) + 2 * min(@resources.burn.value, floor(@class.unlevel / 3))",
+              "types": [
+                "cold"
+              ]
+            }
+          ]
+        },
+        "touch": true,
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "attackBonus": "min(@resources.burn.value, floor(@class.unlevel / 3))"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element </strong>water; <strong>Type </strong>simple blast (Sp); <strong>Level </strong>-; <strong>Burn </strong>0</p><p><strong>Blast Type </strong>energy; <strong>Damage </strong>cold</p><hr><p>You emit a beam of utter cold to freeze a single foe.</p>"
+    },
+    "tag": "blastColdBlast",
+    "tags": [
+      "Simple Blasts"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "_id": "JEzuEeXuHfwvLRkB",
+  "_key": "!items!JEzuEeXuHfwvLRkB",
+  "name": "Bat",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "02pAc4hTyX6iBVW8",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Hunter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "HSIkDfhjf8y4lQdh": {
+        "_id": "HSIkDfhjf8y4lQdh",
+        "name": "Take the Focus",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "Nbk2gZ5SnHgropql": {
+        "_id": "Nbk2gZ5SnHgropql",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "UiYB0hDL": {
+        "_id": "UiYB0hDL",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The creature gains darkvision to a range of 60 feet. At 8th level, the range increases by 30 feet. At 15th level, the creature also gains blindsense to a range of 10 feet.</p>"
+    },
+    "tag": "animalFocusesBat",
+    "tags": [
+      "Animal Focuses"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "HSIkDfhjf8y4lQdh": {
+          "spend": {
+            "tag": "animalFocus",
+            "cost": 1
+          },
+          "group": {
+            "name": "animalFocus",
+            "max": "1 + gte(@classLevel, 8)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pGpgkmPVuPgsJpZv",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "Nbk2gZ5SnHgropql": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.pGpgkmPVuPgsJpZv"
+          ]
+        }
+      }
+    }
+  }
+}

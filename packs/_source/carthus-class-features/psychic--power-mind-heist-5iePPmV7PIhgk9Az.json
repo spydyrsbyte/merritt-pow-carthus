@@ -1,0 +1,67 @@
+{
+  "_id": "5iePPmV7PIhgk9Az",
+  "_key": "!items!5iePPmV7PIhgk9Az",
+  "name": "Mind Heist",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "dWFAG9Wx6A57Y7t7",
+  "sort": 6082000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Psychic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 5th level, you can delve into the subconscious mind of a sleeping target. You can cast @UUID[Compendium.pf1.spells.xllxylvvqr82o2d5]{Detect Thoughts} as a spell-like ability on any adjacent sleeping creature. Additionally, you can gain the benefit of detect thoughts on a target of your @UUID[Compendium.pf1.spells.ifcnx1yyw6e7ousm]{Dream}, @UUID[Compendium.pf1.spells.sbjna6uk79pysjv6]{Minor Dream}, or @UUID[Compendium.pf1.spells.siv3ub7hbmcklf8c]{Nightmare} spells as if you had studied the target for 3 rounds. If you cast dream scan (see page 166), you know whether you received false information from the dream. A successful Will save negates mind heist.</p>\n<p>You can use this ability a number of times per day equal to your Charisma modifier.</p>"
+    },
+    "actions": {
+      "1e1xnxixq6y6tvtp": {
+        "_id": "1e1xnxixq6y6tvtp",
+        "actionType": "save",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Will negates",
+          "type": "will"
+        },
+        "sort": 0,
+        "target": {
+          "value": "sleeping creature"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "@abilities.cha.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "powerMindHeist",
+    "tags": [
+      "Discipline Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

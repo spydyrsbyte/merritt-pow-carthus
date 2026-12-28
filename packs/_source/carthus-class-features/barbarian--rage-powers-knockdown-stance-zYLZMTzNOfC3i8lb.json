@@ -1,0 +1,104 @@
+{
+  "_id": "zYLZMTzNOfC3i8lb",
+  "_key": "!items!zYLZMTzNOfC3i8lb",
+  "name": "Knockdown Stance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "wqED5moVvDEcdOdO",
+  "sort": 6014000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Barbarian"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "vU9PHKGVZcsIhdmp": {
+        "_id": "vU9PHKGVZcsIhdmp",
+        "name": "Enter the Stance",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "H9AQPwGuqTYt3F4g": {
+        "_id": "H9AQPwGuqTYt3F4g",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "HjiEf3st": {
+        "_id": "HjiEf3st",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The barbarian can focus on toppling her foes. Once per round, she can make a trip attack against one target in place of a melee attack. If she succeeds, the target is knocked prone. This trip attempt doesn’t provoke an attack of opportunity. This is a stance rage power.</p>"
+    },
+    "tag": "ragePowersKnockdownStance",
+    "tags": [
+      "Rage Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "vU9PHKGVZcsIhdmp": {
+          "needs": {
+            "tag": "rage",
+            "name": "Rage"
+          },
+          "group": {
+            "name": "rageStance"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.vg9pPWusKEuUAbeh",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "H9AQPwGuqTYt3F4g": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.vg9pPWusKEuUAbeh"
+          ]
+        }
+      }
+    }
+  }
+}

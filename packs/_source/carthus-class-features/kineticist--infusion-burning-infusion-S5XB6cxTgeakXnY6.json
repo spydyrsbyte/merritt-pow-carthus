@@ -1,0 +1,108 @@
+{
+  "_id": "S5XB6cxTgeakXnY6",
+  "_key": "!items!S5XB6cxTgeakXnY6",
+  "name": "Burning Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6119000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "6Yawbe6GbbXgNV4w": {
+        "target": "attack",
+        "text": "Against a creature on fire from this infusion, any fire kinetic blasts gain a +2 bonus on attack rolls, to DCs, and on caster level checks to overcome spell resistance."
+      },
+      "ZTcm7gXA08Vpex2j": {
+        "target": "cl",
+        "text": "Against a creature on fire from this infusion, any fire kinetic blasts gain a +2 bonus on attack rolls, to DCs, and on caster level checks to overcome spell resistance."
+      }
+    },
+    "actions": {
+      "5cNZCgFQQ10S1Rdr": {
+        "_id": "5cNZCgFQQ10S1Rdr",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Reflex negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Fq5IAdw6": {
+        "_id": "Fq5IAdw6",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> fire; <strong>Type</strong> substance infusion; <strong>Level</strong> 1; <strong>Burn</strong> 1<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.EigExN26IFgDVJgS]{blue flame}, @UUID[Compendium.pf1.class-abilities.Item.EE6S0y5Cv5hahL4V]{fire}, @UUID[Compendium.pf1.class-abilities.Item.TQBMkaBkTRDqHes1]{magma}, @UUID[Compendium.pf1.class-abilities.Item.Yt771fPXLUJjbsil]{plasma}<br><strong>Saving Throw</strong> Reflex negates</p><hr><p>Your kinetic blast ignites your foes. Whenever an infused blast hits a foe and penetrates its spell resistance, that foe catches on fire, regardless of whether it takes damage. A foe that catches fire takes [[/r 1d6 # Fire]] points of fire damage each round until the fire is extinguished.</p><p>Against a creature on fire from this infusion, any fire kinetic blasts gain a +2 bonus on attack rolls, to DCs, and on caster level checks to overcome spell resistance.</p>"
+    },
+    "tag": "infusionBurningInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "5cNZCgFQQ10S1Rdr": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.vOoDFCJVAFrPmWDC"
+        ],
+        "not": []
+      }
+    }
+  }
+}

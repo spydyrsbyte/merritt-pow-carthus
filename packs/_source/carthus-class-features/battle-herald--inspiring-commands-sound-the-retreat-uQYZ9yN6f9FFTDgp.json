@@ -1,0 +1,85 @@
+{
+  "_id": "uQYZ9yN6f9FFTDgp",
+  "_key": "!items!uQYZ9yN6f9FFTDgp",
+  "name": "Sound the Retreat",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "C3ojQE539TmdGt6Y",
+  "sort": 6028000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Battle Herald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "oSbcF1B3QSH23cgd": {
+        "_id": "oSbcF1B3QSH23cgd",
+        "name": "Issue the Command",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "allies within 60 ft."
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "R1YsjQs2": {
+        "_id": "R1YsjQs2",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Allies gain the benefit of the Lightning Stance feat. The battle herald must have the scatter ability to select this ability.</p>"
+    },
+    "tag": "inspiringCommandsSoundTheRetreat",
+    "tags": [
+      "Inspiring Commands"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "oSbcF1B3QSH23cgd": {
+          "spend": {
+            "tag": "inspiringCommand",
+            "cost": 1
+          },
+          "to": "allies",
+          "feet": 60,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.9NcHtSZSj5clPumx",
+              "level": "1 + floor((@classLevel - 1) / 3)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

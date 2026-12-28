@@ -1,0 +1,192 @@
+{
+  "_id": "rp4dFaQC26yGZyiL",
+  "_key": "!items!rp4dFaQC26yGZyiL",
+  "name": "Lunatic High",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "primal-fury",
+    "level": 4,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Boost)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> One Primal Fury maneuver</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> close range</p>\n<p><strong>Target</strong> self and one creature/level within close range.</p>\n<p><strong>Duration</strong> 3 rounds or 1 minute</p>\n<hr>\n<p><em>The light of the moon makes changes in everyone on a primal level. Give into the pulse of the night...</em></p><p>You channel the feral light of the moon, causing everyone's body's to go into overdrive from the drug-like mental high it gives. All targets are subject to <em>haste</em> for 3 rounds. If performed at night under the light of the moon (full or not), the duration extends to 1 minute.</p><p>This maneuver is a supernatural ability.</p>",
+      "summary": "Grant everyone haste"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "CufZXCW08G5cB4V8": {
+        "_id": "CufZXCW08G5cB4V8",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "self and one creature/level within close range."
+        },
+        "duration": {
+          "units": "seeText"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "lncIXeq0": {
+        "name": "Haste",
+        "to": "allies",
+        "feet": "25+5*floor(@initiator / 2)",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Haste",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "3",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>One more attack in a full attack.</p>"
+            },
+            "changes": {
+              "SZSRQdoq": {
+                "_id": "SZSRQdoq",
+                "formula": "1",
+                "target": "attack",
+                "type": "untyped"
+              },
+              "N2AxVCEE": {
+                "_id": "N2AxVCEE",
+                "formula": "1",
+                "target": "ac",
+                "type": "dodge"
+              },
+              "5HWXkise": {
+                "_id": "5HWXkise",
+                "formula": "1",
+                "target": "ref",
+                "type": "dodge"
+              },
+              "AIya4xfF": {
+                "_id": "AIya4xfF",
+                "formula": "30",
+                "target": "allSpeeds",
+                "type": "enh"
+              }
+            }
+          },
+          "flags": {}
+        }
+      },
+      "NQZ8xBwf": {
+        "name": "Haste under the moon",
+        "to": "allies",
+        "feet": "25+5*floor(@initiator / 2)",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Haste under the moon",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "minute",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>One more attack in a full attack.</p>"
+            },
+            "changes": {
+              "xBS6eJUo": {
+                "_id": "xBS6eJUo",
+                "formula": "1",
+                "target": "attack",
+                "type": "untyped"
+              },
+              "TOvu6pWy": {
+                "_id": "TOvu6pWy",
+                "formula": "1",
+                "target": "ac",
+                "type": "dodge"
+              },
+              "XImtOiKe": {
+                "_id": "XImtOiKe",
+                "formula": "1",
+                "target": "ref",
+                "type": "dodge"
+              },
+              "GizUaw2R": {
+                "_id": "GizUaw2R",
+                "formula": "30",
+                "target": "allSpeeds",
+                "type": "enh"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "o12pk6sw"
+    },
+    "merritt-pow": {}
+  }
+}

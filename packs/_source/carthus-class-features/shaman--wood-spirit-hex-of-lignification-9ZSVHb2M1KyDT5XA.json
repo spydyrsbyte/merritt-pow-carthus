@@ -1,0 +1,81 @@
+{
+  "_id": "9ZSVHb2M1KyDT5XA",
+  "_key": "!items!9ZSVHb2M1KyDT5XA",
+  "name": "Hex of Lignification",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "eQcBQzV5rqbFjpny",
+  "sort": 6202000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shaman"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The shaman causes a creature within 30 feet to turn into a twisted, treelike shape for 2 rounds. The target gains hardness 5 but is staggered, and can negate the effect with a successful Fortitude saving throw. Whether or not the target succeeds at its save, it can’t be the target of this hex again for 24 hours.</p>"
+    },
+    "actions": {
+      "pn1mf2xs2mqmh3wb": {
+        "_id": "pn1mf2xs2mqmh3wb",
+        "actionType": "save",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "2"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.wis.mod",
+          "description": "Fortitude negates",
+          "type": "fort"
+        },
+        "sort": 0,
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {}
+      }
+    },
+    "tag": "woodSpiritHexOfLignification",
+    "tags": [
+      "Spirit",
+      "Wandering Hex",
+      "Hex (Shaman)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.f2B3Cf0IXVCIFPTJ"
+        ],
+        "not": []
+      }
+    }
+  }
+}

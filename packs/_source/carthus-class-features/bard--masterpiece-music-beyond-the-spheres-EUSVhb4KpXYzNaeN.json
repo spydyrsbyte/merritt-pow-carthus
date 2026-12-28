@@ -1,0 +1,78 @@
+{
+  "_id": "EUSVhb4KpXYzNaeN",
+  "_key": "!items!EUSVhb4KpXYzNaeN",
+  "name": "Music Beyond the Spheres",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6037000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "BahlLeURKvGwTmeQ": {
+        "_id": "BahlLeURKvGwTmeQ",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Q2ojEjGo": {
+        "_id": "Q2ojEjGo",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Music Beyond the Spheres (Dance, Sing, String)</strong></p><p>You use your own life force to create a phantasmagorical impression of eldritch vibrations with your wild, flailing dance and erratic tones. The performance unravels and remakes the fabric of reality around you according to your designs.</p><p>Prerequisite: Perform (dance, sing, or string) 13 ranks.</p><p>Cost: Feat or 5th-level bard spell known.</p><p>Effect: When you enact this unnerving bardic performance, you take 2 points of Constitution drain or 2 points of Wisdom drain (your choice) to create an effect similar to limited wish, except that the effect is interpreted by an alien entity of the Dark Tapestry. If you have at least 17 ranks in Perform (dance, sing, or string), and you destroy a magic or technological item worth at least 25,000 gp as a material component and take 4 points of Constitution drain or Wisdom drain, you can instead produce the effects of a wish with this performance. The GM interprets how precisely the effects of this bardic performance are granted by the entity that you contact. This performance has audible and visual components.</p><p>Use: 1 round of bardic performance.</p><p>Action: 1 full round action.</p>"
+    },
+    "tag": "masterpieceMusicBeyondTheSpheres",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "BahlLeURKvGwTmeQ": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "note": "Action: 1 full round action."
+        }
+      }
+    }
+  }
+}

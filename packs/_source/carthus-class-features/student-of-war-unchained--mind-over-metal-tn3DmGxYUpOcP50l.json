@@ -1,0 +1,50 @@
+{
+  "_id": "tn3DmGxYUpOcP50l",
+  "_key": "!items!tn3DmGxYUpOcP50l",
+  "name": "Mind Over Metal",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vpxfIBE0KswUhih8",
+  "sort": 201000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 2nd level, when a student of war is using armor or a shield, she can use her Intelligence modifier in place of her Dexterity modifier for determining her Armor Class. The armor’s normal maximum Dexterity bonus still applies (limiting how much of the character’s Intelligence bonus she can apply to her AC).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Student of War Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "gxIMaO9Z": {
+        "_id": "gxIMaO9Z",
+        "formula": "gte(@armor.type, 1) * max(0, min(@abilities.int.mod, @attributes.maxDexBonus) - min(@abilities.dex.mod, @attributes.maxDexBonus))",
+        "target": "ac",
+        "type": "untyped"
+      }
+    },
+    "contextNotes": {
+      "oAjoUUkcSgRrTkzW": {
+        "target": "ac",
+        "text": "Intelligence replaces Dexterity in armor or with a shield."
+      }
+    },
+    "tag": "mindOverMetal"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5kubx40mb63j6i9yjrbdfj"
+    }
+  }
+}

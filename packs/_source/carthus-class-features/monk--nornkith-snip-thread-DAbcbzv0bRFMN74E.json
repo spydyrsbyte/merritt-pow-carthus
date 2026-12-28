@@ -1,0 +1,92 @@
+{
+  "_id": "DAbcbzv0bRFMN74E",
+  "_key": "!items!DAbcbzv0bRFMN74E",
+  "name": "Snip Thread",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "LMFxRY4EtVdxNueg",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "5UH3A7UahaUqthPn": {
+        "_id": "5UH3A7UahaUqthPn",
+        "name": "Snip Thread",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(@class.unlevel)d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "SMN7jnvC": {
+        "_id": "SMN7jnvC",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "snipThread",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 16th level, as a standard action, a monk can spend 1 ki point to produce a golden thread linked to the fate of a creature within 60 feet and mimic snipping through the thread with a pair of shears. The target takes 1d6 points of damage per nornkith level and can attempt a Fortitude saving throw (DC = 10 + half the nornkith’s monk level + her Charisma modifier) to halve this damage. If the damage would bring the target’s hit points to 0 or below, the nornkith can spend another ki point to sever the golden thread completely; in this case, the target dies and can only be restored to life with miracle, wish, or divine intervention. The nornkith can use this ability once per day. This is a death effect.</p><p><em>This ability replaces the ki power gained at 16th level.</em></p>"
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "5UH3A7UahaUqthPn": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

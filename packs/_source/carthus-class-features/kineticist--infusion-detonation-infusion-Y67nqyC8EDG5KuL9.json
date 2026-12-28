@@ -1,0 +1,104 @@
+{
+  "_id": "Y67nqyC8EDG5KuL9",
+  "_key": "!items!Y67nqyC8EDG5KuL9",
+  "name": "Detonation Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6091000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "7MuTAx6UlbRQo2wC": {
+        "target": "damage",
+        "text": "Detonation Infusion: Burn 3 Associated Blasts blue flame, fire Saving Throw Reflex half Flames explode outward from your body, dealing your blast damage to all creatures and objects within a 20-foot radius."
+      }
+    },
+    "actions": {
+      "yPL4PAm0pKGoxEJG": {
+        "_id": "yPL4PAm0pKGoxEJG",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.dex.mod",
+          "description": "Reflex half"
+        }
+      }
+    },
+    "scriptCalls": {
+      "AgnRYlWM": {
+        "_id": "AgnRYlWM",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> fire; <strong>Type</strong> form infusion; <strong>Level</strong> 4; <strong>Burn</strong> 3<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.EigExN26IFgDVJgS]{blue flame}, @UUID[Compendium.pf1.class-abilities.Item.EE6S0y5Cv5hahL4V]{fire}<br><strong>Saving Throw</strong> Reflex half</p><hr><p>Flames explode outward from your body, dealing your blast damage to all creatures and objects within a 20-foot radius.</p>"
+    },
+    "tag": "infusionDetonationInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "yPL4PAm0pKGoxEJG": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "3",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 8,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.vOoDFCJVAFrPmWDC"
+        ],
+        "not": []
+      }
+    }
+  }
+}

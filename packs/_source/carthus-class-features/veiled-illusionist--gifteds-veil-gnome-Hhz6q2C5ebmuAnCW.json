@@ -1,0 +1,69 @@
+{
+  "_id": "Hhz6q2C5ebmuAnCW",
+  "_key": "!items!Hhz6q2C5ebmuAnCW",
+  "name": "Gifted's Veil (Gnome)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "IpKryrjnqkR8BTHt",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Veiled Illusionist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "L5c51mgZLHtUDZzf": {
+        "_id": "L5c51mgZLHtUDZzf",
+        "name": "Concentrate on a Glamer or Figment",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "zpGfxjhx": {
+        "_id": "zpGfxjhx",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 6th level, a veiled illusionist can spend 1 point from her veil pool to concentrate on a glamer or figment as a swift action, rather than a standard action.</p>"
+    },
+    "tag": "giftedsVeilGnome"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "L5c51mgZLHtUDZzf": {
+          "spend": {
+            "tag": "veilPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

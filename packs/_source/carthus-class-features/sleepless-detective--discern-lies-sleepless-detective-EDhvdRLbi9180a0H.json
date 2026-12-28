@@ -1,0 +1,66 @@
+{
+  "_id": "EDhvdRLbi9180a0H",
+  "_key": "!items!EDhvdRLbi9180a0H",
+  "name": "Discern Lies (Sleepless Detective)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "E14VGKZ089faFA0H",
+  "sort": 708000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 7th level, a Sleepless detective can use <em>discern lies</em>, as the spell, for a number of rounds per day equal to her class level (caster level equal to her class level). These rounds need not be consecutive. Activating this ability is an immediate action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Sleepless Detective"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "EGotGES7H5NnlCH2": {
+        "_id": "EGotGES7H5NnlCH2",
+        "name": "Discern Lies for a Round",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "14 + @abilities.cha.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "@class.unlevel"
+    },
+    "tag": "discernLies"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5nh8g006m63j6iqlrp1lwg"
+    }
+  }
+}

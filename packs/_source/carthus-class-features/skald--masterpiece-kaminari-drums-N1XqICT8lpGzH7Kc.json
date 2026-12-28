@@ -1,0 +1,78 @@
+{
+  "_id": "N1XqICT8lpGzH7Kc",
+  "_key": "!items!N1XqICT8lpGzH7Kc",
+  "name": "Kaminari Drums",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6225000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "jrnJev9NHO6V07ze": {
+        "_id": "jrnJev9NHO6V07ze",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "o6syH1NL": {
+        "_id": "o6syH1NL",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Kaminari Drums (Percussion)</strong></p><p>You beat a thunderous cacophony that strikes your foes with the fury of the kami of storms.</p><p>Prerequisite: Perform (percussion) 10 ranks.</p><p>Cost: Feat or 4th-level bard spell known.</p><p>Effect: You produce a thunderous, rolling clamor in imitation of a storm kami’s drums, culminating in a resounding blow akin to a massive thunderclap. At the completion of this performance, you call down a smiting bolt of lightning and thunder to strike your enemies. This functions as flame strike, with a caster level equal to your bard level, but half the damage is electricity damage and the other half is not subject to any energy resistance.</p><p>Use: 5 rounds of bardic performance.</p><p>Action: 5 full rounds.</p>"
+    },
+    "tag": "masterpieceKaminariDrums",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "jrnJev9NHO6V07ze": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 5
+          },
+          "note": "Action: 5 full rounds."
+        }
+      }
+    }
+  }
+}

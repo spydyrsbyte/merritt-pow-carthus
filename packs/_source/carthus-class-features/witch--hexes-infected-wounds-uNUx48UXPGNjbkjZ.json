@@ -1,0 +1,76 @@
+{
+  "_id": "uNUx48UXPGNjbkjZ",
+  "_key": "!items!uNUx48UXPGNjbkjZ",
+  "name": "Infected Wounds",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "R9gj512tt4EGtdWK",
+  "sort": 6098000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Witch"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The target's wounds become infected (Fortitude negates). The target takes 1 point of Constitution damage per day. After the first day, the target may save once per day to cure the infection. This is a disease effect.</p>"
+    },
+    "actions": {
+      "q0fah2qgh2atex7b": {
+        "_id": "q0fah2qgh2atex7b",
+        "actionType": "save",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Fortitude negates",
+          "type": "fort"
+        },
+        "sort": 0,
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {}
+      }
+    },
+    "tag": "hexesInfectedWounds",
+    "tags": [
+      "Hexes"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

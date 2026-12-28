@@ -1,0 +1,176 @@
+{
+  "_id": "uSSbG6ZtbRtyQRYZ",
+  "_key": "!items!uSSbG6ZtbRtyQRYZ",
+  "name": "Syringe Stirge",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Swdek9ZSMSVbUdpt",
+  "sort": 6066000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Alchemist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a full-round action, you can expend two daily uses of bombs to create a syringe stirge, a tiny construct primed with a bomb (if you have multiple types of bombs, you must select which type the syringe stirge carries when created). Undirected, they take no actions except to flock around you in your square and follow you as best they can. They can be attacked normally, but gain cover while occupying your square. As a swift action, you can order one of your syringe stirges to attack an enemy it can see. Once ordered to attack that enemy, the syringe stirge will continue to attack every round, attempting to attach and deliver its payload.</p><p>A syringe stirge has all of the statistics of a stirge but lacks the blood drain ability. If it ends its turn attached to an opponent, it injects your bomb into the opponent’s bloodstream, dealing damage as a direct hit plus the alchemist’s Intelligence modifier (as the Throw Anything feat—this injection is a direct attack and doesn’t deal splash damage. A syringe stirge dies immediately after injecting its bomb. A syringe stirge lasts for 1 minute per alchemist level or until destroyed; if it has not attached to an enemy before the end of its life span it and its bomb payload fall inert.</p><p>An alchemist must be at least 6th level before selecting this discovery.</p>"
+    },
+    "actions": {
+      "3vW0zmzN8OVkNe27": {
+        "_id": "3vW0zmzN8OVkNe27",
+        "activation": {
+          "type": "swift",
+          "unchained": {
+            "type": "action"
+          }
+        },
+        "img": "systems/pf1/icons/skills/light_08.jpg",
+        "name": "Command Syringe Stirge",
+        "sort": 100000,
+        "target": {
+          "value": "One Syringe Stirge"
+        },
+        "uses": {}
+      },
+      "APAFsVfqt6fJgfKB": {
+        "_id": "APAFsVfqt6fJgfKB",
+        "ability": {
+          "damage": "int",
+          "damageMult": 1
+        },
+        "activation": {
+          "type": "attack",
+          "unchained": {
+            "type": "attack"
+          }
+        },
+        "areaTemplate": {
+          "size": "5",
+          "type": "circle"
+        },
+        "damage": {
+          "nonCritParts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2) - 1)d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ],
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "img": "icons/creatures/abilities/fang-tooth-blood-red.webp",
+        "name": "Attach / Inject bomb",
+        "range": {
+          "units": "melee"
+        },
+        "sort": 200000,
+        "touch": true,
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "QVeJsyGlKezfjXZT": {
+        "_id": "QVeJsyGlKezfjXZT",
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20,
+          "damage": "int",
+          "damageMult": 1
+        },
+        "actionType": "twak",
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "size": "5",
+          "type": "circle"
+        },
+        "damage": {
+          "nonCritParts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2) - 1)d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ],
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "minute",
+          "value": "@class.level"
+        },
+        "name": "Create syringe stirge",
+        "notes": {
+          "effect": [
+            "[[ceil(@class.unlevel / 2) + @abilities.int.mod]] Splash Damage"
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "20"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Reflex halves splash damage",
+          "type": "ref"
+        },
+        "sort": 0,
+        "splash": true,
+        "touch": true,
+        "uses": {
+          "cost": "2"
+        }
+      }
+    },
+    "tag": "discoveriesSyringeStirge",
+    "tags": [
+      "Discoveries"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

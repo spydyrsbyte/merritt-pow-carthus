@@ -1,0 +1,64 @@
+{
+  "_id": "o4TgpYFgzelEMxBD",
+  "_key": "!items!o4TgpYFgzelEMxBD",
+  "name": "Silkstring Snare",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "MnUcm2BF4NGyAbqE",
+  "sort": 6013000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shaman"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The shaman causes ribbons of spider silk to erupt from the ground beneath a single creature. The target must succeed at a Reflex save or be entangled and anchored in place. The foe can escape the silk as a standard action with a successful Escape Artist or Strength check at the same DC, or by dealing an amount of damage to the silk equal to double the shaman’s class level (the silk has hardness 0). This hex lasts a number of rounds equal to 3 + the shaman’s Wisdom modifier. A creature affected by this hex cannot be affected by it again for 24 hours.</p>"
+    },
+    "actions": {
+      "55ybidxqyhynour7": {
+        "_id": "55ybidxqyhynour7",
+        "actionType": "save",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "3 + @abilities.wis.mod"
+        },
+        "name": null,
+        "save": {
+          "dc": "10 + floor(@class.unlevel /2) + @abilities.wis.mod",
+          "description": "Reflex negates",
+          "type": "ref"
+        },
+        "sort": 0,
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {}
+      }
+    },
+    "tag": "hexesSilkstringSnare",
+    "tags": [
+      "Hexes",
+      "Hex (Shaman)"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

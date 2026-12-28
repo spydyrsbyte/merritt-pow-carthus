@@ -1,0 +1,82 @@
+{
+  "_id": "bUvLUFDMwLQY8Ken",
+  "_key": "!items!bUvLUFDMwLQY8Ken",
+  "name": "Creeping Vines (minor)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6072000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Ut1rTysbsJ0dXUdl": {
+        "_id": "Ut1rTysbsJ0dXUdl",
+        "name": "Creeping Vines",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.wis.mod",
+          "description": "negates"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "4I4W7BpE": {
+        "_id": "4I4W7BpE",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 1st level, upon hitting with a melee attack, as a swift action you cause the creature you hit to sprout entangling vines that attempt to hold it in place, entangling it for 1 round (Reflex negates).</p>"
+    },
+    "tag": "plantCreepingVinesMinor",
+    "tags": [
+      "Plant"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Ut1rTysbsJ0dXUdl": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

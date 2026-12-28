@@ -1,0 +1,54 @@
+{
+  "_id": "LMoP0VFsM703kcLL",
+  "_key": "!items!LMoP0VFsM703kcLL",
+  "name": "Skip Mastery",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "4f6ABU6upFQJ6N8N",
+  "sort": 2007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 20th level, the skipper can add her inertial strike damage to any attack made in her turn after she has used the skip ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Skipper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "skipMastery"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "krw1pxoq"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "mastery": {
+          "label": "Skip Mastery: Inertial Strike on every attack, in place of the first alone",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "needs": "skipped",
+          "dice": {
+            "count": "floor((@classLevel + 1) / 4)",
+            "size": "8"
+          },
+          "damageTypes": [
+            "precision"
+          ]
+        }
+      }
+    }
+  }
+}

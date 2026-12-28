@@ -1,0 +1,81 @@
+{
+  "_id": "bp8xsLQfavvYNQyd",
+  "_key": "!items!bp8xsLQfavvYNQyd",
+  "name": "Nidalese Shadow Veil",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6055000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "kkwOJVm2": {
+        "_id": "kkwOJVm2",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>By expending 1 point from her arcane reservoir, an arcanist can pull a veil of shadows around her, making her more difficult to spot and strike. The arcanist gains concealment (20% miss chance) and a +5 bonus on Stealth checks. This effect lasts a number of rounds equal to 1 + the arcanist’s Charisma bonus.</p>"
+    },
+    "actions": {
+      "xhoi8fkj9nyhav5l": {
+        "_id": "xhoi8fkj9nyhav5l",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "1 + @abilities.cha.mod"
+        },
+        "name": null,
+        "range": {
+          "units": "personal"
+        },
+        "sort": 0,
+        "target": {
+          "value": "self"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "arcanistExploitsNidaleseShadowVeil",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "xhoi8fkj9nyhav5l": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

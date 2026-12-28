@@ -1,0 +1,76 @@
+{
+  "_id": "EbcP0mFAZqe69CSm",
+  "_key": "!items!EbcP0mFAZqe69CSm",
+  "name": "Healing",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "3rbNjMxBA5E3wo1u",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Scar Seeker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "MdeLYqjCgFIc6fzD": {
+        "_id": "MdeLYqjCgFIc6fzD",
+        "name": "Double the Healing",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "QadRGzhe": {
+        "_id": "QadRGzhe",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When the scar seeker uses his lay on hands ability to heal another creature, the scar seeker can use this scar to heal double the normal amount of damage; however, the scar seeker immediately takes damage equal to half the amount he healed, and this damage cannot be reduced or otherwise prevented in any way.</p>"
+    },
+    "tag": "enduringScarsHealing",
+    "tags": [
+      "Enduring Scars"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "MdeLYqjCgFIc6fzD": {
+          "spend": {
+            "tag": "enduringScar",
+            "cost": 1
+          },
+          "note": "Lay on hands heals twice the amount; you take half of it as damage."
+        }
+      }
+    }
+  }
+}

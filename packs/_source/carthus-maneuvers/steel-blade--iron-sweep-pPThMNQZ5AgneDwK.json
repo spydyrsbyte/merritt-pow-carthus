@@ -1,0 +1,72 @@
+{
+  "_id": "pPThMNQZ5AgneDwK",
+  "_key": "!items!pPThMNQZ5AgneDwK",
+  "name": "Iron Sweep",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "YDn0a1BPHkQrU4wz",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "steel-blade",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Steel Blade (Strike)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>As part of this strike select three contiguous squares within reach, then make an attack roll. Compare the attack to the AC of all creatuers occupying each of those squares. Each creature hit suffers damage as normal plus an additional +1d6 damage for every 3 initiator levels you possess. </p><p>At Initiator Level 4 and every 4 levels after, you increase the number of squares you may attack through by +1 (4 squares at 4, 5 at 8, 6 at 12, 7 at 16, 8 at 20).</p><p>At Initiator Level 12, the damage from this strike increases to 6d6, +1d6 per 2 Initiator Levels beyond 12.</p>",
+      "summary": "Attack 3 adjacent squares"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(floor(@initiator.level/3)*(1-gte(@initiator.level, 12))+(6+floor((@initiator.level-12)/2))*gte(@initiator.level, 12))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "1O6RimyZ": {
+        "text": "Compare the attack roll with the creatures in [[3+floor(@initiator.level/4)]] contiguous squares.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "lkqjig6i"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "_id": "VYJNKMLzpRLdVWGm",
+  "_key": "!items!VYJNKMLzpRLdVWGm",
+  "name": "Social Simulacrum",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZHP1Cyvwp7DJ2HPt",
+  "sort": 6027000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Vigilante"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "HBIgqzGw2dHBkbpA": {
+        "_id": "HBIgqzGw2dHBkbpA",
+        "name": "Create the Duplicate",
+        "sort": 0,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "4",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "VhWZp3ve": {
+        "_id": "VhWZp3ve",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>The warlock can create a shortlived simulacrum (as lesser simulacrum on page 238 of Ultimate Magic) that duplicates her social identity, allowing her to appear to be in two places at once. Creating the duplicate takes 1 hour and requires no material component cost. It lasts for 4 hours before turning back into an inert pile of snow. The duplicate replicates only the warlock’s social identity, with the same alignment and social talents. It has no magical abilities, and can’t assume a vigilante identity. As with the spell, the simulacrum isn’t under the warlock’s control. The warlock can create a social simulacrum no more than once per day and can have only one in existence at a time. A warlock must be at least 8th level to select this talent.</p>"
+    },
+    "tag": "socialSimulacrum",
+    "tags": [
+      "Warlock Talent",
+      "Vigilante Talent (Warlock)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "HBIgqzGw2dHBkbpA": {
+          "level": 8
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 8,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

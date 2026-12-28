@@ -1,0 +1,56 @@
+{
+  "_id": "TOdV04IeJlypdyDU",
+  "_key": "!items!TOdV04IeJlypdyDU",
+  "name": "Swashbuckler Weapon Training",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "2uhcqtdkTCwvCH1H",
+  "sort": 509000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 5th level, a swashbuckler gains a +1 bonus on attack and damage rolls with one-handed or light piercing melee weapons. While wielding such a weapon, she gains the benefit of the Improved Critical feat. These attack and damage bonuses increase by 1 for every 4 levels beyond 5th level (to a maximum of +4 at 17th level).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "8pGX6vyVnDp9MzpW": {
+        "target": "effect",
+        "text": "Improved Critical with these weapons."
+      }
+    },
+    "tag": "swashbucklerWeaponTraining"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kookr0dvs3j6ilgmfhcny"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "training": {
+          "label": "Swashbuckler Weapon Training: light or one-handed piercing",
+          "checked": true,
+          "quiet": true,
+          "types": [
+            "mwak"
+          ],
+          "attack": "1 + floor((@classLevel - 5) / 4)",
+          "damage": "1 + floor((@classLevel - 5) / 4)"
+        }
+      }
+    }
+  }
+}

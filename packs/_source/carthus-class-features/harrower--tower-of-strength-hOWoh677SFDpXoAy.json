@@ -1,0 +1,78 @@
+{
+  "_id": "hOWoh677SFDpXoAy",
+  "_key": "!items!hOWoh677SFDpXoAy",
+  "name": "Tower of Strength",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "wi5YQDycQsE9Zz8m",
+  "sort": 407000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Beginning at 4th level, whenever a Harrower uses her Harrow casting ability to augment a spell that deals damage to hit points, the spell deals +1 point of damage per die for each card from the suit of Strength she draws.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Harrower"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "eWzFKd04GNn9zgZZ": {
+        "_id": "eWzFKd04GNn9zgZZ",
+        "name": "Cards of Strength",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "tHoieLhs": {
+        "_id": "tHoieLhs",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "towerOfStrength"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5gv8jt10z43j6i4k7371zd"
+    },
+    "merritt-pow": {
+      "use": {
+        "eWzFKd04GNn9zgZZ": {
+          "amount": {
+            "min": 1,
+            "max": "6",
+            "label": "cards of Strength (exact matches count twice)"
+          },
+          "note": "The spell deals +[[@amount]] damage for each die."
+        }
+      }
+    }
+  }
+}

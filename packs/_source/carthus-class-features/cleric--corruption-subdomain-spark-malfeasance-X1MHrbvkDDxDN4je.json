@@ -1,0 +1,67 @@
+{
+  "_id": "X1MHrbvkDDxDN4je",
+  "_key": "!items!X1MHrbvkDDxDN4je",
+  "name": "Spark Malfeasance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "OU4A8PbNoFGfWxMA",
+  "sort": 6296000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Cleric"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 8th level, you can awaken the sinful desires of a target within 30 feet with a ranged touch attack. The target suffers extreme guilt and is sickened for a number of rounds equal to 1/2 your cleric level. To end the effect earlier, the target can willingly commit an evil act (if it is of good alignment) or attempt a Will save (DC = 10 + 1/2 your cleric level + your Wisdom modifier) at the beginning of its turn each round. Creatures that succeed at their saving throws are immune to this ability for 24 hours. You can use this ability once per day at 8th level, and an additional time per day for every 4 levels beyond 8th.</p>"
+    },
+    "actions": {
+      "8kjyd9osdew67gl6": {
+        "_id": "8kjyd9osdew67gl6",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "floor(@class.unlevel / 2)"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "sort": 0,
+        "target": {
+          "value": "one creature"
+        },
+        "touch": true,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "floor((@class.unlevel - 4) / 4)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "corruptionSubdomainSparkMalfeasance",
+    "tags": [
+      "Corruption Subdomain"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

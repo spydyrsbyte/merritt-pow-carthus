@@ -1,0 +1,76 @@
+{
+  "_id": "L71RYttf8rTGFU46",
+  "_key": "!items!L71RYttf8rTGFU46",
+  "name": "Halting Blow",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "52A97b1ukUTFeuIN",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stalwart Defender"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "IN8yFlmfLDHVsFRN": {
+        "_id": "IN8yFlmfLDHVsFRN",
+        "name": "Stop the Foe",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "a foe hit by your attack of opportunity for moving"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "drhlWs4Y": {
+        "_id": "drhlWs4Y",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>If a foe's movement in the defender's threatened area provokes an attack of opportunity and the stalwart defender successfully hits the foe with the attack, the foe's movement ends immediately. The foe cannot move again until its next turn but can still take the rest of its action. A stalwart defender must have selected the bulwark power prior to selecting halting blow.</p>"
+    },
+    "tag": "defensivePowersHaltingBlow",
+    "tags": [
+      "Defensive Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "IN8yFlmfLDHVsFRN": {
+          "needs": {
+            "tag": "defensiveStanceBuff",
+            "name": "Defensive Stance"
+          }
+        }
+      }
+    }
+  }
+}

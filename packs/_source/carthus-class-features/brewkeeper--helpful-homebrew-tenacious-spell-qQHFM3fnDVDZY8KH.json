@@ -1,0 +1,81 @@
+{
+  "_id": "qQHFM3fnDVDZY8KH",
+  "_key": "!items!qQHFM3fnDVDZY8KH",
+  "name": "Helpful Homebrew (Tenacious Spell)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "oGcPChAnRYAdJKr8",
+  "sort": 6024000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Brewkeeper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "rsv5Jt4N6HJUDTnm": {
+        "_id": "rsv5Jt4N6HJUDTnm",
+        "name": "Add Tenacious Spell",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "W9JH4TMs": {
+        "_id": "W9JH4TMs",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "helpfulHomebrewTenaciousSpell",
+    "description": {
+      "value": "<p>Tenacious Spell can be added to a spell, extract or draught for 2 brew points.</p>"
+    },
+    "tags": [
+      "Helpful Homebrew"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "rsv5Jt4N6HJUDTnm": {
+          "spend": {
+            "tag": "brewReservoir",
+            "cost": 2
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 2,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

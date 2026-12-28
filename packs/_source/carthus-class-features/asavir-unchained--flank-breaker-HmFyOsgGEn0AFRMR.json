@@ -1,0 +1,76 @@
+{
+  "_id": "HmFyOsgGEn0AFRMR",
+  "_key": "!items!HmFyOsgGEn0AFRMR",
+  "name": "Flank Breaker",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Gw5PXVkPcHeFkc6K",
+  "sort": 307000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, if an asavir successfully damages a foe that is flanking an ally, she can attempt a special combat maneuver check against the target’s CMD as a swift action. If she succeeds, that foe is unable to flank with any creature for 1 round.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Asavir Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "RR1IOout9CIZtRk5": {
+        "_id": "RR1IOout9CIZtRk5",
+        "name": "Break the Flank",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "a foe you damaged that flanks an ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "cIfMbOMu": {
+        "_id": "cIfMbOMu",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "flankBreaker"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5op8d20dxd3j6i0t8m8xzf"
+    },
+    "merritt-pow": {
+      "use": {
+        "RR1IOout9CIZtRk5": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.VHeA7hMXcJsTJVIm",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

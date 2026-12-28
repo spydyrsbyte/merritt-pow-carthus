@@ -1,0 +1,72 @@
+{
+  "_id": "WGZDVNas0o5Um58t",
+  "_key": "!items!WGZDVNas0o5Um58t",
+  "name": "Effortless Aid",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XFfT5yWtId571sDA",
+  "sort": 6030000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Investigator"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "HuxvOZtoq6Sx3GOp": {
+        "_id": "HuxvOZtoq6Sx3GOp",
+        "name": "Effortless Aid",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "qxW1s0hS": {
+        "_id": "qxW1s0hS",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The investigator can use an aid another action as a move action instead of as a standard action. An investigator can expend one use of inspiration to instead perform an aid another action as a swift action.</p>"
+    },
+    "tag": "investigatorTalentsEffortlessAid",
+    "tags": [
+      "Investigator Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "HuxvOZtoq6Sx3GOp": {
+          "spend": {
+            "tag": "inspiration",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

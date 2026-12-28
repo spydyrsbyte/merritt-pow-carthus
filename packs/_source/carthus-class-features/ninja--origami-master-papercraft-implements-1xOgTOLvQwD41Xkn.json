@@ -1,0 +1,70 @@
+{
+  "_id": "1xOgTOLvQwD41Xkn",
+  "_key": "!items!1xOgTOLvQwD41Xkn",
+  "name": "Papercraft Implements",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xHMVPTFMoyk49ZBA",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "TIpCOyOBQPe4C8U6": {
+        "_id": "TIpCOyOBQPe4C8U6",
+        "name": "Papercraft Implements",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "aGQ7OoXR": {
+        "_id": "aGQ7OoXR",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "papercraftImplements",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The Origami Master can fold a piece of parchment into rudimentary tools for a specific skill as a move action.</p><p>If she uses a spell scroll for this purpose, she can craft a masterwork tool instead, granting an enhancement bonus to that specific skill equal to half the level of the scroll’s spell.</p><p><em>This class feature replaces Poison Use.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "TIpCOyOBQPe4C8U6": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

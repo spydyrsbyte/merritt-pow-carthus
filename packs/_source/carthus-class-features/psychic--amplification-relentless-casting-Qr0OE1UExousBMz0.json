@@ -1,0 +1,70 @@
+{
+  "_id": "Qr0OE1UExousBMz0",
+  "_key": "!items!Qr0OE1UExousBMz0",
+  "name": "Relentless Casting",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "MGCndodcKBVjo5gM",
+  "sort": 6134000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Psychic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "bTrrBPMg": {
+        "_id": "bTrrBPMg",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The psychic can spend 1 point from her phrenic pool to roll twice on any caster level checks to overcome spell resistance required for the linked spell and take the better result. Because she must decide to spend points from her phrenic pool when she starts casting a spell, the psychic must decide to use this ability before the GM calls for the caster level check.</p>"
+    },
+    "actions": {
+      "cxwinc5cicvmbhn2": {
+        "_id": "cxwinc5cicvmbhn2",
+        "activation": {
+          "type": "free",
+          "unchained": {
+            "type": "free"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "amplificationRelentlessCasting",
+    "tags": [
+      "Phrenic Amplifications"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "cxwinc5cicvmbhn2": {
+          "spend": {
+            "tag": "phrenicPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

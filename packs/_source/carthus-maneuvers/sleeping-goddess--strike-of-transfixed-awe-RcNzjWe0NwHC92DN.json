@@ -1,0 +1,105 @@
+{
+  "_id": "RcNzjWe0NwHC92DN",
+  "_key": "!items!RcNzjWe0NwHC92DN",
+  "name": "Strike of Transfixed Awe",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "IY8lKXXqGNltzc7H",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "sleeping-goddess",
+    "level": 6,
+    "prerequisite": 3,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Sleeping Goddess (Strike)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> Thee Sleeping Goddess maneuvers</p>\n<p><strong>Initiation Action</strong> 1 Standard action</p>\n<p><strong>Range</strong> Melee or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>Your strike momentarily alters the flow of magic around your opponent, viciously rending power from their mind. Make an attack. If it hits, it deals an additional 6d6 points of damage which increases by 1d6 for every 2 levels you posess beyond 12th, and the target must succeed at a Will save or become stunned for one round. In addition, if the target fails its save, you learn their caster level (if any) and the target loses their highest level unexpended spell slot as if they had cast it (chosen at random) and power points equal to their manifester level. A target that cannot cast spells or does not possess power points is unaffected by this additional effect.</p><p><strong>Augment: </strong>You can augment this maneuver in one or more of the following ways:</p><ul><li>Augment: X PP: Deal extra Xd6 damage</li><li>Augment: 3 PP: The target loses twice as many spell slots (or power points, spell points, essence burn, etc).</li><li>Augment: 6 PP: The target loses thrice as many spell slots (or power points, spell points, essence burn, etc).</li></ul>",
+      "summary": "Your attack deals +6d6 damage and may stun the target. If the target is a spellcaster or manifester, they lose one of their highest- level spell slots and power points."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "(6+max(0,floor((@initiator.level-12)/2)))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "negates stunned and the lost spell slot or power points"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "354g3dKm": {
+        "name": "Stunned, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Stunned (Strike of Transfixed Awe)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "stunned"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "j2jggyya"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "0zAtEBZx": {
+          "any": true,
+          "label": "Power points",
+          "amount": "@initiator",
+          "dice": {
+            "count": "(@amount)",
+            "size": "6"
+          },
+          "dc": "floor(@amount/2)"
+        }
+      }
+    }
+  }
+}

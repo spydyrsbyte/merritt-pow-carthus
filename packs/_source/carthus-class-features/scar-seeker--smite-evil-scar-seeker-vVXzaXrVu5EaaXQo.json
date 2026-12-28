@@ -1,0 +1,112 @@
+{
+  "_id": "vVXzaXrVu5EaaXQo",
+  "_key": "!items!vVXzaXrVu5EaaXQo",
+  "name": "Smite Evil (Scar Seeker)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "zohw40pbEUpmm6Iv",
+  "sort": 403000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, a scar seeker gains the ability to smite evil. This ability functions like the paladin ability of the same name, but the scar seeker’s effective paladin level equals his class level – 3 (minimum 1). For the purpose of this ability, a scar seeker’s class levels stack with levels in any other class that grants the smite evil ability. He gains another use per day of this ability at 8th level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Scar Seeker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "EgOtpFdwQLQyD181": {
+        "target": "ac",
+        "text": "+[[max(0, @abilities.cha.mod)]] deflection against attacks by the target of Smite Evil"
+      }
+    },
+    "actions": {
+      "U8ZHBjoLY1oQTnPV": {
+        "_id": "U8ZHBjoLY1oQTnPV",
+        "name": "Smite Evil",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one target in sight"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "hLcZrwwE": {
+        "_id": "hLcZrwwE",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + gte(@class.unlevel, 8)"
+    },
+    "tag": "smiteEvil"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5kztr10my63j6i2a4xuqkx"
+    },
+    "merritt-pow": {
+      "use": {
+        "U8ZHBjoLY1oQTnPV": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.YIN6DNCs5oyddOl5"
+            }
+          ],
+          "note": "Without effect when the target is not evil."
+        }
+      },
+      "attackOptions": {
+        "smite": {
+          "label": "Smite Evil",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "target": "smiteEvilTarget",
+          "attack": "max(0, @abilities.cha.mod)",
+          "damage": "max(1, @classLevel - 3 + @classes.paladin.level)",
+          "note": "bypasses all damage reduction"
+        },
+        "strong": {
+          "label": "Smite Evil: first hit on an evil outsider, evil dragon or undead",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "damage": "max(1, @classLevel - 3 + @classes.paladin.level)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "_id": "EpB4vXt07sjd146a",
+  "_key": "!items!EpB4vXt07sjd146a",
+  "name": "Storm Mastery",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "cNNfTZeOYQuUcnsP",
+  "sort": 1011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 10th level, a Storm Kindler becomes one with the relentless fury of the storm, allowing her to use her storm shape ability at will. In addition to this, she gains a fly speed equal to double her base land speed, and gains the aquatic subtype and the amphibious special quality. The Storm Kindler never takes the normal penalties on her attack or damage rolls for fighting underwater.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Storm Kindler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "Apq96xBC": {
+        "_id": "Apq96xBC",
+        "formula": "max(2 * @movement.land.total, @movement.fly.total)",
+        "target": "flySpeed",
+        "type": "untyped",
+        "operator": "set",
+        "priority": -1
+      }
+    },
+    "contextNotes": {
+      "q4mPZeMWOeMN6YAo": {
+        "target": "attack",
+        "text": "No penalties under water."
+      },
+      "ZVXYKmN1I01t4x5Z": {
+        "target": "effect",
+        "text": "Aquatic and amphibious. Storm Shape at will."
+      }
+    },
+    "actions": {
+      "H4PItq5DvcA2wzzp": {
+        "_id": "H4PItq5DvcA2wzzp",
+        "name": "Storm Shape at Will",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "1cK238CV": {
+        "_id": "1cK238CV",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "stormMastery"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "d7cdupop"
+    },
+    "merritt-pow": {
+      "use": {
+        "H4PItq5DvcA2wzzp": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.664801cKQivueavb",
+              "level": "@classLevel",
+              "duration": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

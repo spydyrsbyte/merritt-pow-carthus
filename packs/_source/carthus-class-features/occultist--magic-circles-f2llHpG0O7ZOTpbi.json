@@ -1,0 +1,73 @@
+{
+  "_id": "f2llHpG0O7ZOTpbi",
+  "_key": "!items!f2llHpG0O7ZOTpbi",
+  "name": "Magic Circles",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0lhGBIuJh0xkoMxs",
+  "sort": 810000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 8th level, an occultist learns how to draw magic circles. To draw a circle, he must have chalk, salt, blood, powdered silver, or some other appropriate substance at hand (although he can press a magic circle into a softer surface such as dirt or clay). Drawing a circle takes 1 minute and requires the occultist to expend 1 point of mental focus (either generic focus or focus from any one of his implements). Once completed, this circle functions as a permanent <em>magic circle</em> against any alignment of the occultist’s choosing. The circle can’t be against a component of the occultist’s alignment (if he is lawful good, for example, it can’t be a <em>magic circle against good</em> or <em>law</em>). The circle remains until its form is physically broken (for example, if the lines are smeared or the salt is scattered). Only a living creature can break the circle; environmental effects can’t break it. An occultist can have only one circle created in this way at a time. If he creates a second circle, the first one loses all its magic powers. This type of magic circle can’t normally be focused inward to bind an outsider.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "CC5bBVwG2X3IUvDL": {
+        "_id": "CC5bBVwG2X3IUvDL",
+        "name": "Draw a Circle",
+        "sort": 0,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "7k3QvGer": {
+        "_id": "7k3QvGer",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "magicCircles"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8klbff0do53j6irqdn7amp"
+    },
+    "merritt-pow": {
+      "use": {
+        "CC5bBVwG2X3IUvDL": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "_id": "u8cjHzqzkjGRGDQY",
+  "_key": "!items!u8cjHzqzkjGRGDQY",
+  "name": "Aerial Evasion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EmhExrN5fVC6lq5a",
+  "sort": 6300000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "DAM5XKSAhiDEe4Lg": {
+        "_id": "DAM5XKSAhiDEe4Lg",
+        "name": "Use",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "zRvIsntJ": {
+        "_id": "zRvIsntJ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> air; <strong>Type</strong> utility (Su); <strong>Level</strong> 3; <strong>Burn</strong> 1<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.HL5hKsGtgPVuU9UL]{enveloping winds}</p><hr><p>You use wind to buffet yourself away from area attacks. Until the next time your burn is removed, you gain @UUID[Compendium.pf1.class-abilities.Item.KQYCRLEdD4bGA5ak]{Evasion}, as the rogue class feature.</p>"
+    },
+    "tag": "utilityAerialEvasion",
+    "tags": [
+      "Utility Wild Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "DAM5XKSAhiDEe4Lg": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Ea1EyJTPZ6U4dc9q"
+        ],
+        "not": []
+      }
+    }
+  }
+}

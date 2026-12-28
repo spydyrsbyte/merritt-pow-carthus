@@ -1,0 +1,96 @@
+{
+  "_id": "6ru4EtXPo47FFAMl",
+  "_key": "!items!6ru4EtXPo47FFAMl",
+  "name": "Aligned Counter",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "zLlaDupNFxfiIHn2",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Envoy of Balance"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "gctnaOEnV5geU8NP": {
+        "_id": "gctnaOEnV5geU8NP",
+        "name": "Counter (readied)",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "medium"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "yNhpZmiCMm72FCTH": {
+        "_id": "yNhpZmiCMm72FCTH",
+        "name": "Counter (Improved Counterspell)",
+        "sort": 100000,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "medium"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "DkXMzO2W": {
+        "_id": "DkXMzO2W",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The envoy of balance can counterspell a spell with an alignment descriptor using a spell with the opposite alignment descriptor. The spell used to counterspell must be higher level than the spell being countered, unless the envoy of balance has the Improved Counterspell feat, in which case it can be the same level or higher. An envoy of balance with the Improved Counterspell feat can use the aligned counter ability as an immediate action instead of a readied action, but must expend an appropriate spell at least 2 levels higher than the spell to be countered.</p>"
+    },
+    "tag": "endowmentsAlignedCounter",
+    "tags": [
+      "Endowments"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "gctnaOEnV5geU8NP": {
+          "slot": {
+            "min": "1"
+          }
+        },
+        "yNhpZmiCMm72FCTH": {
+          "slot": {
+            "min": "2"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "_id": "7jNVpeEVmdmszLcg",
+  "_key": "!items!7jNVpeEVmdmszLcg",
+  "name": "Launch Trap",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DnFgL7s3sOvdFOXS",
+  "sort": 6016000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Black Hand Poisoner"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "8TxZinXGn3AlA4g4": {
+        "_id": "8TxZinXGn3AlA4g4",
+        "name": "Launch a Trap",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Kz1DH2oZ": {
+        "_id": "Kz1DH2oZ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>As the ranger’s trapper archetype class feature (Ultimate Magic 65).</p>"
+    },
+    "tag": "toxicTricksLaunchTrap",
+    "tags": [
+      "Toxic Tricks",
+      "Toxic Trick"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "8TxZinXGn3AlA4g4": {
+          "spend": {
+            "tag": "toxicTrick",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

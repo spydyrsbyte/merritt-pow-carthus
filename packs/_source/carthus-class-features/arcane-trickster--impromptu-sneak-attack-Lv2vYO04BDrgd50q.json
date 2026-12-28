@@ -1,0 +1,78 @@
+{
+  "_id": "Lv2vYO04BDrgd50q",
+  "_key": "!items!Lv2vYO04BDrgd50q",
+  "name": "Impromptu Sneak Attack",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "gpNrieCPpY8hwrrg",
+  "sort": 201000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Beginning at 3rd level, once per day an arcane trickster can declare one melee or ranged attack she makes to be a sneak attack (the target can be no more than 30 feet distant if the impromptu sneak attack is a ranged attack). The target of an impromptu sneak attack loses any Dexterity bonus to AC, but only against that attack. The power can be used against any target, but creatures that are not subject to critical hits take no extra damage (though they still lose any Dexterity bonus to AC against the attack).</p><p>At 7th level, an arcane trickster can use this ability twice per day.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Arcane Trickster"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "X70MISOAVcgreisp": {
+        "_id": "X70MISOAVcgreisp",
+        "name": "Declare a Sneak Attack",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "3QVsOtus": {
+        "_id": "3QVsOtus",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "gte(@class.unlevel, 3) + gte(@class.unlevel, 7)"
+    },
+    "tag": "impromptuSneakAttack"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls58ztkh07kb3j6i8o68yr7f"
+    },
+    "merritt-pow": {
+      "use": {
+        "X70MISOAVcgreisp": {
+          "note": "The target loses its Dexterity bonus to AC against this attack. Ranged: 30 ft."
+        }
+      }
+    }
+  }
+}

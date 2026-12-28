@@ -1,0 +1,127 @@
+{
+  "_id": "uO5CWazne5fYTDrR",
+  "_key": "!items!uO5CWazne5fYTDrR",
+  "name": "Inescapable Blade",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "IY8lKXXqGNltzc7H",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "sleeping-goddess",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Sleeping Goddess (Rush)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Prerequisites</strong> None</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> One round + one round per 5 levels</p>\n<hr>\n<p>As part of initiating this manevuer you may move up to 10ft. Your next melee attack before the end of your turn has its reach increased by 10ft but you cannot attack creatures within 10ft of you duriung this time. This attack ignores cover.</p><p>For every 9 initiator levels you possess the distance moved, the reach, and the area you cannot attack creatures increases by 5 feet.</p>",
+      "summary": "Incraese your reach by 10ft"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "2JXBMSGPrfMUc8bS": {
+        "_id": "2JXBMSGPrfMUc8bS",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "seeText"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "KvUCVBXK": {
+        "name": "Inescapable Blade, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Inescapable Blade",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "PDh5Bi2S": {
+                  "always": true,
+                  "first": true,
+                  "once": true,
+                  "types": [
+                    "mwak"
+                  ],
+                  "note": "reach +[[10+5*floor(@initiator/9)]] ft., ignores cover, not against creatures within that distance",
+                  "label": "Inescapable Blade"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cul7ycji"
+    },
+    "merritt-pow": {}
+  }
+}

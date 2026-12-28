@@ -1,0 +1,71 @@
+{
+  "_id": "LQkLRlRsH5GLCeyQ",
+  "_key": "!items!LQkLRlRsH5GLCeyQ",
+  "name": "Healing",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "R9gj512tt4EGtdWK",
+  "sort": 6042000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Witch"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A witch can soothe the wounds of those she touches. This acts as a cure light wounds spell, using the witch's caster level. Once a creature has been affected by the hex, it cannot be affected by it again for 24 hours. At 5th level, this hex acts like cure moderate wounds. At 11th level this hex acts as a cure serious wounds spell. At 15th level this hex acts as a cure critical wounds spell.</p>"
+    },
+    "actions": {
+      "5i7olkoslvx9sx98": {
+        "_id": "5i7olkoslvx9sx98",
+        "actionType": "heal",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(1 + gte(@class.unlevel, 5))d8 + min(10, @class.unlevel)",
+              "types": [
+                "positive"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "img": "systems/pf1/icons/skills/violet_02.jpg",
+        "name": null,
+        "range": {
+          "units": "touch"
+        },
+        "sort": 0,
+        "target": {
+          "value": "creature touched"
+        },
+        "uses": {}
+      }
+    },
+    "tag": "hexesHealing",
+    "tags": [
+      "Hexes"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

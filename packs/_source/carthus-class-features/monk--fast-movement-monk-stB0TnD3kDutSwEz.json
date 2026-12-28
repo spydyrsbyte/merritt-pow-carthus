@@ -1,0 +1,44 @@
+{
+  "_id": "stB0TnD3kDutSwEz",
+  "_key": "!items!stB0TnD3kDutSwEz",
+  "name": "Fast Movement (Monk)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BTLN1DCltMW4iIMP",
+  "sort": 307000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, a monk gains an enhancement bonus to his land speed, as shown on Table 1–2. A monk in armor or carrying a medium or heavy load loses this extra speed.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "0cHVgjLA": {
+        "_id": "0cHVgjLA",
+        "formula": "10 * floor(@class.unlevel / 3) * eq(@armor.type, 0) * lt(@attributes.encumbrance.level, 1)",
+        "target": "landSpeed",
+        "type": "enh"
+      }
+    },
+    "tag": "fastMovement"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kkwiy0dml3j6ixjhf1l7w"
+    }
+  }
+}

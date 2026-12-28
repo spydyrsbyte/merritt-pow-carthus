@@ -1,0 +1,89 @@
+{
+  "_id": "dwooWz5fEa7ie25T",
+  "_key": "!items!dwooWz5fEa7ie25T",
+  "name": "Boundless Stride",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6384000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Tb7VptEO3HK5HUNO": {
+        "_id": "Tb7VptEO3HK5HUNO",
+        "name": "Boundless Stride",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "TjlAGX0R": {
+        "_id": "TjlAGX0R",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A Kato ninja temporarily becomes one with the wind, allowing her to move in total freedom. She can spend a Ki point as a swift action to gain the effects of Freedom of Movement for one round. The ninja must be at least 12th level to select this trick.</p>"
+    },
+    "tag": "katoClanBoundlessStride",
+    "tags": [
+      "Clan",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Tb7VptEO3HK5HUNO": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.DFkx6HbfWGMmuQ2W"
+        ],
+        "not": []
+      }
+    }
+  }
+}

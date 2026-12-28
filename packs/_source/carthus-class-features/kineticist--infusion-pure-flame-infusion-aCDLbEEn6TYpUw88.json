@@ -1,0 +1,92 @@
+{
+  "_id": "aCDLbEEn6TYpUw88",
+  "_key": "!items!aCDLbEEn6TYpUw88",
+  "name": "Pure-Flame Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6120000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "FZsIxMxozRLp9mWi": {
+        "_id": "FZsIxMxozRLp9mWi",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "wcXCmlPt": {
+        "_id": "wcXCmlPt",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> fire; <strong>Type</strong> substance infusion; <strong>Level</strong> 7; <strong>Burn</strong> 4<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.EigExN26IFgDVJgS]{blue flame}<br><strong>Saving Throw</strong> none</p><hr><p>You open a direct conduit to the purest elemental fire and send it surging forth. Your infused blast ignores spell resistance.</p>"
+    },
+    "tag": "infusionPureFlameInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "FZsIxMxozRLp9mWi": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "4",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 14,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.vOoDFCJVAFrPmWDC"
+        ],
+        "not": []
+      }
+    }
+  }
+}

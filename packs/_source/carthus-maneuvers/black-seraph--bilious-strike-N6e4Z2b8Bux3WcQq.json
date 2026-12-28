@@ -1,0 +1,96 @@
+{
+  "_id": "N6e4Z2b8Bux3WcQq",
+  "_key": "!items!N6e4Z2b8Bux3WcQq",
+  "name": "Bilious Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "rSwAKTQQmUH4ERlz",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "black-seraph",
+    "level": 4,
+    "prerequisite": 1,
+    "descriptors": [
+      "evil"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Black Seraph (Strike) [evil]</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> One Black Seraph maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action Range: Melee</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instant</p>\n<p><strong>Saving Throw</strong> Fortitude partial</p>\n<hr>\n<p>With a powerful strike to the abdomen, the Black Seraph disciple fills his opponent with destructive unholy power. The disciple’s aim is to rupture organs within to kill his subject painfully. The initiator must make a melee attack against a target creature, and if successful the attack inflicts an additional 6d6 points of profane damage and nauseates the target for the disciple’s initiation modifier in rounds. The target may make a Fortitude save (DC 14 + initiation modifier) to negate the nauseated condition</p>",
+      "summary": "Powerful strike that damages the target’s insides, inflicting +6d6 profane damage and nauseates."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "6d6",
+      "damageTypes": [
+        "profane"
+      ],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "fort",
+        "dc": "",
+        "description": "negates"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "ESekWT2z": {
+        "name": "Nauseated, rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Nauseated (Bilious Strike)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "conditions": [
+              "nauseated"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnv6fa88023m03hcnhdloqwb"
+    },
+    "merritt-pow": {}
+  }
+}

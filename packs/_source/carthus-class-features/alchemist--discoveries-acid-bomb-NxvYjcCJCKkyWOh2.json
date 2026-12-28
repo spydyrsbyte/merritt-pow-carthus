@@ -1,0 +1,124 @@
+{
+  "_id": "NxvYjcCJCKkyWOh2",
+  "_key": "!items!NxvYjcCJCKkyWOh2",
+  "name": "Acid bomb",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Swdek9ZSMSVbUdpt",
+  "sort": 6004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Alchemist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "description": {
+      "value": "<p>When the alchemist creates a bomb, he can choose to have it inflict acid damage. Creatures that take a direct hit from an acid bomb take an additional 1d6 points of acid damage 1 round later.</p>"
+    },
+    "actions": {
+      "2n5fCZca32qnQGSB": {
+        "_id": "2n5fCZca32qnQGSB",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "acid"
+              ]
+            }
+          ]
+        },
+        "img": "icons/magic/acid/dissolve-arm-flesh.webp",
+        "name": "Continuous damage",
+        "sort": 100000,
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "CkLRQWVN6yTjYXZQ": {
+        "_id": "CkLRQWVN6yTjYXZQ",
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20,
+          "damage": "int",
+          "damageMult": 1
+        },
+        "actionType": "twak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "size": "5",
+          "type": "circle"
+        },
+        "damage": {
+          "nonCritParts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2) - 1)d6",
+              "types": [
+                "acid"
+              ]
+            }
+          ],
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "acid"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "img": "systems/pf1/icons/items/inventory/bomb.jpg",
+        "name": "Throw",
+        "notes": {
+          "effect": [
+            "[[ceil(@class.unlevel / 2) + @abilities.int.mod]] Splash Damage"
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "20"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Reflex halves splash damage",
+          "type": "ref"
+        },
+        "sort": 0,
+        "splash": true,
+        "touch": true,
+        "uses": {}
+      }
+    },
+    "tag": "discoveriesAcidBomb",
+    "tags": [
+      "Discoveries"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

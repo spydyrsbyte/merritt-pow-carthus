@@ -1,0 +1,84 @@
+{
+  "_id": "ryb2gqTj1Bz8EqTD",
+  "_key": "!items!ryb2gqTj1Bz8EqTD",
+  "name": "Shield Ally",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6109000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "gZMnHRTgrAMRtXu2": {
+        "_id": "gZMnHRTgrAMRtXu2",
+        "name": "Shield Ally",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ipD8r8CB": {
+        "_id": "ipD8r8CB",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>As an immediate action when an adjacent ally is the target of a spell or attack, you can expend 2 points of mental focus to redirect that spell or attack to yourself instead. You must declare that you are using this ability before the result of any attack roll is known or before any saving throws are attempted.</p>"
+    },
+    "tag": "trappingsOfTheWarriorShieldAlly",
+    "tags": [
+      "Focus Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "gZMnHRTgrAMRtXu2": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 2
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.WImPnGNneRPEB5BN"
+        ],
+        "not": []
+      }
+    }
+  }
+}

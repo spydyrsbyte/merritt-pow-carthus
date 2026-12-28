@@ -1,0 +1,104 @@
+{
+  "_id": "1A557imr3JW1MSMT",
+  "_key": "!items!1A557imr3JW1MSMT",
+  "name": "Minor Form (Frog)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6046000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "rCtkfi180J4gTuWs": {
+        "_id": "rCtkfi180J4gTuWs",
+        "name": "Take the Minor Form",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "jZysFJGfwj7kkAP2": {
+        "_id": "jZysFJGfwj7kkAP2",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "JAxQHKDL": {
+        "_id": "JAxQHKDL",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You gain a +4 competence bonus on Acrobatics checks when jumping and on Swim checks. These bonuses increase to +6 at 8th level and +8 at 15th level.</p>"
+    },
+    "tag": "frogMinorFormFrog",
+    "tags": [
+      "Frog"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "rCtkfi180J4gTuWs": {
+          "spend": {
+            "tag": "shifterAspect",
+            "cost": 1
+          },
+          "group": {
+            "name": "minorForm",
+            "max": "1 + gte(@classLevel, 9) + gte(@classLevel, 14)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.4Tdho2MV5nrM8BUT",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "jZysFJGfwj7kkAP2": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.4Tdho2MV5nrM8BUT"
+          ]
+        }
+      }
+    }
+  }
+}

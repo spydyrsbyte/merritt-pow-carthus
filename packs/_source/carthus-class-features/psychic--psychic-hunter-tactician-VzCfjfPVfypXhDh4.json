@@ -1,0 +1,63 @@
+{
+  "_id": "VzCfjfPVfypXhDh4",
+  "_key": "!items!VzCfjfPVfypXhDh4",
+  "name": "Tactician",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RF9168EOV2jcd1GN",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Psychic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "tactician",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 1st level, a psychic hunter receives a teamwork feat as a bonus feat. He must meet the prerequisites for this feat. As a standard action, the psychic hunter can grant this feat to all allies within 30 feet who can see and hear him. Allies retain the use of this bonus feat for 3 rounds plus 1 round for every two levels the psychic hunter possesses. Allies do not need to meet the prerequisites of these bonus feats. The psychic hunter can use this ability once per day at 1st level, plus one additional time per day at 5th level and for every 5 levels thereafter.</p><p><em>This ability replaces the phrenic amplification gained at 1st level.</em></p>"
+    },
+    "actions": {
+      "di9rwlddtwhr7g9c": {
+        "_id": "di9rwlddtwhr7g9c",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "3 + floor(@class.unlevel / 2)"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "sort": 0,
+        "target": {
+          "value": "all allies within 30 ft"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "1 + floor(@class.unlevel / 5)",
+      "per": "day",
+      "value": 3
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

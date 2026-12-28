@@ -1,0 +1,75 @@
+{
+  "_id": "ACHOFZax3HunSg7p",
+  "_key": "!items!ACHOFZax3HunSg7p",
+  "name": "Loaded Dice",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sGKPJwJyVlhybuAE",
+  "sort": 6018000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "AajpAhgMk6N2uBim": {
+        "_id": "AajpAhgMk6N2uBim",
+        "name": "Boost",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "de7PBCxO": {
+        "_id": "de7PBCxO",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When you initiate this boost, your next attack roll this turn gains a luck bonus to hit equal to the number of cards in your hand (max +5)</p>"
+    },
+    "tag": "cardLoadedDice",
+    "tags": [
+      "Professional Gambler",
+      "Special Card"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "AajpAhgMk6N2uBim": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.g781J5J9uWAVCDE3",
+              "level": "min(5, @held)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

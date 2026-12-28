@@ -1,0 +1,79 @@
+{
+  "_id": "IJ4MwQgmLafLRBB5",
+  "_key": "!items!IJ4MwQgmLafLRBB5",
+  "name": "Rallying Presence",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EG0NKAc0GVe7Vyz3",
+  "sort": 6039000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warlord"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "h7AM9YV5swhZHqYE": {
+        "_id": "h7AM9YV5swhZHqYE",
+        "name": "Adopt",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "DDL87h67": {
+        "_id": "DDL87h67",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The sight of a warlord on the battlefield is enough to strengthen the hearts and wills of those who fight beside him in battle. At 5th level, the warlord may add his warlord initiation modifier as a morale bonus to Will saves versus fear, death effect, or compulsion effects to all allies within 30-ft. of his position. If the warlord maintaining this presence becomes cowed, frightened, panicked or falls prey to a hostile mind-affecting ability (such as one that would stun or daze him), compulsion or death effect, this presence immediately ends and may not be entered until the end of combat.</p>"
+    },
+    "tag": "rallyingPresence",
+    "tags": [
+      "Tactical Presence"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "h7AM9YV5swhZHqYE": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.RFd5FHjzFyQrBBgK",
+              "level": "max(0, @initiation)"
+            }
+          ],
+          "group": {
+            "name": "tacticalPresence",
+            "max": "1 + gte(@classLevel, 11) + gte(@classLevel, 15)"
+          }
+        }
+      }
+    }
+  }
+}

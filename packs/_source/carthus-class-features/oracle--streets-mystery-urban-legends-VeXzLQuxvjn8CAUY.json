@@ -1,0 +1,81 @@
+{
+  "_id": "VeXzLQuxvjn8CAUY",
+  "_key": "!items!VeXzLQuxvjn8CAUY",
+  "name": "Urban Legends",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6489000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "czitKYf5QI1BPdZk": {
+        "_id": "czitKYf5QI1BPdZk",
+        "name": "Urban Legends",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "negates"
+        },
+        "duration": {
+          "value": "max(1, @class.unlevel)",
+          "units": "round"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, @class.unlevel)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, can emit a 10-foot aura of hallucinogenic gas for a number of rounds per day equal to your oracle level. Enemies within this aura are affected by confusion unless they make a Will save with a DC equal to 10 + ½ your oracle level + your Charisma modifier. The confusion effect ends 1d3 rounds after the creature leaves the area or the aura expires. Creatures affected by it see you as some type of imaginary monster or legendary creature, the type which varies from individual to individual. Creatures that succeed on their saving throw are immune to this aura for 24 hours. You can use this aura for a total number of rounds equal to your oracle level and dismissing it is a standard action. These rounds do not need to be consecutive. This is a mind-affecting phantasm effect. You must be at least 7th level to select this revelation.</p>"
+    },
+    "tag": "streetsMysteryUrbanLegends",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 7,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.kbSuUYHYaxHyat27"
+        ],
+        "not": []
+      }
+    }
+  }
+}

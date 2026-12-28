@@ -1,0 +1,133 @@
+{
+  "_id": "clWvn44LxNgXnFJG",
+  "_key": "!items!clWvn44LxNgXnFJG",
+  "name": "Wind Current",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "ArXdOsaPxZJzTvW9",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "tempest-gale",
+    "level": 4,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Tempest Gale (Rush)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> 1 Round + 1 round per 5 levels</p>\n<hr>\n<p>As part of initiating this maneuver, you fire a ranged weapon in a straight line, dealing no damage. The shot creates a current of wind that extends from you in the direction of the shot, with a length equal to the weapon’s first range increment.</p><p>Creatures moving through this current in the direction of the shot treat each 10 feet of movement as 5 feet for the purpose of determining how far they can move. Creatures moving through the current in the opposite direction treat the area as difficult terrain.</p><p>Ranged attacks made through the current in the direction it flows gain a +2 bonus on attack rolls, while ranged attacks made through it against the direction of the current take a –2 penalty on attack rolls. These bonuses and penalties are doubled to +4 and –4, respectively, if the entire trajectory of the ranged attack passes through the current.</p>",
+      "summary": "Fire a ranged attack that deals no damage. For a few rounds creatures moving in the direction of the shot move twice as fast and vice versa"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "8uuHgmysQAeseAkY": {
+        "_id": "8uuHgmysQAeseAkY",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "seeText"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "1e9vcSAu": {
+        "name": "Wind current",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Wind current",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1+floor(@initiator/5)",
+              "end": "initiative"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "GfCP7nh2": {
+                  "label": "Shot through the current",
+                  "attack": "2",
+                  "types": [
+                    "rwak",
+                    "twak"
+                  ]
+                },
+                "CVBiMEto": {
+                  "label": "Whole trajectory in the current",
+                  "attack": "4",
+                  "types": [
+                    "rwak",
+                    "twak"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "a7b88hs7"
+    },
+    "merritt-pow": {}
+  }
+}

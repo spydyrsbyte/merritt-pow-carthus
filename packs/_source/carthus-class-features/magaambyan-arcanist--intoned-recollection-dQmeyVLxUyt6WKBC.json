@@ -1,0 +1,96 @@
+{
+  "_id": "dQmeyVLxUyt6WKBC",
+  "_key": "!items!dQmeyVLxUyt6WKBC",
+  "name": "Intoned Recollection",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "B2IGZtK75TcMQj2S",
+  "sort": 304000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, by performing a special ritual lasting 1 minute, a Magaambyan arcanist can prepare a spell into an open arcane spell slot. The open spell slot must have purposefully been left empty at the beginning of the day when the Magaambyan arcanist prepared her spells. She must be able to read her spellbook or have mastered the spell with the Spell Mastery feat to prepare it with this ability. She doesn’t need to rest for 8 hours beforehand, but all other requirements of the preparation process still apply. At 9th level, she can do this as a full-round action, provided she has her spellbook in hand or has mastered the spell with the Spell Mastery feat. She can use this ability a number of times per day equal to her Intelligence modifier.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Magaambyan Arcanist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "QGhbDl7jLfpaY8hf": {
+        "_id": "QGhbDl7jLfpaY8hf",
+        "name": "Prepare a Spell into an Open Slot",
+        "sort": 0,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "fqAhFICx91SqVpe7": {
+        "_id": "fqAhFICx91SqVpe7",
+        "name": "Prepare a Spell into an Open Slot (full round)",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "lPSXYMxP": {
+        "_id": "lPSXYMxP",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "max(1, @abilities.int.mod)"
+    },
+    "tag": "intonedRecollection"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ols530dld3j6i4mhf8752"
+    },
+    "merritt-pow": {
+      "use": {
+        "fqAhFICx91SqVpe7": {
+          "level": 9
+        }
+      }
+    }
+  }
+}

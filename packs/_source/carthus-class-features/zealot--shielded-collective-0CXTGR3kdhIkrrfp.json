@@ -1,0 +1,76 @@
+{
+  "_id": "0CXTGR3kdhIkrrfp",
+  "_key": "!items!0CXTGR3kdhIkrrfp",
+  "name": "Shielded Collective",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "dCq3ugSLTmj9AkIX",
+  "sort": 6017000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Zealot"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "N8JjdUmgqcumxmXo": {
+        "_id": "N8JjdUmgqcumxmXo",
+        "name": "Transfer Temporary Hit Points",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "unlimited"
+        },
+        "target": {
+          "value": "one member of your collective"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "vlV1PUiK": {
+        "_id": "vlV1PUiK",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a free action, the zealot can expend 3 power points to transfer any amount of temporary hp he currently possesses to another ally in his collective. This temporary hp lasts for 1 round/level or the normal duration, whichever is shorter.</p>"
+    },
+    "tag": "shieldedCollective",
+    "tags": [
+      "Conviction"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "N8JjdUmgqcumxmXo": {
+          "to": "bearer",
+          "tag": "collectiveMember",
+          "tagName": "Collective",
+          "spend": {
+            "tag": "powerPoints",
+            "cost": 3
+          }
+        }
+      }
+    }
+  }
+}

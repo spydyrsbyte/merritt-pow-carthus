@@ -1,0 +1,177 @@
+{
+  "_id": "otcTy8xU5JCDKCCX",
+  "_key": "!items!otcTy8xU5JCDKCCX",
+  "name": "Seal of Air",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "eh33JPyiJ4UBOCid",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Genie Binder"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "VCJS4TfNAsL6ClWc": {
+        "_id": "VCJS4TfNAsL6ClWc",
+        "name": "Place the Seal on a Creature",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak",
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        },
+        "touch": true
+      },
+      "nUZtnCYLLEGQ1Yk2": {
+        "_id": "nUZtnCYLLEGQ1Yk2",
+        "name": "Bind a Genie",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one genie with the air subtype"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak",
+        "save": {
+          "type": "will",
+          "dc": "10 + 2 * @class.unlevel + @abilities.cha.mod",
+          "description": "negates charm monster"
+        },
+        "touch": true
+      },
+      "lUClTRNIrjNReFpT": {
+        "_id": "lUClTRNIrjNReFpT",
+        "name": "Glyph on a Surface",
+        "sort": 200000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one surface"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + 2 * @class.unlevel + @abilities.cha.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(min(10, max(1, floor(@attributes.hd.total / 2))))d8",
+              "types": [
+                "electric"
+              ]
+            }
+          ]
+        }
+      },
+      "MjMNUykjsdGknUOs": {
+        "_id": "MjMNUykjsdGknUOs",
+        "name": "Extend the Seal",
+        "sort": 300000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "DyVrsyDL": {
+        "_id": "DyVrsyDL",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "sealOfAir",
+    "description": {
+      "value": "<p>Resistance 10 (20 from 5th level) to the matching energy. Feather fall.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "VCJS4TfNAsL6ClWc": {
+          "spend": {
+            "tag": "bindingPool",
+            "cost": 1
+          },
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.D6yBWpFf4A6phZWT",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "nUZtnCYLLEGQ1Yk2": {
+          "spend": {
+            "tag": "bindingPool",
+            "cost": 1
+          }
+        },
+        "lUClTRNIrjNReFpT": {
+          "spend": {
+            "tag": "bindingPool",
+            "cost": 1
+          }
+        },
+        "MjMNUykjsdGknUOs": {
+          "spend": {
+            "tag": "bindingPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

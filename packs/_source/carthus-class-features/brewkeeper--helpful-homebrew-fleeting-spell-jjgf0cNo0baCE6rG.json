@@ -1,0 +1,81 @@
+{
+  "_id": "jjgf0cNo0baCE6rG",
+  "_key": "!items!jjgf0cNo0baCE6rG",
+  "name": "Helpful Homebrew (Fleeting Spell)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "oGcPChAnRYAdJKr8",
+  "sort": 6021000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Brewkeeper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Vv6I0Sx8GFEPtgcd": {
+        "_id": "Vv6I0Sx8GFEPtgcd",
+        "name": "Add Fleeting Spell",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "jqZAIRP4": {
+        "_id": "jqZAIRP4",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "helpfulHomebrewFleetingSpell",
+    "description": {
+      "value": "<p>Fleeting Spell can be added to a spell, extract or draught for 1 brew point.</p>"
+    },
+    "tags": [
+      "Helpful Homebrew"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Vv6I0Sx8GFEPtgcd": {
+          "spend": {
+            "tag": "brewReservoir",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

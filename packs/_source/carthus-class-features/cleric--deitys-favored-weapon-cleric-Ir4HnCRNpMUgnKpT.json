@@ -1,0 +1,76 @@
+{
+  "_id": "Ir4HnCRNpMUgnKpT",
+  "_key": "!items!Ir4HnCRNpMUgnKpT",
+  "name": "Deity's Favored Weapon (Cleric)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Bv3yRfErYuUHOUx0",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "class": "cleric",
+    "tag": "deitysFavoredWeapon",
+    "description": {
+      "value": "<p>Proficiency with the deity's favored weapon and with the martial weapons of its weapon groups.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Cleric"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ODjlah7CXTYU73zF": {
+        "_id": "ODjlah7CXTYU73zF",
+        "name": "Choose",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        }
+      }
+    },
+    "scriptCalls": {
+      "eLexnfNo": {
+        "_id": "eLexnfNo",
+        "name": "Choose",
+        "value": "if (action.name !== \"Choose\") return;\nshared.reject = true;\ngame.modules.get(\"merritt-pow\").api.openChoices(item);",
+        "category": "use"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8k43z00abw3j6iale1w1cq"
+    },
+    "merritt-pow": {
+      "classChoices": {
+        "fields": [
+          {
+            "key": "favoredWeapon",
+            "kind": "weapon",
+            "label": "Deity's favored weapon",
+            "proficient": true,
+            "martialGroup": true
+          }
+        ]
+      }
+    }
+  }
+}

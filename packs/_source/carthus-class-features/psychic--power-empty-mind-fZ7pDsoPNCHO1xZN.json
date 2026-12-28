@@ -1,0 +1,79 @@
+{
+  "_id": "fZ7pDsoPNCHO1xZN",
+  "_key": "!items!fZ7pDsoPNCHO1xZN",
+  "name": "Empty Mind",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "dWFAG9Wx6A57Y7t7",
+  "sort": 6036000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Psychic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "TddzLvAH": {
+        "_id": "TddzLvAH",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 13th level, you can clear your mind by focusing on a sense of emptiness, purging yourself of doubt and discomfort. You can spend 1 point from your phrenic pool on your turn as a free action to remove the blinded, confused, dazed, deafened, staggered, or stunned condition from yourself.</p>"
+    },
+    "actions": {
+      "lk8jdi91ibcdk624": {
+        "_id": "lk8jdi91ibcdk624",
+        "activation": {
+          "type": "free",
+          "unchained": {
+            "type": "free"
+          }
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "personal"
+        },
+        "sort": 0,
+        "target": {
+          "value": "self"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "powerEmptyMind",
+    "tags": [
+      "Discipline Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "lk8jdi91ibcdk624": {
+          "spend": {
+            "tag": "phrenicPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

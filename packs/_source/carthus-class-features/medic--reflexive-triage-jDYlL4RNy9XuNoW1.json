@@ -1,0 +1,73 @@
+{
+  "_id": "jDYlL4RNy9XuNoW1",
+  "_key": "!items!jDYlL4RNy9XuNoW1",
+  "name": "Reflexive Triage",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sYzrDcL8wWTSrZqb",
+  "sort": 4018000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "tag": "reflexiveTriage",
+    "tags": [
+      "Medical Practice"
+    ],
+    "description": {
+      "value": "<p><strong>Prerequisites:</strong> Medic 4, Triage class feature</p><p>If an opponent would provoke an attack of opportunity from the medic, the medic can choose to perform a Triage against an adjacent ally. The medic may not move as part of this Triage</p>"
+    },
+    "associations": {
+      "classes": [
+        "Medic"
+      ]
+    },
+    "actions": {
+      "FWiOSm1wB5XbWYDD": {
+        "_id": "FWiOSm1wB5XbWYDD",
+        "name": "Reflexive Triage",
+        "sort": 0,
+        "activation": {
+          "type": "aoo"
+        },
+        "target": {
+          "value": "one adjacent ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "td5vsUxY": {
+        "_id": "td5vsUxY",
+        "name": "Triage",
+        "value": "const triage = actor.items.find((other) => other.type === \"feat\" && other.isActive && other.getFlag(\"merritt-pow\", \"triage\"));\nconst script = triage?.scriptCalls.find((entry) => entry.category === \"use\");\nif (!script) {\n  ui.notifications.warn(\"MERRITT_POW.Medic.TriageMissing\", { localize: true });\n  shared.reject = true;\n  return;\n}\nconst run = { item: triage, actor, action, request: item.getFlag(\"merritt-pow\", \"requests\")[action.id], templateData: shared.templateData };\nawait script.execute(run);\nif (run.reject) shared.reject = true;",
+        "category": "use"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "expertise": "reflexiveTriage",
+      "requests": {
+        "FWiOSm1wB5XbWYDD": {
+          "cost": 1,
+          "still": true
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

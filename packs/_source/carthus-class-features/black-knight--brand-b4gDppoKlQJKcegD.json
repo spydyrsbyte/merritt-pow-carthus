@@ -1,0 +1,88 @@
+{
+  "_id": "b4gDppoKlQJKcegD",
+  "_key": "!items!b4gDppoKlQJKcegD",
+  "name": "Brand",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1iC2BP5wVruJLMw5",
+  "sort": 6018000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Black Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Z2GjYObNoLpUaHkl": {
+        "_id": "Z2GjYObNoLpUaHkl",
+        "name": "Mark of Justice",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "qIJCyJbw": {
+        "_id": "qIJCyJbw",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "gte(@class.unlevel, 3) + gte(@class.unlevel, 6) + gte(@class.unlevel, 9)"
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>The Black Knight can use mark of justice as a spell-like ability.</p>"
+    },
+    "tag": "brand",
+    "tags": [
+      "Black Knight Discipline",
+      "Discipline of your order",
+      "Discipline of all orders"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Z2GjYObNoLpUaHkl": {
+          "note": "Caster level [[@attributes.hd.total]]."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.bukr0AJeyYuMpaiK"
+        ],
+        "not": []
+      }
+    }
+  }
+}

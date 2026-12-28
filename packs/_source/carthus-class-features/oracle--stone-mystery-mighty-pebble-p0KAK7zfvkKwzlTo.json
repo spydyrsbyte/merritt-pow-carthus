@@ -1,0 +1,94 @@
+{
+  "_id": "p0KAK7zfvkKwzlTo",
+  "_key": "!items!p0KAK7zfvkKwzlTo",
+  "name": "Mighty Pebble",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6472000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, you can charge and throw a pebble (or other stone of similar size) that detonates when it strikes a target as a ranged attack. The pebble has a range increment of 20 feet and has a +1 enhancement bonus to attack and damage for every four oracle levels you possess. Any creature struck by the pebble takes 1d6 points of bludgeoning damage per two oracle levels you possess (minimum 1d6). Creatures in squares adjacent to the target take half damage, or no damage if they make a Reflex saving throw. If the attack roll misses, treat the pebble as a thrown splash weapon to determine where it lands. You can use this ability once per day, plus one additional time per day at 5th level and every five levels thereafter.</p>"
+    },
+    "actions": {
+      "rm4ltkp9mc4iygca": {
+        "_id": "rm4ltkp9mc4iygca",
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "actionType": "rsak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "attackBonus": "floor(@class.unlevel / 4)",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(floor(@class.unlevel / 2))d6 + floor(@class.unlevel / 4)",
+              "types": [
+                "bludgeoning"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "20"
+        },
+        "sort": 0,
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "1 + floor(@class.unlevel / 5)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "stoneMysteryMightyPebble",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.IGzUGBEo3jVe0DDx"
+        ],
+        "not": []
+      }
+    }
+  }
+}

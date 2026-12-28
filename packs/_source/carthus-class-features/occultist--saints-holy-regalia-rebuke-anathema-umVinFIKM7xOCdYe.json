@@ -1,0 +1,94 @@
+{
+  "_id": "umVinFIKM7xOCdYe",
+  "_key": "!items!umVinFIKM7xOCdYe",
+  "name": "Rebuke Anathema",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6104000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "xac0ycBNi5jebWCN": {
+        "_id": "xac0ycBNi5jebWCN",
+        "name": "Rebuke Anathema",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        },
+        "duration": {
+          "value": "max(1, @class.unlevel)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "HnZXcurO": {
+        "_id": "HnZXcurO",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>As a standard action, you can present the holy symbol used as the panoply’s associated implement and expend 2 points of mental focus to keep a single creature at bay. Your alignment must be within one step of that of the holy symbol’s deity, and the creature’s alignment must be more than one step away from both your alignment and the deity’s alignment. If neither is the case, this power is ineffective and the spent mental focus is wasted. If the target creature fails a Will save, it can’t move toward you for a number of rounds equal to your occultist level.</p>"
+    },
+    "tag": "saintsHolyRegaliaRebukeAnathema",
+    "tags": [
+      "Focus Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "xac0ycBNi5jebWCN": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 2
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.xa5BvIUmQBwqBGzM"
+        ],
+        "not": []
+      }
+    }
+  }
+}

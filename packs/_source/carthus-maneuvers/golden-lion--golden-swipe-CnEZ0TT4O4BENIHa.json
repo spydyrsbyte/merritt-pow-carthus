@@ -1,0 +1,72 @@
+{
+  "_id": "CnEZ0TT4O4BENIHa",
+  "_key": "!items!CnEZ0TT4O4BENIHa",
+  "name": "Golden Swipe",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "yRbb4lkqeQxmdxsw",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "golden-lion",
+    "level": 4,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Golden Lion (Strike)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> 1 Golden Lion maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>With a series of furious blows against his foe, the Golden Lion disciple batters his opponent into the waiting blades of his allies. The initiator makes a melee attack, inflicting an additional 2d6 damage and your target must move 5ft in a direction of your choice.If this would place them in a dangerous space (such as falling off a cliff or entering a fire or trap) they may make a Reflex save to stop their movement just before they’d enter it. The damage from this strike increases by 1d6 at 6th level and every 2 levels after.</p><p>At Initiator Level 8, the target must move up to 10 feet in a direction of your choice.</p><p>At Initiator Level 12, the damage from this strike increases to +9d6, +3d6 per 4 Initiator Levels beyond 12 and the target must move up to 20 feet in a direction of your choice.</p><p>At Initiator Level 16, the target must move up to 40 feet in a direction of your choice.</p><p>At Initiator Level 20, the damage from this strike increases to +20d6, +1d6 per Initiator Level beyond 20 and the target must move up to 80 feet in a direction of your choice.</p>",
+      "summary": "Melee attack inflicts an additional damage and moves the opponent 10 ft. in a direction of your choosing."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((2 + max(0, 1 + floor((@initiator.level - 6) / 2)))*(1-gte(@initiator.level, 12))+(9+3*floor((@initiator.level-12)/4))*gte(@initiator.level, 12)*(1-gte(@initiator.level, 20))+20*gte(@initiator.level, 20))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "0zzJAgaq": {
+        "text": "The target moves [[5+5*gte(@initiator.level,8)+10*gte(@initiator.level,12)+20*gte(@initiator.level,16)+40*gte(@initiator.level,20)]] ft.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvigg1z03bv03hcez8pzbkr"
+    },
+    "merritt-pow": {}
+  }
+}

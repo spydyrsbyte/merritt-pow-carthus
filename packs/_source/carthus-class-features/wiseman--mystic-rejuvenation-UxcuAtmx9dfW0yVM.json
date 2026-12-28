@@ -1,0 +1,86 @@
+{
+  "_id": "UxcuAtmx9dfW0yVM",
+  "_key": "!items!UxcuAtmx9dfW0yVM",
+  "name": "Mystic Rejuvenation",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "FxP2fDxYxzGPGKga",
+  "sort": 303000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 3rd level, a Wiseman can spend any number of Ki points and sacrifice a prepared spell or unused spell slot. Doing so heals the Wiseman a number of Hit Points equal to the level of the spell sacrificed time the number of ki points. This ability requires spending a full-round action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Wiseman"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "mzbUXF9dIIEzZVB3": {
+        "_id": "mzbUXF9dIIEzZVB3",
+        "name": "Rejuvenate",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "oSaGx5VY": {
+        "_id": "oSaGx5VY",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "mysticRejuvenation"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cm0hj2ufu001803hbttalb38v"
+    },
+    "merritt-pow": {
+      "use": {
+        "mzbUXF9dIIEzZVB3": {
+          "slot": {
+            "min": "1"
+          },
+          "amount": {
+            "min": 1,
+            "max": "@resources.kiPool.value",
+            "label": "ki points"
+          },
+          "spend": {
+            "tag": "kiPool",
+            "cost": "@amount"
+          },
+          "healing": "@slot * @amount"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "_id": "eA5u6LyIlgdkiisl",
+  "_key": "!items!eA5u6LyIlgdkiisl",
+  "name": "Loaded Hand",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "PfWiZktnib3Um8uX",
+  "sort": 6041000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "tE9c7RFNBoVo1Afs": {
+        "_id": "tE9c7RFNBoVo1Afs",
+        "name": "Start of Combat: Draw 2",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "APUFK7El": {
+        "_id": "APUFK7El",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At the start of combat, draw 2 additional cards. You may pick this gamebreaker multiple times.</p>"
+    },
+    "tag": "breakerLoadedHand",
+    "tags": [
+      "Razor Cards"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "tE9c7RFNBoVo1Afs": {
+          "draw": "2"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": true,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

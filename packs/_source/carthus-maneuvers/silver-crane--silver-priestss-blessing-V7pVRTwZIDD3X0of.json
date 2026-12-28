@@ -1,0 +1,110 @@
+{
+  "_id": "V7pVRTwZIDD3X0of",
+  "_key": "!items!V7pVRTwZIDD3X0of",
+  "name": "Silver Priests’s Blessing",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "RRMUr5RTzpArVc2n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "silver-crane",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [
+      "Good"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Silver Crane (Rush) [Good]</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One Silver Crane Maneuver</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Personal or 30-ft</p>\n<p><strong>Target</strong> You or ally</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>By invoking the powers of his celestial patrons, the holy power of the Silver Crane disciple’s patron flows through him to restore the health of the vessel or the ally of the vessel. </p><p>Upon initiating this rush you may choose to heal yourself or an ally within close range of 2d6 points of damage plus your initiation modifier.  For every 2 Initiator Levels beyond 6, you may heal an additional 1d6 HP.</p>",
+      "summary": "Heal yourself or an ally"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "ZC243Cqnwrl2GNGU": {
+        "_id": "ZC243Cqnwrl2GNGU",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You or ally"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "Lx4cl0C9": {
+        "name": "Heal yourself",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "(2+max(0,floor((@initiator-6)/2)))d6+@initiation",
+        "temporary": "",
+        "buff": {}
+      },
+      "Gr4UvmJc": {
+        "name": "Heal an ally",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "(2+max(0,floor((@initiator-6)/2)))d6+@initiation",
+        "temporary": "",
+        "buff": {}
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6nlteg00rd03hcwa5trx5n"
+    },
+    "merritt-pow": {}
+  }
+}

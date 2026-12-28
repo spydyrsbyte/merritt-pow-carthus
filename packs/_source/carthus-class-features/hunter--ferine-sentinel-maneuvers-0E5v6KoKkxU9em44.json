@@ -1,0 +1,101 @@
+{
+  "_id": "0E5v6KoKkxU9em44",
+  "_key": "!items!0E5v6KoKkxU9em44",
+  "name": "Maneuvers (Ferine Sentinel)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "P40Vv3DUMk0yGjdY",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Hunter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "MLRiArjMk4EivAXe": {
+        "_id": "MLRiArjMk4EivAXe",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "OC4ft3MunOEUnCvb": {
+        "_id": "OC4ft3MunOEUnCvb",
+        "name": "Recover Maneuvers",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "INmGtxPz": {
+        "_id": "INmGtxPz",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "maneuvers",
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Maneuvers</strong></p><p>A ferine sentinel begins her career with knowledge of three martial maneuvers. The disciplines available to her are Iron Blade, Brutal Crocodile, Golden Lion, Primal Fury, and Thrashing Dragon.</p><p>Once the ferine sentinel knows a maneuver, she must ready it before she can use it (see Maneuvers Readied, below). A maneuver usable by ferine sentinel is considered an extraordinary ability unless otherwise noted in it or its discipline's description. A ferine sentinel's maneuvers are not affected by spell resistance, and she does not provoke attacks of opportunity when she initiates one.</p><p>The ferine sentinel learns additional maneuvers at higher levels, as indicated on 6th Level Initiators. The maximum level of maneuvers gained through ferine sentinel levels is limited by those listed in that table as well, although this restriction does not apply to maneuvers added to his maneuvers known through other methods, such as prestige classes or the Advanced Study feat. A ferine sentinel must meet a maneuver's prerequisite to learn it</p><table><tr><th>Level</th><th>Maximum Maneuver Level</th><th>Maneuvers Known</th><th>Maneuvers Readied</th></tr><tr><td>1st</td><td>1</td><td>3</td><td>3</td></tr><tr><td>2nd</td><td>1</td><td>4</td><td>3</td></tr><tr><td>3rd</td><td>1</td><td>5</td><td>3</td></tr><tr><td>4th</td><td>2</td><td>6</td><td>4</td></tr><tr><td>5th</td><td>2</td><td>6</td><td>4</td></tr><tr><td>6th</td><td>2</td><td>6</td><td>4</td></tr><tr><td>7th</td><td>3</td><td>7</td><td>4</td></tr><tr><td>8th</td><td>3</td><td>7</td><td>4</td></tr><tr><td>9th</td><td>4</td><td>8</td><td>4</td></tr><tr><td>10th</td><td>4</td><td>8</td><td>5</td></tr><tr><td>11th</td><td>5</td><td>9</td><td>5</td></tr><tr><td>12th</td><td>5</td><td>9</td><td>5</td></tr><tr><td>13th</td><td>6</td><td>10</td><td>5</td></tr><tr><td>14th</td><td>6</td><td>11</td><td>5</td></tr><tr><td>15th</td><td>6</td><td>11</td><td>6</td></tr><tr><td>16th</td><td>6</td><td>12</td><td>6</td></tr><tr><td>17th</td><td>6</td><td>13</td><td>6</td></tr><tr><td>18th</td><td>6</td><td>14</td><td>6</td></tr><tr><td>19th</td><td>7</td><td>14</td><td>6</td></tr><tr><td>20th</td><td>7</td><td>15</td><td>7</td></tr></table><p>Upon reaching 4th level, and at every even numbered initiator level thereafter (6th, 8th, 10th, and so on), the ferine sentinel can choose to learn a new maneuver in place of one she already knows. In effect, she loses the old maneuver in exchange for the new one. She can choose a new maneuver of any level she likes, as long as she observes the restriction on the highest-level maneuvers she knows; the ferine sentinel need not replace the old maneuver with a maneuver of the same level. She can swap only a single maneuver at any given level. A ferine sentinel's initiation modifier is Wisdom, and each ferine sentinel level is counted as a full initiator level.</p><p><strong>Maneuvers Readied</strong></p><p>A ferine sentinel can ready all three of her maneuvers known at 1st level, and as she advances in level and learns more maneuvers, she is able to ready more, but must still choose which maneuvers to ready. A ferine sentinel must always ready her maximum number of maneuvers readied. She readies her maneuvers by performing weapon drills or praying to her deity for ten minutes. The maneuvers she chooses remain readied until she decides to meditate again and change them. The ferine sentinel does not need to sleep or rest for any long period of time in order to ready her maneuvers; any time she spends ten minutes in communion with the wild, she can change her readied maneuvers.</p><p>A ferine sentinel begins an encounter with all her readied maneuvers unexpended, regardless of how many times she might have already used them since she chose them. When she initiates a maneuver, she expends it for the current encounter, so each of her readied maneuvers can be used once per encounter (unless she recovers them, as described below).</p><p>In order for the ferine sentinel to recover maneuvers, she must draw upon the forces of the wild to enhance their abilities as a full-round action. When one of them does, the ferine sentinel recovers a number of maneuvers equal to her initiation modifier (minimum 2) and she as well as any animal companions she possess gain temporary hit points equal to her initiator level. Alternately, the ferine sentinel may focus inward and recover a single maneuver as a standard action.</p><p><em>This ability replaces spellcasting.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "disciplines": {
+        "list": [
+          "steel-blade",
+          "brutal-crocodile",
+          "golden-lion",
+          "primal-fury",
+          "thrashing-dragon"
+        ]
+      },
+      "use": {
+        "MLRiArjMk4EivAXe": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "OC4ft3MunOEUnCvb": {
+          "recover": "max(2, @initiation)"
+        }
+      }
+    }
+  }
+}

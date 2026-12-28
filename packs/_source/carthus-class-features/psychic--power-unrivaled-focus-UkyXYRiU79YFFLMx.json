@@ -1,0 +1,70 @@
+{
+  "_id": "UkyXYRiU79YFFLMx",
+  "_key": "!items!UkyXYRiU79YFFLMx",
+  "name": "Unrivaled Focus",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "dWFAG9Wx6A57Y7t7",
+  "sort": 6080000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Psychic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "SaE8HDb8": {
+        "_id": "SaE8HDb8",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 13th level, your powers of concentration become unmatched. Whenever you attempt a concentration check, you can spend 1 point from your phrenic pool to treat the result of your die roll as a 20. You must choose to use this ability before rolling the check.</p>"
+    },
+    "actions": {
+      "69oka8v1nkq1sub4": {
+        "_id": "69oka8v1nkq1sub4",
+        "activation": {
+          "type": "special",
+          "unchained": {
+            "type": "special"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "powerUnrivaledFocus",
+    "tags": [
+      "Discipline Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "69oka8v1nkq1sub4": {
+          "spend": {
+            "tag": "phrenicPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

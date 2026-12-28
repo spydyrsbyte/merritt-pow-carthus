@@ -1,0 +1,46 @@
+{
+  "_id": "907E6ZFRFgcvHRFM",
+  "_key": "!items!907E6ZFRFgcvHRFM",
+  "name": "First Into Battle",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "VNDDGY6hJrHEWX8z",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Paladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "firstIntoBattle",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 2nd level, a sword of valor can spend 1 use of smite evil or lay on hands to act in the surprise round, even if she is surprised. When the paladin makes an Initiative check, she gains a bonus to the check equal to her Charisma bonus. In addition they add half of their charisma mod on all saving throws This ability replaces divine grace.</p>"
+    },
+    "changes": {
+      "PtXRjRTV": {
+        "_id": "PtXRjRTV",
+        "formula": "max(0, @abilities.cha.mod)",
+        "target": "init",
+        "type": "untyped"
+      },
+      "9AsWIPTs": {
+        "_id": "9AsWIPTs",
+        "formula": "floor(max(0, @abilities.cha.mod) / 2)",
+        "target": "allSavingThrows",
+        "type": "untyped"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

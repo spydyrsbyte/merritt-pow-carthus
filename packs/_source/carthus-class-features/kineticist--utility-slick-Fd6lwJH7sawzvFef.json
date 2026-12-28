@@ -1,0 +1,101 @@
+{
+  "_id": "Fd6lwJH7sawzvFef",
+  "_key": "!items!Fd6lwJH7sawzvFef",
+  "name": "Slick",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EmhExrN5fVC6lq5a",
+  "sort": 6177000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "description": {
+      "value": "<p><strong>Element</strong> water; <strong>Type</strong> utility (Sp); <strong>Level</strong> 1; <strong>Burn</strong> 0<br><strong>Saving Throw</strong> Reflex negates; <strong>SR</strong> no</p><hr><p>As a standard action, you call forth slippery water or ice, creating any of the effects of the @UUID[Compendium.pf1.spells.ik9u3eel5vfwrtb5]{Grease} spell for 1 round.</p><p>You can accept 1 point of burn at the start of your next turn to extend the duration to 1 minute per kineticist level you possess.</p>"
+    },
+    "actions": {
+      "4dimmj81ewsm5srj": {
+        "_id": "4dimmj81ewsm5srj",
+        "actionType": "spellsave",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "1"
+        },
+        "name": null,
+        "range": {
+          "units": "personal"
+        },
+        "save": {
+          "dc": "10[Base] + 1[Level] + @abilities.con.mod[Con]",
+          "description": "Reflex negates",
+          "type": "ref"
+        },
+        "sort": 0,
+        "target": {
+          "value": "self"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "Nnkdoc06Huf1XukF": {
+        "_id": "Nnkdoc06Huf1XukF",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "duration": {
+          "units": "minute",
+          "value": "@class.level"
+        },
+        "name": "Extend duration",
+        "range": {
+          "units": "personal"
+        },
+        "sort": 100000,
+        "target": {
+          "value": "self"
+        },
+        "uses": {}
+      }
+    },
+    "tag": "utilitySlick",
+    "tags": [
+      "Utility Wild Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

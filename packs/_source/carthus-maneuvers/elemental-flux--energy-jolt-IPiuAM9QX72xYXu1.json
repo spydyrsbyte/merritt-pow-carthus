@@ -1,0 +1,244 @@
+{
+  "_id": "IPiuAM9QX72xYXu1",
+  "_key": "!items!IPiuAM9QX72xYXu1",
+  "name": "Energy Jolt",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "vriO8eMaOg4CTgmd",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "elemental-flux",
+    "level": 3,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Elemental Flux (Strike)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> 30 ft.</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>You fill the opponent with harmful elemental energy, dealing damage and causing them to suffer debilitating effects. You fire a ray against an opponent within 30 feet. This ray requires a ranged touch attack to hit and deals 2d6 points of damage of your active element’s associated energy type for every 3 initiator levels you possess. This strike also has one of the following effects, based on your active element:</p><ul><li><strong>Air </strong>If your ray hits, the target must succeed at a Fortitude save or be pushed 15 feet away from you in a direction of your choice.</li><li>Earth: If your attack hits, the takes an additional 2d6 points of acid damage at the start of your next turn and must make a Fortitude save or they gain 2 stacks of Corroded.</li><li><strong>Fire </strong>If your ray hits, the target must succeed at a Reflex save or be  gain two stacks of Burning and are dazzled for as long as they are burning.</li><li><strong>Water </strong>If your ray hits, the target must succeed at a Fortitude save or become entangled for a number of rounds equal to your initiation modifier. Saving throws against this strike are DC 12 + your initiation modifier.</li></ul><p><strong>Animus augmentation: </strong>You may spend points of animus up (up to your maximum for augmenting Elemental Flux maneuvers) to increase the initial damage of this strike by 1d6 per point of animus spent and increase the save DC of this strike by +1 per point of animus spent.</p>",
+      "summary": "You fire a ray that deals energy damage, plus an additional effect based on your active element."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "@animusCap",
+      "damage": "(@animus)d6",
+      "dc": "@animus"
+    },
+    "actions": {
+      "8DEg8NrEFKUMAg54": {
+        "_id": "8DEg8NrEFKUMAg54",
+        "name": "Initiate",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "rsak",
+        "touch": true,
+        "damage": {
+          "parts": [
+            {
+              "formula": "(2*max(1,floor(@initiator.level/3)))d6",
+              "types": [
+                "activeElement"
+              ]
+            }
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "L72o2BOP": {
+        "name": "Earth: corroded",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Earth: corroded",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Corroded: 2 stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "azLCKKHH": {
+        "name": "Burning",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Burning",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Burning: [[2]] stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "BobjIo7a": {
+        "name": "Dazzled",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Dazzled (Energy Jolt)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "dazzled"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "sLBm6oHK": {
+        "name": "Entangled, rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Entangled (Energy Jolt)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "conditions": [
+              "entangled"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvbmuj202rs03hclai3ayj4"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "bKdQ0Wlv": {
+          "always": true,
+          "any": true,
+          "label": "Air",
+          "element": "air",
+          "save": {
+            "type": "fort",
+            "dc": "12+@initiation",
+            "description": "negates 15 ft. push"
+          }
+        },
+        "7BhllF9A": {
+          "always": true,
+          "any": true,
+          "label": "Earth",
+          "element": "earth",
+          "save": {
+            "type": "fort",
+            "dc": "12+@initiation",
+            "description": "negates 2 stacks of corroded"
+          },
+          "note": "2d6 acid damage at the start of your next turn"
+        },
+        "ds4RCKDr": {
+          "always": true,
+          "any": true,
+          "label": "Fire",
+          "element": "fire",
+          "save": {
+            "type": "ref",
+            "dc": "12+@initiation",
+            "description": "negates 2 stacks of burning and dazzled"
+          }
+        },
+        "4oJUd5Zg": {
+          "always": true,
+          "any": true,
+          "label": "Water",
+          "element": "water",
+          "save": {
+            "type": "fort",
+            "dc": "12+@initiation",
+            "description": "negates entangled"
+          }
+        }
+      }
+    }
+  }
+}

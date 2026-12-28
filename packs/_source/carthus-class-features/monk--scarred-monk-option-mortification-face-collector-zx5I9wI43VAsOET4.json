@@ -1,0 +1,87 @@
+{
+  "_id": "zx5I9wI43VAsOET4",
+  "_key": "!items!zx5I9wI43VAsOET4",
+  "name": "Face Collector",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "l1PWdSbm0UMY1BtU",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "FVGnHDdhF1vavgjp": {
+        "_id": "FVGnHDdhF1vavgjp",
+        "name": "Face Collector",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "LIkGzuD7": {
+        "_id": "LIkGzuD7",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "faceCollector",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>This mortification requires a monk to surgically remove the flesh from her face, surrendering her appearance and all associated identity. The flesh of her face heals into a featureless mass of scars at the end of this surgical ritual. Thereafter, at the cost of 1 ki point and as a standard action, the scarred monk can alter her facial features to duplicate those of a dead body she touches. The body must be of the same creature type as the scarred monk, and as her face changes, the corpse’s face withers away into rot and decay. This grants the scarred monk a +8 circumstance bonus on Disguise checks to appear as that individual (although the penalties for gender, race, age, and size still apply). As a side effect to this unnatural shifting of appearance, a scarred monk gains a +2 bonus on all saving throws against scrying effects. For 24 hours after claiming a new face, this bonus increases to +4.</p>"
+    },
+    "tags": [
+      "Mortification"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "FVGnHDdhF1vavgjp": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.gVDCxz8jQO584lsQ"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

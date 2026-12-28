@@ -1,0 +1,80 @@
+{
+  "_id": "51AUbIkljARimOI6",
+  "_key": "!items!51AUbIkljARimOI6",
+  "name": "Maneuvers (Hussar Warlord)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NYgzJw175YGU9SGE",
+  "sort": 6012000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warlord"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "9n5ZbnYuE6iFMH3J": {
+        "_id": "9n5ZbnYuE6iFMH3J",
+        "name": "Recover after a Negated Attack",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "MYWPOjBG": {
+        "_id": "MYWPOjBG",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "maneuvers",
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Maneuvers</strong></p><p>The disciplines available to a hussar are Golden Lion, Iron Tortoise, Piercing Thunder, Primal Fury, and Solar Wind. If the hussar does not have these disciplines' associated skills as class skills, he gains them as class skills. He otherwise learns, readies, and initiates maneuvers as a standard member of his base class. This ability alters maneuvers.</p><p><strong>Maneuvers Readied</strong></p><p>In addition to his base class' normal maneuver recovery, a hussar recovers one expended maneuver every time he successfully negates an attack using the Mounted Combat feat.</p><p><em>This ability alters maneuvers readied.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "disciplines": {
+        "list": [
+          "golden-lion",
+          "iron-tortoise",
+          "piercing-thunder",
+          "primal-fury",
+          "solar-wind"
+        ]
+      },
+      "use": {
+        "9n5ZbnYuE6iFMH3J": {
+          "recover": 1,
+          "note": "When you negate an attack with the Mounted Combat feat."
+        }
+      }
+    }
+  }
+}

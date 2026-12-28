@@ -1,0 +1,146 @@
+{
+  "_id": "AjQ7s4f85QLampgj",
+  "_key": "!items!AjQ7s4f85QLampgj",
+  "name": "Hexwalker's Glide",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "yA29ROidH7wBuhzr",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "cursed-razor",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Cursed Razor (Rush)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> Self</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>Move 10ft and curse any one creature adjacent to you at any point in your movement. A creature cursed this way must make a fortitude save or they cannot make 5ft steps on its next turn. Every 6 initiator levels, the distance you move increases by 5 feet.</p>",
+      "summary": "Move 10ft and curse an adjacent foe."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "EB2iMTXEU16bIw1R": {
+        "_id": "EB2iMTXEU16bIw1R",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "save",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "Self"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        },
+        "save": {
+          "type": "fort",
+          "dc": "@initiator.dc",
+          "description": "negates"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "lAeY43gG": {
+        "name": "Cursed",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Cursed",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Cursed.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "zqD8fEkE": {
+        "name": "No 5-foot steps",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "No 5-foot steps",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Cannot take 5-foot steps.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "gmcao7v2"
+    },
+    "merritt-pow": {}
+  }
+}

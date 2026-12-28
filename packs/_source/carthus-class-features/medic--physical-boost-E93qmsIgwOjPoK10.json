@@ -1,0 +1,61 @@
+{
+  "_id": "E93qmsIgwOjPoK10",
+  "_key": "!items!E93qmsIgwOjPoK10",
+  "name": "Physical Boost",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sYzrDcL8wWTSrZqb",
+  "sort": 4044000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "tag": "medicPhysicalBoost",
+    "description": {
+      "value": "<p>The recipient gains an alchemical bonus to Strength, Dexterity and Constitution: +2, +4 when prepared from 10th level, +6 from 15th.</p>"
+    },
+    "duration": {
+      "units": "round",
+      "value": "10",
+      "end": "initiative"
+    },
+    "changes": {
+      "Hye1dKe5": {
+        "_id": "Hye1dKe5",
+        "formula": "2 * @item.level",
+        "target": "str",
+        "type": "alchemical"
+      },
+      "EYLBnbRp": {
+        "_id": "EYLBnbRp",
+        "formula": "2 * @item.level",
+        "target": "dex",
+        "type": "alchemical"
+      },
+      "PIagnVPR": {
+        "_id": "PIagnVPR",
+        "formula": "2 * @item.level",
+        "target": "con",
+        "type": "alchemical"
+      }
+    },
+    "scriptCalls": {
+      "cBqnxjKC": {
+        "_id": "cBqnxjKC",
+        "name": "Fatigue afterwards",
+        "value": "if (state || !actor?.items.has(item.id)) return;\nconst { buff, rounds, factor } = item.getFlag(\"merritt-pow\", \"aftermath\");\nconst exhausted = actor.statuses.has(\"exhausted\");\nawait game.modules.get(\"merritt-pow\").api.placeBuff({\n  source: actor,\n  target: actor,\n  buff,\n  unique: true,\n  duration: rounds ?? factor * (Number(item.system.duration.value) || 1),\n  conditions: [exhausted ? \"exhausted\" : \"fatigued\"]\n});",
+        "category": "toggle"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "aftermath": {
+        "buff": "Compendium.merritt-pow-carthus.carthus-class-features.Item.GptVstjvCB4sgrtE",
+        "factor": 2
+      }
+    }
+  }
+}

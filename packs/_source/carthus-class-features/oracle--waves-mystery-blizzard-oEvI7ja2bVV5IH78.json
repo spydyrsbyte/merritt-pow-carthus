@@ -1,0 +1,92 @@
+{
+  "_id": "oEvI7ja2bVV5IH78",
+  "_key": "!items!oEvI7ja2bVV5IH78",
+  "name": "Blizzard",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6556000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "L1DE6nqaH2akMUAO": {
+        "_id": "L1DE6nqaH2akMUAO",
+        "name": "Blizzard",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "5"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(@class.unlevel)d4",
+              "types": [
+                "cold"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "value": "max(1, @abilities.cha.mod)",
+          "units": "round"
+        }
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, you can create a blizzard of snow and ice. You can create one 10-foot-cube of storm per oracle level. These cubes can be arranged in any pattern you desire, but each cube must be adjacent to another and one must be adjacent to you. Any creature caught in the blizzard takes 1d4 points of cold damage per oracle level, with a Reflex save resulting in half damage. The storm lasts for a number of rounds equal to your Charisma modifier; the ground remains icy (+5 to Acrobatics DCs) as long as local conditions permit. The blizzard obscures sight beyond 5 feet, providing total concealment. A creature within 5 feet has concealment. You can use this ability once per day. You must be 11th level to select this revelation.</p>"
+    },
+    "uses": {
+      "maxFormula": "1",
+      "per": "day",
+      "value": 1
+    },
+    "tag": "wavesMysteryBlizzard",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 11,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.D3BXjwbXORWRLLdG"
+        ],
+        "not": []
+      }
+    }
+  }
+}

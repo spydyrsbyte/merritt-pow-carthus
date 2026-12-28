@@ -1,0 +1,74 @@
+{
+  "_id": "ueEiHAGsm9eErQPE",
+  "_key": "!items!ueEiHAGsm9eErQPE",
+  "name": "Zealous Surge",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RVTsOlg9YCljrhWU",
+  "sort": 6656000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>Once per day, when you are reduced to 0 or fewer hit points, you heal a number of hit points equal to your inquisitor level + your Wisdom modifier.</p>"
+    },
+    "actions": {
+      "wxcps7db43rb22h9": {
+        "_id": "wxcps7db43rb22h9",
+        "actionType": "heal",
+        "activation": {
+          "type": "free",
+          "unchained": {
+            "type": "free"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "@class.unlevel + @abilities.wis.mod",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "personal"
+        },
+        "sort": 0,
+        "target": {
+          "value": "self"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "1",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "zealInquisitionZealousSurge",
+    "tags": [
+      "Zeal Inquisition"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

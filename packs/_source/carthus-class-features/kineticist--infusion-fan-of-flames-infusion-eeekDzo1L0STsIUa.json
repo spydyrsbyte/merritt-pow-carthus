@@ -1,0 +1,104 @@
+{
+  "_id": "eeekDzo1L0STsIUa",
+  "_key": "!items!eeekDzo1L0STsIUa",
+  "name": "Fan of Flames Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6124000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "gaaLN81rJ5LmZIWj": {
+        "target": "ref",
+        "text": "Fan of Flames Infusion: Burn 1 Associated Blasts blue flame, fire Saving Throw Reflex half Your kinetic blast extends in a fan of flames, damaging all creatures and objects in a 15-foot cone."
+      }
+    },
+    "actions": {
+      "AdC892Sdtwa2k6qN": {
+        "_id": "AdC892Sdtwa2k6qN",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.dex.mod",
+          "description": "Reflex half"
+        }
+      }
+    },
+    "scriptCalls": {
+      "dd0TvXke": {
+        "_id": "dd0TvXke",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> fire; <strong>Type</strong> form infusion; <strong>Level</strong> 1; <strong>Burn</strong> 1<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.EigExN26IFgDVJgS]{blue flame}, @UUID[Compendium.pf1.class-abilities.Item.EE6S0y5Cv5hahL4V]{fire}<br><strong>Saving Throw</strong> Reflex half</p><hr><p>Your kinetic blast extends in a fan of flames, damaging all creatures and objects in a 15-foot cone. The saving throw DC is Dexterity-based.</p>"
+    },
+    "tag": "infusionFanOfFlamesInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "AdC892Sdtwa2k6qN": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.vOoDFCJVAFrPmWDC"
+        ],
+        "not": []
+      }
+    }
+  }
+}

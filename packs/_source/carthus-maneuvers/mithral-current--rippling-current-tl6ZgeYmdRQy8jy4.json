@@ -1,0 +1,96 @@
+{
+  "_id": "tl6ZgeYmdRQy8jy4",
+  "_key": "!items!tl6ZgeYmdRQy8jy4",
+  "name": "Rippling Current",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "dfBTfzAPdxUxdrFh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "mithral-current",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Mithral Current (Strike)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One Mithral Current maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Your blade weaves in and out of your opponent’s sight to strike at an unexpected angle. Make a melee attack. If it hits, it deals weapon damage as normal plus an additional 2d10 damage. This damage improves by 1d10 at 9th initiator level and every 3 levels after.</p><p>Iaijutsu: You can make a trip attempt against your target as a free action. You may use your ranks in Perform(Dance) instead of your base attack bonus to calculate your CMB, this trip attempt does not provoke attacks of opportunity and you gain a +2 competence bonus to your CMB check, +1 at 9th initiator level and every 3 levels after</p>",
+      "summary": ""
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((2 + max(0, 1 + floor((@initiator.level - 9) / 3))))d10",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "3pHSqYqE": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Rippling Current)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "qbaIFHuz": {
+        "text": "Iaijutsu: free trip [[1d20+@skills.perform.rank+@abilities.str.mod+(2 + max(0, 1 + floor((@initiator.level - 9) / 3)))]].",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvlmuba041903hc206wd9tv"
+    },
+    "merritt-pow": {}
+  }
+}

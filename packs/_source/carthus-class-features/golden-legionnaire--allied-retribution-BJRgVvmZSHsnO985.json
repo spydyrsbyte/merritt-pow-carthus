@@ -1,0 +1,108 @@
+{
+  "_id": "BJRgVvmZSHsnO985",
+  "_key": "!items!BJRgVvmZSHsnO985",
+  "name": "Allied Retribution",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "bFPwxhTQIkflhXfW",
+  "sort": 304000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, if a Golden Legionnaire sees a creature within 60 feet of him attack an ally or any friendly creature, including himself, he can select that attacker as a designated adversary. When a Golden Legionnaire does this, he gains a morale bonus equal to half his level on attack rolls and weapon damage rolls against the designated adversary for a number of rounds equal to his class level. If the chosen attacker used in combat an ability to which Defy Danger applies, then this bonus increases to full level against a target till the end of combat.A Golden Legionnaire can have a number of designated adversaries up to one-third his class level. If he already has his maximum number of designated adversaries selected, he can end the effects of his allied retribution against one of his previously designated adversaries and select a new one. The Golden Legionnaire can reselect a creature that is already a designated adversary if it attacks an ally or a friendly creature again, allowing him to restart the effect’s duration.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Golden Legionnaire"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "SmBklhg9AN56oTyp": {
+        "_id": "SmBklhg9AN56oTyp",
+        "name": "Designate an Adversary",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "a creature that attacked an ally"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "sKQLuA6P": {
+        "_id": "sKQLuA6P",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "alliedRetribution"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5okvqs0dit3j6iboywb408"
+    },
+    "merritt-pow": {
+      "use": {
+        "SmBklhg9AN56oTyp": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.R8AJooCeuSMsbgyw",
+              "duration": "@classLevel"
+            }
+          ],
+          "note": "At most [[max(1, floor(@classLevel / 3))]] adversaries."
+        }
+      },
+      "attackOptions": {
+        "adv": {
+          "label": "Allied Retribution",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "target": "designatedAdversary",
+          "type": "morale",
+          "attack": "floor(@classLevel / 2)",
+          "damage": "floor(@classLevel / 2)"
+        },
+        "full": {
+          "label": "Allied Retribution: used a danger of Defy Danger",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "type": "morale",
+          "attack": "ceil(@classLevel / 2)",
+          "damage": "ceil(@classLevel / 2)"
+        }
+      }
+    }
+  }
+}

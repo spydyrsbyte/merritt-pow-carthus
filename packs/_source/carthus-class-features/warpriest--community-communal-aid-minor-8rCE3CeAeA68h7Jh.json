@@ -1,0 +1,72 @@
+{
+  "_id": "8rCE3CeAeA68h7Jh",
+  "_key": "!items!8rCE3CeAeA68h7Jh",
+  "name": "Communal Aid (minor)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6018000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "cIWyRWK4FmYjDlf0": {
+        "_id": "cIWyRWK4FmYjDlf0",
+        "name": "Communal Aid",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "pGRCdUrQ": {
+        "_id": "pGRCdUrQ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 1st level, you can touch an ally and grant it the blessing of community. For the next minute, whenever that ally uses the aid another action, the bonus granted increases to +4. You can instead use this ability on yourself as a swift action.</p>"
+    },
+    "tag": "communityCommunalAidMinor",
+    "tags": [
+      "Community"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "cIWyRWK4FmYjDlf0": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "_id": "td9Pcoymvg1hQjCf",
+  "_key": "!items!td9Pcoymvg1hQjCf",
+  "name": "Numerical Alchemy",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XFfT5yWtId571sDA",
+  "sort": 6050000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Investigator"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "7Fx3pEym": {
+        "_id": "7Fx3pEym",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The investigator’s skill with mental mathematics allows him to know exactly which muscle movements are necessary to mix an extract in the quickest, most efficient way. The investigator can expend one use of inspiration to mix an extract in 1 round.</p>"
+    },
+    "actions": {
+      "awjno83a1ll1g6p3": {
+        "_id": "awjno83a1ll1g6p3",
+        "activation": {
+          "type": "special",
+          "unchained": {
+            "type": "special"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "investigatorTalentsNumericalAlchemy",
+    "tags": [
+      "Investigator Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "awjno83a1ll1g6p3": {
+          "spend": {
+            "tag": "inspiration",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

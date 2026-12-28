@@ -1,0 +1,55 @@
+{
+  "_id": "acJbMNUub9cu0SMM",
+  "_key": "!items!acJbMNUub9cu0SMM",
+  "name": "Enchanting Smile",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ir2x86KzOY7FDTTf",
+  "sort": 6066000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Wizard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You gain a +2 enhancement bonus on Bluff, Diplomacy, and Intimidate skill checks. This bonus increases by +1 for every five wizard levels you possess, up to a maximum of +6 at 20th level. At 20th level, whenever you succeed at a saving throw against a spell of the enchantment school, that spell is reflected back at its caster, as per spell turning.</p>"
+    },
+    "changes": {
+      "0szwiif8": {
+        "_id": "0szwiif8",
+        "formula": "2 + floor(@class.unlevel / 5)",
+        "target": "skill.intimidate",
+        "type": "untyped"
+      },
+      "88fd5nrn": {
+        "_id": "88fd5nrn",
+        "formula": "2 + floor(@class.unlevel / 5)",
+        "target": "skill.diplomacy",
+        "type": "untyped"
+      },
+      "m2d5u906": {
+        "_id": "m2d5u906",
+        "formula": "2 + floor(@class.unlevel / 5)",
+        "target": "skill.bluff",
+        "type": "untyped"
+      }
+    },
+    "tag": "enchantmentSchoolEnchantingSmile",
+    "tags": [
+      "Enchantment School"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

@@ -1,0 +1,80 @@
+{
+  "_id": "Z8hOu1GPc5vMpVXv",
+  "_key": "!items!Z8hOu1GPc5vMpVXv",
+  "name": "Lucky Break",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "noNI8Ht0IhBkH9sg",
+  "sort": 307000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 3rd level, once per combat, when you draw a card, you may discard one card from your hand to draw another one. At 11th and 20th level you may use this ability an additional time per combat.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "OqtPOOZzTFXpljkY": {
+        "_id": "OqtPOOZzTFXpljkY",
+        "name": "Discard One, Draw One",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "zgwBTmfh": {
+        "_id": "zgwBTmfh",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "combat",
+      "value": 1,
+      "maxFormula": "1 + gte(@class.unlevel, 11) + gte(@class.unlevel, 20)"
+    },
+    "tag": "luckyBreak"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ql573f6h"
+    },
+    "merritt-pow": {
+      "use": {
+        "OqtPOOZzTFXpljkY": {
+          "expend": {
+            "count": 1
+          },
+          "draw": "1"
+        }
+      }
+    }
+  }
+}

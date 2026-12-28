@@ -1,0 +1,68 @@
+{
+  "_id": "A4ENWdqPTBxS6YOK",
+  "_key": "!items!A4ENWdqPTBxS6YOK",
+  "name": "Arcane Defense",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Rl2IzMpuyddIieDM",
+  "sort": 206000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Starting at 2nd level, the sorcerous power within a mystic’s body makes her resilient to the supernatural. These energies defend her from magical and psionic powers, granting her a +1 insight bonus to her AC and saving throws against psionic powers, psi-like abilities, spells, and spell-like abilities. This bonus increases by +1 at 6th level, and again at 11th level, 16th level, and 20th level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "arcaneDefense",
+    "contextNotes": {
+      "TyLnkJHoxkGBxYLP": {
+        "target": "ac",
+        "text": "+[[1 + gte(@class.unlevel, 6) + gte(@class.unlevel, 11) + gte(@class.unlevel, 16) + gte(@class.unlevel, 20)]] insight bonus against psionic powers, psi-like abilities, spells and spell-like abilities."
+      }
+    },
+    "scriptCalls": {
+      "5VLQx5af": {
+        "_id": "5VLQx5af",
+        "name": "Saves against spells",
+        "value": "const [, , rollOptions] = args;\nconst level = item.$meta.class?.system.level ?? 0;\nconst bonus = 1 + [6, 11, 16, 20].filter((needed) => needed <= level).length;\nconst previous = rollOptions.onRender;\nrollOptions.onRender = (app, event) => {\n  previous?.(app, event);\n  const { createFormGroup, createCheckboxInput } = foundry.applications.fields;\n  const input = createCheckboxInput({ name: \"arcaneDefense\", value: !!rollOptions.arcaneDefense });\n  const group = createFormGroup({ label: game.i18n.format(\"MERRITT_POW.Mystic.AgainstSpells\", { bonus }), input });\n  app.element.querySelector(\"[name=messageMode]\")?.closest(\".form-group\")?.before(group);\n};",
+        "category": "merritt-qol-custom"
+      },
+      "94pK4lqO": {
+        "_id": "94pK4lqO",
+        "name": "Insight bonus",
+        "value": "const [, , rollOptions, changes] = args;\nconst applies = rollOptions.formData ? rollOptions.formData.arcaneDefense : rollOptions.arcaneDefense;\nif (!applies) return;\nconst level = item.$meta.class?.system.level ?? 0;\nconst bonus = 1 + [6, 11, 16, 20].filter((needed) => needed <= level).length;\nchanges.push(new pf1.models.components.MetaChange({ formula: String(bonus), operator: \"add\", target: \"allSavingThrows\", type: \"insight\", value: bonus, flavor: item.name }));",
+        "category": "merritt-qol-custom"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cly132pdb0ny43j6h9morug0y"
+    },
+    "merritt-qol": {
+      "scriptHooks": {
+        "5VLQx5af": {
+          "hook": "pf1.roll.save.configure",
+          "runOn": "user"
+        },
+        "94pK4lqO": {
+          "hook": "pf1.roll.save.changes",
+          "runOn": "user"
+        }
+      }
+    }
+  }
+}

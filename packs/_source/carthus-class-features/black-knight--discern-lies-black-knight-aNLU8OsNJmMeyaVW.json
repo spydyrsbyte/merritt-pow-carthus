@@ -1,0 +1,66 @@
+{
+  "_id": "aNLU8OsNJmMeyaVW",
+  "_key": "!items!aNLU8OsNJmMeyaVW",
+  "name": "Discern Lies (Black Knight)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NTlfIsVVZW3oYFdj",
+  "sort": 203000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 2nd level, a Black Knights can use <em>discern lies</em> as a spell-like ability a number of times per day equal to 3 + his Charisma modifier with a caster level equal to his character level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Black Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Mhc4ZJGntc14wCnV": {
+        "_id": "Mhc4ZJGntc14wCnV",
+        "name": "Discern Lies",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "14 + @abilities.cha.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @abilities.cha.mod)"
+    },
+    "tag": "discernLies"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5jimz80be93j6ip4owhbyc"
+    }
+  }
+}

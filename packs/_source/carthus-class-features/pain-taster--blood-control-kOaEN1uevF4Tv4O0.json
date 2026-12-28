@@ -1,0 +1,80 @@
+{
+  "_id": "kOaEN1uevF4Tv4O0",
+  "_key": "!items!kOaEN1uevF4Tv4O0",
+  "name": "Blood Control",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "d4SNFJ6LgXHdvtSk",
+  "sort": 305000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p> At 3rd level, the pain taster gains the ability to control the blood pressure throughout her body. Anytime the pain taster is dealt bleed damage, she reduces the amount of damage taken by 1 per pain taster level (minimum 0). When taking Constitution damage as a result of blood loss (such as a stirge or a vampire’s bite), a pain taster reduces the amount of ability damage dealt by an amount equal to half the pain taster’s class level (minimum 0).</p><p>As an immediate action, a pain taster can delay the onset of injury or contact poisons by succeeding at a Will save. The DC of this check is equal to the poison’s save DC. If the save is successful, the poison’s initial and secondary damage are both delayed by 1 minute per pain taster level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pain Taster"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "plO0NiIzF4gLQLz5": {
+        "target": "effect",
+        "text": "Bleed damage -[[@class.unlevel]]; Constitution damage from blood loss -[[floor(@class.unlevel / 2)]]."
+      }
+    },
+    "actions": {
+      "eqmqMfC49N5WgA3P": {
+        "_id": "eqmqMfC49N5WgA3P",
+        "name": "Delay a Poison",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "EQ05an5G": {
+        "_id": "EQ05an5G",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "bloodControl"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5k44z40inh3j6i0syq6k0c"
+    },
+    "merritt-pow": {
+      "use": {
+        "eqmqMfC49N5WgA3P": {
+          "note": "Will save against the DC of an injury or contact poison."
+        }
+      }
+    }
+  }
+}

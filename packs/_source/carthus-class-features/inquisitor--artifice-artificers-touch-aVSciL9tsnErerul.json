@@ -1,0 +1,78 @@
+{
+  "_id": "aVSciL9tsnErerul",
+  "_key": "!items!aVSciL9tsnErerul",
+  "name": "Artificer's Touch",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RVTsOlg9YCljrhWU",
+  "sort": 6064000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "AcqX4HwcvJ3a4ztT": {
+        "_id": "AcqX4HwcvJ3a4ztT",
+        "name": "Artificer's Touch",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "msak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6 + @class.unlevel",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "touch": true,
+        "ability": {
+          "attack": "str",
+          "critMult": 2
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @abilities.wis.mod)"
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>You can cast mending at will, using your cleric level as the caster level to repair damaged objects. In addition, you can cause damage to objects and construct creatures by striking them with a melee touch attack. Objects and constructs take 1d6 points of damage +1 for every cleric level you possess. This attack bypasses an amount of damage reduction and hardness equal to your cleric level. You can use this ability a number of times per day equal to 3 + your Wisdom modifier.</p>"
+    },
+    "tag": "artificeArtificersTouch",
+    "tags": [
+      "Artifice"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

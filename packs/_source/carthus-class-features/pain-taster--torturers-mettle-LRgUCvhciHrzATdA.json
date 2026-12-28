@@ -1,0 +1,78 @@
+{
+  "_id": "LRgUCvhciHrzATdA",
+  "_key": "!items!LRgUCvhciHrzATdA",
+  "name": "Torturer’s Mettle",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "d4SNFJ6LgXHdvtSk",
+  "sort": 306000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p> At 3rd level, a pain taster can gain a number of temporary hit points equal to her pain taster level as a swift action. These temporary hit points last for 1 minute. This ability is a swift action that can be used once per day at 3rd level and an additional time per day every 3 levels thereafter (6th and 9th).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pain Taster"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "oW7m6vRavy8nTZGP": {
+        "_id": "oW7m6vRavy8nTZGP",
+        "name": "Temporary Hit Points",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "t4TBtSsH": {
+        "_id": "t4TBtSsH",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "floor(@class.unlevel / 3)"
+    },
+    "tag": "torturersMettle"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5k44z40inh3j6i0syq6k0c"
+    },
+    "merritt-pow": {
+      "use": {
+        "oW7m6vRavy8nTZGP": {
+          "temporary": {
+            "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.d7MYGduRZ3yI0RD5",
+            "amount": "@classLevel"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "_id": "GKWi3BMSa18YPHrO",
+  "_key": "!items!GKWi3BMSa18YPHrO",
+  "name": "Song of Extinction",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6046000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "yCxVHZaukHWvqdko": {
+        "_id": "yCxVHZaukHWvqdko",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "see text"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Reflex (see text)"
+        }
+      }
+    },
+    "scriptCalls": {
+      "lYiCozXh": {
+        "_id": "lYiCozXh",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Song of Extinction (Sing, String, Wind)</strong></p><p>Note: This masterpiece can only be learned from the Song of Extinction (Music Box) artifact.</p><p>The clarion of the end times, this masterpiece is a meticulous cacophony that ends all life.</p><p>Prerequisite: Perform (sing, string, or wind) 15 ranks.</p><p>Cost: Feat or 6th-level bard spell known.</p><p>Effect: The area within 100 feet of the performer begins quaking and moaning as if the earth itself were in pain. The affected area is treated as per the spell earthquake. In addition, all creatures in the area except for the performer must make DC 25 Reflex saves, as individual earthen maws open beneath each. Those who fail fall into a 100-foot-deep pit that quickly grinds shut, trapping them as if they were in the bury zone of an avalanche and trapped without air. If any living, sentient creature is killed by the Song of Extinction’s effects, the performer ceases to age for 1 year.</p><p>Use: All of the performer’s uses of bardic performance for that day.</p><p>Action: 5 full rounds.</p>"
+    },
+    "tag": "masterpieceSongOfExtinction",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "yCxVHZaukHWvqdko": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "note": "Action: 5 full rounds."
+        }
+      }
+    }
+  }
+}

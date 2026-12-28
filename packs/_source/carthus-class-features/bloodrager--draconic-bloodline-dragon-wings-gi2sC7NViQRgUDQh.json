@@ -1,0 +1,43 @@
+{
+  "_id": "gi2sC7NViQRgUDQh",
+  "_key": "!items!gi2sC7NViQRgUDQh",
+  "name": "Dragon Wings",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "LO6fR2FYWUqX0LZL",
+  "sort": 6084000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bloodrager"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 12th level, when entering a bloodrage, you can choose to have leathery wings grow from your back, giving you a fly speed of 60 feet with average maneuverability. At 16th level, your fly speed increases to 80 feet with good maneuverability.</p>"
+    },
+    "changes": {
+      "ib7i7j1s": {
+        "_id": "ib7i7j1s",
+        "formula": "(60 + if(gte(@class.unlevel, 16), 20)) * @dFlags.bloodrage.raging",
+        "target": "flySpeed",
+        "type": "base"
+      }
+    },
+    "tag": "draconicBloodlineDragonWings",
+    "tags": [
+      "Draconic Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

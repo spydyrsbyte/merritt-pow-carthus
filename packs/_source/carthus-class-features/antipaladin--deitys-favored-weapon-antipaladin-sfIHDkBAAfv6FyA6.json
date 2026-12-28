@@ -1,0 +1,76 @@
+{
+  "_id": "sfIHDkBAAfv6FyA6",
+  "_key": "!items!sfIHDkBAAfv6FyA6",
+  "name": "Deity's Favored Weapon (Antipaladin)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "exOsA9KXleoPbSdz",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "class": "antipaladin",
+    "tag": "deitysFavoredWeapon",
+    "description": {
+      "value": "<p>The favored weapon of the deity.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Antipaladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "EiORSqHY4FGZ3rSK": {
+        "_id": "EiORSqHY4FGZ3rSK",
+        "name": "Choose",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        }
+      }
+    },
+    "scriptCalls": {
+      "AoWmYyfN": {
+        "_id": "AoWmYyfN",
+        "name": "Choose",
+        "value": "if (action.name !== \"Choose\") return;\nshared.reject = true;\ngame.modules.get(\"merritt-pow\").api.openChoices(item);",
+        "category": "use"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kgw3m0da53j6i5qjx9929"
+    },
+    "merritt-pow": {
+      "classChoices": {
+        "fields": [
+          {
+            "key": "favoredWeapon",
+            "kind": "weapon",
+            "label": "Deity's favored weapon",
+            "proficient": false,
+            "unarmedFeat": true
+          }
+        ]
+      }
+    }
+  }
+}

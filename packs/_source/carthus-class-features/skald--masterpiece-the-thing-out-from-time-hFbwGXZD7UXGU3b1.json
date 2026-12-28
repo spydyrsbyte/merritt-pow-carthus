@@ -1,0 +1,78 @@
+{
+  "_id": "hFbwGXZD7UXGU3b1",
+  "_key": "!items!hFbwGXZD7UXGU3b1",
+  "name": "The Thing Out from Time",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6282000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "zTYiheZHaoCKobXE": {
+        "_id": "zTYiheZHaoCKobXE",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ev02pdLD": {
+        "_id": "ev02pdLD",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>The Thing Out from Time (Oratory)</strong></p><p>You tell a chilling tale that kills those who hear it.</p><p>Prerequisite: Perform (Oratory) 10 ranks.</p><p>Cost: Feat or 4th-level bard spell known.</p><p>Effect: You recite a ghastly story that is so horrifically terrifying that it causes a target to instantly die or fright. Upon completion, your performance manifests itself as an illusion that is invisible to all creatures except for one target within 30 feet, as phantasmal killer (both saving throw DCs equal 10 + 1/2 your bard level + your Charisma modifier).</p><p>Use: 10 bardic performance rounds.</p><p>Action: 10 full rounds.</p>"
+    },
+    "tag": "masterpieceTheThingOutFromTime",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "zTYiheZHaoCKobXE": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 10
+          },
+          "note": "Action: 10 full rounds."
+        }
+      }
+    }
+  }
+}

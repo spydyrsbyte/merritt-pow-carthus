@@ -1,0 +1,72 @@
+{
+  "_id": "jC7eIaBaiXh6DyqV",
+  "_key": "!items!jC7eIaBaiXh6DyqV",
+  "name": "Distilled Spells",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7EEjHdkYbHKtL1nT",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A brewkeeper can spend 1 minute distilling an extract or spell she has prepared or an unused spell slot into a draught. When she does so with an alchemist extract, the draught functions as if enhanced by the infusion discovery. Spells can be distilled only if they qualify to be created as a potion or oil from the spell but without the limitation of being a 3rd- or lower-level spell. Once a draught is created, it persists for up to 24 hours, even if it is no longer in the brewkeeper’s possession. After this point, the draught becomes inert and the brewkeeper regains the use of that extract or spell slot (although she must still prepare that slot normally, as if she had cast the spell or used the extract from that slot during the day). As long as the draught remains potent, it continues to occupy one of the brewkeeper’s daily extract or spell slots. A draught functions as a potion or oil, and can be used by any creature.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Brewkeeper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "f19quP2ivrWeO2rH": {
+        "_id": "f19quP2ivrWeO2rH",
+        "name": "Distill a Spell",
+        "sort": 0,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "gWGjVjdF": {
+        "_id": "gWGjVjdF",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "distilledSpells"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5j3wgw092j3j6iu33suxad"
+    },
+    "merritt-pow": {
+      "use": {
+        "f19quP2ivrWeO2rH": {
+          "slot": {
+            "min": "1"
+          }
+        }
+      }
+    }
+  }
+}

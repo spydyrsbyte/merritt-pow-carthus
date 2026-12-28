@@ -1,0 +1,128 @@
+{
+  "_id": "uID4mJ7GSm2NWDuI",
+  "_key": "!items!uID4mJ7GSm2NWDuI",
+  "name": "Encouraging Roar",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "yRbb4lkqeQxmdxsw",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "golden-lion",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Golden Lion (Boost)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> 30-ft.</p>\n<p><strong>Target</strong> Allies</p>\n<p><strong>Duration</strong> One round</p>\n<hr>\n<p>The disciple lets out shouts of encouragement to bolster his allies in battle. All allies within 30-ft. of the Golden Lion disciple gain a +2 morale bonus to attack and damage rolls for one round.</p><p>For every 5 Initiator Levels you have, this bonus increases by +1</p>",
+      "summary": "For one round, all allies gain a morale bonus to all melee attacks and damage."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "Mmb7WJwznWzdn5W0": {
+        "_id": "Mmb7WJwznWzdn5W0",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "Allies"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "IDuuPWMT": {
+        "name": "Encouraging Roar, 1 round",
+        "to": "allies",
+        "feet": "30",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Encouraging Roar",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "changes": {
+              "DuGIR3l5": {
+                "_id": "DuGIR3l5",
+                "formula": "2+floor(@initiator/5)",
+                "target": "attack",
+                "type": "morale"
+              },
+              "EMfg4fyR": {
+                "_id": "EMfg4fyR",
+                "formula": "2+floor(@initiator/5)",
+                "target": "damage",
+                "type": "morale"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvifiyw039g03hcm7oombuz"
+    },
+    "merritt-pow": {}
+  }
+}

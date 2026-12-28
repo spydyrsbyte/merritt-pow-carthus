@@ -1,0 +1,160 @@
+{
+  "_id": "Ex9zC3vIyEErtoTH",
+  "_key": "!items!Ex9zC3vIyEErtoTH",
+  "name": "Children of the Night (Vampire)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fP7p3EgoCbApXxnJ",
+  "sort": 615000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>Starting at 5th level, once per day, a vampire can call forth 1d6+1 rat swarms, 1d4+1 bat swarms, or 2d6 wolves as a standard action. (If the base creature is not terrestrial, this power might summon other creatures of similar power.) These creatures arrive in 2d6 rounds and serve the vampire for up to 1 hour.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Vampire"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "0EgK6qfMbmVQ2FTS": {
+        "_id": "0EgK6qfMbmVQ2FTS",
+        "name": "Rat Swarms",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6 + 1",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "value": "1",
+          "units": "hour"
+        }
+      },
+      "VmGRETSgNMuZCOsM": {
+        "_id": "VmGRETSgNMuZCOsM",
+        "name": "Bat Swarms",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d4 + 1",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "value": "1",
+          "units": "hour"
+        }
+      },
+      "Ha6izHpfyCCHjO07": {
+        "_id": "Ha6izHpfyCCHjO07",
+        "name": "Wolves",
+        "sort": 200000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "2d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "value": "1",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "AIqq6h2r": {
+        "_id": "AIqq6h2r",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "childrenOfTheNight"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "iuerzqus"
+    },
+    "merritt-pow": {
+      "use": {
+        "0EgK6qfMbmVQ2FTS": {
+          "note": "They arrive in [[2d6]] rounds."
+        },
+        "VmGRETSgNMuZCOsM": {
+          "note": "They arrive in [[2d6]] rounds."
+        },
+        "Ha6izHpfyCCHjO07": {
+          "note": "They arrive in [[2d6]] rounds."
+        }
+      }
+    }
+  }
+}

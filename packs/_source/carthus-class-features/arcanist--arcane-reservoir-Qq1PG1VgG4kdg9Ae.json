@@ -1,0 +1,102 @@
+{
+  "_id": "Qq1PG1VgG4kdg9Ae",
+  "_key": "!items!Qq1PG1VgG4kdg9Ae",
+  "name": "Arcane Reservoir",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "SalBWEwytjxlWqNl",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>An arcanist has an innate pool of magical energy that she can draw upon to fuel her arcanist exploits and enhance her spells. The arcanist’s arcane reservoir can hold a maximum amount of magical energy equal to 3 + the arcanist’s level. Each day, when preparing spells, the arcanist’s arcane reservoir fills with raw magical energy, gaining a number of points equal to 3 + 1/2 her arcanist level. Any points she had from the previous day are lost. She can also regain these points through the consume spells class feature and some arcanist exploits. The arcane reservoir can never hold more points than the maximum amount noted above; points gained in excess of this total are lost.</p><p>Points from the arcanist reservoir are used to fuel many of the arcanist’s powers. In addition, the arcanist can expend 1 point from her arcane reservoir as a free action whenever she casts an arcanist spell. If she does, she can choose to increase the caster level by 1 or increase the spell’s DC by 1. She can expend no more than 1 point from her reservoir on a given spell in this way.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Arcanist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ui2eynCTz11RmF41": {
+        "_id": "ui2eynCTz11RmF41",
+        "name": "Raise the Caster Level or DC",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "KCg8B7BkrUnRgwxL": {
+        "_id": "KCg8B7BkrUnRgwxL",
+        "name": "Prepare: fill the reservoir",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "oYrT6pce": {
+        "_id": "oYrT6pce",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "3 + @class.unlevel"
+    },
+    "tag": "arcaneReservoir"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cly190svp0uoj3j6i462nhcnd"
+    },
+    "merritt-pow": {
+      "use": {
+        "ui2eynCTz11RmF41": {
+          "note": "+1 to the caster level or the save DC of the spell being cast."
+        },
+        "KCg8B7BkrUnRgwxL": {
+          "refill": {
+            "tag": "arcaneReservoir",
+            "amount": "3 + floor(@classLevel / 2)"
+          },
+          "note": "Daily amount when preparing spells: 3 + half the level."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "_id": "Y1W4Cec7brdIJzmM",
+  "_key": "!items!Y1W4Cec7brdIJzmM",
+  "name": "Kinetic Whip Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6112000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "jLImAI62v1RkEnNf": {
+        "target": "attack",
+        "text": "Kinetic Whip Infusion: Unlike most reach weapons, the kinetic whip can also attack nearby creatures."
+      }
+    },
+    "actions": {
+      "cT0lxdEDiNVmMTZP": {
+        "_id": "cT0lxdEDiNVmMTZP",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Ke0aI4fJ": {
+        "_id": "Ke0aI4fJ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> universal; <strong>Type</strong> form infusion; <strong>Level</strong> 3; <strong>Burn</strong> 2<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.nt1WGEuycyBpCuYk]{kinetic blade}<br><strong>Associated Blasts</strong> any<br><strong>Saving Throw</strong> none</p><hr><p>You form a long tendril of energy or elemental matter. This functions as kinetic blade but counts as a reach weapon appropriate for your size. Unlike most reach weapons, the kinetic whip can also attack nearby creatures.</p><p>The kinetic whip disappears at the beginning of your next turn, but in the intervening time, it threatens all squares within its reach, allowing you to make attacks of opportunity that deal the whip’s usual damage.</p>"
+    },
+    "tag": "infusionKineticWhipInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "cT0lxdEDiNVmMTZP": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "2",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

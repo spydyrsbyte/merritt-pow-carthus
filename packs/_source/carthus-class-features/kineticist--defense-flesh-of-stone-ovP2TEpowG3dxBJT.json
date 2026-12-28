@@ -1,0 +1,104 @@
+{
+  "_id": "ovP2TEpowG3dxBJT",
+  "_key": "!items!ovP2TEpowG3dxBJT",
+  "name": "Flesh of Stone",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "PJWrOEHUByezHbEg",
+  "sort": 6047000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "MeGACBU7aIJcCIUM": {
+        "target": "attack",
+        "text": "Flesh of Stone: Burn 0 Your skin hardens like stone, dampening the impact of most attacks."
+      }
+    },
+    "dr": [
+      {
+        "formula": "1 + floor((@class.unlevel - 2) / 2) + @item.uses.value",
+        "types": [
+          "adamantine"
+        ]
+      }
+    ],
+    "actions": {
+      "rhScQcbbFuM82tZ3": {
+        "_id": "rhScQcbbFuM82tZ3",
+        "name": "Accept 1 Burn: DR + 1",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "-1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "wUUJRi2u": {
+        "_id": "wUUJRi2u",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "max(0, @class.unlevel - 1 - floor((@class.unlevel - 2) / 2))",
+      "rechargeFormula": "0"
+    },
+    "tag": "fleshOfStone",
+    "description": {
+      "value": "<p>Element(s) earth; Type defense (Su); Level -;  Burn 0</p><p>Your skin hardens like stone, dampening the impact of most attacks. You gain DR 1/adamantine. This DR increases by 1 for every 2 kineticist levels you possess beyond 2nd. By accepting 1 point of burn, you can increase the DR by 1 until the next time your burn is removed, to a maximum DR equal to your kineticist level. Whenever you accept burn while using an earth wild talent, the energy surging through you causes your damage reduction to change from DR/ adamantine to DR/-- for 1 round.</p><p>You can dismiss and restore this effect as an immediate action.</p>"
+    },
+    "tags": [
+      "Elemental Defense"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "rhScQcbbFuM82tZ3": {
+          "refill": {
+            "tag": "burn",
+            "amount": "1"
+          },
+          "nonlethal": "@attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.9X9q7rSigakvfmxt"
+        ],
+        "not": []
+      }
+    }
+  }
+}

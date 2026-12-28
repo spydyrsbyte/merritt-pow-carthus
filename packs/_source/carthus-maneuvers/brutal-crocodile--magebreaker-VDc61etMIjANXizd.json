@@ -1,0 +1,121 @@
+{
+  "_id": "VDc61etMIjANXizd",
+  "_key": "!items!VDc61etMIjANXizd",
+  "name": "Magebreaker",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "obETJ8xmkcicYZ5h",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "brutal-crocodile",
+    "level": 4,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Brutal Crocodile (Boost)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> One Brutal Crocodile Maneuver</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> one round</p>\n<hr>\n<p>Some disciples of the Brutal Crocodile have learned pseudo-arcane techniques so as to handle supernaturally tenacious foes. Upon initiating this maneuver, a grappled creature must make a will save or be treated as if they were under the effects of an <em>Antimagic Field</em> until the end of your next turn.  You may initiate this maneuver as part of attempting a grapple attempt to allow you to grapple creatures under freedom of movement effects however if you do so and fail the grapple atempt the target us unaffected by the antimagic effect. This maneuver is a supernatural ability rather than an extraordinary one.</p>",
+      "summary": "Antimagic a grappled creature or antimagic a creature as you attempt to grapple them"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "8V7i6FpiiqIWw7vw": {
+        "_id": "8V7i6FpiiqIWw7vw",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "save",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        },
+        "save": {
+          "type": "will",
+          "dc": "@initiator.dc",
+          "description": "negates"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "9QZbD5SF": {
+        "name": "Antimagic",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Antimagic",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnEnd"
+            },
+            "description": {
+              "value": "<p>Treated as if in an antimagic field.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnva1gir02d103hc9c9r1llm"
+    },
+    "merritt-pow": {}
+  }
+}

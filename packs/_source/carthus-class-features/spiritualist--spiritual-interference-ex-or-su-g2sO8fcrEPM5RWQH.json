@@ -1,0 +1,77 @@
+{
+  "_id": "g2sO8fcrEPM5RWQH",
+  "_key": "!items!g2sO8fcrEPM5RWQH",
+  "name": "Spiritual Interference (Ex or Su)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "FR21Uwbo4RBFidyB",
+  "sort": 409000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 4th level, whenever a spiritualist is within the reach of her ectoplasmic manifested phantom, she gains a +2 shield bonus to her Armor Class and a +2 circumstance bonus on her saving throws. She doesn't gain these bonuses when the ectoplasmic manifested phantom is grappled, helpless, or unconscious. A spiritualist within 30 feet of her incorporeally manifested phantom receives a +2 circumstance bonus on saving throws against mind-affecting effects. This bonus is a supernatural ability and does not apply if the phantom is unconscious.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Spiritualist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "NRWny3HmrAJKw8l2": {
+        "_id": "NRWny3HmrAJKw8l2",
+        "name": "Near the Phantom",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ATwwQqQf": {
+        "_id": "ATwwQqQf",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "spiritualInterference"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kn8oz0dtn3j6iidgtj591"
+    },
+    "merritt-pow": {
+      "use": {
+        "NRWny3HmrAJKw8l2": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Cct2H7U95BM9YP5q"
+            }
+          ],
+          "note": "+4 with Greater Spiritual Interference."
+        }
+      }
+    }
+  }
+}

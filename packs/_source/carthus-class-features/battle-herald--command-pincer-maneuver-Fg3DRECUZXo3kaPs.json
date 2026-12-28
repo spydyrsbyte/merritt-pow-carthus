@@ -1,0 +1,48 @@
+{
+  "_id": "Fg3DRECUZXo3kaPs",
+  "_key": "!items!Fg3DRECUZXo3kaPs",
+  "name": "Pincer Maneuver",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1gIEbf1Xc4vmPHCX",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "contextNotes": {
+      "KhSnEgujDk228Tkm": {
+        "target": "ac",
+        "text": "+[[@item.level]] dodge against attacks of opportunity provoked by movement"
+      }
+    },
+    "tag": "commandPincerManeuverBuff",
+    "description": {
+      "value": "<p>Bonus while flanking and against attacks of opportunity for moving.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "group": "inspiringCommand",
+      "attackOptions": {
+        "flank": {
+          "label": "Pincer Maneuver: flanking",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "attack": "@item.level",
+          "damage": "@item.level",
+          "type": "competence"
+        }
+      }
+    }
+  }
+}

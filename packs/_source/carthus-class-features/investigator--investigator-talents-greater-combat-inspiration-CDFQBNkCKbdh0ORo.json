@@ -1,0 +1,84 @@
+{
+  "_id": "CDFQBNkCKbdh0ORo",
+  "_key": "!items!CDFQBNkCKbdh0ORo",
+  "name": "Greater Combat Inspiration",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XFfT5yWtId571sDA",
+  "sort": 6040000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Investigator"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "zw5QFb7DzxCCTuLK": {
+        "_id": "zw5QFb7DzxCCTuLK",
+        "name": "Greater Combat Inspiration",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "4VHbGVd0": {
+        "_id": "4VHbGVd0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Choose a single weapon type. As long as the investigator has at least 1 inspiration point in his inspiration pool, he no longer has to expend a use of inspiration to use that ability with attacks made with this weapon. An investigator must have the combat inspiration investigator talent and be at least 19th level to select this talent.</p>"
+    },
+    "tag": "investigatorTalentsGreaterCombatInspiration",
+    "tags": [
+      "Investigator Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "zw5QFb7DzxCCTuLK": {
+          "spend": {
+            "tag": "inspiration",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 19,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

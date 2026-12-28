@@ -1,0 +1,91 @@
+{
+  "_id": "LfPVAGQhGtS38ivG",
+  "_key": "!items!LfPVAGQhGtS38ivG",
+  "name": "Enduring Crane Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "RRMUr5RTzpArVc2n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "silver-crane",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [
+      "Good"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Silver Crane (Strike) [Good]</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack plus close range</p>\n<p><strong>Target</strong> Target creature(s)</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>The initiator makes an attack against a target creature, and if it hits you may grant another ally within close range 1d6 temporary hit points plus an additional 1d6 temp hp for every 5 initiator levels you possess. </p><p>After initiating this strike you may immediately re-prepare it.</p>",
+      "summary": "Attack and grant an ally temp hp"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "RrqbDv0D": {
+        "name": "Ally",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "(1+floor(@initiator/5))d6",
+        "buff": {
+          "name": "Ally",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "hour",
+              "value": "1",
+              "end": "initiative"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6njxgg00pn03hc2o0oyl0p"
+    },
+    "merritt-pow": {}
+  }
+}

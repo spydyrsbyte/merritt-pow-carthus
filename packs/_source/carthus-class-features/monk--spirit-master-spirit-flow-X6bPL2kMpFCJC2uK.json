@@ -1,0 +1,74 @@
+{
+  "_id": "X6bPL2kMpFCJC2uK",
+  "_key": "!items!X6bPL2kMpFCJC2uK",
+  "name": "Spirit Flow",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "8GGx3xzJLXhGC6ED",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "WEuWoubOj9XPBoC9": {
+        "_id": "WEuWoubOj9XPBoC9",
+        "name": "Spirit Flow",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "max(1, @class.unlevel)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "RsPIU0JS": {
+        "_id": "RsPIU0JS",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "spiritFlow",
+    "abilityType": "su",
+    "description": {
+      "value": "<p><em>At 18th level, a spirit master can dramatically alter the flow of his own ki. As an immediate action, the spirit master can expend 3 ki points to alter his ki for a number of rounds equal to his class level. During this time, he is healed by negative energy as if he were an undead creature. The spirit master is still healed by positive energy as normal.</em></p><p><em>This ability replaces the ki power gained at 18th level.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "WEuWoubOj9XPBoC9": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 3
+          }
+        }
+      }
+    }
+  }
+}

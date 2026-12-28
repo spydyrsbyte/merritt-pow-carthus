@@ -1,0 +1,91 @@
+{
+  "_id": "Y1URiaDPQMF6LFg0",
+  "_key": "!items!Y1URiaDPQMF6LFg0",
+  "name": "Swallowing Glyph",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YK3KOb5ar8RzqQft",
+  "sort": 6010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Tattooed Mystic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "meWp2Yw2gY4mjP10": {
+        "_id": "meWp2Yw2gY4mjP10",
+        "name": "Swallow a Slain Soul",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "3GsEFp8p": {
+        "_id": "3GsEFp8p",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 1,
+      "maxFormula": "3"
+    },
+    "description": {
+      "value": "<p>This ornate, shadowy glyph absorbs the souls of those the mystic slays. Any time the mystic slays a creature with a necromancy spell, he can spend a swift action to gain a number of temporary hit points equal to the spell’s level. Temporary hit points gained from subsequent uses of this ability do not stack. The second time this tattoo is selected, the number of temporary hit points increases to double the spell’s level. The third time it’s selected, the number increases to triple the spell’s level.</p>"
+    },
+    "tag": "mysticTattoosSwallowingGlyph",
+    "tags": [
+      "Mystic Tattoos"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "meWp2Yw2gY4mjP10": {
+          "amount": {
+            "min": 1,
+            "max": "9",
+            "label": "level of the necromancy spell"
+          },
+          "temporary": {
+            "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.jh3FC1o74EAUKCFw",
+            "amount": "@amount * @item.uses.value"
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": true,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

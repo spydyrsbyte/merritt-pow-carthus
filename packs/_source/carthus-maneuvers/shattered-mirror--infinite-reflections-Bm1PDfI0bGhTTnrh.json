@@ -1,0 +1,75 @@
+{
+  "_id": "Bm1PDfI0bGhTTnrh",
+  "_key": "!items!Bm1PDfI0bGhTTnrh",
+  "name": "Infinite Reflections",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "GUTBG3kgknRmDlfh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "shattered-mirror",
+    "level": 7,
+    "prerequisite": 3,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Shattered Mirror (Strike)</p>\n<p><strong>Level</strong> 7</p>\n<p><strong>Prerequisites</strong> Three Shattered Mirror maneuver</p>\n<p><strong>Initiation Action</strong> 1 full-round action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>As your blade connects, you seem to vanish, before reappearing around your opponent several times in succession and delivering blow after blow. Make a melee attack. If it hits, it deals weapon damage as normal, and you can make another melee attack with a –4 penalty on your attack roll. If that attack hits, you can make a further melee attack at a –8 penalty. You continue to repeat this process, taking a cumulative –4 penalty for each additional attack, until you miss an attack or you reduce your target to 0 or fewer hit points. Your first attack deals an additional 1d6 damage, and this damage is doubled on each cumulative hit.</p><p>You must direct all of these attacks at the same creature, however if that creature is knocked unconscious or killed you may continue your attacks against another creature within your reach.</p>",
+      "summary": "You deliver a cascade of melee attacks that grow more inaccurate but more deadly with each hit."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "-4*@attackCount",
+      "damage": "(pow(2,@attackCount))d6",
+      "damageTypes": [],
+      "activation": "full",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6mlkv700ne03hcn6cn2e4u"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "9Gak2Fws": {
+          "any": true,
+          "label": "Further attacks until a miss",
+          "amount": "8",
+          "attacks": "@amount"
+        }
+      }
+    }
+  }
+}

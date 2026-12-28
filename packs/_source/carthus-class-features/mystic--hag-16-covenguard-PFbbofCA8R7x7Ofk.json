@@ -1,0 +1,77 @@
+{
+  "_id": "PFbbofCA8R7x7Ofk",
+  "_key": "!items!PFbbofCA8R7x7Ofk",
+  "name": "Covenguard",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5012000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 16th level, you can cast bestow curse three times per day as a spell-like ability. You count as a hag for the purposes of joining a coven; the coven must contain at least one hag.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "3"
+    },
+    "actions": {
+      "0Qe0nFjppte5RPX2": {
+        "_id": "0Qe0nFjppte5RPX2",
+        "sort": 0,
+        "name": "Bestow Curse",
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "creature touched"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "14 + @abilities.cha.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "tags": [
+      "16th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.CCFTLFVGcHqbQHWb"
+        ],
+        "not": []
+      }
+    }
+  }
+}

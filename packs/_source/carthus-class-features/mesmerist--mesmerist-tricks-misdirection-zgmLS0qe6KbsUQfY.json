@@ -1,0 +1,95 @@
+{
+  "_id": "zgmLS0qe6KbsUQfY",
+  "_key": "!items!zgmLS0qe6KbsUQfY",
+  "name": "Misdirection",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AWWWuHSaaTrW4SAq",
+  "sort": 6018000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "JuPMB3D8dwVny4iZ": {
+        "target": "attack",
+        "text": "Misdirection: An enemy's perception of an attack by the subject shifts, making the foe unprepared to defend against the attack."
+      }
+    },
+    "actions": {
+      "wVdENQEBKvVTOaTG": {
+        "_id": "wVdENQEBKvVTOaTG",
+        "name": "Implant",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "60VsCyQid1bWXn74": {
+        "_id": "60VsCyQid1bWXn74",
+        "name": "Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the subject of the trick"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "GBAA5rvQ": {
+        "_id": "GBAA5rvQ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>An enemy’s perception of an attack by the subject shifts, making the foe unprepared to defend against the attack. The mesmerist can trigger this trick when the subject makes an attack or uses a spell that requires an attack roll. The mesmerist attempts a Bluff check to feint against a single target of the subject’s attack. Unlike a normal feint, this ability can be used on non-melee attacks. If the feint succeeds, the target of the attack is denied its Dexterity bonus to AC against the triggering attack. The target doesn’t suffer any additional effects that the mesmerist or the subject would cause on a normal feint or Bluff check. This is an illusion (glamer) effect.</p>"
+    },
+    "tag": "mesmeristTricksMisdirection",
+    "tags": [
+      "Mesmerist Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "wVdENQEBKvVTOaTG": {
+          "spend": {
+            "tag": "mesmeristTricks",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "_id": "C07BdDZw9nyMHIwr",
+  "_key": "!items!C07BdDZw9nyMHIwr",
+  "name": "Taunting Laugh",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "rSwAKTQQmUH4ERlz",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "black-seraph",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Black Seraph (Boost)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One Black Seraph maneuver</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> 30-ft</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> One round</p>\n<hr>\n<p>With an intimidating growl and mighty laugh at his pitiful opponents, the Black Seraph disciple causes his foe’s resolve to weaken and his anger to stoke, allowing him to make the tragic mistake of giving the disciple the upper hand. </p><p>As a swift action, the disciple makes a demoralization attempt against a foe, and if successful, in addition to demoralizing the foe, the target is caught Off-Guard until the start of the disciple’s next turn.</p>",
+      "summary": "Make an Intimidate check to give your opponent pause, causing your foe to become demoralized and off-guard."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "YruCeqDOZ5rBj0EP": {
+        "_id": "YruCeqDOZ5rBj0EP",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "intimidate",
+      "bonus": ""
+    },
+    "effects": {
+      "MdFAJww3": {
+        "name": "Shaken, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Shaken (Taunting Laugh)",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "shaken"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "CH0Ob4Gn": {
+        "name": "Off-Guard",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Off-Guard",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "description": {
+              "value": "<p>Off-Guard.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnv6f1ub023403hctmejat5s"
+    },
+    "merritt-pow": {}
+  }
+}

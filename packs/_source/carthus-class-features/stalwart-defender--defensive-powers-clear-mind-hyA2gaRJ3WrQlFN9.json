@@ -1,0 +1,74 @@
+{
+  "_id": "hyA2gaRJ3WrQlFN9",
+  "_key": "!items!hyA2gaRJ3WrQlFN9",
+  "name": "Clear Mind",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "52A97b1ukUTFeuIN",
+  "sort": 6004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stalwart Defender"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "m5HP67a9jn0R2ZJ1": {
+        "_id": "m5HP67a9jn0R2ZJ1",
+        "name": "Reroll a Will Save",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Zxee1T7A": {
+        "_id": "Zxee1T7A",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The stalwart defender may reroll a failed Will save. This power is used as an immediate action after the first save is attempted, but before the results are revealed by the GM. The stalwart defender must take the second result, even if it is worse. This power can only be used once per defensive stance.</p>"
+    },
+    "tag": "defensivePowersClearMind",
+    "tags": [
+      "Defensive Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "m5HP67a9jn0R2ZJ1": {
+          "needs": {
+            "tag": "defensiveStanceBuff",
+            "name": "Defensive Stance"
+          },
+          "note": "Once in each stance; the second result counts."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "_id": "CuiBQwMHikYHBqEZ",
+  "_key": "!items!CuiBQwMHikYHBqEZ",
+  "name": "Quick Fix",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sYzrDcL8wWTSrZqb",
+  "sort": 1114000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 11th level, as a standard action, the medic can cure 1d4 points of temporary ability damage to one of the subject’s ability scores with successful Heal check (DC 25). This application of the skill can be used successfully on a character only once per injury.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Medic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "UERKv6uCFQ3nPJvy": {
+        "_id": "UERKv6uCFQ3nPJvy",
+        "name": "Quick Fix",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        }
+      }
+    },
+    "scriptCalls": {
+      "OuGxnRFT": {
+        "_id": "OuGxnRFT",
+        "name": "Restore an ability score",
+        "value": "const { applyAid } = game.modules.get(\"merritt-pow\").api;\nconst text = (key, data = {}) => game.i18n.format(`MERRITT_POW.Medic.${key}`, data);\nconst stop = (key, data) => {\n  ui.notifications.warn(text(key, data));\n  shared.reject = true;\n};\nconst { restores } = item.getFlag(\"merritt-pow\", \"requests\")[action.id];\nconst [target, ...others] = game.user.targets;\nif (others.length) return stop(\"OneAlly\");\nconst patient = target?.actor ?? actor;\nconst name = target?.name ?? actor.name;\nconst harmed = Object.entries(patient.system.abilities).filter(([, ability]) => ability[restores] > 0);\nif (!harmed.length) return stop(restores === \"drain\" ? \"NoDrain\" : \"NoAbilityDamage\", { name });\nlet [[chosen]] = harmed;\nif (harmed.length > 1) {\n  const { createFormGroup, createSelectInput } = foundry.applications.fields;\n  chosen = await foundry.applications.api.DialogV2.prompt({\n    window: { title: action.name },\n    classes: [\"merritt-pow\", \"medic-dialog\"],\n    content: createFormGroup({ label: \"MERRITT_POW.Medic.Ability\", input: createSelectInput({ name: \"ability\", options: harmed.map(([id, ability]) => ({ value: id, label: `${pf1.config.abilities[id]} (${ability[restores]})` })) }), localize: true }).outerHTML,\n    ok: { label: \"MERRITT_POW.Medic.Apply\", callback: (event, button) => button.form.elements.ability.value },\n    rejectClose: false\n  });\n}\nif (!chosen) {\n  shared.reject = true;\n  return;\n}\nconst notes = [];\nlet points = 1;\nif (restores === \"damage\") {\n  const check = await actor.rollSkill(\"heal\", { dc: 25 });\n  if (!check) {\n    shared.reject = true;\n    return;\n  }\n  points = check.roll.total >= 25 ? (await new Roll.defaultImplementation(\"1d4\").evaluate({ allowInteractive: false })).total : 0;\n  if (!points) notes.push(text(\"CheckFailed\", { total: check.roll.total, dc: 25 }));\n}\nelse notes.push(text(\"TherapyTime\", { days: Math.max(1, 30 - (actor.system.skills.heal?.rank ?? 0)) }));\nif (points) {\n  if (!await applyAid({ source: item, target: patient, aid: { [restores === \"drain\" ? \"abilityDrain\" : \"abilityDamage\"]: { [chosen]: points } } })) {\n    shared.reject = true;\n    return;\n  }\n  notes.unshift(text(\"AbilityRestored\", { name, ability: pf1.config.abilities[chosen], amount: points }));\n}\n(shared.templateData.footnotes ??= []).push(...notes.map((note) => ({ text: note })));",
+        "category": "use"
+      }
+    },
+    "tag": "quickFix"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "k042bm8u"
+    },
+    "merritt-pow": {
+      "requests": {
+        "UERKv6uCFQ3nPJvy": {
+          "restores": "damage"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "_id": "JkuOa9wweQ9pGMba",
+  "_key": "!items!JkuOa9wweQ9pGMba",
+  "name": "Blue Paint",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "yFFsKY53XAQQhjsv",
+  "sort": 411000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>The target is Shaken for 1 round. Successive attacks add 1 round to the duration. For every 5 rounds of shaken the target has, they gains 1 stack of frightened</p><p>At 6th level, you gain access to orange paint:</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pain Painter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "n43uMDo0AiFpQN2A": {
+        "_id": "n43uMDo0AiFpQN2A",
+        "name": "Paint the Target",
+        "sort": 0,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak"
+      },
+      "d1EmgJ0A8JGA48VA": {
+        "_id": "d1EmgJ0A8JGA48VA",
+        "name": "Paint the Target: Another Layer",
+        "sort": 100000,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak"
+      },
+      "Mjs6qNiGaAY5uGRt": {
+        "_id": "Mjs6qNiGaAY5uGRt",
+        "name": "Every 5 Rounds: Frightened",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "k7NSwJBU": {
+        "_id": "k7NSwJBU",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "bluePaint"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "t24m5lxw"
+    },
+    "merritt-pow": {
+      "use": {
+        "n43uMDo0AiFpQN2A": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.v4KiWeMSCNrwNQQA",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "d1EmgJ0A8JGA48VA": {
+          "to": "target",
+          "extend": {
+            "tag": "paintBluePainttheTarget",
+            "rounds": 1
+          }
+        },
+        "Mjs6qNiGaAY5uGRt": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.BrzA86O4ToNg1QGA",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "_id": "3XrAkQlZh9BX8VIY",
+  "_key": "!items!3XrAkQlZh9BX8VIY",
+  "name": "Fated Bloodrager",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5092000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 4th level, you gain a +1 luck bonus to AC and on saving throws. At 8th level and every 4 levels thereafter, this bonus increases by 1 (to a maximum of +5 at 20th level).</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "changes": {
+      "k6TxHpFD": {
+        "_id": "k6TxHpFD",
+        "formula": "floor(@class.unlevel / 4)",
+        "target": "ac",
+        "type": "luck"
+      },
+      "KAnKmGzA": {
+        "_id": "KAnKmGzA",
+        "formula": "floor(@class.unlevel / 4)",
+        "target": "allSavingThrows",
+        "type": "luck"
+      }
+    },
+    "tags": [
+      "4th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.p04oWcTRAHFQlecS"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "_id": "icWx3FAOXLqzL1rm",
+  "_key": "!items!icWx3FAOXLqzL1rm",
+  "name": "Flickering Eye",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YK3KOb5ar8RzqQft",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Tattooed Mystic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Bmhj6bBOTOvkqEtT": {
+        "_id": "Bmhj6bBOTOvkqEtT",
+        "name": "Concentrate on an Illusion",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "JgRk9K5u": {
+        "_id": "JgRk9K5u",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 1,
+      "maxFormula": "3"
+    },
+    "description": {
+      "value": "<p>The skin beneath this stylized eye seems partially translucent and insubstantial. When the mystic spends a standard action to concentrate on an ongoing illusion effect created by one of his spells, he gains concealment (20% miss chance) until the beginning of his next turn. Effects that negate invisibility negate this miss chance. When this tattoo is chosen a second time, the miss chance increases to 50%. When it’s chosen a third time, the mystic instead becomes invisible, as per the spell invisibility, until the beginning of his next turn.</p>"
+    },
+    "tag": "mysticTattoosFlickeringEye",
+    "tags": [
+      "Mystic Tattoos"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Bmhj6bBOTOvkqEtT": {
+          "choose": [
+            {
+              "name": "20% miss chance (one tattoo)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.aCcyN1VUmgLQJPRc"
+                }
+              ]
+            },
+            {
+              "name": "50% miss chance (two tattoos)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.kTDBDrdOZhqrSavl"
+                }
+              ]
+            },
+            {
+              "name": "Invisible (three tattoos)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.vRo6c3uzaM9GKM9V"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": true,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

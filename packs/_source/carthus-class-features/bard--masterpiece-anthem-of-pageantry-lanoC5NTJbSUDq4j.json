@@ -1,0 +1,80 @@
+{
+  "_id": "lanoC5NTJbSUDq4j",
+  "_key": "!items!lanoC5NTJbSUDq4j",
+  "name": "Anthem of Pageantry",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "BURcH9QHZgjw0pFx": {
+        "_id": "BURcH9QHZgjw0pFx",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "see text"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Will (see text)"
+        }
+      }
+    },
+    "scriptCalls": {
+      "jA8XygOA": {
+        "_id": "jA8XygOA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Anthem of Pageantry (String, Wind)</strong></p><p>This lengthy piece gradually increases in power and gravity, conjuring magnificent furnishings and outfits out of thin air.</p><p>Prerequisite: Perform (string instruments) or Perform (wind instruments) 7 ranks.</p><p>Cost: Feat or 3rd-level bard spell known.</p><p>Effect: This piece, developed from ancient Azlanti musical records about the just rewards of honest striving, consists of a series of complicated crescendos, each culminating in a stirring, lengthy refrain. When you complete the performance, a single room or chamber you occupy appears to be swathed in silks and opulent furnishings you envision. You and up to one ally per bard level within the room who can hear you are clothed in illusory exotic fabrics, furs, and jewels while in the room. If you or an affected ally leave the room before the effect’s duration expires, the illusion ends. A creature can attempt a Will save to disbelieve the illusion.</p><p>Use: 1 bardic performance round per 10 minutes of the effect’s duration.</p><p>Action: 1 minute.</p>"
+    },
+    "tag": "masterpieceAnthemOfPageantry",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "BURcH9QHZgjw0pFx": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "note": "Action: 1 minute."
+        }
+      }
+    }
+  }
+}

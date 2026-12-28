@@ -1,0 +1,50 @@
+{
+  "_id": "kOQlQ5ACtJOBlTPA",
+  "_key": "!items!kOQlQ5ACtJOBlTPA",
+  "name": "Trapfinding (Brother of the Seal)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "qJ36kCYEwuJmYJPX",
+  "sort": 203000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 2nd level, a Brother of the Seal adds 1/2 his class level on Perception and Disable Device checks made to find or disarm traps, and he can use Disable Device to disarm magical traps.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Brother of the Seal"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "FdXsfwZr": {
+        "_id": "FdXsfwZr",
+        "formula": "max(1, floor(@class.unlevel / 2))",
+        "target": "skill.disableDevice",
+        "type": "untyped"
+      }
+    },
+    "contextNotes": {
+      "7wy49u17JSQsawoV": {
+        "target": "skill.perception",
+        "text": "+[[max(1, floor(@class.unlevel / 2))]] to locate traps"
+      }
+    },
+    "tag": "trapfinding"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5c3iaq0j733j6ijyph9as7"
+    }
+  }
+}

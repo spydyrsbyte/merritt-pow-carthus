@@ -1,0 +1,78 @@
+{
+  "_id": "A5HqG6USuhMuR9Yz",
+  "_key": "!items!A5HqG6USuhMuR9Yz",
+  "name": "Hampering Dents",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "oK2g3FNmZFFCz79m",
+  "sort": 6035000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Blacksmith"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "WMgwyKgkKreYrOMM": {
+        "_id": "WMgwyKgkKreYrOMM",
+        "name": "Dent the Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "creature damaged by Thunderous Blows"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "fIas9XvU": {
+        "_id": "fIas9XvU",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Whenever the blacksmith successfully deals damage to a creature with thunderous blows, that creature takes a -1 penalty to Acrobatics, Climb, and Swim checks, as well as to all melee damage rolls for one round. This penalty increases by an additional -1 for every 5 levels the blacksmith possesses.</p>"
+    },
+    "tag": "insightHamperingDents",
+    "tags": [
+      "Smithing Insights"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "WMgwyKgkKreYrOMM": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.O69RSyCegWzVmxvL",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "_id": "gPl7QBFVYY8mCAD9",
+  "_key": "!items!gPl7QBFVYY8mCAD9",
+  "name": "Greater Invisibility (major)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6098000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "SmwFYdKYseT3PqYL": {
+        "_id": "SmwFYdKYseT3PqYL",
+        "name": "Greater Invisibility",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "LjarcCZ9": {
+        "_id": "LjarcCZ9",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 10th level, as a swift action you can become invisible for 1 round (as greater invisibility).</p>"
+    },
+    "tag": "trickeryGreaterInvisibilityMajor",
+    "tags": [
+      "Trickery"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "SmwFYdKYseT3PqYL": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

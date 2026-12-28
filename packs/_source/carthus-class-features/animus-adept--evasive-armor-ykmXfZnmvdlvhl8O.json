@@ -1,0 +1,167 @@
+{
+  "_id": "ykmXfZnmvdlvhl8O",
+  "_key": "!items!ykmXfZnmvdlvhl8O",
+  "name": "Evasive Armor",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "SLyLf9ZaEuq7MVGc",
+  "sort": 6039000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Animus Adept"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "y08nUmtf1mG39Bqs": {
+        "_id": "y08nUmtf1mG39Bqs",
+        "name": "Cast",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "max(1, 1 + @initiation)",
+          "units": "round"
+        }
+      },
+      "6H2QA1BAGmme9M2o": {
+        "_id": "6H2QA1BAGmme9M2o",
+        "name": "Cast on a Strike",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0",
+          "self": {
+            "value": 1,
+            "maxFormula": "1",
+            "per": "round"
+          }
+        },
+        "duration": {
+          "value": "max(1, 1 + @initiation)",
+          "units": "round"
+        }
+      },
+      "ykFxyDwdPdWcLA9S": {
+        "_id": "ykFxyDwdPdWcLA9S",
+        "name": "Cast on Allies",
+        "sort": 200000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "max(1, 1 + @initiation)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "8FOT0HyQ": {
+        "_id": "8FOT0HyQ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The next time the affected ally succeeds on a Reflex save against an effect that allows a partial effect on a successful saving throw, they are instead completely unaffected. This glyph expires once used.</p>"
+    },
+    "tag": "evasiveArmor",
+    "tags": [
+      "Martial Glyph"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "y08nUmtf1mG39Bqs": {
+          "animus": 1,
+          "to": "target",
+          "feet": "25 + 5 * floor(@initiator / 2)",
+          "selfToo": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pxGfAhGttzt0wkFs",
+              "level": "@initiator",
+              "duration": "max(1, 1 + @initiation)",
+              "unique": true
+            }
+          ]
+        },
+        "6H2QA1BAGmme9M2o": {
+          "animus": 1,
+          "to": "target",
+          "feet": "25 + 5 * floor(@initiator / 2)",
+          "selfToo": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pxGfAhGttzt0wkFs",
+              "level": "@initiator",
+              "duration": "max(1, 1 + @initiation)",
+              "unique": true
+            }
+          ]
+        },
+        "ykFxyDwdPdWcLA9S": {
+          "animus": 1,
+          "to": "targets",
+          "feet": "30",
+          "selfToo": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pxGfAhGttzt0wkFs",
+              "level": "@initiator",
+              "duration": "max(1, 1 + @initiation)",
+              "unique": true
+            }
+          ],
+          "level": 4,
+          "max": "max(1, @initiation)"
+        }
+      }
+    }
+  }
+}

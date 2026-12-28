@@ -1,0 +1,80 @@
+{
+  "_id": "yRXP1CYNAqsD9YIE",
+  "_key": "!items!yRXP1CYNAqsD9YIE",
+  "name": "Small but Fierce",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "WiKRGG4IuJQzYhU7",
+  "sort": 6015000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Rumor Warden"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "xQXbmh65CvZtF9GP": {
+        "_id": "xQXbmh65CvZtF9GP",
+        "name": "Study a Larger Opponent",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one opponent at least one size larger"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "0cWKpp8r": {
+        "_id": "0cWKpp8r",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>As a move action, the rumor warden can study an opponent at least one size category larger than herself that she can see. She can then apply the precision damage granted by sneak attack on her next attack made in the same round she studied the larger foe, even if that target is not denied its Dexterity bonus to its AC.</p>"
+    },
+    "tag": "advancedSmallButFierce",
+    "tags": [
+      "Advanced",
+      "Insurgent Technique"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "xQXbmh65CvZtF9GP": {
+          "note": "Sneak attack applies to the next attack this round."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 5,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

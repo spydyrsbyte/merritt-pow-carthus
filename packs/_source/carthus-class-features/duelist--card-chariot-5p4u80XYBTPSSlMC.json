@@ -1,0 +1,75 @@
+{
+  "_id": "5p4u80XYBTPSSlMC",
+  "_key": "!items!5p4u80XYBTPSSlMC",
+  "name": "Chariot",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sGKPJwJyVlhybuAE",
+  "sort": 6027000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "l5CC6EEjUxtgYCyp": {
+        "_id": "l5CC6EEjUxtgYCyp",
+        "name": "Rush",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ESoJBEQP": {
+        "_id": "ESoJBEQP",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When you initiate this rush, until the start of your next turn, you gain a +2 dodge bonus to your ac for every card in your hand. You may then move up to your movement speed.</p>"
+    },
+    "tag": "cardChariot",
+    "tags": [
+      "Professional Gambler",
+      "Special Card"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "l5CC6EEjUxtgYCyp": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6XvTOHnbNEgHhzqE",
+              "level": "@held"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

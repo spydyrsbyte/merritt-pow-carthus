@@ -1,0 +1,100 @@
+{
+  "_id": "BkgVJVsQHcyddzrc",
+  "_key": "!items!BkgVJVsQHcyddzrc",
+  "name": "Doll Veredict",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "YVHVW3SXtllHAAGf",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "doll-judgement",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Doll Judgement (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> Standard action</p>\n<p><strong>Range</strong> medium range</p>\n<p><strong>Target</strong> one creature.</p>\n<p><strong>Duration</strong> instantaneous</p>\n<p><strong>Saving Throw</strong> none.</p>\n<hr>\n<p>You channel your inner energy directly trough one of your dolls, making it release a mystic beam. Make a ranged touch attack against the target from one of your dolls. If you hit, the target takes  1d6 force damage plus 1d6 at 3th initiator level and every 2 levels after</p>",
+      "summary": "Fire a blast of mana from one of your dolls."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "hLC0ZZLWVXSD7aeM": {
+        "_id": "hLC0ZZLWVXSD7aeM",
+        "name": "Initiate",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "rsak",
+        "touch": true,
+        "damage": {
+          "parts": [
+            {
+              "formula": "((1 + max(0, 1 + floor((@initiator.level - 3) / 2))))d6",
+              "types": [
+                "force"
+              ]
+            }
+          ]
+        },
+        "range": {
+          "units": "medium"
+        },
+        "target": {
+          "value": "one creature."
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "omhxnu9x"
+    },
+    "merritt-pow": {}
+  }
+}

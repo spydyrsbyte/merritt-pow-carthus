@@ -1,0 +1,74 @@
+{
+  "_id": "ng5rtkDIwEeAd8ku",
+  "_key": "!items!ng5rtkDIwEeAd8ku",
+  "name": "Freedom of Movement",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "GNOLcNcdmrub49ZE",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "vpiUC7VrFofKe52v": {
+        "_id": "vpiUC7VrFofKe52v",
+        "name": "Freedom of Movement",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ACNwIOpR": {
+        "_id": "ACNwIOpR",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "freedomOfMovement",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 12th level, a treetop may expend 1 point from his ki pool as a swift action to gain the effects of freedom of movement for 1 round.</p><p><em>This ability replaces the ki power gained at 12th level. A treetop monk may never take abundant step.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "vpiUC7VrFofKe52v": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "_id": "kfOQNT9crUj3k5jv",
+  "_key": "!items!kfOQNT9crUj3k5jv",
+  "name": "Tendon Rip",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "rSwAKTQQmUH4ERlz",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "black-seraph",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Black Seraph (Strike)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One Black Seraph maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>By striking at the legs of the opponent, the disciple removes the mobility of a foe, so the foe cannot hamper his progression to victory. The initiator makes an attack that deals +3d6 damage, +1d6 per 2 Initiator Levels above 6 and on a hit the target’s move speed is halved for a number of rounds equal to your initiator modifier or until they pass a DC 15+Initiator Level Heal check as a standard action. These damage dice are increased to d8 while wielding a weapon with two hands.</p>",
+      "summary": "Melee attack inflicts an additional damage; halves the opponent’s move speed."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "sNAKkiCH": {
+        "name": "Speed halved",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Speed halved",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Movement speed is halved. Heal DC [[15+@initiator]] ends it.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnv6f4aj023a03hc4t05mh1y"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "8GrDenK3": {
+          "any": true,
+          "label": "Weapon in one hand",
+          "dice": {
+            "count": "(3+max(0,floor((@initiator-6)/2)))",
+            "size": "6"
+          },
+          "checked": true
+        },
+        "PI80qP3H": {
+          "any": true,
+          "label": "Weapon in two hands",
+          "dice": {
+            "count": "(3+max(0,floor((@initiator-6)/2)))",
+            "size": "8"
+          }
+        }
+      }
+    }
+  }
+}

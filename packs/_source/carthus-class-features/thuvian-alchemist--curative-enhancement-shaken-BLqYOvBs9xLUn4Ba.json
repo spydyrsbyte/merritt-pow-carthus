@@ -1,0 +1,84 @@
+{
+  "_id": "BLqYOvBs9xLUn4Ba",
+  "_key": "!items!BLqYOvBs9xLUn4Ba",
+  "name": "Curative Enhancement (Shaken)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "GdcfGLv2ejCBkuiN",
+  "sort": 6010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Thuvian Alchemist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "nkO0KZ1u9AlT2uYJ": {
+        "_id": "nkO0KZ1u9AlT2uYJ",
+        "name": "Remove Shaken",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "the creature that drinks the solution"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "b4dB1b6g": {
+        "_id": "b4dB1b6g",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "curativeEnhancementShaken",
+    "description": {
+      "value": "<p>Your healing solution can remove the condition shaken. The solution uses two extracts or spells and heals one step less.</p>"
+    },
+    "tags": [
+      "Curative Enhancement"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "nkO0KZ1u9AlT2uYJ": {
+          "to": "target",
+          "removeConditions": [
+            "shaken"
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 3,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

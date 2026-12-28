@@ -1,0 +1,80 @@
+{
+  "_id": "HMfd2z8N1bJxvCeb",
+  "_key": "!items!HMfd2z8N1bJxvCeb",
+  "name": "Arcane Scent",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6080000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "SUTVvXzG": {
+        "_id": "SUTVvXzG",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The magus can sniff out other spellcasters. By spending 1 point from his arcane pool, the magus gains the scent special quality for 1 hour per magus level. This scent can only detect creatures capable of casting spells or using spell-like abilities. Additionally, while this effect persists, the magus can attempt a Spellcraft check as a move action to determine the highest level spell a detected creature is capable of casting (DC = 10 + the creature’s caster level). The magus can only attempt this Spellcraft check once per creature per 24 hours.</p>"
+    },
+    "actions": {
+      "5r7qoyu9w8pgtbxh": {
+        "_id": "5r7qoyu9w8pgtbxh",
+        "activation": {
+          "type": "swift",
+          "unchained": {
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "hour",
+          "value": "@cl"
+        },
+        "name": null,
+        "range": {
+          "units": "personal"
+        },
+        "sort": 0,
+        "target": {
+          "value": "self"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "magusArcanaArcaneScent",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "5r7qoyu9w8pgtbxh": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

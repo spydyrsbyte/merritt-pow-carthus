@@ -1,0 +1,123 @@
+{
+  "_id": "2NHNDXBDxJkavQ6d",
+  "_key": "!items!2NHNDXBDxJkavQ6d",
+  "name": "Sacred Wave",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "RRMUr5RTzpArVc2n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "silver-crane",
+    "level": 7,
+    "prerequisite": 2,
+    "descriptors": [
+      "Good"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Silver Crane (Strike) [Good]</p>\n<p><strong>Level</strong> 7</p>\n<p><strong>Prerequisites</strong> Two Silver Crane maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> close range burst</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>You send out a burst of holy magic with radius up to close range centered on yourself. Each ally within this area heals 8d6 HP, +1d6 per 2 Initiator Levels beyond 16 and each enemy takes 16d6 radiant damage, +1d6 per Initiator Level beyond 16 (Fortitude/half).</p>",
+      "summary": "Send out a burst of holy magic"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "6ZK7elFD1R8K5WRm": {
+        "_id": "6ZK7elFD1R8K5WRm",
+        "name": "Initiate",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(16+max(0,@initiator.level-16))d6",
+              "types": [
+                "sacred"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "25+5*floor(@initiator.level / 2)",
+          "origin": {
+            "self": true
+          }
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "fort",
+          "dc": "@initiator.dc",
+          "description": "half"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "0TbAl1pi": {
+        "name": "Heal",
+        "to": "allies",
+        "feet": "25+5*floor(@initiator / 2)",
+        "auto": false,
+        "healing": "(8+max(0,floor((@initiator-16)/2)))d6",
+        "temporary": "",
+        "buff": {}
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "zp7npwjy"
+    },
+    "merritt-pow": {}
+  }
+}

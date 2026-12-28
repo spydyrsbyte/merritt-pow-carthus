@@ -1,0 +1,74 @@
+{
+  "_id": "br1dUWDWWek8nb6Q",
+  "_key": "!items!br1dUWDWWek8nb6Q",
+  "name": "Wood Affinity",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "GNOLcNcdmrub49ZE",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "OX1ATVLzX41UBv7x": {
+        "_id": "OX1ATVLzX41UBv7x",
+        "name": "Wood Affinity",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "46i2AKpz": {
+        "_id": "46i2AKpz",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "woodAffinity",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, a treetop monk may expend 1 point from his ki pool as a free action to treat a wooden object as if it were not broken for 1 minute (this includes a weapon with a wooden haft such as an axe or spear). At 8th level, as a free action, a treetop monk can expend 1 point from his ki pool to use the Lunge feat with any wooden or wood-hafted melee weapon.</p><p><em>This ability replaces purity of body.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "OX1ATVLzX41UBv7x": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

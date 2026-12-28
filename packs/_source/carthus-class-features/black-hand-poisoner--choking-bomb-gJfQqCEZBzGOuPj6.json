@@ -1,0 +1,93 @@
+{
+  "_id": "gJfQqCEZBzGOuPj6",
+  "_key": "!items!gJfQqCEZBzGOuPj6",
+  "name": "Choking Bomb",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "zLcRhE8q0qvDteuD",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Black Hand Poisoner"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "EihtWQv0coFmarei": {
+        "_id": "EihtWQv0coFmarei",
+        "name": "Throw a Choking Bomb",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "20"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + @class.unlevel + @abilities.int.mod",
+          "description": "negates"
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "15"
+        }
+      }
+    },
+    "scriptCalls": {
+      "lIEUNzxF": {
+        "_id": "lIEUNzxF",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As the ninja trick, but with a DC as noted above.</p>"
+    },
+    "tag": "chokingBomb",
+    "tags": [
+      "Quick Poisoning"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "EihtWQv0coFmarei": {
+          "spend": {
+            "tag": "toxicTrick",
+            "cost": 1
+          },
+          "to": "targets",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.AKS2G3SkoLwU2bPp",
+              "level": "@classLevel",
+              "duration": "1d4"
+            }
+          ],
+          "max": 99
+        }
+      }
+    }
+  }
+}

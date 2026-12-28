@@ -1,0 +1,104 @@
+{
+  "_id": "ePtl6xVgnMPHzfai",
+  "_key": "!items!ePtl6xVgnMPHzfai",
+  "name": "Enervating Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6080000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "l6KupgnYlKRmoFDF": {
+        "target": "fort",
+        "text": "Enervating Infusion: Burn 4 Associated Blasts negative, void Saving Throw Fortitude negates Your kinetic blast drains life force."
+      }
+    },
+    "actions": {
+      "AZ6K6BBibark3OeT": {
+        "_id": "AZ6K6BBibark3OeT",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Fortitude negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "YpjpQrps": {
+        "_id": "YpjpQrps",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> void; <strong>Type</strong> substance infusion; <strong>Level</strong> 7; <strong>Burn</strong> 4<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.5nsEctu8uFhluFt9]{negative}, @UUID[Compendium.pf1.class-abilities.Item.4rTbkpI9ZRgKrNrP]{void}<br><strong>Saving Throw</strong> Fortitude negates</p><hr><p>Your kinetic blast drains life force. Foes that take damage from your infused blast also take 1 temporary negative level. Negative levels from this infusion fade after 24 hours and never become permanent.</p>"
+    },
+    "tag": "infusionEnervatingInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "AZ6K6BBibark3OeT": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "4",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 14,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ICX83ovP7v4SG0HH"
+        ],
+        "not": []
+      }
+    }
+  }
+}

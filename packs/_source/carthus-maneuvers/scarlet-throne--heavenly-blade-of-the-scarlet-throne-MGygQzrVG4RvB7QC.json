@@ -1,0 +1,106 @@
+{
+  "_id": "MGygQzrVG4RvB7QC",
+  "_key": "!items!MGygQzrVG4RvB7QC",
+  "name": "Heavenly Blade of the Scarlet Throne",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "LAI6FJUwoPt7CChb",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "scarlet-throne",
+    "level": 9,
+    "prerequisite": 4,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Scarlet Throne (Strike)</p>\n<p><strong>Level</strong> 9</p>\n<p><strong>Prerequisites</strong> Four Scarlet Throne maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>The supreme technique of the Scarlet Throne, the disciple who knows of it is the lord of all battlefields and marks his name amongst the legends of war. The disciple makes a melee attack which if successful inflicts an additional +6 damage per Initiator Level. The target must then make a Will save to resist becoming paralyzed for 1 hour. If you are wielding a one handed weapon and nothing in your off hand, this strike deals 9 extra damage per initiator level instead.</p>",
+      "summary": "Make a melee attack, if successful, add an additional 100 points of damage to your weapon damage and enemy is left paralyzed."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "negates paralyzed"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "FdCwu62w": {
+        "name": "Paralyzed, 1 hour",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Paralyzed (Heavenly Blade of the Scarlet Throne)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "hour",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "paralyzed"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6mek1a00hq03hc15i8dxk2"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "1w4HZPME": {
+          "any": true,
+          "label": "Any other weapon",
+          "damage": "6*@initiator",
+          "checked": true
+        },
+        "WM1am5DL": {
+          "any": true,
+          "label": "One-handed weapon and a free hand",
+          "damage": "9*@initiator"
+        }
+      }
+    }
+  }
+}

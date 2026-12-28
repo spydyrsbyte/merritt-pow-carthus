@@ -1,0 +1,101 @@
+{
+  "_id": "msCzpU1MgRLVRMBM",
+  "_key": "!items!msCzpU1MgRLVRMBM",
+  "name": "Vanadys",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6020000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "tggzfW9OS3b0pCBG": {
+        "_id": "tggzfW9OS3b0pCBG",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "6muhHNElDzfiAbnb": {
+        "_id": "6muhHNElDzfiAbnb",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "0EJBnTt9": {
+        "_id": "0EJBnTt9",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtVanadys",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Charm</p><p>1st—charm person, 2nd—calm emotions, 3rd—suggestion, 4th—heroism, 5th—charm monster, 6th—geas/quest, 7th—insanity, 8th—demand, 9th—dominate monster.</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "tggzfW9OS3b0pCBG": {
+          "refill": {
+            "tag": "debtVanadys",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

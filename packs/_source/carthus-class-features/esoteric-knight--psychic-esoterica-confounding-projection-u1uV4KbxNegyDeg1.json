@@ -1,0 +1,82 @@
+{
+  "_id": "u1uV4KbxNegyDeg1",
+  "_key": "!items!u1uV4KbxNegyDeg1",
+  "name": "Confounding Projection",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0k5sKTdMJXI0gtdR",
+  "sort": 6011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Esoteric Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "BKCg1loLt8ORBqlf": {
+        "_id": "BKCg1loLt8ORBqlf",
+        "name": "Project a Duplicate",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one enemy"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "HiZ9xBMA": {
+        "_id": "HiZ9xBMA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>By expending a 1st-level spell slot as a swift action, an esoteric knight can project a duplicate of herself into the mind of an enemy within 30 feet for 1 round. This duplicate appears to the enemy to occupy an adjacent space and grants the esoteric knight the benefits of flanking, even against enemies who are normally immune to flanking. This is a mind-affecting effect.</p>"
+    },
+    "tag": "psychicEsotericaConfoundingProjection",
+    "tags": [
+      "Psychic Esoterica"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "BKCg1loLt8ORBqlf": {
+          "slot": {
+            "min": "1"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.uCyZHaWXNdqY68nF"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "_id": "TlA8MZTUA0aD4xAu",
+  "_key": "!items!TlA8MZTUA0aD4xAu",
+  "name": "Inspire heroics",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BQ6XjDqP8QSlFO5Y",
+  "sort": 1520000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A bard of 15th level or higher can inspire tremendous heroism in himself or a single ally within 30 feet. For every three bard levels the character attains beyond 15th, he can inspire heroics in an additional creature. To inspire heroics, all of the targets must be able to see and hear the bard. Inspired creatures gain a +4 morale bonus on saving throws and a +4 dodge bonus to AC. This effect lasts for as long as the targets are able to witness the performance. Inspire heroics is a mind-affecting ability that relies on audible and visual components.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "pBw3AZbAVGr0Oxox": {
+        "_id": "pBw3AZbAVGr0Oxox",
+        "name": "Inspire Heroics",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "[[1 + max(0, floor((@class.unlevel - 15) / 3))]] creatures within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "QUiqSb38": {
+        "_id": "QUiqSb38",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "tag": "inspireHeroics"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv7movq20meo3j6g9h31xmrj"
+    },
+    "merritt-pow": {
+      "use": {
+        "pBw3AZbAVGr0Oxox": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "to": "targets",
+          "feet": 30,
+          "max": "1 + max(0, floor((@classLevel - 15) / 3))",
+          "selfToo": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.rzB3n8OfkWOcZA7A"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "_id": "lVZpHSGjOH0R8MlC",
+  "_key": "!items!lVZpHSGjOH0R8MlC",
+  "name": "Destruction",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "k1OPeXhddyVeYAQq",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Gray Gardener Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "raAptZAaw0DB5Wjl": {
+        "_id": "raAptZAaw0DB5Wjl",
+        "name": "Pronounce Judgment",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "zPCSREz9dwAJv2Hv": {
+        "_id": "zPCSREz9dwAJv2Hv",
+        "name": "Change or Add",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "hqcnZZLlMyvdcNj1": {
+        "_id": "hqcnZZLlMyvdcNj1",
+        "name": "End",
+        "sort": 200000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Tz1bypEb": {
+        "_id": "Tz1bypEb",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The inquisitor is filled with divine wrath, gaining a +1 sacred bonus on all weapon damage rolls. This bonus increases by +1 for every three inquisitor levels she possesses.</p>"
+    },
+    "tag": "destruction"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "raAptZAaw0DB5Wjl": {
+          "spend": {
+            "tag": "judgment",
+            "cost": 1
+          },
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 4)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.3zD086hRdYyJJcB4",
+              "level": "(@classLevel + 3 + @classes.inquisitor.level)"
+            }
+          ]
+        },
+        "zPCSREz9dwAJv2Hv": {
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 4)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.3zD086hRdYyJJcB4",
+              "level": "(@classLevel + 3 + @classes.inquisitor.level)"
+            }
+          ]
+        },
+        "hqcnZZLlMyvdcNj1": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.3zD086hRdYyJJcB4"
+          ]
+        }
+      }
+    }
+  }
+}

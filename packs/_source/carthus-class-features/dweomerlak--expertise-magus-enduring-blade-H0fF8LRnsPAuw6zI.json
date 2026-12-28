@@ -1,0 +1,85 @@
+{
+  "_id": "H0fF8LRnsPAuw6zI",
+  "_key": "!items!H0fF8LRnsPAuw6zI",
+  "name": "Enduring Blade",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6085000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "0LSuBt7ilymXYLCG": {
+        "_id": "0LSuBt7ilymXYLCG",
+        "name": "Enduring Blade",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "gViaYINs": {
+        "_id": "gViaYINs",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Whenever the magus enchants his weapon using his arcane pool, he may spend 1 additional point from his arcane pool to increase the duration to 1 minute per magus level. The magus must be at least 6th level before selecting this arcana.</p>"
+    },
+    "tag": "magusArcanaEnduringBlade",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "0LSuBt7ilymXYLCG": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "_id": "rSwPRgGXgj0lsrRM",
+  "_key": "!items!rSwPRgGXgj0lsrRM",
+  "name": "Hellfire Ray",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "rN4f5KwvckFAtEpo",
+  "sort": 810000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 8th level, a diabolist can cast <em>hellfire ray</em> twice per day as a spell-like ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Diabolist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "65wKe3uHuyCKD21E": {
+        "_id": "65wKe3uHuyCKD21E",
+        "name": "Hellfire Ray",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "rsak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(min(15, max(1, @cl)))d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "touch": true
+      }
+    },
+    "scriptCalls": {
+      "TAPVH57I": {
+        "_id": "TAPVH57I",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "2"
+    },
+    "tag": "hellfireRay"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5g18ue0wwi3j6i2bgzeepp"
+    },
+    "merritt-pow": {
+      "use": {
+        "65wKe3uHuyCKD21E": {
+          "note": "Half of the damage is fire, half is unholy."
+        }
+      }
+    }
+  }
+}

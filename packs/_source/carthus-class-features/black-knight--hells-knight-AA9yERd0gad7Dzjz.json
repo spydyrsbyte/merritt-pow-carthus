@@ -1,0 +1,137 @@
+{
+  "_id": "AA9yERd0gad7Dzjz",
+  "_key": "!items!AA9yERd0gad7Dzjz",
+  "name": "Hell’s Knight",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NTlfIsVVZW3oYFdj",
+  "sort": 1008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 10th level, a Black Knight can grant a weapon he wields or touches the <em>axiomatic</em>, <em>flaming burst</em>, or <em>unholy</em> weapon special ability. This weapon has this special ability as long as the Black Knight remains within 100 feet of the weapon, but a Black Knight can maintain only a single weapon’s granted special ability at a time. The Black Knight  also becomes immune to fire while wearing Black Knight plate.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Black Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "b6jfsl7DnMaGCuwj": {
+        "target": "effect",
+        "text": "Immune to fire while wearing Black Knight plate."
+      }
+    },
+    "actions": {
+      "Mwn2o46JqcFdTyef": {
+        "_id": "Mwn2o46JqcFdTyef",
+        "name": "Grant Axiomatic",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "tTj6W8HTfe6DLMXX": {
+        "_id": "tTj6W8HTfe6DLMXX",
+        "name": "Grant Flaming Burst",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "qPQu9HCB8KnXE37W": {
+        "_id": "qPQu9HCB8KnXE37W",
+        "name": "Grant Unholy",
+        "sort": 200000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "kT4CaJtJ": {
+        "_id": "kT4CaJtJ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "hellsKnight"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5jimz80be93j6ip4owhbyc"
+    },
+    "merritt-pow": {
+      "use": {
+        "Mwn2o46JqcFdTyef": {
+          "group": {
+            "name": "hellsKnight"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.H6CWivFFdq3gC5yL"
+            }
+          ]
+        },
+        "tTj6W8HTfe6DLMXX": {
+          "group": {
+            "name": "hellsKnight"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.j9W8ehbI1fF9qnw7"
+            }
+          ]
+        },
+        "qPQu9HCB8KnXE37W": {
+          "group": {
+            "name": "hellsKnight"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6OrClLRxQCwJgQFv"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

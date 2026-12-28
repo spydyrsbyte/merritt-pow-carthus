@@ -1,0 +1,72 @@
+{
+  "_id": "vlOzFlCt1dIvZY8v",
+  "_key": "!items!vlOzFlCt1dIvZY8v",
+  "name": "Battle Mind",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0k5sKTdMJXI0gtdR",
+  "sort": 6010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Esoteric Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "CMtlxIR6WGjSJeCA": {
+        "_id": "CMtlxIR6WGjSJeCA",
+        "name": "Intuitive and Logical Spell",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "LuJCOH4c": {
+        "_id": "LuJCOH4c",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>By expending a 1st-level spell slot as a free action while casting a spell or using a kinetic blast, the esoteric knight can cast the spell as if it were modified by the Intuitive Spell and Logical Spell feats or grant the kinetic blast the benefits of the Point-Blank Shot and Precise Shot feats.</p>"
+    },
+    "tag": "psychicEsotericaBattleMind",
+    "tags": [
+      "Psychic Esoterica"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "CMtlxIR6WGjSJeCA": {
+          "slot": {
+            "min": "1"
+          }
+        }
+      }
+    }
+  }
+}

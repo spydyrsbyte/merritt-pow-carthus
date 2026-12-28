@@ -1,0 +1,70 @@
+{
+  "_id": "qYgQTZEHfSV8kwSG",
+  "_key": "!items!qYgQTZEHfSV8kwSG",
+  "name": "Gifted's Veil (Elf)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "IpKryrjnqkR8BTHt",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Veiled Illusionist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "WgZWCKiWOGN9Bw9w": {
+        "_id": "WgZWCKiWOGN9Bw9w",
+        "name": "Reroll against Spell Resistance",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "nFps2bld": {
+        "_id": "nFps2bld",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 4th level, a veiled illusionist can spend 1 point from her veil pool as an immediate action to reroll a caster level check made to bypass spell resistance. She must use this ability before the results of the first roll are revealed, and must accept the second roll, even if it’s worse.</p>"
+    },
+    "tag": "giftedsVeilElf"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "WgZWCKiWOGN9Bw9w": {
+          "spend": {
+            "tag": "veilPool",
+            "cost": 1
+          },
+          "note": "The second roll counts."
+        }
+      }
+    }
+  }
+}

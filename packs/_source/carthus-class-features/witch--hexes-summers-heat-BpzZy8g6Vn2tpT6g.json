@@ -1,0 +1,77 @@
+{
+  "_id": "BpzZy8g6Vn2tpT6g",
+  "_key": "!items!BpzZy8g6Vn2tpT6g",
+  "name": "Summer’s Heat",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "R9gj512tt4EGtdWK",
+  "sort": 6070000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Witch"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The witch surrounds her target with oppressive heat, dealing 1d6 points of nonlethal damage for each witch level she possesses and causing the target to become fatigued. The target can attempt a Fortitude save to reduce this nonlethal damage by half and negate the fatigued condition. Whether or not the target succeeds at this save, it can’t be the target of this hex again for 1 day.</p>"
+    },
+    "actions": {
+      "kwjdkceys1u9dqdg": {
+        "_id": "kwjdkceys1u9dqdg",
+        "actionType": "save",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "@class.unlevel",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "nonlethal": true,
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Fortitude halves damage and negates fatigue",
+          "type": "fort"
+        },
+        "sort": 0,
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {}
+      }
+    },
+    "tag": "hexesSummersHeat",
+    "tags": [
+      "Hexes"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

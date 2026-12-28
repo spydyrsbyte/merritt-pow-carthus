@@ -1,0 +1,317 @@
+{
+  "_id": "jz6It3FdPM4cin6P",
+  "_key": "!items!jz6It3FdPM4cin6P",
+  "name": "Energy Hammer",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "vriO8eMaOg4CTgmd",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "elemental-flux",
+    "level": 4,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Elemental Flux (Strike)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> One Elemental Flux maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>As you advance your training, you learn to unleash ever more powerful bursts of energy. Make an attack. If it hits, it deals weapon damage as normal plus an additional 6d6 points of damage of your active element’s associated energy type. This damage increases by 2d6 at 12th level and every 3 levels after. This strike also has one of the following effects, based on your active element:</p><ul><li>Air: A target hit by this attack must pass a Fortitude Saving Throw or become Deafened for 1 minute. If you spent at least 3 Animus, they are knocked prone too.</li><li>Earth: A target hit by this attack must pass a Will save or be staggered for 1d4 rounds. If you spent at least 3 Animus, they are Stunned for 1 round too.</li><li>Fire: A target hit by this attack must pass a Reflex save or be blinded for 1d4 rounds. If you spent at least 3 Animus, they are shaken and Frightened 2 for 1 round too.</li><li>Water: A target hit by this attack must pass a Fortitude save or be Sickened for 1 minute. If you spent at least 3 Animus, they are Nauseated for 1 round too.</li></ul><p><strong>Animus augmentation: </strong>The attack +2d6 damage for each Animus spent on this augment and may improve the effects based on the active element.</p>",
+      "summary": "Your attack deals extra energy damage, plus an additional effect based on your active element."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "((6 + 2 * max(0, 1 + floor((@initiator.level - 12) / 3))))d6",
+      "damageTypes": [
+        "activeElement"
+      ],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "@animusCap",
+      "damage": "(2*@animus)d6",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "CAOEoxxH": {
+        "name": "Deafened, 1 minute",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Deafened (Energy Hammer)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "minute",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "deaf"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "09GQx6VX": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Energy Hammer)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "nUPxigXs": {
+        "name": "Staggered, 1d4 rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Staggered (Energy Hammer)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d4",
+              "end": "initiative"
+            },
+            "conditions": [
+              "staggered"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "wz4KW5r8": {
+        "name": "Stunned, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Stunned (Energy Hammer)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "stunned"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "QB5xe84E": {
+        "name": "Blinded, 1d4 rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Blinded (Energy Hammer)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d4",
+              "end": "initiative"
+            },
+            "conditions": [
+              "blind"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "I8oUg1c2": {
+        "name": "Fire, three animus: shaken, frightened 2",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Fire, three animus: shaken, frightened 2",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Frightened: 2 stacks.</p>"
+            },
+            "conditions": [
+              "shaken"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "qneX16CD": {
+        "name": "Sickened, 1 minute",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Sickened (Energy Hammer)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "minute",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "sickened"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "wIMTSg47": {
+        "name": "Nauseated, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Nauseated (Energy Hammer)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "nauseated"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvbnc5802sv03hc1u2emutr"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "ChnRqEGt": {
+          "always": true,
+          "any": true,
+          "label": "Air",
+          "element": "air",
+          "save": {
+            "type": "fort",
+            "dc": "10+4+@initiation",
+            "description": "negates deafened"
+          }
+        },
+        "8tkhcdLH": {
+          "always": true,
+          "any": true,
+          "label": "Earth",
+          "element": "earth",
+          "save": {
+            "type": "will",
+            "dc": "10+4+@initiation",
+            "description": "negates staggered"
+          }
+        },
+        "Dm8GtyYY": {
+          "always": true,
+          "any": true,
+          "label": "Fire",
+          "element": "fire",
+          "save": {
+            "type": "ref",
+            "dc": "10+4+@initiation",
+            "description": "negates blinded"
+          }
+        },
+        "W9I4H1Nh": {
+          "always": true,
+          "any": true,
+          "label": "Water",
+          "element": "water",
+          "save": {
+            "type": "fort",
+            "dc": "10+4+@initiation",
+            "description": "negates sickened"
+          }
+        }
+      }
+    }
+  }
+}

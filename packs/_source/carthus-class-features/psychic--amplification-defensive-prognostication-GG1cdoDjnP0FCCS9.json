@@ -1,0 +1,70 @@
+{
+  "_id": "GG1cdoDjnP0FCCS9",
+  "_key": "!items!GG1cdoDjnP0FCCS9",
+  "name": "Defensive Prognostication",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "MGCndodcKBVjo5gM",
+  "sort": 6133000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Psychic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "V6LRHTNb": {
+        "_id": "V6LRHTNb",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When casting a divination spell, the psychic sees a glimmer of her future. By spending 1 point from her phrenic pool as she casts a divination spell, she gains a +2 insight bonus to AC for a number of rounds equal to the linked spell’s level. She can instead spend 2 points to increase the bonus to +4.</p>\n<p>This amplification can be linked only to divination spells.</p>"
+    },
+    "actions": {
+      "gr73o8qcr2sojhiz": {
+        "_id": "gr73o8qcr2sojhiz",
+        "activation": {
+          "type": "free",
+          "unchained": {
+            "type": "free"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "amplificationDefensivePrognostication",
+    "tags": [
+      "Phrenic Amplifications"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "gr73o8qcr2sojhiz": {
+          "spend": {
+            "tag": "phrenicPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "_id": "asay0z5t3e2F5u9S",
+  "_key": "!items!asay0z5t3e2F5u9S",
+  "name": "Aristocratic Erudition",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pz4HBPinXHMTLFlX",
+  "sort": 302000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, a noble scion gains a bonus equal to 1/2 his class level on Diplomacy, Knowledge (local), and Knowledge (nobility) checks. This ability also reduces the DCs of Diplomacy and Knowledge (local) checks others make to gather publicly known information about the noble scion by the same amount.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Noble Scion"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "yHWDqe6V": {
+        "_id": "yHWDqe6V",
+        "formula": "floor(@class.unlevel / 2)",
+        "target": "skill.diplomacy",
+        "type": "untyped"
+      },
+      "T1qMJ1qE": {
+        "_id": "T1qMJ1qE",
+        "formula": "floor(@class.unlevel / 2)",
+        "target": "skill.knowledge.local",
+        "type": "untyped"
+      },
+      "QQCipioj": {
+        "_id": "QQCipioj",
+        "formula": "floor(@class.unlevel / 2)",
+        "target": "skill.knowledge.nobility",
+        "type": "untyped"
+      }
+    },
+    "contextNotes": {
+      "tZRHgtNxNylj7nvi": {
+        "target": "effect",
+        "text": "DC to gather publicly known information about you: -[[floor(@class.unlevel / 2)]]."
+      }
+    },
+    "tag": "aristocraticErudition"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5nngi707n23j6iceou11wa"
+    }
+  }
+}

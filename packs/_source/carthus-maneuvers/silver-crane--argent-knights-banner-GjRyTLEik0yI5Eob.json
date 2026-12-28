@@ -1,0 +1,100 @@
+{
+  "_id": "GjRyTLEik0yI5Eob",
+  "_key": "!items!GjRyTLEik0yI5Eob",
+  "name": "Argent Knight’s Banner",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "RRMUr5RTzpArVc2n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "silver-crane",
+    "level": 5,
+    "prerequisite": 2,
+    "descriptors": [
+      "Good"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Silver Crane (Strike) [Good]</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Prerequisites</strong> Two Silver Crane maneuvers</p>\n<p><strong>Initiation Action</strong> 1 full round action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> Special</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Infusing his arms and weapon with the glory of the Silver Crane’s majesty, the martial disciple smites his foe and radiates a banner of heavenly wings, which explode with celestial light and power. </p><p>As part of initiating this maneuver make a charge attack. You do not provoke attacks of opportunity from the target of your charge and do not take the normal -2 penalty to ac for charging. The first attack of this charge does an additional 6d6 sacred damage which increases by 2d6 at 12th level and every 3 levels after.</p><p>Additionally, if you hit you may heal yourself and all allies within 30 feet 5d6 hit points, +1d6 at 12th level and every 2 levels after.</p>",
+      "summary": "Charge for extra damage and heal allies"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "full",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "QcrSFzTe": {
+        "name": "Heal",
+        "to": "allies",
+        "feet": "30",
+        "auto": false,
+        "healing": "((5 + max(0, 1 + floor((@initiator - 12) / 2))))d6",
+        "temporary": "",
+        "buff": {}
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6nmjnh00sh03hco8m3ur4g"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "2WwHgGK9": {
+          "any": true,
+          "label": "First attack",
+          "dice": {
+            "count": "((6 + 2 * max(0, 1 + floor((@initiator - 12) / 3))))",
+            "size": "6"
+          },
+          "damageTypes": [
+            "sacred"
+          ],
+          "first": true,
+          "checked": true
+        },
+        "SnNNGm0Y": {
+          "any": true,
+          "label": "Charge",
+          "attack": "2",
+          "checked": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "_id": "DZ8dCR0CjFNntMQy",
+  "_key": "!items!DZ8dCR0CjFNntMQy",
+  "name": "Touch of Hemlock",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "75zDbLZ702mUJTJ7",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "intoxicating-petal",
+    "level": 4,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Intoxicating Petal (Strike)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> 1 Round (see text)</p>\n<hr>\n<p>It is said this maneuver was once used to execute a guru of some repute. Make an attack. If it hits, it deals an additional 2d6 damage. This damage increases by 1d6 at 12th level and every 4 levels after. The target must then make a Fortitude save or become stunned for 1 round. A creature that is sprouted takes a -4 penalty on their saving throw against this strike. </p><p>At Initiator Level 12 you may make them Paralyzed for 1 round instead.</p><p>At Initiator Level 16 you may make them increase the duration of Stunned or Paralyzed to 1d4 rounds.</p>",
+      "summary": "Strike a foe and stun them"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "((2 + max(0, 1 + floor((@initiator.level - 12) / 4))))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "fort",
+        "dc": "",
+        "description": "negates; -4 on the save if sprouted"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "74VmAJxC": {
+        "name": "Stunned, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Stunned (Touch of Hemlock)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "stunned"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "5tstAEQG": {
+        "name": "Paralyzed, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Paralyzed (Touch of Hemlock)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "paralyzed"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "ZVFjCK97": {
+        "name": "Stunned, 1d4 rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Stunned (Touch of Hemlock)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d4",
+              "end": "initiative"
+            },
+            "conditions": [
+              "stunned"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "LQniWTKk": {
+        "name": "Paralyzed, 1d4 rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Paralyzed (Touch of Hemlock)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d4",
+              "end": "initiative"
+            },
+            "conditions": [
+              "paralyzed"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "kkj5394c"
+    },
+    "merritt-pow": {}
+  }
+}

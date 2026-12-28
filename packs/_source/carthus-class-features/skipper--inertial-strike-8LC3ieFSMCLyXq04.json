@@ -1,0 +1,56 @@
+{
+  "_id": "8LC3ieFSMCLyXq04",
+  "_key": "!items!8LC3ieFSMCLyXq04",
+  "name": "Inertial Strike",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "4f6ABU6upFQJ6N8N",
+  "sort": 304000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 3rd level, a skipper learns to channel her inertia from teleporting into an attack. Whenever a skipper makes a successful attack with a melee weapon or a ranged attack within 30 feet directly after using her skip ability, that attack deals an additional 1d8 damage. This damage can only be applied to the first attack made directly after skipping. This damage is precision-based. This damage increases by 1d8 every four levels after 3rd.</p><hr>"
+    },
+    "associations": {
+      "classes": [
+        "Skipper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "inertialStrike"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "krw1pxoq"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "inertial": {
+          "label": "Inertial Strike",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "first": true,
+          "ready": "skipped",
+          "dice": {
+            "count": "floor((@classLevel + 1) / 4)",
+            "size": "8"
+          },
+          "damageTypes": [
+            "precision"
+          ]
+        }
+      }
+    }
+  }
+}

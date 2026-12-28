@@ -1,0 +1,181 @@
+{
+  "_id": "TwFZcHcMyD6kVDiM",
+  "_key": "!items!TwFZcHcMyD6kVDiM",
+  "name": "Shadow Illusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "bDgHTBFBZAiopJFl",
+  "sort": 107000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A shadowdancer can create visual illusions. This ability functions as Minor image, using twice the shadowdancer's level as the caster level. A shadowdancer can use this ability once per day for every shadowdancer level she has attained and additional 4 times when she reaches 5th level. The DC for this ability is Charisma-based.</p><p>At third level, the shadowdancer can expend a use of this ability to cast Mirror Image as a swift action.</p><p>At fourth level, the shadowdancer can expend a use of this ability to cast Major Image or Shadow Conjuration.</p><p>At fifth level, the shadowdancer can expend two uses of this ability to cast Shadow Evocation.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Shadowdancer Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ljnKyK3p1vnJsdZC": {
+        "_id": "ljnKyK3p1vnJsdZC",
+        "name": "Minor Image",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "long"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "12 + @abilities.cha.mod",
+          "description": "disbelief"
+        }
+      },
+      "ZxhCDHtDMadLcTT8": {
+        "_id": "ZxhCDHtDMadLcTT8",
+        "name": "Mirror Image",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "2 * @class.unlevel",
+          "units": "minute"
+        }
+      },
+      "PjwRCJ91ak5x5msQ": {
+        "_id": "PjwRCJ91ak5x5msQ",
+        "name": "Major Image",
+        "sort": 200000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "long"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "13 + @abilities.cha.mod",
+          "description": "disbelief"
+        }
+      },
+      "pOzk5i6KugBJNXJc": {
+        "_id": "pOzk5i6KugBJNXJc",
+        "name": "Shadow Conjuration",
+        "sort": 300000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "14 + @abilities.cha.mod",
+          "description": "disbelief"
+        }
+      },
+      "2quoLZqwkJVpBiLk": {
+        "_id": "2quoLZqwkJVpBiLk",
+        "name": "Shadow Evocation",
+        "sort": 400000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "2"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "15 + @abilities.cha.mod",
+          "description": "disbelief"
+        }
+      }
+    },
+    "scriptCalls": {
+      "pYkUtWze": {
+        "_id": "pYkUtWze",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "@class.unlevel + 4 * gte(@class.unlevel, 5)"
+    },
+    "tag": "shadowIllusion",
+    "abilityType": "sp"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5lxcue01763j6g6tgivy6d"
+    },
+    "merritt-pow": {
+      "use": {
+        "ZxhCDHtDMadLcTT8": {
+          "level": 3,
+          "note": "[[min(8, 1d4 + floor(2 * @classLevel / 3))]] images."
+        },
+        "PjwRCJ91ak5x5msQ": {
+          "level": 4
+        },
+        "pOzk5i6KugBJNXJc": {
+          "level": 4
+        },
+        "2quoLZqwkJVpBiLk": {
+          "level": 5
+        }
+      }
+    }
+  }
+}

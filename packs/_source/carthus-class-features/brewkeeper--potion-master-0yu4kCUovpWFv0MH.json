@@ -1,0 +1,70 @@
+{
+  "_id": "0yu4kCUovpWFv0MH",
+  "_key": "!items!0yu4kCUovpWFv0MH",
+  "name": "Potion Master",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7EEjHdkYbHKtL1nT",
+  "sort": 305000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, a brewkeeper can, as a move action, add a chaser of alcohol when she drinks a potion or administers a potion to a willing creature. If she does so, she uses her own caster level instead of the potion’s caster level when determining the effects of the potion. She can also apply the effects of a helpful homebrew to a potion at this time as if it were a draught she had created.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Brewkeeper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "5TqMR9wFlPmiTIHC": {
+        "_id": "5TqMR9wFlPmiTIHC",
+        "name": "Add a Chaser",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "zE0o8ML6": {
+        "_id": "zE0o8ML6",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "potionMaster"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5j3wgw092j3j6iu33suxad"
+    },
+    "merritt-pow": {
+      "use": {
+        "5TqMR9wFlPmiTIHC": {
+          "note": "The potion works at your caster level: [[@cl]]."
+        }
+      }
+    }
+  }
+}

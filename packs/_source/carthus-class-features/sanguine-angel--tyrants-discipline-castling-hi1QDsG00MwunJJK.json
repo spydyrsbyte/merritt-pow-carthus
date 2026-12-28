@@ -1,0 +1,72 @@
+{
+  "_id": "hi1QDsG00MwunJJK",
+  "_key": "!items!hi1QDsG00MwunJJK",
+  "name": "Castling",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "B3bklUezKbz33evn",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Sanguine Angel"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "r3f3judHDhDm1YyW": {
+        "_id": "r3f3judHDhDm1YyW",
+        "name": "Change Places with an Ally",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one willing adjacent ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "7qXLmOQR": {
+        "_id": "7qXLmOQR",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When the sanguine angel takes a 5-foot step, she can step into the space of a willing, adjacent ally. If she does, that ally immediately takes a 5-foot step into the sanguine angel’s former space without spending an action to do so.</p>"
+    },
+    "tag": "tyrantsDisciplineCastling",
+    "tags": [
+      "Tyrant's Discipline"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "r3f3judHDhDm1YyW": {
+          "note": "Part of a 5-foot step."
+        }
+      }
+    }
+  }
+}

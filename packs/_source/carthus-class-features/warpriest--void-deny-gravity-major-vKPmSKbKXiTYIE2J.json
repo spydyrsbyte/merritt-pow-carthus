@@ -1,0 +1,76 @@
+{
+  "_id": "vKPmSKbKXiTYIE2J",
+  "_key": "!items!vKPmSKbKXiTYIE2J",
+  "name": "Deny Gravity (major)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "EUmZy3CyU0AHs1qv": {
+        "_id": "EUmZy3CyU0AHs1qv",
+        "name": "Deny Gravity",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "DdMdUAfp": {
+        "_id": "DdMdUAfp",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 10th level, as a standard action you can touch an ally to allow her to ignore the effects of gravity for 1 minute (as fly). The ally gains a fly speed of 40 feet with average maneuverability. The ally is also immune to dangerous environmental conditions (as life bubble) for 1 minute.</p>"
+    },
+    "tag": "voidDenyGravityMajor",
+    "tags": [
+      "Void"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "EUmZy3CyU0AHs1qv": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

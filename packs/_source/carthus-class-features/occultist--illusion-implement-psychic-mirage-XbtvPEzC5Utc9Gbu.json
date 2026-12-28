@@ -1,0 +1,92 @@
+{
+  "_id": "XbtvPEzC5Utc9Gbu",
+  "_key": "!items!XbtvPEzC5Utc9Gbu",
+  "name": "Psychic Mirage",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6062000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "o6N8PtXPaWj2a27L": {
+        "_id": "o6N8PtXPaWj2a27L",
+        "name": "Psychic Mirage",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "NLO8zt82": {
+        "_id": "NLO8zt82",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>You can expend 1 point of mental focus to become invisible to a single target within 30 feet, as per invisibility, and remain so for 1 minute per occultist level you have. This invisibility doesn’t affect other creatures. While within 30 feet of the target, you can expend 1 point of mental focus to read the target’s surface thoughts as per detect thoughts.</p>"
+    },
+    "tag": "illusionImplementPsychicMirage",
+    "tags": [
+      "Focus Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "o6N8PtXPaWj2a27L": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.bnJIQ96oqh29kNsQ"
+        ],
+        "not": []
+      }
+    }
+  }
+}

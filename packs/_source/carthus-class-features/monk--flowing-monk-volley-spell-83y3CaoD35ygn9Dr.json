@@ -1,0 +1,73 @@
+{
+  "_id": "83y3CaoD35ygn9Dr",
+  "_key": "!items!83y3CaoD35ygn9Dr",
+  "name": "Volley Spell",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "KA95CblWJrDle1eR",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "HBnFlEtEnTifAbqi": {
+        "_id": "HBnFlEtEnTifAbqi",
+        "name": "Volley Spell",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "j8CenHt9": {
+        "_id": "j8CenHt9",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "volleySpell",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 15th level, when a targeted spell or spell-like ability fails to overcome a flowing monk’s spell resistance, he may reflect the effect onto its caster as spell turning by spending a number of points from his ki pool equal to 1/2 the spell’s level (minimum 1).</p><p><em>This ability replaces the ki power gained at 16th level.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "HBnFlEtEnTifAbqi": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

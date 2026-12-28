@@ -1,0 +1,77 @@
+{
+  "_id": "QI8KC6uMgVVQ0JqU",
+  "_key": "!items!QI8KC6uMgVVQ0JqU",
+  "name": "Major Form (Lizard)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6065000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "V6M7kHiox4XLTLcX": {
+        "_id": "V6M7kHiox4XLTLcX",
+        "name": "Take the Major Form",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "z8F1YmWN": {
+        "_id": "z8F1YmWN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Your shape changes to that of an agile and brightly colored giant lizard (as per the giant frilled lizard from Bestiary 194, but with the following changes). While in this form, you gain a base speed of 40 feet, low-light vision, scent (30 feet), a primary bite attack (1d8 damage) with the grab ability and a secondary tail attack (1d6 damage) with the trip ability. At 8th level, your base speed increases to 60 feet and you gain a climb speed of 30 feet. At 15th level, you gain Improved Natural Attack with your bite and your tail attacks, and the reach of your tail attack becomes 10 feet.</p>"
+    },
+    "tag": "lizardMajorFormLizard",
+    "tags": [
+      "Lizard"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "V6M7kHiox4XLTLcX": {
+          "level": 4,
+          "spend": {
+            "tag": "wildShape",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

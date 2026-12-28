@@ -1,0 +1,77 @@
+{
+  "_id": "RPAhqyGx3yBE2Y6M",
+  "_key": "!items!RPAhqyGx3yBE2Y6M",
+  "name": "Nourish",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ROENyimHfoRnVkvl",
+  "sort": 6085000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "B76GtefEKntGywwB": {
+        "_id": "B76GtefEKntGywwB",
+        "name": "Nourish",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "bDX4eUaK": {
+        "_id": "bDX4eUaK",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The ninja can sustain her body by feeding off her own ki. Once per day, the ninja can expend one ki point to gain the benefits of a full 8 hours of sleep and all the food and water required to maintain her at full strength. Ki expended for this ability are not regained until the ninja has received an actual full night’s sleep, and enough real food and water to support her for a full day.</p>"
+    },
+    "tag": "ninjaTricksNourish",
+    "tags": [
+      "Ninja Tricks",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "B76GtefEKntGywwB": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

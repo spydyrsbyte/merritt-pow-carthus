@@ -1,0 +1,87 @@
+{
+  "_id": "BIoTKZs2oP2Zj1TC",
+  "_key": "!items!BIoTKZs2oP2Zj1TC",
+  "name": "Sanguine Sacrifice",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "zohw40pbEUpmm6Iv",
+  "sort": 604000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 6th level, when a scar seeker uses the painful purification ability, he gains a +1 morale bonus on attack rolls, skill checks, ability checks, and saving throws for 1 hour. Multiple uses of this ability increase the morale bonus by 1 (maximum one-third his class level).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Scar Seeker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "JHXiJkxFBJRRduOg": {
+        "_id": "JHXiJkxFBJRRduOg",
+        "name": "Gain the Morale Bonus",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "a3n3movA": {
+        "_id": "a3n3movA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "sanguineSacrifice"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5kztr10my63j6i2a4xuqkx"
+    },
+    "merritt-pow": {
+      "use": {
+        "JHXiJkxFBJRRduOg": {
+          "amount": {
+            "min": 1,
+            "max": "max(1, floor(@classLevel / 3))",
+            "label": "times Painful Purification was used"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.WxbxWMYMgRloF6sa",
+              "level": "@amount"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

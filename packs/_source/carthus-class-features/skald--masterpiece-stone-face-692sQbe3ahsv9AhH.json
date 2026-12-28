@@ -1,0 +1,74 @@
+{
+  "_id": "692sQbe3ahsv9AhH",
+  "_key": "!items!692sQbe3ahsv9AhH",
+  "name": "Stone Face",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6246000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "O6pBMZn3k81yn8M2": {
+        "_id": "O6pBMZn3k81yn8M2",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "magAbIAU": {
+        "_id": "magAbIAU",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Stone Face (Comedy, Oratory)</strong></p><p>Your antics can soften even the hardest visage.</p><p>Prerequisite: Perform (comedy) or Perform (oratory) 7 ranks.</p><p>Cost: Feat or 3rd-level bard spell known.</p><p>Effect: You tell an old and humorous tale about a woman who refused to smile at anything, no matter how funny. Through a series of increasingly unlikely events involving a cart of horse manure, a king, and a flying carpet, her legendary frown broke at last. When you complete the performance, the target is affected by stone to flesh.</p><p>Use: 2 bardic performance rounds.</p><p>Action: 1 minute.</p>"
+    },
+    "tag": "masterpieceStoneFace",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "O6pBMZn3k81yn8M2": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 2
+          },
+          "note": "Action: 1 minute."
+        }
+      }
+    }
+  }
+}

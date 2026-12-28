@@ -1,0 +1,80 @@
+{
+  "_id": "uu94K4OjqNrkoQbJ",
+  "_key": "!items!uu94K4OjqNrkoQbJ",
+  "name": "Dehydrating Touch",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vprAhKHrtJcVy11S",
+  "sort": 6225000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Sorcerer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>Starting at 1st level, you can make a melee touch attack as a standard action that inflicts 1d6 points of nonlethal damage + 1 for every two sorcerer levels you possess and sickens the target for 1 round. Oozes, plants, and creatures with the aquatic or water subtypes suffer lethal damage instead. You can use this ability a number of times per day equal to 3 + your Charisma modifier.</p><p>Beginning at 6th level, whenever creatures fail a saving throw against your spell, you may as an immediate action affect them with Dehydrating Touch power while expending use of it as normal. If multiple creatures have failed a saving throw, you may affect more than one creature by expending a use of Dehydrating Touch power for each creature that you want to affect.</p>"
+    },
+    "actions": {
+      "j9qlzf6pzzhx6g6s": {
+        "_id": "j9qlzf6pzzhx6g6s",
+        "ability": {
+          "critMult": 2,
+          "critRange": 20
+        },
+        "actionType": "mwak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6 + floor(@class.unlevel / 2)",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "touch"
+        },
+        "sort": 0,
+        "target": {
+          "value": "creature touched"
+        },
+        "touch": true,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "3 + @abilities.cha.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "aquaticBloodlineDehydratingTouch",
+    "tags": [
+      "Aquatic Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

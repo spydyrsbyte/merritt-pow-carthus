@@ -1,0 +1,56 @@
+{
+  "_id": "GMqsbR2bWpF6OBj4",
+  "_key": "!items!GMqsbR2bWpF6OBj4",
+  "name": "Arcane Strike (frost)",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "leBNIOlYCFx9eE4m",
+  "sort": 6012000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "changes": {
+      "861QLVBP": {
+        "_id": "861QLVBP",
+        "formula": "1 + min(4, floor(@item.level / 5))",
+        "target": "wdamage",
+        "type": "untyped"
+      }
+    },
+    "tag": "arcaneStrikeBuff",
+    "description": {
+      "value": "<p>Weapons deal more damage and count as magic.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "group": "arcaneStrike",
+      "attackOptions": {
+        "ability": {
+          "label": "Arcane Striker: frost",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "always": true,
+          "dice": {
+            "count": "1",
+            "size": "6"
+          },
+          "damageTypes": [
+            "cold"
+          ],
+          "quiet": true
+        }
+      }
+    }
+  }
+}

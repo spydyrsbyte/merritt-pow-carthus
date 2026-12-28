@@ -1,0 +1,48 @@
+{
+  "_id": "cza5KdSAJrraImoQ",
+  "_key": "!items!cza5KdSAJrraImoQ",
+  "name": "Killer’s Implements",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ANqKBuXHSG80EYrN",
+  "sort": 6023000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stalker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The stalker chooses a melee weapon he is proficient with, and adds her Dexterity modifier (to a maximum of double her stalker level) instead of her Strength modifier to damage rolls with that weapon. At 6th level and every five levels thereafter, the stalker chooses an additional melee weapon to gain the benefits of this ability with. The stalker can change one of these weapon choices by practicing with a new weapon for ten minutes.</p>"
+    },
+    "tag": "killersImplements",
+    "tags": [
+      "Stalker Art"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "implements": {
+          "label": "Killer's Implements",
+          "types": [
+            "mwak"
+          ],
+          "damage": "max(0, min(2 * @classLevel, @abilities.dex.mod) - @abilities.str.mod)",
+          "note": "Dexterity in place of Strength on damage with a chosen weapon"
+        }
+      }
+    }
+  }
+}

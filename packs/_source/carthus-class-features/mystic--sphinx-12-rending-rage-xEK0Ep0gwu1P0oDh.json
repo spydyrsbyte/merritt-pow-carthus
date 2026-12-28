@@ -1,0 +1,80 @@
+{
+  "_id": "xEK0Ep0gwu1P0oDh",
+  "_key": "!items!xEK0Ep0gwu1P0oDh",
+  "name": "Rending Rage",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5211000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 12th level, you gain a rend attack, as the universal monster rule, that deals extra damage equal to 2d4 + 1-1/2 times your Strength modifier. At 18th level, this damage increases to 2d6 + 1-1/2 times your Strength modifier.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "actions": {
+      "W3LWIzqCI71Y47hD": {
+        "_id": "W3LWIzqCI71Y47hD",
+        "sort": 0,
+        "name": "Rend",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "creature hit by both claws"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "2d(ifelse(gte(@class.unlevel, 18), 6, 4)) + floor(1.5 * @abilities.str.mod)",
+              "types": [
+                "slashing"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "tags": [
+      "12th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.i7vHLrTGnjJ6xTaO"
+        ],
+        "not": []
+      }
+    }
+  }
+}

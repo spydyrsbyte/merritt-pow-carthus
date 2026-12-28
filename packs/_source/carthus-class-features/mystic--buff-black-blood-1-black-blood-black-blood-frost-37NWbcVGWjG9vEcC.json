@@ -1,0 +1,33 @@
+{
+  "_id": "37NWbcVGWjG9vEcC",
+  "_key": "!items!37NWbcVGWjG9vEcC",
+  "name": "Black Blood Frost",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5075000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "description": {
+      "value": "<p>Melee attacks deal 1d6 more points of cold damage for 2 rounds.</p>"
+    },
+    "duration": {
+      "units": "round",
+      "value": "2",
+      "end": "initiative"
+    },
+    "scriptCalls": {
+      "BB46HFEF": {
+        "_id": "BB46HFEF",
+        "name": "Extra damage",
+        "value": "if (![\"mwak\", \"msak\"].includes(actionUse.action.actionType) || rollData.critCount > 0) return;\nparts.push({ base: `1d6[${item.name}]`, extra: [], damageType: [\"cold\"], type: \"normal\" });",
+        "category": "merritt-qol-damage"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

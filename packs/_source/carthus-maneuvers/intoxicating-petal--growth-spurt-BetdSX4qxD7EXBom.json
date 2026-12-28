@@ -1,0 +1,149 @@
+{
+  "_id": "BetdSX4qxD7EXBom",
+  "_key": "!items!BetdSX4qxD7EXBom",
+  "name": "Growth Spurt",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "75zDbLZ702mUJTJ7",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "intoxicating-petal",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Intoxicating Petal (Boost)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> 1 Round</p>\n<hr>\n<p>You pour verdant energy into your next blow. The first time you successfully hit a creature before the beginning of your next turn, your attack inflicts [sprout 1]. </p><p>For every 4 Initiator levels you possess the sprout inflicted increases by 1.</p>",
+      "summary": "Your next hit inflicts sprout"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "APwxKNUhpDY7dZAw": {
+        "_id": "APwxKNUhpDY7dZAw",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "85xbSOUD": {
+        "name": "Growth Spurt, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Growth Spurt",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "CTwU76nN": {
+                  "weaponOnly": true,
+                  "always": true,
+                  "first": true,
+                  "once": true,
+                  "note": "Sprout [[1+floor(@initiator/4)]]",
+                  "label": "Growth Spurt"
+                }
+              }
+            }
+          }
+        }
+      },
+      "r8Mg9qWc": {
+        "name": "Sprout 1+fl(L/4)",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Sprout 1+fl(L/4)",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Sprout: [[1+floor(@initiator/4)]] stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "nr5mmbx4"
+    },
+    "merritt-pow": {}
+  }
+}

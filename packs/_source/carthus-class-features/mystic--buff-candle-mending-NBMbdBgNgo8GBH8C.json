@@ -1,0 +1,71 @@
+{
+  "_id": "NBMbdBgNgo8GBH8C",
+  "_key": "!items!NBMbdBgNgo8GBH8C",
+  "name": "Bonfire Mending",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Rl2IzMpuyddIieDM",
+  "sort": 5299000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "tag": "candleMending",
+    "description": {
+      "value": "<p>Heal up to 2 points of ability damage to one ability score when recovering maneuvers, or as a standard action.</p>"
+    },
+    "duration": {
+      "units": "perm"
+    },
+    "scriptCalls": {
+      "GwnIfqyM": {
+        "_id": "GwnIfqyM",
+        "name": "Heal ability damage",
+        "value": "const text = (key, data = {}) => game.i18n.format(`MERRITT_POW.Candle.${key}`, data);\nconst damaged = Object.entries(actor.system.abilities).filter(([, { damage }]) => damage > 0);\nif (!damaged.length) {\n  ui.notifications.warn(text(\"NoAbility\"));\n  shared.reject = true;\n  return;\n}\nlet [[picked]] = damaged;\nif (damaged.length > 1) {\n  const { createFormGroup, createSelectInput } = foundry.applications.fields;\n  const options = damaged.map(([ability, { damage }]) => ({ value: ability, label: `${game.i18n.localize(pf1.config.abilities[ability])} (${damage})` }));\n  picked = await foundry.applications.api.DialogV2.prompt({\n    window: { title: item.name },\n    classes: [\"merritt-pow\"],\n    content: createFormGroup({ label: text(\"Ability\"), input: createSelectInput({ name: \"ability\", options, value: picked }) }).outerHTML,\n    ok: { label: text(\"Choose\"), callback: (event, button) => button.form.elements.ability.value },\n    rejectClose: false\n  });\n  if (!picked) {\n    shared.reject = true;\n    return;\n  }\n}\nconst amount = Math.min(2, actor.system.abilities[picked].damage);\nawait game.modules.get(\"merritt-pow\").api.applyAid({ source: item, target: actor, aid: { abilityDamage: { [picked]: amount } } });\n(shared.templateData.footnotes ??= []).push({ text: text(\"AbilityHealed\", { ability: game.i18n.localize(pf1.config.abilities[picked]), amount }) });",
+        "category": "use"
+      }
+    },
+    "actions": {
+      "R1mPcEK0CTnz0rrE": {
+        "_id": "R1mPcEK0CTnz0rrE",
+        "sort": 0,
+        "name": "Heal Ability Damage",
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "6XgIKX99rvcxoVmc": {
+        "_id": "6XgIKX99rvcxoVmc",
+        "sort": 100000,
+        "name": "Heal after Recovering Maneuvers",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

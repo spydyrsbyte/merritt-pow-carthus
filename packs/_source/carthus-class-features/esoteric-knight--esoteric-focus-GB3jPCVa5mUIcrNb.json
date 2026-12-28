@@ -1,0 +1,79 @@
+{
+  "_id": "GB3jPCVa5mUIcrNb",
+  "_key": "!items!GB3jPCVa5mUIcrNb",
+  "name": "Esoteric Focus",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "izjhjdm81slY2KLK",
+  "sort": 6017000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Esoteric Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "Y4jN1jcb": {
+        "_id": "Y4jN1jcb",
+        "formula": "ceil(@class.unlevel / 2)",
+        "target": "bonusFeats",
+        "type": "untyped"
+      }
+    },
+    "actions": {
+      "7EFlAVrECX1X2RmT": {
+        "_id": "7EFlAVrECX1X2RmT",
+        "name": "Exchange the Latest Feat",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "p7QXYEFg": {
+        "_id": "p7QXYEFg",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 1st level and every 2 levels thereafter, the esoteric knight gains a bonus combat feat. She must meet the prerequisites of the feat. Her esoteric knight levels count as fighter levels and stack with any levels of fighter she might have for meeting the prerequisites for feats.</p><p>An esoteric knight can learn a new combat feat in place of the most recent esoterica focus feat she has learned either by expending a 1st-level spell slot or, if she is a character with the burn class feature (such as the kineticist), by accepting 1 point of burn as a standard action. In effect, the esoteric knight loses the bonus feat in exchange for the new one. She can change only the most recent combat feat gained. Whenever she gains a new bonus combat feat, the previous feat becomes set and cannot be changed again.</p>"
+    },
+    "tag": "esotericFocus",
+    "tags": [
+      "Martial Esoterica"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "7EFlAVrECX1X2RmT": {
+          "slot": {
+            "min": "1"
+          }
+        }
+      }
+    }
+  }
+}

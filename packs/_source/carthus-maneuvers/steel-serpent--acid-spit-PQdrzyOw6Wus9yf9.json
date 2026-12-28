@@ -1,0 +1,119 @@
+{
+  "_id": "PQdrzyOw6Wus9yf9",
+  "_key": "!items!PQdrzyOw6Wus9yf9",
+  "name": "Acid Spit",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "Cb5sAJnHWYFrx8Tq",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "steel-serpent",
+    "level": 4,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Steel Serpent (Strike)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> 30ft cone</p>\n<p><strong>Target</strong> cone</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>You create a 30ft cone of acid that deals 12d4 Acid damage, which improves by 3d4 at 10th level and every 3 levels after. A reflex save halves this damage. Each creature that fails their saving throw also takes damage equal to the amount of dice rolled at the start of their next turn. </p><p>At Initiator Level 15 the damage increases to 30d4 + 2d4 per Initiator Level beyond 15 and the range increases to 60 feet.</p>",
+      "summary": "Cone of acid that deals repeated damage"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "1KPPq1qFzMxsQx35": {
+        "_id": "1KPPq1qFzMxsQx35",
+        "name": "Initiate",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "((12+3*max(0,1+floor((@initiator.level-10)/3)))*(1-gte(@initiator.level, 15))+2*@initiator.level*gte(@initiator.level, 15))d4",
+              "types": [
+                "acid"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "cone",
+          "size": "30+30*gte(@initiator.level, 15)",
+          "origin": {
+            "self": true
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "cone"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        },
+        "save": {
+          "type": "ref",
+          "dc": "@initiator.dc",
+          "description": "half"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "LJnWsD6y": {
+        "text": "Failed save: at the start of its next turn [[(12+3*max(0,1+floor((@initiator.level-10)/3)))*(1-gte(@initiator.level,15))+2*@initiator.level*gte(@initiator.level,15)]] damage.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "dp07tr2k"
+    },
+    "merritt-pow": {}
+  }
+}

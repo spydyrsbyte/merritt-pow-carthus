@@ -1,0 +1,78 @@
+{
+  "_id": "uVKHbK8HijvbVzgO",
+  "_key": "!items!uVKHbK8HijvbVzgO",
+  "name": "Defensive Skip",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7n8w61kJJVzslokp",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skipper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "X3sZLqWfGVo5ExkX": {
+        "_id": "X3sZLqWfGVo5ExkX",
+        "name": "Ready a Defensive Skip",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "W3KaeC43": {
+        "_id": "W3KaeC43",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Rather than use her skip ability to teleport on her own turn, the skipper can use a move action to ready her skip defensively to teleport out of the way of a single attack. After charging her defensive skip, as long as she maintains her psychic focus, she can cause a single attack made against her to suffer a 50% miss chance.</p><p>If unused, her defensive skip charge expires at the beginning of her next turn. Using a defensive skip does not allow a skipper to add inertial strike damage to an attack unless she has the Defensive Strike skipping skill.</p>"
+    },
+    "tag": "skillDefensiveSkip",
+    "tags": [
+      "Skipping Skills"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "X3sZLqWfGVo5ExkX": {
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.h0c9yWc08lYVNdFD"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

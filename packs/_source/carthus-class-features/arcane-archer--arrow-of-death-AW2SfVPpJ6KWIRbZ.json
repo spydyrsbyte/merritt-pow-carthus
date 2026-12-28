@@ -1,0 +1,64 @@
+{
+  "_id": "AW2SfVPpJ6KWIRbZ",
+  "_key": "!items!AW2SfVPpJ6KWIRbZ",
+  "name": "Arrow of Death",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "o2WSXTD31PHcxB6Z",
+  "sort": 1005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 10th level, an arcane archer can create a special type of <em>slaying arrow </em>that forces the target, if damaged by the arrow's attack, to make a Fortitude save or be slain immediately. The DC of this save is equal to 20 + the arcane archer's Charisma modifier. It takes 1 day to make a <em>slaying arrow</em>, and the arrow only functions for the arcane archer who created it. The <em>slaying arrow </em>lasts no longer than 1 year, and the archer can only have one such arrow in existence at a time.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Arcane Archer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "4YuAnHwyEOvwSBGN": {
+        "_id": "4YuAnHwyEOvwSBGN",
+        "name": "Slaying Arrow Hits",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "creature damaged by the arrow"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "20 + @abilities.cha.mod",
+          "description": "negates death"
+        }
+      }
+    },
+    "tag": "arrowOfDeath"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5m4xxk005j3j6iwidmwpbi"
+    }
+  }
+}

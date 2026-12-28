@@ -1,0 +1,72 @@
+{
+  "_id": "cqv3AiXB4FyX7Afb",
+  "_key": "!items!cqv3AiXB4FyX7Afb",
+  "name": "Calming Strikes",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "LO6fR2FYWUqX0LZL",
+  "sort": 6195000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bloodrager"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "g0VilimF0vkQgVpt": {
+        "_id": "g0VilimF0vkQgVpt",
+        "name": "Calming Strikes",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0",
+          "self": {
+            "value": 1,
+            "maxFormula": "1",
+            "per": "round"
+          }
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "negates"
+        },
+        "duration": {
+          "value": "max(1, @abilities.cha.mod)",
+          "units": "round"
+        }
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 8th level, when you hit an enemy under the effects of a spell or ability granting them a morale bonus, they must make a Will save (DC = 10 + ½ your bloodrager level + your Charisma modifier) or have their moral bonus suppressed for 1 round. At 16th level, this ability suppresses morale bonuses for a number of rounds equal to your Charisma bonus (minimum 1). A target only needs to make a saving throw once per round.</p>"
+    },
+    "tag": "psychopompBloodlineCalmingStrikes",
+    "tags": [
+      "Psychopomp Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

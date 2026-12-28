@@ -1,0 +1,76 @@
+{
+  "_id": "Hkwgza1sUl4AMhcT",
+  "_key": "!items!Hkwgza1sUl4AMhcT",
+  "name": "Spirit Deck",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "wi5YQDycQsE9Zz8m",
+  "sort": 305000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 3rd-level Harrower may, as a standard action, summon a shimmering, translucent Harrow deck made of force that flies through the air and engulfs a target within 30 feet in a whirling cloud of knife-edged cards. The Harrower then draws a number of Harrow cards equal to her Harrower level from her personal Harrow deck, and the spirit deck deals damage based on the number of drawn cards that match her alignment, as shown on the chart to the right. Each exact match deals 1 + her Spellcasting modifier points of damage, each partial match deals 1+ half of her Spellcasting modifier points, each non-matched card deals 3 points, and each opposite match deals 1 point. The Harrower may use this ability a number of times per day equal to 1 + her Spellcasting modifier (minimum 1/day).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Harrower"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "8OuWsi5sIn8nOCcA": {
+        "_id": "8OuWsi5sIn8nOCcA",
+        "name": "Summon the Spirit Deck",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one target"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "VyXWmDNe": {
+        "_id": "VyXWmDNe",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 1 + max(@abilities.int.mod, @abilities.wis.mod, @abilities.cha.mod))"
+    },
+    "tag": "spiritDeck"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5gv8jt10z43j6i4k7371zd"
+    },
+    "merritt-pow": {
+      "use": {
+        "8OuWsi5sIn8nOCcA": {
+          "note": "Draw [[@classLevel]] cards: exact match [[1 + max(@abilities.int.mod, @abilities.wis.mod, @abilities.cha.mod)]], partial match [[1 + floor(max(@abilities.int.mod, @abilities.wis.mod, @abilities.cha.mod) / 2)]], no match 3, opposite 1 damage each."
+        }
+      }
+    }
+  }
+}

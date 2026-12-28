@@ -1,0 +1,88 @@
+{
+  "_id": "VmytGtVRhhD0FhYu",
+  "_key": "!items!VmytGtVRhhD0FhYu",
+  "name": "Emptiness",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "PJWrOEHUByezHbEg",
+  "sort": 6056000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "q3KApIrlfjfxW8kM": {
+        "_id": "q3KApIrlfjfxW8kM",
+        "name": "Emptiness",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "OhPIJgn0": {
+        "_id": "OhPIJgn0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> void; <strong>Type</strong> defense (Su); <strong>Level</strong> —; <strong>Burn</strong> 0</p><hr><p>Your body becomes an empty husk, fueled by an internal void. You gain negative energy resistance 2, a 5% chance to ignore critical hits and sneak attacks, and a +1 bonus on Will saves against emotion effects.</p><p>By accepting 1 point of burn, you can increase the resistance to negative energy by 2, the chance to ignore critical hits and sneak attacks by 5%, and the bonus on Will saves against emotion effects by 1 until the next time your burn is removed. The chance of ignoring critical hits and sneak attacks granted by this wild talent stacks with the chance granted by elemental overflow to a maximum of 100%.</p><p>When you accept burn while using a void wild talent, your bonus on Will saves applies against all mind-affecting effects for 1 round. You can dismiss and restore this effect as an immediate action.</p>"
+    },
+    "tag": "defenseEmptiness",
+    "tags": [
+      "Elemental Defense"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "q3KApIrlfjfxW8kM": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.02ao9NAC3KfPsA5H"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ICX83ovP7v4SG0HH"
+        ],
+        "not": []
+      }
+    }
+  }
+}

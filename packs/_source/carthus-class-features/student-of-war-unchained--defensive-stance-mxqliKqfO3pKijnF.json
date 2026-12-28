@@ -1,0 +1,158 @@
+{
+  "_id": "mxqliKqfO3pKijnF",
+  "_key": "!items!mxqliKqfO3pKijnF",
+  "name": "Defensive Stance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "FujI14u3GmDLZ1iL",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Student of War Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "C2l7nJs2gPnmEylq": {
+        "_id": "C2l7nJs2gPnmEylq",
+        "name": "Study a Foe",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one foe"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "minute"
+        }
+      },
+      "BSLJF3QlWZ7LA803": {
+        "_id": "BSLJF3QlWZ7LA803",
+        "name": "Study a Foe (swift)",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one foe"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "minute"
+        }
+      },
+      "0EYYCQyeThyQWaJO": {
+        "_id": "0EYYCQyeThyQWaJO",
+        "name": "Change to This Stance",
+        "sort": 200000,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "zC5LTABL": {
+        "_id": "zC5LTABL",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The bonus applies to Armor Class and on saving throws against the target’s attacks. At 6th level, the student of war is treated as having the Mobility feat when provoking attacks of opportunity from the studied foe. If she already has Mobility, the bonus she gains to her AC in this case increases to +6.</p>"
+    },
+    "tag": "defensiveStance"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "C2l7nJs2gPnmEylq": {
+          "group": {
+            "name": "knowYourEnemy"
+          },
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.xlAq5XEn1p0Yta8I",
+              "unique": true
+            }
+          ],
+          "selfBuffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.p6YZ8LsfGkUBUw55",
+              "level": "@classLevel",
+              "duration": "@classLevel"
+            }
+          ],
+          "note": "Knowledge check of the creature's type against DC 10 + its Hit Dice."
+        },
+        "BSLJF3QlWZ7LA803": {
+          "group": {
+            "name": "knowYourEnemy"
+          },
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.xlAq5XEn1p0Yta8I",
+              "unique": true
+            }
+          ],
+          "selfBuffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.p6YZ8LsfGkUBUw55",
+              "level": "@classLevel",
+              "duration": "@classLevel"
+            }
+          ],
+          "note": "Knowledge check of the creature's type against DC 10 + its Hit Dice.",
+          "level": 5
+        },
+        "0EYYCQyeThyQWaJO": {
+          "group": {
+            "name": "knowYourEnemy"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.p6YZ8LsfGkUBUw55",
+              "level": "@classLevel",
+              "duration": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

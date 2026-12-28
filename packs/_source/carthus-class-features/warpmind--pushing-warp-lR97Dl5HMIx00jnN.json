@@ -1,0 +1,93 @@
+{
+  "_id": "lR97Dl5HMIx00jnN",
+  "_key": "!items!lR97Dl5HMIx00jnN",
+  "name": "Pushing Warp",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "TN1ewlSozXfCXIQg",
+  "sort": 405000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 4th level, the warpmind learns to focus the inertia of her teleportation, allowing her to push her enemies directly after warping them. By expending her psionic focus, the warpmind can cause an enemy affected by her warp to be forcibly thrust 5 feet in any direction. The creature can avoid being moved by making a Reflex save equal to 10 + the warpmind's Intelligence modifier + ½ the warpmind's level.</p><p>If the target creature is slammed into a hard surface such as a wall, it takes 1d6 points of damage. If the target creature is slammed against another creature, the second creature gets a Reflex save (DC 10 + the warpmind's Intelligence modifier + ½ the warpmind's level) or it takes damage as if the first creature was a falling object of equal size (see Table 2-7: Damage from Falling Objects). The warpmind can use this ability to move her opponents an additional 5 feet for every 6 levels after 4th (10 feet at 10th level, 15 feet at 16th level, etc).</p><table><tr><th><p>Object Size</p></th><th><p>Damage</p></th></tr><tr><td><p>Small</p></td><td><p>2d6</p></td></tr><tr><td><p>Medium</p></td><td><p>3d6</p></td></tr><tr><td><p>Large</p></td><td><p>4d6</p></td></tr><tr><td><p>Huge</p></td><td><p>6d6</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>8d6</p></td></tr><tr><td><p>Colossal</p></td><td><p>10d6</p></td></tr></table><hr>"
+    },
+    "associations": {
+      "classes": [
+        "Warpmind"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "6TSLMHBQ5ADj68rw": {
+        "_id": "6TSLMHBQ5ADj68rw",
+        "name": "Push after a Warp",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the creature you warped"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "bludgeoning"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "HKmK6W5o": {
+        "_id": "HKmK6W5o",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "pushingWarp"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "awene6m3"
+    },
+    "merritt-pow": {
+      "use": {
+        "6TSLMHBQ5ADj68rw": {
+          "ends": "psionicFocus",
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "note": "Pushed [[5 * max(1, floor((@classLevel + 2) / 6))]] feet; the damage is for hitting a hard surface."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "_id": "n8tDosXtEmzwMmrz",
+  "_key": "!items!n8tDosXtEmzwMmrz",
+  "name": "Domain Specialization (Strength)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kmkVWiqcTOm4Umcp",
+  "sort": 6032000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Divine Scion Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "ioMvVRHy": {
+        "_id": "ioMvVRHy",
+        "formula": "4",
+        "target": "cmb",
+        "type": "sacred"
+      }
+    },
+    "actions": {
+      "Yr8DcaJyhaLgwmzC": {
+        "_id": "Yr8DcaJyhaLgwmzC",
+        "name": "Burst Bonds",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "w9CKeiFT": {
+        "_id": "w9CKeiFT",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "3"
+    },
+    "tag": "domainSpecializationStrength",
+    "description": {
+      "value": "<p>burst bonds 3/day; +4 on combat maneuver checks</p>"
+    },
+    "tags": [
+      "Domain Specialization"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Yr8DcaJyhaLgwmzC": {
+          "note": "Caster level [[@attributes.hd.total]]."
+        }
+      }
+    }
+  }
+}

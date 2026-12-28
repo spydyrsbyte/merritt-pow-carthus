@@ -1,0 +1,73 @@
+{
+  "_id": "dsSp2Lktwx4zLWrB",
+  "_key": "!items!dsSp2Lktwx4zLWrB",
+  "name": "Restoring Touch",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "upIUaKbH4k4p32LX": {
+        "_id": "upIUaKbH4k4p32LX",
+        "name": "Restoring Touch",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "tnyiYQx0": {
+        "_id": "tnyiYQx0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>As a standard action, you can expend 2 points of mental focus to cure a living creature you touch of temporary ability damage. You cure 1 point of temporary ability damage to a single ability score for every 3 occultist levels you have. At 10th level, you can expend an additional point of mental focus to instead restore the same amount of permanent ability drain.</p>"
+    },
+    "tag": "saintsHolyRegaliaRestoringTouch",
+    "tags": [
+      "Saint's Holy Regalia"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "upIUaKbH4k4p32LX": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

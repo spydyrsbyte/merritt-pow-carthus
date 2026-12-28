@@ -1,0 +1,113 @@
+{
+  "_id": "sNKmtAfhLe8IAuVB",
+  "_key": "!items!sNKmtAfhLe8IAuVB",
+  "name": "Burning Blade",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "HH8YEctGO0djdlW1",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p> At 1st level, a Dawnflower Dissident can expend one use of channel energy as a swift action to grant a scimitar he touches the flaming weapon special ability for 1 round per 1d6 points of damage the channeled energy would normally heal. An inquisitor may instead choose to expend one use of his judgment ability to imbue the scimitar with the flaming weapon special ability for a number of rounds equal to his caster level, or may use this ability in place of his bane ability.Additionally, if a worshiper of Aelia wields the scimitar and strikes another worshiper of Aelia, as a free action the wielder may choose to make all damage from the attack nonlethal, as if wielding a weapon with the merciful weapon special ability. </p><p>At 4th level, this power grants the touched scimitar the flaming burst weapon special ability instead.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Dawnflower Dissident Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "JtzaOCKDi4hAtPHP": {
+        "_id": "JtzaOCKDi4hAtPHP",
+        "name": "Set the Scimitar Aflame (channel energy)",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "mrrCwacKg3ABabO1": {
+        "_id": "mrrCwacKg3ABabO1",
+        "name": "Set the Scimitar Aflame (judgment)",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "I4crqORR": {
+        "_id": "I4crqORR",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "burningBlade"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "aa70ejpp"
+    },
+    "merritt-pow": {
+      "use": {
+        "JtzaOCKDi4hAtPHP": {
+          "spend": {
+            "tag": "channelEnergy",
+            "cost": 1
+          },
+          "amount": {
+            "min": 1,
+            "max": "20",
+            "label": "rounds (dice of your channel energy)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.hsAG4F6TO2PvYtwj",
+              "duration": "@amount"
+            }
+          ]
+        },
+        "mrrCwacKg3ABabO1": {
+          "spend": {
+            "tag": "judgment",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.hsAG4F6TO2PvYtwj",
+              "duration": "max(1, @cl)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

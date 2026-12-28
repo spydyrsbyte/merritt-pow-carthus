@@ -1,0 +1,48 @@
+{
+  "_id": "yyki0O04RDCzinGN",
+  "_key": "!items!yyki0O04RDCzinGN",
+  "name": "En Garde",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "2uhcqtdkTCwvCH1H",
+  "sort": 105000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Whenever a swashbuckler makes a successful melee attack with a piercing finesse weapon, she may add her Dexterity modifier (to a maximum of double her swashbuckler level) instead of her Strength modifier to the damage roll. If any effect would prevent the swashbuckler from adding her Strength modifier to the damage roll, she does not add her Dexterity modifier. </p>"
+    },
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "enGarde"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kookr0dvs3j6ilgmfhcny"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "garde": {
+          "label": "En Garde",
+          "types": [
+            "mwak"
+          ],
+          "damage": "max(0, min(2 * @classLevel, @abilities.dex.mod) - max(0, @abilities.str.mod))",
+          "quiet": true
+        }
+      }
+    }
+  }
+}

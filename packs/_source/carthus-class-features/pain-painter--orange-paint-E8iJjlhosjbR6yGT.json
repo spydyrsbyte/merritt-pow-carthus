@@ -1,0 +1,101 @@
+{
+  "_id": "E8iJjlhosjbR6yGT",
+  "_key": "!items!E8iJjlhosjbR6yGT",
+  "name": "Orange Paint",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "yFFsKY53XAQQhjsv",
+  "sort": 612000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>The target is Confused for 1 round. Successive attacks add 1 round to the duration. This is a mind-affecting effect. After attacking the nearest target, if the confused creature hasn't used its move action they may spend it to remove this condition as normal.</p><p>At 8th level, you gain access to purple paint:</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pain Painter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "GPdzpGKRZNLmll5e": {
+        "_id": "GPdzpGKRZNLmll5e",
+        "name": "Paint the Target",
+        "sort": 0,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak"
+      },
+      "0F53mb0GyDsvez0b": {
+        "_id": "0F53mb0GyDsvez0b",
+        "name": "Paint the Target: Another Layer",
+        "sort": 100000,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak"
+      }
+    },
+    "scriptCalls": {
+      "aA4Cb7Nd": {
+        "_id": "aA4Cb7Nd",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "orangePaint"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "t24m5lxw"
+    },
+    "merritt-pow": {
+      "use": {
+        "GPdzpGKRZNLmll5e": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.qpknxAinHfmClguw",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "0F53mb0GyDsvez0b": {
+          "to": "target",
+          "extend": {
+            "tag": "paintOrangePainttheTarget",
+            "rounds": 1
+          }
+        }
+      }
+    }
+  }
+}

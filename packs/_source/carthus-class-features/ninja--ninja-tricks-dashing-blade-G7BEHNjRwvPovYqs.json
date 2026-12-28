@@ -1,0 +1,74 @@
+{
+  "_id": "G7BEHNjRwvPovYqs",
+  "_key": "!items!G7BEHNjRwvPovYqs",
+  "name": "Dashing Blade",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ROENyimHfoRnVkvl",
+  "sort": 6046000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "FmjR2m6DjAghDcGU": {
+        "_id": "FmjR2m6DjAghDcGU",
+        "name": "Dashing Blade",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "WUaGbYti": {
+        "_id": "WUaGbYti",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Whenever a ninja who selects this ninja trick attempts an attack roll with a weapon she is proficient with, she can spend 1 ki point in order to move 10 feet as part of her attack. This movement provokes attacks of opportunity as normal, and the ninja can move both before and after the attack. For example, she can move 10 feet then attack; move 5 feet, attack, then move 5 more feet; or attack then move 10 feet. Using this ability is a free action</p>"
+    },
+    "tag": "ninjaTricksDashingBlade",
+    "tags": [
+      "Ninja Tricks",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "FmjR2m6DjAghDcGU": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "_id": "F3InCEWXi50ODCdh",
+  "_key": "!items!F3InCEWXi50ODCdh",
+  "name": "Reaping Warp",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "aucYIc64aYkI3Fse",
+  "sort": 6014000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpmind"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "1KBvyZB1MYdue19A": {
+        "_id": "1KBvyZB1MYdue19A",
+        "name": "A Foe Fell to Televiscerate: Regain Focus",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "JECMJGIs": {
+        "_id": "JECMJGIs",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The warpmind automatically recharges her psychic focus if she reduces an enemy’s hit points to below 0 using her televiscerate ability. The warpmind must be 11th level to select this teletechnique.</p>"
+    },
+    "tag": "techniqueReapingWarp",
+    "tags": [
+      "Teletechniques"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "1KBvyZB1MYdue19A": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.ku4axnvP90BC0L5D"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 11,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

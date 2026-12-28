@@ -1,0 +1,127 @@
+{
+  "_id": "tLSEokGTMI6lGAcC",
+  "_key": "!items!tLSEokGTMI6lGAcC",
+  "name": "Lightning Rush",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "9OVpFK4FxehgP3tG",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "piercing-thunder",
+    "level": 6,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Piercing Thunder (Rush)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> Two Piercing Thunder maneuvers</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>By digging in his heels and launching of like a speeding comet, the disciple of the Piercing Thunder is capable of lightning fast sprints for a short period of time. After initiating this boost, your base land speed increases by 30 feet until the start of your next turn. This adjustment is treated as an enhancement bonus. .</p><p>In addition, you can immediately move up to your speed as part of initiating this rush and any jumps you attempt are always treated as running jumps and gain a competence bonus the acrobatics check equal to your initiator level. This movement does not provoke attacks of opportunity</p><p>The enhancement bonus to speed is increased by 10ft at 16th and 20th level.</p>",
+      "summary": "Increase your speed by 30 feet for one round, then move up to your speed as a free action."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "DBFD0OmxIeFFenxf": {
+        "_id": "DBFD0OmxIeFFenxf",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "4havBSNN": {
+        "name": "Lightning Rush, until the start of your turn",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Lightning Rush",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "changes": {
+              "vHu2eWQJ": {
+                "_id": "vHu2eWQJ",
+                "formula": "30+10*gte(@initiator, 16)+10*gte(@initiator, 20)",
+                "target": "landSpeed",
+                "type": "enh"
+              }
+            },
+            "contextNotes": {
+              "iiYxia11": {
+                "target": "skill.acrobatics",
+                "text": "+[[@initiator]] competence to jump"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvmcw9b04cp03hcb3m87an7"
+    },
+    "merritt-pow": {}
+  }
+}

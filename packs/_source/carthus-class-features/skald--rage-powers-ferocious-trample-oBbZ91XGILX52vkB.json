@@ -1,0 +1,83 @@
+{
+  "_id": "oBbZ91XGILX52vkB",
+  "_key": "!items!oBbZ91XGILX52vkB",
+  "name": "Ferocious Trample",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fYWWWnNwlAdF74Zo",
+  "sort": 6042000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "oHHAJiXfJZOR95KD": {
+        "_id": "oHHAJiXfJZOR95KD",
+        "name": "Ferocious Trample",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.str.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d8",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>While raging and mounted, the barbarian’s mount gains the trample special attack. This attack inflicts 1d8 points of damage for a Medium mount, 2d6 for a Large mount, or 2d8 for a Huge mount, plus 1–1/2 times the mount’s Strength modifier. A successful Reflex save (DC 10 + 1/2 the barbarian’s level + the mount’s Strength modifier) halves this damage. Creatures in the mount’s path or that threaten squares it passes through may make attacks of opportunity against either the barbarian or the mount, but not both. A barbarian must have the ferocious mount rage power to select this rage power. A barbarian must be at least 8th level to select this rage power.</p>"
+    },
+    "tag": "ragePowersFerociousTrample",
+    "tags": [
+      "Rage Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 8,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

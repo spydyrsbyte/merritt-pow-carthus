@@ -1,0 +1,86 @@
+{
+  "_id": "SBmXw6mdVjPFPXA4",
+  "_key": "!items!SBmXw6mdVjPFPXA4",
+  "name": "Perfect Body",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sYzrDcL8wWTSrZqb",
+  "sort": 2020000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 20th level, a medic has mastered her own body, making her difficult to kill. As a full-round action, the medic can harness her metabolism to heal herself and gaining Fast Healing 10 for 1 minute. The medic can use this ability a number of times per day equal to her initiation modifier.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Medic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ROOiPEqe6PU0aODf": {
+        "_id": "ROOiPEqe6PU0aODf",
+        "name": "Perfect Body",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "max(1, @abilities.int.mod)"
+    },
+    "scriptCalls": {
+      "4eZkc76w": {
+        "_id": "4eZkc76w",
+        "name": "Fast healing",
+        "value": "const placed = await game.modules.get(\"merritt-pow\").api.applyAid({ source: item, target: actor, aid: { buffs: item.getFlag(\"merritt-pow\", \"requests\")[action.id].buffs } });\nif (!placed) shared.reject = true;",
+        "category": "use"
+      }
+    },
+    "tag": "perfectBody"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "k042bm8u"
+    },
+    "merritt-pow": {
+      "requests": {
+        "ROOiPEqe6PU0aODf": {
+          "buffs": [
+            {
+              "buff": "Compendium.merritt-pow-carthus.carthus-class-features.Item.bHefZB7kn4QicJhe",
+              "level": 10,
+              "duration": 10
+            }
+          ]
+        }
+      }
+    }
+  }
+}

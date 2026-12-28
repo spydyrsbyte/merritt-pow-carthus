@@ -1,0 +1,76 @@
+{
+  "_id": "WPyGYdlRSqtlDpcA",
+  "_key": "!items!WPyGYdlRSqtlDpcA",
+  "name": "Mass suggestion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BQ6XjDqP8QSlFO5Y",
+  "sort": 1821000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>This ability functions just like suggestion, but allows a bard of 18th level or higher to make a suggestion simultaneously to any number of creatures that he has already fascinated. Mass suggestion is an enchantment (compulsion), mind-affecting, language-dependent ability that relies on audible components.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "VGtnP9uP5SBUkMv7": {
+        "_id": "VGtnP9uP5SBUkMv7",
+        "name": "Mass Suggestion",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "any number of fascinated creatures"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Will negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "D2wv2eWq": {
+        "_id": "D2wv2eWq",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "tag": "massSuggestion"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv7movq20meo3j6g9h31xmrj"
+    },
+    "merritt-pow": {
+      "use": {
+        "VGtnP9uP5SBUkMv7": {
+          "note": "Uses no round of performance."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "_id": "WBZpo0AuWcFbOD7V",
+  "_key": "!items!WBZpo0AuWcFbOD7V",
+  "name": "Titanium Slam",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "YDn0a1BPHkQrU4wz",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "steel-blade",
+    "level": 5,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Steel Blade (Strike)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Make an attack that deals 5d6 extra damage, which increases by 1d6 at 12th level and every 2 levels after. If you hit the target must make a fortitude save or be staggered for 1 round. </p><p>At Initiator Level 14, the Staggered condition lasts 1d3 rounds instead, and at Initiator Level 18 it lasts 1d4+1 rounds instead.</p>",
+      "summary": "Attack and stagger your foe"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((5 + max(0, 1 + floor((@initiator.level - 12) / 2))))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "fort",
+        "dc": "",
+        "description": "negates staggered"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "a4jRQ4A4": {
+        "name": "Staggered, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Staggered (Titanium Slam)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "staggered"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "L2WX69Hh": {
+        "name": "Staggered, 1d3 rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Staggered (Titanium Slam)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d3",
+              "end": "initiative"
+            },
+            "conditions": [
+              "staggered"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "fC2UASPA": {
+        "name": "Staggered, rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Staggered (Titanium Slam)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d4+1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "staggered"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "rl1b0ofe"
+    },
+    "merritt-pow": {}
+  }
+}

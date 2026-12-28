@@ -1,0 +1,142 @@
+{
+  "_id": "aOTHLYebdHFbkjKv",
+  "_key": "!items!aOTHLYebdHFbkjKv",
+  "name": "Iron Wind",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "ArXdOsaPxZJzTvW9",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "tempest-gale",
+    "level": 3,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Tempest Gale (Strike)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>A single powerful blow can leave an enemy reeling, and you excel at delivering such blows. Make a ranged attack. If it hits, it deal weapon damage as normal plus an additional 3d6 points of damage, and the target must succeed at a Fortitude save or become staggered for one round. The damage of this maneuver increases by 1d6 at 8th level and every 2 levels after.</p><p>At Initiator Level 10 the duration of the Staggered condition increases to 1d4 rounds on a failed saving throw.</p><p>At Initiator Level 15 the duration of the Staggered condition increases to a number of rounds equal to your initiator modifier</p>",
+      "summary": "Your ranged attack deals extra damage and may stagger the target."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "ranged",
+      "attackBonus": "",
+      "damage": "((3 + max(0, 1 + floor((@initiator.level - 8) / 2))))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "fort",
+        "dc": "",
+        "description": "negates staggered"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "816pfUKk": {
+        "name": "Staggered, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Staggered (Iron Wind)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "staggered"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "vkikYZ8h": {
+        "name": "Staggered, 1d4 rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Staggered (Iron Wind)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d4",
+              "end": "initiative"
+            },
+            "conditions": [
+              "staggered"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "zCATZDWN": {
+        "name": "Staggered, rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Staggered (Iron Wind)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "conditions": [
+              "staggered"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6pzeyi014903hc24glj08c"
+    },
+    "merritt-pow": {}
+  }
+}

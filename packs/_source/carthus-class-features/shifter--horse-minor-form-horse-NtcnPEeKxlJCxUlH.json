@@ -1,0 +1,104 @@
+{
+  "_id": "NtcnPEeKxlJCxUlH",
+  "_key": "!items!NtcnPEeKxlJCxUlH",
+  "name": "Minor Form (Horse)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6056000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "gEk7gyCIwl4sxIrl": {
+        "_id": "gEk7gyCIwl4sxIrl",
+        "name": "Take the Minor Form",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "PU5LGZzeu3ET6Z40": {
+        "_id": "PU5LGZzeu3ET6Z40",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "dBsSBamD": {
+        "_id": "dBsSBamD",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You gain the Endurance feat as well as an enhancement bonus of +5 feet to your base speed. At 8th level, you gain the Run feat. If you already have the Run feat, you instead can run at 6 times your base speed when using the Run feat. At 15th level, your enhancement bonus to your base speed increases to +15.</p>"
+    },
+    "tag": "horseMinorFormHorse",
+    "tags": [
+      "Horse"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "gEk7gyCIwl4sxIrl": {
+          "spend": {
+            "tag": "shifterAspect",
+            "cost": 1
+          },
+          "group": {
+            "name": "minorForm",
+            "max": "1 + gte(@classLevel, 9) + gte(@classLevel, 14)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.3WA9uBgBurHCkhAq",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "PU5LGZzeu3ET6Z40": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.3WA9uBgBurHCkhAq"
+          ]
+        }
+      }
+    }
+  }
+}

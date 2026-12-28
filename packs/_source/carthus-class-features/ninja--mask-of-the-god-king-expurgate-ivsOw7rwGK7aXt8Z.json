@@ -1,0 +1,79 @@
+{
+  "_id": "ivsOw7rwGK7aXt8Z",
+  "_key": "!items!ivsOw7rwGK7aXt8Z",
+  "name": "Expurgate",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0QTJLvzIb9aV4TSZ",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "KrCRpkQWuWV33lX9": {
+        "_id": "KrCRpkQWuWV33lX9",
+        "name": "Expurgate",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        }
+      }
+    },
+    "scriptCalls": {
+      "w9F56gAU": {
+        "_id": "w9F56gAU",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "expurgate",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>The role of a mask of the God King is to silence heretics and blasphemers, and he is an expert at rendering even the most glib of his foes into babbling fools. At 2nd level, when he deals damage to a target, he can expend 1 point from his ki pool to affect that target as if he had cast fumble tongue, using his ninja level as his caster level. The target can attempt a Will saving throw (DC = 10 + half the ninja’s level + his Charisma modifier) to negate this effect. At 6th level, the target of this ability is instead struck entirely mute for 1d4 rounds unless it succeeds at a Will saving throw. The mask of the God King cannot spend a point from his ki pool to make an additional attack.</p><p><em>This alters ki pool.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "KrCRpkQWuWV33lX9": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

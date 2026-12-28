@@ -1,0 +1,268 @@
+{
+  "_id": "fjavg2krmhHGq4Cg",
+  "_key": "!items!fjavg2krmhHGq4Cg",
+  "name": "Earthfall",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "eE2dSfXy5UKTRk98",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "burning-citadel",
+    "level": 9,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Burning Citadel (Strike)</p>\n<p><strong>Level</strong> 9</p>\n<p><strong>Initiation Action</strong> 1 full round action</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>You lift your weapon and gather primordial fire within it to unleash an apocalyptic strike... which is unfortunately slow and easy to dodge. When you initiate this strike designate a 15ft wide 60ft long line starting from your square. At the start of your current initiative count next turn, all creatures in that area are struck for 20d6 fire damage, 20d6 bludgeoning damage, and gain 10 stacks of immolation. Then those targets must make a fortitude save or be knocked prone and stunned for 1 round.</p><p>Afterwards the are is caught ablaze for 2d4 rounds and any creatures entering the area must make a reflex save or take 6d6 fire damage and gain 2 stacks of immolation.</p><p>This attack cannot be countered or negated one unleashed (although you may be stopped from unleashing the strike if you are killed, stunned, etc before you finish it)</p>",
+      "summary": "Launch a telegraphed strike"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "full",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "83yQli5vNmv46dCC": {
+        "_id": "83yQli5vNmv46dCC",
+        "name": "Initiate",
+        "activation": {
+          "type": "full",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 3
+          }
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "20d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "line",
+          "size": "60",
+          "origin": {
+            "self": true
+          }
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": ""
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        },
+        "save": {
+          "type": "fort",
+          "dc": "@initiator.dc",
+          "description": "negates prone and stunned"
+        }
+      },
+      "rtyLf5GhHuBjSAo8": {
+        "_id": "rtyLf5GhHuBjSAo8",
+        "name": "Bludgeoning damage",
+        "activation": {
+          "type": "full",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 3
+          }
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "20d6",
+              "types": [
+                "bludgeoning"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "line",
+          "size": "60",
+          "origin": {
+            "self": true
+          }
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": ""
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        },
+        "save": {
+          "type": "fort",
+          "dc": "@initiator.dc",
+          "description": "negates prone and stunned"
+        }
+      },
+      "G9d3ICYULkxHwplT": {
+        "_id": "G9d3ICYULkxHwplT",
+        "name": "Burning ground",
+        "activation": {
+          "type": "full",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 3
+          }
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "6d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": ""
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        },
+        "save": {
+          "type": "fort",
+          "dc": "@initiator.dc",
+          "description": "negates prone and stunned"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "nStJMEzT": {
+        "name": "Prone and Stunned, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone and Stunned (Earthfall)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "prone",
+              "stunned"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "AjhVyJvy": {
+        "name": "Immolation",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Immolation",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Immolation: [[10]] stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "Zv1kB5mi": {
+        "name": "Immolation",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Immolation",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Immolation: [[2]] stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "j8h2ksw4"
+    },
+    "merritt-pow": {}
+  }
+}

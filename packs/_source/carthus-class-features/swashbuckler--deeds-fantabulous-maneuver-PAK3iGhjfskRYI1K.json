@@ -1,0 +1,76 @@
+{
+  "_id": "PAK3iGhjfskRYI1K",
+  "_key": "!items!PAK3iGhjfskRYI1K",
+  "name": "Fantabulous Maneuver",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "MlFJLLBfXeBDu5j7",
+  "sort": 6013000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "viHJxsby37XzXlXc": {
+        "_id": "viHJxsby37XzXlXc",
+        "name": "Fantabulous Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "5TpknsCi": {
+        "_id": "5TpknsCi",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Starting at 7th level, as part of performing a maneuver that requires a skill check, you may spend 1 grit or panache point to add half your level as a competence bonus to that skill check.</p><p>11th-level Deeds</p>"
+    },
+    "tag": "deedsFantabulousManeuver",
+    "tags": [
+      "Deeds"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "viHJxsby37XzXlXc": {
+          "spend": {
+            "tag": "panache",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

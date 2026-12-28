@@ -1,0 +1,88 @@
+{
+  "_id": "m6up2dEGthb1ZO5L",
+  "_key": "!items!m6up2dEGthb1ZO5L",
+  "name": "Intoxicating Smoke Bomb",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6392000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "FYb5uIrgaZYO8FYd": {
+        "_id": "FYb5uIrgaZYO8FYd",
+        "name": "Intoxicating Smoke Bomb",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "XLdFjjoZ": {
+        "_id": "XLdFjjoZ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>By spending an additional Ki point, a Mochizuki ninja laces her smoke bombs with a special drug that intoxicates creatures, imposing a -2 penalty to their Will saves while within the smoke bomb's area of effect and for 1d4 rounds after they leave the smoke cloud. This is a poison effect. The ninja must have smoke bomb trick to select this trick.</p>"
+    },
+    "tag": "mochizukiClanIntoxicatingSmokeBomb",
+    "tags": [
+      "Clan",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "FYb5uIrgaZYO8FYd": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.eEFCfIbScwHHnGl2"
+        ],
+        "not": []
+      }
+    }
+  }
+}

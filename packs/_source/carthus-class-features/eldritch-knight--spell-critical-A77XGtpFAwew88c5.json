@@ -1,0 +1,70 @@
+{
+  "_id": "A77XGtpFAwew88c5",
+  "_key": "!items!A77XGtpFAwew88c5",
+  "name": "Spell Critical",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "71ZqbTPx7u7d9Pqo",
+  "sort": 1000000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 10th level, whenever an eldritch knight successfully confirms a critical hit, he can cast a spell as a swift action. The spell must include the target of the attack as one of its targets or in its area of effect. Casting this spell does not provoke an attack of opportunity. The caster must still meet all of the spell's components and must roll for arcane spell failure if necessary</p>"
+    },
+    "associations": {
+      "classes": [
+        "Eldritch Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "yhDpQZlaLLDeB49r": {
+        "_id": "yhDpQZlaLLDeB49r",
+        "name": "Cast a Spell after a Critical Hit",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "VnMG9hLP": {
+        "_id": "VnMG9hLP",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "spellCritical"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5mujnk04803j6ijp5nfmz9"
+    },
+    "merritt-pow": {
+      "use": {
+        "yhDpQZlaLLDeB49r": {
+          "note": "The target must be a target of the spell or in its area. No attack of opportunity."
+        }
+      }
+    }
+  }
+}

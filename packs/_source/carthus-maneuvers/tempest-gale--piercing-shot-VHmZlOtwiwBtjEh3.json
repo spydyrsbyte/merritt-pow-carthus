@@ -1,0 +1,135 @@
+{
+  "_id": "VHmZlOtwiwBtjEh3",
+  "_key": "!items!VHmZlOtwiwBtjEh3",
+  "name": "Piercing Shot",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "ArXdOsaPxZJzTvW9",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "tempest-gale",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Tempest Gale (Strike)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> medium range</p>\n<p><strong>Area</strong> medium range line</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>The power behind your ranged attacks is such that they can strike through one foe to pierce another behind them. When you initiate this strike, you shoot a single arrow in a medium range line. All creatures in that line take 4d6 damage which increases by 1d6 for every 4 initiator levels you possess. Creatures in the area may make a reflex save to half the damage.</p><p>At Initiator Level 10 this damage improves to 10d8 Damage, +1d8 per Initiator Level beyond 10 and creatures that fail their reflex saving throw are knocked prone as well.</p>",
+      "summary": "Shoot your weapon in a 30-foot line, dealing piercing damage (Reflex half)."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "SovStBzBjQuvxYrV": {
+        "_id": "SovStBzBjQuvxYrV",
+        "name": "Initiate",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "((4+floor(@initiator.level/4))*(1-gte(@initiator.level, 10))+@initiator.level*gte(@initiator.level, 10))d(6+2*gte(@initiator.level, 10))",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "line",
+          "size": "100+10*@initiator.level",
+          "origin": {
+            "self": true
+          }
+        },
+        "range": {
+          "units": "medium"
+        },
+        "target": {
+          "value": "medium range line"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "ref",
+          "dc": "@initiator.dc",
+          "description": "half, from level 10 also negates prone"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "VHFB44iK": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Piercing Shot)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6pyoym012u03hce0z5brpa"
+    },
+    "merritt-pow": {}
+  }
+}

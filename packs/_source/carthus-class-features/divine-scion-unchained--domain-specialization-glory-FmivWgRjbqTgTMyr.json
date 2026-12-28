@@ -1,0 +1,82 @@
+{
+  "_id": "FmivWgRjbqTgTMyr",
+  "_key": "!items!FmivWgRjbqTgTMyr",
+  "name": "Domain Specialization (Glory)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kmkVWiqcTOm4Umcp",
+  "sort": 6017000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Divine Scion Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "yapu8UkC": {
+        "_id": "yapu8UkC",
+        "formula": "4",
+        "target": "skill.intimidate",
+        "type": "sacred"
+      }
+    },
+    "actions": {
+      "HEZAdIxDijGtF6nB": {
+        "_id": "HEZAdIxDijGtF6nB",
+        "name": "Archon’s Aura",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ThLwrLX3": {
+        "_id": "ThLwrLX3",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "domainSpecializationGlory",
+    "description": {
+      "value": "<p>archon’s aura 1/day; +4 on Intimidate checks</p>"
+    },
+    "tags": [
+      "Domain Specialization"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "HEZAdIxDijGtF6nB": {
+          "note": "Caster level [[@attributes.hd.total]]."
+        }
+      }
+    }
+  }
+}

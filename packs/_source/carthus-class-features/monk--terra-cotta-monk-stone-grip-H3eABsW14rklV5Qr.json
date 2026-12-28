@@ -1,0 +1,79 @@
+{
+  "_id": "H3eABsW14rklV5Qr",
+  "_key": "!items!H3eABsW14rklV5Qr",
+  "name": "Stone Grip",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "2MPTtz97D76smY8y",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "diLm5SJ7BFvjF21M": {
+        "_id": "diLm5SJ7BFvjF21M",
+        "name": "Stone Grip",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "bI9DQAHE": {
+        "_id": "bI9DQAHE",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "stoneGrip",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, a terra-cotta monk adds a bonus equal to his class level on all Climb checks. He can move at his full movement rate while climbing with no increase to the check’s DC. By spending 1 point from his ki pool as a swift action, a monk gains the benefits of spider climb for 1 round.</p><p><em>This ability replaces the ki power gained at 6th level.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "diLm5SJ7BFvjF21M": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.MWFE1eQRcNo8H22c"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

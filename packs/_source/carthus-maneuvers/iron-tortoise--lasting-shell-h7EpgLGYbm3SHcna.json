@@ -1,0 +1,140 @@
+{
+  "_id": "h7EpgLGYbm3SHcna",
+  "_key": "!items!h7EpgLGYbm3SHcna",
+  "name": "Lasting Shell",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "w7fz5y40mfcFhs2F",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "iron-tortoise",
+    "level": 4,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Iron Tortoise (Counter)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> 1 Iron Tortoise Maneuver</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<hr>\n<p>Initiate this counter when you are hit by an attack. You gain DR/- equal to your initiator level until the start of your next turn. This dr stacks with any other DR you may have. You may choose to stagger yourself until the end of your next turn, if you do, double the dr you gain from this counter.</p>",
+      "summary": "Gain DR for a round"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "K4F9wp309bVLa2aL": {
+        "_id": "K4F9wp309bVLa2aL",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "4yHFqtxc": {
+        "name": "Lasting Shell, until the start of your turn",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Lasting Shell",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "description": {
+              "value": "<p>Damage reduction [[@initiator]]/-, doubled if you stagger yourself.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "Zh0X6eH8": {
+        "name": "Staggered (you)",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Staggered (you)",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnEnd"
+            },
+            "conditions": [
+              "staggered"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "a3bb67rf"
+    },
+    "merritt-pow": {}
+  }
+}

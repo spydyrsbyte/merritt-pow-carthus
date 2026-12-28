@@ -1,0 +1,83 @@
+{
+  "_id": "6qVb8njc0cCPt3C9",
+  "_key": "!items!6qVb8njc0cCPt3C9",
+  "name": "Tower of Dexterity",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "wi5YQDycQsE9Zz8m",
+  "sort": 203000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 2nd level, whenever a Harrower uses her Harrow casting ability, for each card she draws from the suit of Dexterity, she gains a +1 bonus on Reflex saves and to AC until the beginning of her next turn.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Harrower"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Kpo7LQCciNGKuRpv": {
+        "_id": "Kpo7LQCciNGKuRpv",
+        "name": "Cards of Dexterity",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "riA80w7d": {
+        "_id": "riA80w7d",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "towerOfDexterity"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5gv8jt10z43j6i4k7371zd"
+    },
+    "merritt-pow": {
+      "use": {
+        "Kpo7LQCciNGKuRpv": {
+          "amount": {
+            "min": 1,
+            "max": "6",
+            "label": "cards of Dexterity (exact matches count twice)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.AlN9f0yiGDrdLbnO",
+              "level": "@amount"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

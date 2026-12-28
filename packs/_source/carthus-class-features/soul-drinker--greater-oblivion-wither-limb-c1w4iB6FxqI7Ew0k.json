@@ -1,0 +1,83 @@
+{
+  "_id": "c1w4iB6FxqI7Ew0k",
+  "_key": "!items!c1w4iB6FxqI7Ew0k",
+  "name": "Greater Oblivion (Wither Limb)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "5U2zP96oSHciO9tA",
+  "sort": 6018000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Soul Drinker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "CBMIZYr4PXIvJecE": {
+        "_id": "CBMIZYr4PXIvJecE",
+        "name": "Wither Limb",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Vr5ibYQF": {
+        "_id": "Vr5ibYQF",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "greaterOblivionWitherLimb",
+    "description": {
+      "value": "<p>Wither Limb at will as a spell-like ability for 3 soul points.</p>"
+    },
+    "tags": [
+      "Greater Oblivion"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "CBMIZYr4PXIvJecE": {
+          "spend": {
+            "tag": "soulPool",
+            "cost": 3
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.5wWriHKru7NjBZPs"
+        ],
+        "not": []
+      }
+    }
+  }
+}

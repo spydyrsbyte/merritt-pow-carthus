@@ -1,0 +1,86 @@
+{
+  "_id": "q2YmcFs2kii214rc",
+  "_key": "!items!q2YmcFs2kii214rc",
+  "name": "Explosive Warp",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "aucYIc64aYkI3Fse",
+  "sort": 6010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpmind"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "z3ow7CEUHLj6mDj1": {
+        "_id": "z3ow7CEUHLj6mDj1",
+        "name": "Splash Damage",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "creatures next to the target"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "qwMRGUpf": {
+        "_id": "qwMRGUpf",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The warpmind’s warp is charged with violent psychic energy, causing the teleported target to explode upon impact. Her televiscerate ability deals splash damage to all creatures adjacent to the teleported target. The splash damage is equal to the minimum damage of the warpmind’s televiscerate. The warpmind must be 5th level to select this teletechnique.</p>"
+    },
+    "tag": "techniqueExplosiveWarp",
+    "tags": [
+      "Teletechniques"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "z3ow7CEUHLj6mDj1": {
+          "spend": {
+            "tag": "teletechniques",
+            "cost": 1
+          },
+          "note": "[[1 + floor(@classLevel / 3)]] damage to each creature adjacent to the target."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 5,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

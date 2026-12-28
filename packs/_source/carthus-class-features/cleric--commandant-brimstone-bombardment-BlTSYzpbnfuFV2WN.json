@@ -1,0 +1,76 @@
+{
+  "_id": "BlTSYzpbnfuFV2WN",
+  "_key": "!items!BlTSYzpbnfuFV2WN",
+  "name": "Brimstone Bombardment",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "iCkMnkFSWEVxqruM",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Cleric"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Luyz7iBZDr7l0rts": {
+        "_id": "Luyz7iBZDr7l0rts",
+        "name": "Brimstone Bombardment",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "creatures in the area"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, floor(@class.unlevel / 2)) * 2)d4",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "30"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, @abilities.cha.mod)"
+    },
+    "tag": "brimstoneBombardment",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 8th level, as a standard action that does not provoke an attack of opportunity, the commandant may open portals for fiendish artillery to provide fire support on the battlefield.</p><p>This causes a burst that affects all creatures in a 30-foot radius centered on the commandant acting as an Invisibility Purge spell till the beginning of his next turn. At the beginning of the next round the bombardment starts, causing all creatures (excluding commandant) within the area to take the amount of damage equal to 2d4 points of damage for every two commandant levels. Creatures that take damage from Brimstone Bombardment receive a reflex save to halve the damage. The DC of this save is equal to 10 + 1/2 the commandant's level + his Charisma modifier. Half the damage is fire damage, but the other half results directly from unholy power and is therefore not subject to being reduced by fire resistance.</p><p>The Brimstone Bombardment sets fire to combustibles and damages objects in the area. It can melt metals with low melting points, such as lead, gold, copper, silver, and bronze. If the damage caused to an interposing barrier shatters or breaks through it, the Brimstone Bombardment may continue beyond the barrier if the area permits; otherwise it stops at the barrier just as any other effect does.</p><p>Beginning at 14th level, damaged good or chaotic aligned creatures are sickened for 1 round.</p><p>Commandant may use this ability a number of times per day equal to his Charisma modifier (minimum 1). All feats (except Extra Channel) and items that apply to Channel Energy also apply to Brimstone Bombardment. This doesn’t allow to spend uses of Brimstone Bombardment for things requiring to channel energy.</p><p><em>This replaces one of the domains.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

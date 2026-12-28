@@ -1,0 +1,74 @@
+{
+  "_id": "ozHMYOqnOSpnwMkt",
+  "_key": "!items!ozHMYOqnOSpnwMkt",
+  "name": "Live On",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "dWFAG9Wx6A57Y7t7",
+  "sort": 6026000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Psychic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 5th level, you can use lay on hands as though you were a paladin of 3 levels lower than your psychic level. You also gain access to mercies as though you were a paladin of 3 levels lower than your psychic level.</p>\n<p>You can target only yourself with lay on hands or mercies gained from this discipline. This stacks with lay on hands abilities gained from other sources.</p>"
+    },
+    "actions": {
+      "6x9yiu50yqgtswnx": {
+        "_id": "6x9yiu50yqgtswnx",
+        "actionType": "heal",
+        "activation": {
+          "type": "swift",
+          "unchained": {
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(floor((@class.unlevel - 3) / 2))d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "personal"
+        },
+        "sort": 0,
+        "target": {
+          "value": "self"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "floor((@class.unlevel - 3) / 2) + @abilities.cha.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "powerLiveOn",
+    "tags": [
+      "Discipline Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

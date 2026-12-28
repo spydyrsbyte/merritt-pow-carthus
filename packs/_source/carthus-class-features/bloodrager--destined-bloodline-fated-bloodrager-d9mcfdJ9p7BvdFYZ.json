@@ -1,0 +1,49 @@
+{
+  "_id": "d9mcfdJ9p7BvdFYZ",
+  "_key": "!items!d9mcfdJ9p7BvdFYZ",
+  "name": "Fated Bloodrager",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "LO6fR2FYWUqX0LZL",
+  "sort": 6075000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bloodrager"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, you gain a +1 luck bonus to AC and on saving throws. At 8th level and every 4 levels thereafter, this bonus increases by 1 (to a maximum of +5 at 20th level).</p>"
+    },
+    "changes": {
+      "37s24fyj": {
+        "_id": "37s24fyj",
+        "formula": "(floor(@class.unlevel / 4)) * @dFlags.bloodrage.raging",
+        "target": "ac",
+        "type": "luck"
+      },
+      "7bhdpdxp": {
+        "_id": "7bhdpdxp",
+        "formula": "(floor(@class.unlevel / 4)) * @dFlags.bloodrage.raging",
+        "target": "allSavingThrows",
+        "type": "luck"
+      }
+    },
+    "tag": "destinedBloodlineFatedBloodrager",
+    "tags": [
+      "Destined Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

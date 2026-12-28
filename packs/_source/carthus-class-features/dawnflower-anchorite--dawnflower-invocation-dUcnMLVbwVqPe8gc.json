@@ -1,0 +1,88 @@
+{
+  "_id": "dUcnMLVbwVqPe8gc",
+  "_key": "!items!dUcnMLVbwVqPe8gc",
+  "name": "Dawnflower Invocation",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "WcCnrfnH0HMYt2WS",
+  "sort": 1003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 10th level, a Dawnflower anchorite is able to, once per day, use his solar invocation ability for 1 minute. The Dawnflower anchorite can also use this ability indoors or underground. While using Dawnflower invocation, all bonuses gained from solar invocation increase by 1. Using this ability doesn’t cost rounds per day of solar invocation.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Dawnflower Anchorite"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "4Kz3gqAiqiQIO52U": {
+        "_id": "4Kz3gqAiqiQIO52U",
+        "name": "Invoke the Sun for a Minute",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "EunF3GJc": {
+        "_id": "EunF3GJc",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "dawnflowerInvocation"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5j5e6r094t3j6izr622t3l"
+    },
+    "merritt-pow": {
+      "use": {
+        "4Kz3gqAiqiQIO52U": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.tHZUlUAXiGfhTXHp",
+              "level": "1 + gte(@classLevel, 5) + gte(@classLevel, 9) + 1",
+              "duration": "10",
+              "values": {
+                "defense": "min(1, @dFlags.solarDefense.on)"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "_id": "jyjChag3zwB3Keon",
+  "_key": "!items!jyjChag3zwB3Keon",
+  "name": "Cursed",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "HtgKE1Mu1sBevDCa",
+  "sort": 6040000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Antipaladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "0J75egtcADjB7UVj": {
+        "_id": "0J75egtcADjB7UVj",
+        "name": "Afflict the Touched Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "creature touched"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Fortitude negates (bestow curse)"
+        }
+      }
+    },
+    "description": {
+      "value": "<p>Selfish Healing also acts as remove curse, using the paladin’s level as the caster level.</p>"
+    },
+    "tag": "crueltyCursed",
+    "tags": [
+      "Cruelty"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 9,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

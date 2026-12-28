@@ -1,0 +1,92 @@
+{
+  "_id": "Q1RgMpNfU1QCiuHf",
+  "_key": "!items!Q1RgMpNfU1QCiuHf",
+  "name": "Heat Aura",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6206000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a swift action, you can cause waves of heat to radiate from your body. This heat deals 1d4 points of fire damage per two oracle levels (minimum 1d4) to all creatures within 10 feet. A Reflex save halves the damage. In addition, your form wavers and blurs, granting you 20% concealment until your next turn. You can use this ability once per day, plus one additional time per day at 5th level and every five levels thereafter. At 7th level this ability only damages creatures you choose to damage with it.</p>"
+    },
+    "actions": {
+      "mmt4shq2rld18e5h": {
+        "_id": "mmt4shq2rld18e5h",
+        "actionType": "save",
+        "activation": {
+          "type": "swift",
+          "unchained": {
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max((floor(@class.unlevel / 2)), 1))d4",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "10"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Reflex half",
+          "type": "ref"
+        },
+        "sort": 0,
+        "target": {
+          "value": "all within range"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "1 + floor(@class.unlevel / 5)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "flameMysteryHeatAura",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.93CR5AC2cDKDQeXX"
+        ],
+        "not": []
+      }
+    }
+  }
+}

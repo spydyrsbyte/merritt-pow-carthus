@@ -1,0 +1,78 @@
+{
+  "_id": "D0m5xeukZnA3P66l",
+  "_key": "!items!D0m5xeukZnA3P66l",
+  "name": "Deadly Stab",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "MlFJLLBfXeBDu5j7",
+  "sort": 6021000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "KqYXH2Ic": {
+        "_id": "KqYXH2Ic",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 19th level, when the swashbuckler conf irms a critical hit with a light or one-handed piercing melee weapon, in addition to the normal damage, she can spend 1 panache point to inf lict a deadly stab. The target must succeed at a Fortitude saving throw or die. The DC of this save is 10 + 1/2 the swashbuckler’s level + the swashbuckler’s Dexterity modif ier. This is a death attack. Performing this deed does not grant the swashbuckler a panache point.</p>"
+    },
+    "actions": {
+      "291GX3jo0GFpoSEO": {
+        "_id": "291GX3jo0GFpoSEO",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "save": {
+          "dc": "@10 + floor(@class.unlevel / 2) + @abilities.dex.mod",
+          "description": "Fortitude negates",
+          "type": "fort"
+        },
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "deedsDeadlyStab",
+    "tags": [
+      "Deeds"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "291GX3jo0GFpoSEO": {
+          "spend": {
+            "tag": "panache",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

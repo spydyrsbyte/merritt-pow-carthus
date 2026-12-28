@@ -1,0 +1,101 @@
+{
+  "_id": "Psy4dhPZM77AphiL",
+  "_key": "!items!Psy4dhPZM77AphiL",
+  "name": "Gallia",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6018000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "h3s0Y3v6Put7BvMv": {
+        "_id": "h3s0Y3v6Put7BvMv",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "PZSm7SOe3XyjjIBZ": {
+        "_id": "PZSm7SOe3XyjjIBZ",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "dUBj4PYs": {
+        "_id": "dUBj4PYs",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtGallia",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Liberation</p><p>1st—remove fear, 2nd—remove paralysis, 3rd—remove curse, 4th—freedom of movement, 5th—break enchantment, 6th—greater dispel magic, 7th—refuge, 8th—mind blank, 9th—freedom.</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "h3s0Y3v6Put7BvMv": {
+          "refill": {
+            "tag": "debtGallia",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "_id": "3xHGCcaAbAQ43FWy",
+  "_key": "!items!3xHGCcaAbAQ43FWy",
+  "name": "Scarlet Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "LAI6FJUwoPt7CChb",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "scarlet-throne",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Scarlet Throne (Strike)</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Make a melee attack action. Your attack deals +1 Bleed damage per 2 Initiator Levels (minimum 1). If the target is already bleeding, you may choose to deal +1d6 damage, +1d6 per 5 Initiator Levels instead. </p><p>If you are wielding a one handed weapon and keeping another hand free, these damage dice are increased to d8s instead.</p><p>After initiating this strike you may immediately re-prepare it.</p>",
+      "summary": "Attack a foe and bleed them"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "FDy0GH4Q": {
+        "name": "Bleed",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Bleed",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Bleeds [[max(1,floor(@initiator / 2))]] points of damage each round.</p>"
+            },
+            "conditions": [
+              "bleed"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "mf9piaxc"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "hk274F6E": {
+          "any": true,
+          "label": "Target already bleeding",
+          "dice": {
+            "count": "(1+floor(@initiator/5))",
+            "size": "6"
+          }
+        },
+        "p2KTBFpG": {
+          "any": true,
+          "label": "Target already bleeding, one-handed weapon and a free hand",
+          "dice": {
+            "count": "(1+floor(@initiator/5))",
+            "size": "8"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "_id": "oYLLziZEUYgVi7LY",
+  "_key": "!items!oYLLziZEUYgVi7LY",
+  "name": "Mercy: Shaken",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "nGNycFwKgQDKorBC",
+  "sort": 6022000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Paladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "8nWyLcGVT3ajTkBd": {
+        "_id": "8nWyLcGVT3ajTkBd",
+        "name": "Apply to the Healed Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "creature healed"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "nJGmrX7F": {
+        "_id": "nJGmrX7F",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The target is no longer shaken.</p>"
+    },
+    "tag": "mercyShaken",
+    "tags": [
+      "Mercy"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "8nWyLcGVT3ajTkBd": {
+          "to": "target",
+          "selfToo": true,
+          "removeConditions": [
+            "shaken"
+          ]
+        }
+      }
+    }
+  }
+}

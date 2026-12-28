@@ -1,0 +1,77 @@
+{
+  "_id": "J4D9QSOw14grYOld",
+  "_key": "!items!J4D9QSOw14grYOld",
+  "name": "Bewildered",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xz4ermcQZGwBQSLT",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Rogue"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "QaG4GBtfZpsujCGW": {
+        "_id": "QaG4GBtfZpsujCGW",
+        "name": "Debilitate the Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "creature that took sneak attack damage"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "UysRYKvx": {
+        "_id": "UysRYKvx",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The target becomes bewildered, taking a –2 penalty to AC. The target takes an additional –2 penalty to AC against all attacks made by the rogue. At 10th level and 16th level, the penalty to AC against attacks made by the rogue increases by –2 (to a total maximum of –8).</p>"
+    },
+    "tag": "bewildered"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "QaG4GBtfZpsujCGW": {
+          "to": "target",
+          "replaces": [],
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.c59NVj2w2WUhFUPI",
+              "unique": true
+            }
+          ],
+          "note": "A creature has one of these penalties at a time; more sneak attacks add 1 round."
+        }
+      }
+    }
+  }
+}

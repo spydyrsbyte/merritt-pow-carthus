@@ -1,0 +1,98 @@
+{
+  "_id": "x8r9H1rJJoqdPr1n",
+  "_key": "!items!x8r9H1rJJoqdPr1n",
+  "name": "Umbral Transformation",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AWWWuHSaaTrW4SAq",
+  "sort": 6043000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ZP2b9bZvOzifeuT9": {
+        "_id": "ZP2b9bZvOzifeuT9",
+        "name": "Implant",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "Jk2c7m8N4ePgYgZW": {
+        "_id": "Jk2c7m8N4ePgYgZW",
+        "name": "Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the subject of the trick"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "2ttBOPFs": {
+        "_id": "2ttBOPFs",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The subject of this trick turns into a living shadow for 1 round, as if affected by shadow body (Occult Adventures 186). After this trick ends, the subject is staggered for 1 round.</p>"
+    },
+    "tag": "mesmeristTricksUmbralTransformation",
+    "tags": [
+      "Mesmerist Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ZP2b9bZvOzifeuT9": {
+          "spend": {
+            "tag": "mesmeristTricks",
+            "cost": 2
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

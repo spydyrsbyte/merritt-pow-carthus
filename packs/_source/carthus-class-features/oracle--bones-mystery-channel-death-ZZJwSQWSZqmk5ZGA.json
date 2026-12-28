@@ -1,0 +1,80 @@
+{
+  "_id": "ZZJwSQWSZqmk5ZGA",
+  "_key": "!items!ZZJwSQWSZqmk5ZGA",
+  "name": "Channel Death",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6125000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "6RZEBHwCsk1USVOn": {
+        "target": "damage",
+        "text": "Channel Death: You can channel negative energy like a cleric, using your oracle level as your effective cleric level when determining the amount of damage dealt (or healed to undead) and the DC."
+      }
+    },
+    "actions": {
+      "TjqOR90W3oSLeu7l": {
+        "_id": "TjqOR90W3oSLeu7l",
+        "name": "Channel Death",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @abilities.cha.mod)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You can channel negative energy like a cleric, using your oracle level as your effective cleric level when determining the amount of damage dealt (or healed to undead) and the DC. You can use this ability a number of times per day equal to 3 + your Charisma modifier.</p>"
+    },
+    "tag": "bonesMysteryChannelDeath",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.wSDoZGw5zFmcTVy5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

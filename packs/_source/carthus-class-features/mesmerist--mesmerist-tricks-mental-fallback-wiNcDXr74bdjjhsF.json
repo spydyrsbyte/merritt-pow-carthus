@@ -1,0 +1,98 @@
+{
+  "_id": "wiNcDXr74bdjjhsF",
+  "_key": "!items!wiNcDXr74bdjjhsF",
+  "name": "Mental Fallback",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AWWWuHSaaTrW4SAq",
+  "sort": 6039000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "pDHXeeSdSfZfdQDC": {
+        "_id": "pDHXeeSdSfZfdQDC",
+        "name": "Implant",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "gBtj2lQE3xQKXW8N": {
+        "_id": "gBtj2lQE3xQKXW8N",
+        "name": "Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the subject of the trick"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "hn9m1JOx": {
+        "_id": "hn9m1JOx",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Mental commands placed deep in the subject’s mind trigger when she would fall under mind control, allowing the mesmerist to control her instead. The mesmerist can trigger this trick when the subject is affected by a charm or compulsion effect created by an enemy. The subject acts as though the mesmerist had cast the spell instead of the enemy. For instance, if the subject were affected by charm monster cast by an enemy, that enemy can’t try to give her orders, but the mesmerist could. If the charm or compulsion causes penalties or conditions (such as those imposed by confusion, crushing despair, or hold person), the subject can ignore any of those penalties or conditions the mesmerist chooses. This trick overrides the charm or compulsion for a number of rounds equal to the mesmerist’s level or until the duration of the triggering effect elapses, whichever comes first. The mesmerist can’t implant this trick on himself.</p>"
+    },
+    "tag": "mesmeristTricksMentalFallback",
+    "tags": [
+      "Mesmerist Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "pDHXeeSdSfZfdQDC": {
+          "spend": {
+            "tag": "mesmeristTricks",
+            "cost": 2
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

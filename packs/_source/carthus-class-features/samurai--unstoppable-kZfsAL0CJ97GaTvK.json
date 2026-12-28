@@ -1,0 +1,70 @@
+{
+  "_id": "kZfsAL0CJ97GaTvK",
+  "_key": "!items!kZfsAL0CJ97GaTvK",
+  "name": "Unstoppable",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1YA1BBbWyYogjxqD",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Samurai"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "5q4XTGl20BX4glTb": {
+        "_id": "5q4XTGl20BX4glTb",
+        "name": "Unstoppable",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Da1YA16L": {
+        "_id": "Da1YA16L",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When the samurai is reduced to fewer than 0 hit points but not slain, he can spend one use of his resolve as an immediate action to instantly stabilize and remain conscious. He is staggered, but he does not fall unconscious and begin dying if he takes a standard action. He does fall unconscious if he takes additional damage from any source.</p>"
+    },
+    "tag": "unstoppable"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "5q4XTGl20BX4glTb": {
+          "spend": {
+            "tag": "resolve",
+            "cost": 1
+          },
+          "note": "At less than 0 hit points: stabilize, stay conscious and act (staggered)."
+        }
+      }
+    }
+  }
+}

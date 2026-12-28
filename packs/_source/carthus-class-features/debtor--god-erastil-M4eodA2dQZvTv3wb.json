@@ -1,0 +1,101 @@
+{
+  "_id": "M4eodA2dQZvTv3wb",
+  "_key": "!items!M4eodA2dQZvTv3wb",
+  "name": "Erastil",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "q35AAQJdpiqIuahs": {
+        "_id": "q35AAQJdpiqIuahs",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "nqwdGJJveGj4reet": {
+        "_id": "nqwdGJJveGj4reet",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "oGXkqiYj": {
+        "_id": "oGXkqiYj",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtErastil",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Hunting</p><p>1st–tracking mark, 2nd–acute senses, 3rd-signs of the land, 4th–find quarry, 5th-Mark of Implacable Hunting, 6th-unerring tracker, 7th-tectonic communion, 8th–animal shapes, 9th–sympathy</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "q35AAQJdpiqIuahs": {
+          "refill": {
+            "tag": "debtErastil",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

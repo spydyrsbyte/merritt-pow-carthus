@@ -1,0 +1,147 @@
+{
+  "_id": "0KVtCGMNLm3qLdpe",
+  "_key": "!items!0KVtCGMNLm3qLdpe",
+  "name": "Born to Inherit the Stars",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "IY8lKXXqGNltzc7H",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "sleeping-goddess",
+    "level": 3,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Sleeping Goddess (Counter)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Permanent (see text)</p>\n<hr>\n<p>You can initiate this counter in response to taking hit point damage or becoming physically restrained (such as by a grapple, entangle, or similar effect). When you do so, you sacrifice a limb to continue fighting. Randomly determine which remaining limb is lost among your arms and legs.</p><p>After losing the limb, the triggering effect is negated: the damage from the triggering attack is reduced to 0, or the restraining effect immediately ends.</p><p>You immediately enter hyper-adrenaline mode for a number of rounds equal to 1/2 your initiator level (minimum 1).</p><p>While in hyper-adrenaline mode:</p><ul><li>You gain a morale bonus on attack rolls, damage rolls, saving throws, and skill checks equal to half your base Will save bonus.</li><li>You gain DR —/ equal to your base Will save bonus.</li><li>Immediately, and again at the start of each of your turns, you make a Will saving throw and gain temporary hit points equal to the result. These temporary hit points do not stack and last until hyper-adrenaline mode ends.</li></ul><p>In addition, you take 4 points of Constitution damage from the traumatic loss of the limb.</p><p>The lost limb cannot be restored by healing magic and can only be regrown through a regenerate effect or similar magic capable of restoring severed body parts.</p>",
+      "summary": "Sacrifice limbs to survive."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "I60QBLF0Fwwcya0J": {
+        "_id": "I60QBLF0Fwwcya0J",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "seeText"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "Nqq9bUui": {
+        "name": "Hyper-adrenaline",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Hyper-adrenaline",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "max(1,floor(@initiator / 2))",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Damage reduction [[@attributes.savingThrows.will.base]]/-. Each turn: a Will save, its result as temporary hit points.</p>"
+            },
+            "changes": {
+              "7GOCHhNr": {
+                "_id": "7GOCHhNr",
+                "formula": "floor(@attributes.savingThrows.will.base/2)",
+                "target": "attack",
+                "type": "morale"
+              },
+              "SMI2DYAk": {
+                "_id": "SMI2DYAk",
+                "formula": "floor(@attributes.savingThrows.will.base/2)",
+                "target": "damage",
+                "type": "morale"
+              },
+              "m1enhiLT": {
+                "_id": "m1enhiLT",
+                "formula": "floor(@attributes.savingThrows.will.base/2)",
+                "target": "allSavingThrows",
+                "type": "morale"
+              },
+              "9C3kMfye": {
+                "_id": "9C3kMfye",
+                "formula": "floor(@attributes.savingThrows.will.base/2)",
+                "target": "skills",
+                "type": "morale"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "d6ZSq3lE": {
+        "text": "4 points of Constitution damage; the limb is lost.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "hq5ri8qf"
+    },
+    "merritt-pow": {}
+  }
+}

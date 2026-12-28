@@ -1,0 +1,80 @@
+{
+  "_id": "mNZsJooL1OIOoPns",
+  "_key": "!items!mNZsJooL1OIOoPns",
+  "name": "Flick of the Wrist",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "4BV7xvwmF6uHdckQ",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "thrashing-dragon",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Thrashing Dragon (Strike)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 full round action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>With two rapid slaps from his blades, the Thrashing Dragon disciple’s ferocity puts an opponent off balance and with a flick of the wrist the disciple takes away the weapon of his foe. The initiator makes one attack each with two separate weapons with a +2 insight bonus to attack. If both attacks hit, you may make a free Disarm attempt with a +4 Insight bonus. The Insight bonus to disarm increases by +1 per 4 Initiator Levels beyond 4. At Initiator Level 12 you may make a third attack, with a -5 penalty to hit. If all three attacks hit, you may make 2 free disarm attempts instead of one.</p>",
+      "summary": "Make at least two successful attack rolls with two weapons on a full attack action with a +2 bonus, if successful gain a free disarm attempt."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "2-7*gte(@attackCount,2)",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "full",
+      "attacks": "2",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "i9TF90s8": {
+        "text": "Both hit: free disarm [[1d20+@attributes.cmb.total+4+max(0,floor((@initiator.level-4)/4))]]; all three hit: two disarms.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6qno9y018n03hc1m2h800m"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "JIFjlmeu": {
+          "any": true,
+          "label": "Third attack (level 12)",
+          "attacks": "gte(@initiator, 12)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "_id": "hdDA8m2fuXzDqGH4",
+  "_key": "!items!hdDA8m2fuXzDqGH4",
+  "name": "Legalistic",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "LCwgSSiDmUECFeZI",
+  "sort": 6022000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "brQ7fpuP4iTT8xXa": {
+        "_id": "brQ7fpuP4iTT8xXa",
+        "name": "Legalistic",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "hhnhOuIs": {
+        "_id": "hhnhOuIs",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1"
+    },
+    "description": {
+      "value": "<p>The shackles of Hell impose savage consequences should you violate a covenant, but also imbue you with remarkable guile. Whenever you break your word (either purposefully or unintentionally), you become sickened for 24 hours or until you meet your obligation, whichever comes first. However, once per day, you can make a vow to yourself that grants a +4 morale bonus on any one d20 roll you make while trying to fulfill a promise made to another individual.</p><p>At 5th level, you gain a +3 competence bonus on Diplomacy, Intimidate, and Sense Motive checks while talking to an individual one-on-one.</p><p>At 10th level, you can make a new saving throw each minute to resist mind-affecting effects as your subconscious searches for loopholes.</p><p>At 15th level, any creature that violates its freely given word to you takes a penalty to AC, to spell resistance, and on saving throws against your attacks and abilities equal to your Charisma modifier (minimum 1) for 24 hours.</p>"
+    },
+    "tag": "curseLegalistic",
+    "tags": [
+      "Oracle's Curse"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "brQ7fpuP4iTT8xXa": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.C1Uy6FjsMcJPJIl3"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

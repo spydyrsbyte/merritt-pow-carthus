@@ -1,0 +1,135 @@
+{
+  "_id": "K81OU1mdXpHQa39D",
+  "_key": "!items!K81OU1mdXpHQa39D",
+  "name": "Gatecrasher Gambit",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "jpEnNw6NM2vmvLhH",
+  "sort": 6052000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "r9ZXxAVPMC6Xhb0t": {
+        "_id": "r9ZXxAVPMC6Xhb0t",
+        "name": "Begin the Gambit",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "oteM1BGffWKfLKxG": {
+        "_id": "oteM1BGffWKfLKxG",
+        "name": "Success",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "dCNX4D6sbneu6Z13": {
+        "_id": "dCNX4D6sbneu6Z13",
+        "name": "Failure (Rake)",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "2LNmP4VA": {
+        "_id": "2LNmP4VA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Risk:</strong> The swashbuckler makes a bull rush attempt.</p><p><strong>Reward:</strong> The opponent is so rattled by the swashbuckler's deft bull rush, that he suffers a penalty equal to his swashbuckler initiation modifier for one round on all d20 rolls.</p>"
+    },
+    "tag": "gatecrasherGambit",
+    "tags": [
+      "Gambit"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "r9ZXxAVPMC6Xhb0t": {
+          "combat": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.UBiGBWoWjfTZMDFa",
+              "level": "max(0, floor(@initiation / 2))"
+            }
+          ]
+        },
+        "oteM1BGffWKfLKxG": {
+          "recover": "max(1, @initiation)",
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.asfLzAW1hDxDEheS",
+              "level": "max(1, @initiation)"
+            }
+          ],
+          "note": "A maneuver initiated as part of the gambit cannot be recovered."
+        },
+        "dCNX4D6sbneu6Z13": {
+          "recover": 1,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.w0VZ3EEHHZz0mS6a"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

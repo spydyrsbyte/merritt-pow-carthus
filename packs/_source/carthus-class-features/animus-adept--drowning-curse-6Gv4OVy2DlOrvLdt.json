@@ -1,0 +1,146 @@
+{
+  "_id": "6Gv4OVy2DlOrvLdt",
+  "_key": "!items!6Gv4OVy2DlOrvLdt",
+  "name": "Drowning Curse",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "SLyLf9ZaEuq7MVGc",
+  "sort": 6054000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Animus Adept"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Wbk6gnQCcKwG6vKs": {
+        "_id": "Wbk6gnQCcKwG6vKs",
+        "name": "Cast",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@initiator / 2) + @initiation",
+          "description": "Fortitude partial"
+        },
+        "duration": {
+          "value": "max(1, 1 + @initiation)",
+          "units": "round"
+        }
+      },
+      "Jnx3TtWZVYObS9TV": {
+        "_id": "Jnx3TtWZVYObS9TV",
+        "name": "Cast on a Strike",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0",
+          "self": {
+            "value": 1,
+            "maxFormula": "1",
+            "per": "round"
+          }
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@initiator / 2) + @initiation",
+          "description": "Fortitude partial"
+        },
+        "duration": {
+          "value": "max(1, 1 + @initiation)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "IaW8FDvy": {
+        "_id": "IaW8FDvy",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The target chokes and gasps, becoming nauseated and unable to speak or perform the verbal components of spells. The target can attempt a Fortitude save at the start of each of their turns while they are affected by this glyph; if they succeed, they can end its effects</p>"
+    },
+    "tag": "drowningCurse",
+    "tags": [
+      "Martial Glyph"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Wbk6gnQCcKwG6vKs": {
+          "animus": 1,
+          "to": "target",
+          "feet": "25 + 5 * floor(@initiator / 2)",
+          "selfToo": false,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.sLiYmZcNLxYAAXCH",
+              "level": "@initiator",
+              "duration": "max(1, 1 + @initiation)",
+              "unique": true
+            }
+          ]
+        },
+        "Jnx3TtWZVYObS9TV": {
+          "animus": 1,
+          "to": "target",
+          "feet": "25 + 5 * floor(@initiator / 2)",
+          "selfToo": false,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.sLiYmZcNLxYAAXCH",
+              "level": "@initiator",
+              "duration": "max(1, 1 + @initiation)",
+              "unique": true
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 5,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

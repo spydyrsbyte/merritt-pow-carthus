@@ -1,0 +1,84 @@
+{
+  "_id": "OBxMw5GRsEh0EmxS",
+  "_key": "!items!OBxMw5GRsEh0EmxS",
+  "name": "Warrior's Resilience",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6110000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "1z6zevVoJI2PdJEq": {
+        "_id": "1z6zevVoJI2PdJEq",
+        "name": "Warrior's Resilience",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "61le6mwO": {
+        "_id": "61le6mwO",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As an immediate action when you would be reduced to fewer than 0 hit points, you can expend 1 or more points of mental focus to remain at 0 hit points instead. Using this focus power costs 1 point of mental focus for every 5 points of damage below 0 that you would otherwise be reduced to (rounded up, minimum 1 point of mental focus). This has no effect on anything that would kill you without reducing your hit points below 0, such as a failed saving throw against a death effect.</p>"
+    },
+    "tag": "trappingsOfTheWarriorWarriorsResilience",
+    "tags": [
+      "Focus Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "1z6zevVoJI2PdJEq": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.WImPnGNneRPEB5BN"
+        ],
+        "not": []
+      }
+    }
+  }
+}

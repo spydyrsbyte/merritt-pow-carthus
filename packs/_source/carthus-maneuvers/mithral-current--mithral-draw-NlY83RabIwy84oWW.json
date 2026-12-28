@@ -1,0 +1,86 @@
+{
+  "_id": "NlY83RabIwy84oWW",
+  "_key": "!items!NlY83RabIwy84oWW",
+  "name": "Mithral Draw",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "dfBTfzAPdxUxdrFh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "mithral-current",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Mithral Current (Strike)</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Make a melee attack that deals an additional 1d6 damage which increases by 1d6 for every 6 initiator levels you possess.</p><p><strong>Iaijutsu</strong>: The damage dice for this strike increase to d10</p><p>After initiating this strike you may immediately re-prepare it.</p>",
+      "summary": "Make an attack that deals extra damage"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "rdwc4jzb"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "ds3QrgkA": {
+          "any": true,
+          "label": "Iaijutsu",
+          "dice": {
+            "count": "(1+floor(@initiator/6))",
+            "size": "10"
+          }
+        },
+        "55N5YMDc": {
+          "any": true,
+          "label": "Weapon already drawn",
+          "dice": {
+            "count": "(1+floor(@initiator/6))",
+            "size": "6"
+          },
+          "checked": true
+        }
+      }
+    }
+  }
+}

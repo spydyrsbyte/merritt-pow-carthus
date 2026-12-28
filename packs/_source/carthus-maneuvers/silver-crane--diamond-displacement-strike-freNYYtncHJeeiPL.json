@@ -1,0 +1,143 @@
+{
+  "_id": "freNYYtncHJeeiPL",
+  "_key": "!items!freNYYtncHJeeiPL",
+  "name": "Diamond Displacement Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "RRMUr5RTzpArVc2n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "silver-crane",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [
+      "Good"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Silver Crane (Strike) [Good]</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<hr>\n<p>A blinded warrior cannot strike with his eyes, and most cannot strike with their mind. The disciple of the Silver Crane strikes hard at his opponent’s senses and rips them from him decisively, burning them out with holy light and thunderous power. </p><p>Make an attack which deals an additional 1d6 damage plus 1d6 at 6th level and every 3 levels after. If you hit the target must make a fortitude save or be Partially Blinded for a number of rounds equal to your initiator modifier.</p><p>At Initiator Level 8, if they fail their saving throw they are blinded for a number of rounds equal to your initiator modifier instead. </p><p>A Initiator Level 12, if they fail their saving throw, you may choose to make them permanently blinded and deafened instead.</p>",
+      "summary": "Make an attack that blinds a foe"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "((1 + max(0, 1 + floor((@initiator.level - 6) / 3))))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "fort",
+        "dc": "",
+        "description": "negates"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "1dF6In8T": {
+        "name": "Partially blinded",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Partially blinded",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Partially blinded.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "uHZmNKae": {
+        "name": "Blinded, rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Blinded (Diamond Displacement Strike)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "conditions": [
+              "blind"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "j3ifglvL": {
+        "name": "Level 12: blinded and deafened",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Level 12: blinded and deafened",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "blind",
+              "deaf"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6nrx4200tr03hcu2ychfww"
+    },
+    "merritt-pow": {}
+  }
+}

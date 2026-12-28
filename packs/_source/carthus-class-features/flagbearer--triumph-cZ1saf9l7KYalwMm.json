@@ -1,0 +1,79 @@
+{
+  "_id": "cZ1saf9l7KYalwMm",
+  "_key": "!items!cZ1saf9l7KYalwMm",
+  "name": "Triumph",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "9ffVSYlnHBAR1rpT",
+  "sort": 1011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 10<sup>th</sup> level, a Flagbearer can make a special attack at his highest base attack bonus as a standard action. If he hits with this attack, he can activate his Active Command to issue a move, swift, or immediate action to a single ally as a free action. This ability can be used once per combat, and consumes a use of Active Command as normal.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Flagbearer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "gUz3eJMOLCQiAyPZ": {
+        "_id": "gUz3eJMOLCQiAyPZ",
+        "name": "After a Hit: Command an Ally",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one ally within 30 ft."
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "D0fHvqPe": {
+        "_id": "D0fHvqPe",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "combat",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "triumph"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clwbotpa0028p3j6ivsj9tedf"
+    },
+    "merritt-pow": {
+      "use": {
+        "gUz3eJMOLCQiAyPZ": {
+          "spend": {
+            "tag": "activeCommand",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

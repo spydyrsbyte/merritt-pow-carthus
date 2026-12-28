@@ -1,0 +1,100 @@
+{
+  "_id": "Yxn2abxuJKtT9Pn4",
+  "_key": "!items!Yxn2abxuJKtT9Pn4",
+  "name": "Kami Warden",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ROENyimHfoRnVkvl",
+  "sort": 6124000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "2DXszGjxQ6qX2rOD": {
+        "_id": "2DXszGjxQ6qX2rOD",
+        "name": "Kami Warden",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "dN4rr8Oj": {
+        "_id": "dN4rr8Oj",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Characters can act as bodyguards as well as assassins or spies; some mystically emulate the relationship between kami and their wards when protecting their charges. A character with this trick gains @UUID[Compendium.pf1.feats.Item.JSPFo2fBkNlrtVqi]{Bodyguard} and @UUID[Compendium.pf1.feats.Item.nW2GUYlGhZ2bmgdz]{In Harm’s Way} as bonus feats, ignoring their prerequisites. When using In Harm’s Way to intercept an attack, the character can spend 1 ki point to gains DR 10/cold iron and resistance 10 to acid, electricity, and fire for that attack.</p>"
+    },
+    "tag": "ninjaTricksKamiWarden",
+    "tags": [
+      "Ninja Tricks",
+      "Ninja Trick (Ninja)"
+    ],
+    "links": {
+      "supplements": [
+        {
+          "uuid": "Compendium.pf1.feats.Item.JSPFo2fBkNlrtVqi",
+          "level": 1,
+          "name": "Bodyguard"
+        },
+        {
+          "uuid": "Compendium.pf1.feats.Item.nW2GUYlGhZ2bmgdz",
+          "level": 1,
+          "name": "In Harm’s Way"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "2DXszGjxQ6qX2rOD": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

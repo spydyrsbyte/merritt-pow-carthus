@@ -1,0 +1,75 @@
+{
+  "_id": "k5tGHHXmZhjDTBJJ",
+  "_key": "!items!k5tGHHXmZhjDTBJJ",
+  "name": "Ki Resolve",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XugwHt6JxGTYoDvW",
+  "sort": 6042000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stalker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "v0l74szcb2IEiuw5": {
+        "_id": "v0l74szcb2IEiuw5",
+        "name": "Ki Resolve",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "m73damPN": {
+        "_id": "m73damPN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 7th level, the stalker may spend 1 point from his ki pool to gain a +4 insight bonus on a saving throw as an immediate action.</p>"
+    },
+    "tag": "kiResolve"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "v0l74szcb2IEiuw5": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.wSkHrQobwUbfhBab"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

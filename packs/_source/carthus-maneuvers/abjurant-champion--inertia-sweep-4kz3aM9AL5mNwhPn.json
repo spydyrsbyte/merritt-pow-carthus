@@ -1,0 +1,146 @@
+{
+  "_id": "4kz3aM9AL5mNwhPn",
+  "_key": "!items!4kz3aM9AL5mNwhPn",
+  "name": "Inertia Sweep",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "AzG5FvS4KKRlZR55",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "abjurant-champion",
+    "level": 6,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Abjurant Champion (Boost)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> None</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> Adjacent foes</p>\n<p><strong>Duration</strong> 1 minute</p>\n<hr>\n<p>All foes adjacent to you are entangled for 1 round, and must succeed on a Will save or suffer the effects of dimensional anchor for 1 minute.</p>",
+      "summary": "All foes adjacent to you are immobilized for 1 round, and must succeed on a Will save or be dimensional anchor'd for 1d4+1 rounds."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "f7gxmttkjGL6HqAp": {
+        "_id": "f7gxmttkjGL6HqAp",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "save",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "Adjacent foes"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        },
+        "save": {
+          "type": "will",
+          "dc": "@initiator.dc",
+          "description": "negates"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "0N2xdesx": {
+        "name": "Entangled, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Entangled (Inertia Sweep)",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "entangled"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "84WQ74H6": {
+        "name": "Dimensional anchor",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Dimensional anchor",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "minute",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>No extradimensional travel.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "yxxlac95"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "_id": "HavvVfn2KfpJF9Ue",
+  "_key": "!items!HavvVfn2KfpJF9Ue",
+  "name": "Sustained Inspirational Expertise",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XFfT5yWtId571sDA",
+  "sort": 6060000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Investigator"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "PuUhJ0zJ": {
+        "_id": "PuUhJ0zJ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When granting a bonus to allies via the inspirational expertise investigator talent, the investigator can spend one use of inspiration as a swift action the following round to extend the duration of the granted bonus for 1 additional round. The insight bonus granted decreases by 1 each round this ability is used. The investigator must be at least 11th level and have the inspirational expertise talent to select this talent.</p>"
+    },
+    "actions": {
+      "8gkq7my0qitknbzi": {
+        "_id": "8gkq7my0qitknbzi",
+        "activation": {
+          "type": "swift",
+          "unchained": {
+            "type": "action"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "investigatorTalentsSustainedInspirationalExpertise",
+    "tags": [
+      "Investigator Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "8gkq7my0qitknbzi": {
+          "spend": {
+            "tag": "inspiration",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 11,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

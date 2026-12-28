@@ -1,0 +1,36 @@
+{
+  "_id": "02DOSfNSESsyzOce",
+  "_key": "!items!02DOSfNSESsyzOce",
+  "name": "Runes of Resistance",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kjopeJOrZmEvHxga",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "changes": {
+      "2hMONO3r": {
+        "_id": "2hMONO3r",
+        "formula": "max(@attributes.hd.total + 5 * gte(@armor.type, 1) + 5 * gte(@armor.type, 2), @attributes.sr.total)",
+        "target": "spellResist",
+        "type": "untyped",
+        "operator": "set",
+        "priority": -1
+      }
+    },
+    "tag": "runesOfResistanceBuff",
+    "description": {
+      "value": "<p>Spell resistance 5 + Hit Dice in light armor, 10 + Hit Dice in medium or heavy armor.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

@@ -1,0 +1,127 @@
+{
+  "_id": "gu7rRgIvzacQnzt6",
+  "_key": "!items!gu7rRgIvzacQnzt6",
+  "name": "Sorcerer’s Sidestep",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "yA29ROidH7wBuhzr",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "cursed-razor",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Cursed Razor (Counter)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One cursed razor maneuver</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> Self</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>Drawing on your mystical connection with fortune for good and ill, you avoid even magical and unusual attacks. You can initiate this counter at any time to gain a +2 luck bonus on all saving throws for one round. This bonus improves by +1 for each cursed opponent within medium range (100 feet + 10 feet per initiator level), up to a maximum bonus of +10. </p>",
+      "summary": "You gain a luck bonus on saving throws for one round equal to +2 plus the number of cursed creatures within medium range (maximum +10)"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "HVmLeVs0ZhuJ0RwU": {
+        "_id": "HVmLeVs0ZhuJ0RwU",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "Self"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "rXtHSeZK": {
+        "name": "Sorcerer’s Sidestep, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Sorcerer’s Sidestep",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "changes": {
+              "tTmWB26G": {
+                "_id": "tTmWB26G",
+                "formula": "2",
+                "target": "allSavingThrows",
+                "type": "luck"
+              }
+            },
+            "contextNotes": {
+              "0mLYRbBg": {
+                "target": "allSavingThrows",
+                "text": "+1 per cursed opponent within medium range (maximum +10 in total)"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvarwza02kg03hck8k1wq0o"
+    },
+    "merritt-pow": {}
+  }
+}

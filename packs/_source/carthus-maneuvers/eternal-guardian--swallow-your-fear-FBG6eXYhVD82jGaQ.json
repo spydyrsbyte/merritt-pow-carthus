@@ -1,0 +1,142 @@
+{
+  "_id": "FBG6eXYhVD82jGaQ",
+  "_key": "!items!FBG6eXYhVD82jGaQ",
+  "name": "Swallow Your Fear",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "OchKN6Lutrno5wTM",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "eternal-guardian",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Eternal Guardian (Counter)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One Eternal Guardian maneuver</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> 60 ft.</p>\n<p><strong>Target</strong> One ally</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>Your knowledge of fear and devotion allows you to absorb and control harmful magics which can affect the mind. You can initiate this counter in response to an ally (including yourself) within 60 feet rolling a saving throw against a mind-affecting effect. You or your ally gains a +4 morale bonus on that saving throw. This bonus increases by +1 per 6 Initiator Levels beyond 6. Additionally if the save is successful they gain a temporary HP equal to twice your Initiator Level for 1 minute.</p>",
+      "summary": "You or an ally gain a morale bonus to a save against a mind-affecting effect. If your target succeeds on your save, they gain temporary hit points."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "Q0W2XEvvmMp6KCif": {
+        "_id": "Q0W2XEvvmMp6KCif",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "One ally"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "v77UbfmD": {
+        "name": "Morale bonus",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Morale bonus",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "9pTbT4DL": {
+                "_id": "9pTbT4DL",
+                "formula": "4+max(0,floor((@initiator-6)/6))",
+                "target": "allSavingThrows",
+                "type": "morale"
+              }
+            }
+          },
+          "flags": {}
+        }
+      },
+      "0DVXsN2G": {
+        "name": "Successful save: temporary hit points",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "2*@initiator",
+        "buff": {
+          "name": "Successful save: temporary hit points",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "minute",
+              "value": "1",
+              "end": "initiative"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvd492l031703hc7itr50xm"
+    },
+    "merritt-pow": {}
+  }
+}

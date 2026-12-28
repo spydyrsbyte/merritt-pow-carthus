@@ -1,0 +1,93 @@
+{
+  "_id": "NrEFS1byscxbi1qz",
+  "_key": "!items!NrEFS1byscxbi1qz",
+  "name": "Dark Side of the Moon",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6308000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ezBeIBlpRkGmFihn": {
+        "_id": "ezBeIBlpRkGmFihn",
+        "name": "Dark Side of the Moon",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, floor(@class.unlevel / 2)))d6",
+              "types": [
+                "negative",
+                "cold"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "value": "max(1, @abilities.cha.mod)",
+          "units": "round"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + gte(@class.unlevel, 10)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You can afflict other creatures with the darkness that is the moon’s other aspect. You call down a 10- ft. burst of darkness within 60 ft. Creatures caught in the burst take 1d6 negative energy and cold damage per two oracle levels. A successful Reflex save halves the damage. You may use this ability once per day, plus one additional time per day at 10th level.</p><p>At 10th level, the darkness is so palpable that creatures that fail their saving throws are entangled for 1 round.</p><p>At 15th level, the burst area also comes under the effect of a deeper darkness spell. The deeper darkness effect persists for a number of rounds equal to your Charisma modifier.</p><p>ll Met by Moonlight (Su): You radiate the maddening aura of the midnight orb. As a standard action, you can inflict 1d4+1 points of Wisdom and Charisma damage on a single creature within 30 ft. who can see you. A Will save halves the ability damage. A creature reduced to 0 Wisdom or Charisma goes insane and acts as if affected by the insanity and rage spells.</p><p>At 11th level, the ability damage increases to 1d6+1.</p><p>You may use this ability once per day at 7th level and 1 additional time per day every 4 levels thereafter. You must be at least 7th level to select this revelation.</p>"
+    },
+    "tag": "lunarMysteryDarkSideOfTheMoon",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 7,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.BaGqZdeMasezyD5c"
+        ],
+        "not": []
+      }
+    }
+  }
+}

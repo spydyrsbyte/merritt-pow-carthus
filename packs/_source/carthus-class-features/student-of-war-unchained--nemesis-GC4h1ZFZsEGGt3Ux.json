@@ -1,0 +1,84 @@
+{
+  "_id": "GC4h1ZFZsEGGt3Ux",
+  "_key": "!items!GC4h1ZFZsEGGt3Ux",
+  "name": "Nemesis",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vpxfIBE0KswUhih8",
+  "sort": 404000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, once per day as a swift action, a student of war can focus on a weapon she holds and render it anathema to her studied foe. The weapon gains the bane special ability against the creature for 1 minute or until the student of war uses know your enemy against a different foe.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Student of War Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "CcA3vHOV5kl0kVSA": {
+        "_id": "CcA3vHOV5kl0kVSA",
+        "name": "Make the Weapon Anathema",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "pgkSGTGH": {
+        "_id": "pgkSGTGH",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "nemesis"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5kubx40mb63j6i9yjrbdfj"
+    },
+    "merritt-pow": {
+      "use": {
+        "CcA3vHOV5kl0kVSA": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.al9EJyq856fK58ye",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

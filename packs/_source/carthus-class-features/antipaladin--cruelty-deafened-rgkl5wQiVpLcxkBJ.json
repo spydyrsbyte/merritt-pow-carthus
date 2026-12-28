@@ -1,0 +1,97 @@
+{
+  "_id": "rgkl5wQiVpLcxkBJ",
+  "_key": "!items!rgkl5wQiVpLcxkBJ",
+  "name": "Deafened",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "HtgKE1Mu1sBevDCa",
+  "sort": 6046000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Antipaladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "wpq53RXBGDaHYv6P": {
+        "_id": "wpq53RXBGDaHYv6P",
+        "name": "Afflict the Touched Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "creature touched"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Fortitude negates"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "VvOCOC5Z": {
+        "_id": "VvOCOC5Z",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The target is no longer deafened.</p>"
+    },
+    "tag": "crueltyDeafened",
+    "tags": [
+      "Cruelty"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "wpq53RXBGDaHYv6P": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.DdYG6BqIO1J4zyYx",
+              "duration": "@classLevel"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

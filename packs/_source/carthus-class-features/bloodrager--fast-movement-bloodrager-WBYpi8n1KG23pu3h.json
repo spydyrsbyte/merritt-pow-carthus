@@ -1,0 +1,44 @@
+{
+  "_id": "WBYpi8n1KG23pu3h",
+  "_key": "!items!WBYpi8n1KG23pu3h",
+  "name": "Fast Movement (Bloodrager)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "R4DYm0KYEOvk0q3U",
+  "sort": 104000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A bloodrager’s land speed is faster than is normal for his race by 10 feet. This benefit applies only when he is wearing no armor, light armor, or medium armor, and not carrying a heavy load. Apply this bonus before modifying the bloodrager’s speed due to any armor worn or load carried. This bonus stacks with any other bonuses to the bloodrager’s land speed.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Bloodrager"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "1kJejZPC": {
+        "_id": "1kJejZPC",
+        "formula": "10 * lte(@armor.type, 2) * lt(@attributes.encumbrance.level, 2)",
+        "target": "landSpeed",
+        "type": "untyped"
+      }
+    },
+    "tag": "fastMovement"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv7n0qum0qha3j6gqqn89xtd"
+    }
+  }
+}

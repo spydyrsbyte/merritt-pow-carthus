@@ -1,0 +1,123 @@
+{
+  "_id": "rCGTUsLEO7v3UFCs",
+  "_key": "!items!rCGTUsLEO7v3UFCs",
+  "name": "Huntsman’s Curse",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "yA29ROidH7wBuhzr",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "cursed-razor",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [
+      "curse"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Cursed Razor (Strike) [curse]</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One cursed razor maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>Creatures struck down by this curse find themselves slowed as though in a nightmare, unable to escape their pursuers. Make a melee or ranged attack against a target within 30ft. If it hits, it deals weapon damage as normal, and the target must succeed at a Will save (DC 13 + your initiation modifier) or become cursed and staggered for a number of rounds equal to your initiator level. In addition, a target that fails its save takes a –1 penalty on attack rolls, Reflex saves, and to its AC, and moves at half its normal speed for the same duration.</p>",
+      "summary": "Your melee attack curses, staggers, and penalizes the target unless they succeed at a Will save."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "negates"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "sbH750aW": {
+        "name": "Cursed and staggered",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Cursed and staggered",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiator",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Cursed.</p>"
+            },
+            "changes": {
+              "nNk50mHd": {
+                "_id": "nNk50mHd",
+                "formula": "-1",
+                "target": "attack",
+                "type": "untyped"
+              },
+              "7kmwv7UV": {
+                "_id": "7kmwv7UV",
+                "formula": "-1",
+                "target": "ref",
+                "type": "untyped"
+              },
+              "PJsYCV4B": {
+                "_id": "PJsYCV4B",
+                "formula": "-1",
+                "target": "ac",
+                "type": "untyped"
+              },
+              "Gsyo8jSO": {
+                "_id": "Gsyo8jSO",
+                "formula": "-floor(@attributes.speed.land.base/2)",
+                "target": "landSpeed",
+                "type": "untyped"
+              }
+            },
+            "conditions": [
+              "staggered"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvarn5a02k703hcbvn8h1ig"
+    },
+    "merritt-pow": {}
+  }
+}

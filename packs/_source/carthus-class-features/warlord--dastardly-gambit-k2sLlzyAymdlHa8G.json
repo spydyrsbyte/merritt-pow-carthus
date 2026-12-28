@@ -1,0 +1,136 @@
+{
+  "_id": "k2sLlzyAymdlHa8G",
+  "_key": "!items!k2sLlzyAymdlHa8G",
+  "name": "Dastardly Gambit",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "GH0BexgKT0UIh15m",
+  "sort": 6018000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warlord"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Vz77qrGCM0z0dCPD": {
+        "_id": "Vz77qrGCM0z0dCPD",
+        "name": "Begin the Gambit",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "ngFJ1R2DfQNxhafq": {
+        "_id": "ngFJ1R2DfQNxhafq",
+        "name": "Success",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "qgxRUG5RMt0FJpgQ": {
+        "_id": "qgxRUG5RMt0FJpgQ",
+        "name": "Failure (Rake)",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "x2VmwCxG": {
+        "_id": "x2VmwCxG",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Risk:</strong> The warlord makes a dirty trick attempt.</p><p><strong>Reward:</strong> The warlord and each of his allies gain a morale bonus equal to the warlord’s initiation modifier on the damage roll of the next attack they make before the start of the warlord’s next turn.</p>"
+    },
+    "tag": "dastardlyGambit",
+    "tags": [
+      "Gambit"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Vz77qrGCM0z0dCPD": {
+          "combat": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.zbg2zixqEm1KoFqR",
+              "level": "max(0, floor(@initiation / 2))"
+            }
+          ]
+        },
+        "ngFJ1R2DfQNxhafq": {
+          "recover": "max(2, @initiation)",
+          "to": "allies",
+          "feet": 60,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.8yWpWSTUk8NOkIHG",
+              "level": "max(1, @initiation)"
+            }
+          ],
+          "note": "A maneuver initiated as part of the gambit cannot be recovered."
+        },
+        "qgxRUG5RMt0FJpgQ": {
+          "recover": 1,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.hS0fAr2KDC1n09Uk"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

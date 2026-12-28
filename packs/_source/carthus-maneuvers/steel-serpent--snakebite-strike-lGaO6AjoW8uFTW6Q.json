@@ -1,0 +1,98 @@
+{
+  "_id": "lGaO6AjoW8uFTW6Q",
+  "_key": "!items!lGaO6AjoW8uFTW6Q",
+  "name": "Snakebite Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "Cb5sAJnHWYFrx8Tq",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "steel-serpent",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Steel Serpent (Strike)</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>Make a melee attack. On a hit the target is affected by corrupt ki and takes 1d4 damage for every 2 initiator levels you possess (minimum 1d4) at the start of your next turn.</p><p>After initiating this strike you may immediately re-prepare it.</p>",
+      "summary": "Target takes damage at the start of your next turn"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "VSxfc25f": {
+        "name": "Corrupt ki",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Corrupt ki",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "description": {
+              "value": "<p>Takes [[/r (max(1,floor(@initiator / 2)))d4]] damage at the start of the initiator's next turn.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "XMLkHbrl": {
+        "text": "At the start of your next turn: [[(max(1,floor(@initiator.level / 2)))d4]] damage.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "enq4h0bv"
+    },
+    "merritt-pow": {}
+  }
+}

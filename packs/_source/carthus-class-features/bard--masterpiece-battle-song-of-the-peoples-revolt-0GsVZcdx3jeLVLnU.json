@@ -1,0 +1,83 @@
+{
+  "_id": "0GsVZcdx3jeLVLnU",
+  "_key": "!items!0GsVZcdx3jeLVLnU",
+  "name": "Battle Song of the People's Revolt",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6016000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "qvCPQ6d5eXdMprXY": {
+        "_id": "qvCPQ6d5eXdMprXY",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "tCn6CIIn": {
+        "_id": "tCn6CIIn",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Battle Song of the People's Revolt</strong></p><p>This song for fife and drum is found in many folios filled with music intended to unite the people of Andoran in their secession from Cheliax.</p><p>Prerequisite: Perform (percussion) or Perform (wind) 4 ranks.</p><p>Cost: Feat or 2nd-level bard spell known.</p><p>Effect: When you learn this masterpiece, choose a teamwork feat for which you meet the prerequisites. Once the feat is chosen, it can’t be changed. This performance grants the chosen feat to all allies within 30 feet who can see and hear you. Your allies don’t need to meet the prerequisites of this feat. Abilities that extend the duration of a bardic performance, such as Lingering Performance, affect this masterpiece.</p><p>Use: 1 bardic performance round per round.</p><p>Action: 1 standard action.</p><p>Special: You can gain this masterpiece multiple times. Each time you take this masterpiece, it grants a different teamwork feat.</p>"
+    },
+    "tag": "masterpieceBattleSongOfThePeoplesRevolt",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "qvCPQ6d5eXdMprXY": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "note": "Action: 1 standard action."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": true,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

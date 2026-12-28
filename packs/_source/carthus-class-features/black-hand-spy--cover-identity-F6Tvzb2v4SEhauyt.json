@@ -1,0 +1,78 @@
+{
+  "_id": "F6Tvzb2v4SEhauyt",
+  "_key": "!items!F6Tvzb2v4SEhauyt",
+  "name": "Cover Identity",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fnRBzGZNkYyhhJ9y",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A black hand  spy is rigorously trained to establish nearly flawless cover identities. For every distinct Craft or Profession skill in which she has at least 2 ranks, she may have one cover identity. Each cover identity must be a specific person (such as &quot;Jolan Turnbuckle, bread-baker for the town of Last Rest&quot;), not a generic description (such as &quot;baker&quot;). She may at any time end an existing cover identity and establish a new one in its place.</p><p>While operating under any of her cover identities, she gains a +4 circumstance bonus on Disguise checks and a +2 bonus on Bluff and Gather Information checks. For each additional 2 ranks (beyond the minimum 2) that the black hand spy possesses in a cover identity's associated Craft or Profession skill, each of these bonuses increases by 1. At the DM's discretion, these bonuses may be reduced or eliminated in regions where the cover identity would seem out of place.</p><p>Establishing a new cover identity or replacing an old one means the black network spy must acquire documentation and personal effects, establish a place of business, and otherwise set up a believable second life. This process takes 1d4 weeks, during which she may do nothing else, and costs 6d10 sp. The black network spy does not need to set up a cover identity immediately for every Craft or Profession skill in which she has 2 ranks; she may wait until a good opportunity presents itself if desired. For example, she might wish to hold a cover identity option in reserve to take advantage of the unlikely cover class ability (see below).</p><p>The cover identity ability does not provide any additional skills that might be necessary to make a cover identity believable, such as knowledge of the proper homeland, the ability to speak a foreign language, spellcasting ability, or the like. Thus, black hand spies generally pick cover identities that complement their existing skills.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Black Hand Spy"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "SbPKuW14vz3NixsC": {
+        "_id": "SbPKuW14vz3NixsC",
+        "name": "Take On a Cover Identity",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "tWiQK6g6": {
+        "_id": "tWiQK6g6",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "coverIdentity"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5dkxpl0mi13j6ivssvuwe3"
+    },
+    "merritt-pow": {
+      "use": {
+        "SbPKuW14vz3NixsC": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.R11Yy126aTqd3ZM4",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "_id": "FKX8F6fFWwyMGMAp",
+  "_key": "!items!FKX8F6fFWwyMGMAp",
+  "name": "Blessing of the Harrow",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "wi5YQDycQsE9Zz8m",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Once per day, a Harrower may perform a harrowing for herself and all allies within 20 feet of her. This harrowing takes 10 minutes, and allies to be affected by it must remain within 20 feet of the Harrower for the entire time. At the conclusion of the harrowing, count up the number of cards from each suit that were used in the reading. This harrowing provides a bonus based upon the suit with the most cards showing. In case of a tie, choose one suit. The bonus lasts for 24 hours. The suits grant insight bonuses as follows. Strength: +1 on attack rolls; Dexterity: +1 to AC; Constitution: +1 on weapon damage rolls; Intelligence: +1 on all skill checks; Wisdom: +1 on all saving throws; Charisma: +1 on caster level and concentration checks.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Harrower"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "RuxGSVpxgvg9pEU2": {
+        "_id": "RuxGSVpxgvg9pEU2",
+        "name": "Perform a Harrowing",
+        "sort": 0,
+        "activation": {
+          "type": "minute",
+          "cost": 10
+        },
+        "range": {
+          "units": "ft",
+          "value": "20"
+        },
+        "target": {
+          "value": "allies within 20 ft."
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "GmlA7IWx": {
+        "_id": "GmlA7IWx",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "blessingOfTheHarrow"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5gv8jt10z43j6i4k7371zd"
+    },
+    "merritt-pow": {
+      "use": {
+        "RuxGSVpxgvg9pEU2": {
+          "to": "allies",
+          "feet": 20,
+          "choose": [
+            {
+              "name": "Strength",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.ViwFDRZ83w95TSAz"
+                }
+              ]
+            },
+            {
+              "name": "Dexterity",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.uXOXKjjmozO8SNhL"
+                }
+              ]
+            },
+            {
+              "name": "Constitution",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.fKxzIyOzKh50jAtX"
+                }
+              ]
+            },
+            {
+              "name": "Intelligence",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.AWkR05BrygArQth6"
+                }
+              ]
+            },
+            {
+              "name": "Wisdom",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.bCGGH8Ix2JtnfbMd"
+                }
+              ]
+            },
+            {
+              "name": "Charisma",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.VAhQrv0A5GgKDVUz"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "_id": "h3EtsnEg5N5RIDze",
+  "_key": "!items!h3EtsnEg5N5RIDze",
+  "name": "Dragon's Breath",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "MGCndodcKBVjo5gM",
+  "sort": 6125000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Psychic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "Z1Ktkuu7": {
+        "_id": "Z1Ktkuu7",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The psychic can spend 2 points from her phrenic pool to change a linked spell that has a line or burst area of effect into a 30-foot cone that emanates from the psychic’s mouth as a breath weapon.</p>"
+    },
+    "actions": {
+      "v879lyv0zbpyuawo": {
+        "_id": "v879lyv0zbpyuawo",
+        "activation": {
+          "type": "free",
+          "unchained": {
+            "type": "free"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "amplificationDragonsBreath",
+    "tags": [
+      "Phrenic Amplifications"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "v879lyv0zbpyuawo": {
+          "spend": {
+            "tag": "phrenicPool",
+            "cost": 2
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 11,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

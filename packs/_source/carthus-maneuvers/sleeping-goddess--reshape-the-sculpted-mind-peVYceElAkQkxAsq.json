@@ -1,0 +1,175 @@
+{
+  "_id": "peVYceElAkQkxAsq",
+  "_key": "!items!peVYceElAkQkxAsq",
+  "name": "Reshape the Sculpted Mind",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "IY8lKXXqGNltzc7H",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "sleeping-goddess",
+    "level": 5,
+    "prerequisite": 2,
+    "descriptors": [
+      "mind-affecting"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Sleeping Goddess (Strike) [mind-affecting]</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Prerequisites</strong> Two Sleeping Goddess maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>Your intimate acquaintance with the nature of the mind allows you to strike it where it’s most vulnerable. Make an attack. If it hits, it deals weapon damage as normal plus an additional 1d4 points of Intelligence, Wisdom, or Charisma damage (your choice), and the target must succeed at a Will save or be affected by one of the following effects, depending on the type of ability damage selected. A target that is immune to ability damage still suffers this additional effect.</p><p><strong><em>Intelligence</em></strong>: The target’s ability to express its thoughts is dampened, causing it to be unable to communicate with others, even by telepathy, for a number of rounds equal to the Intelligence damage dealt by this strike. The target can still hear others, but anything it says or tries to convey non-verbally is completely unintelligible, even to a creature under the effect of a <em>tongues </em>spell or similar effect. Spells that require verbal components suffer a 50% chance of failure while the target is affected by this strike.</p><p><strong><em>Wisdom</em></strong>: The target loses its grasp on reality, causing it to become confused for a number of rounds equal to the Wisdom damage dealt by this strike.</p><p><strong><em>Charisma</em></strong>: The target’s confidence and ability to believe in itself is shattered, causing it to become shaken and gain a number of stacks of frightened equal to the charisma damage suffered. This use of this strike is considered a fear effect.</p><p><strong>Augment: </strong>You can augment this maneuver in one or more of the following ways:</p><ul><li>For every 2 power points you spend, the ability damage dealt by this strike increases by one.</li><li>If you expend your psionic focus while initiating this strike, you ignore any immunity to mind-affecting effects or fear effects the target possesses. Instead, a normally-immune target gains a +5 resistance bonus on its saving throw.</li></ul>",
+      "summary": "Your attack deals 1d4 damage to a mental ability score and may damage the opponent’s mind temporarily."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "negates the additional effect"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "J9JeZIQC": {
+        "name": "Intelligence: cannot communicate",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Intelligence: cannot communicate",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d4",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Cannot communicate; verbal spells fail 50% of the time.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "kF91B0tH": {
+        "name": "Confused, 1d4 rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Confused (Reshape the Sculpted Mind)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d4",
+              "end": "initiative"
+            },
+            "conditions": [
+              "confused"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "4UWZZshT": {
+        "name": "Shaken, 1d4 rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Shaken (Reshape the Sculpted Mind)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d4",
+              "end": "initiative"
+            },
+            "conditions": [
+              "shaken"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "Lvz1C2Wi": {
+        "name": "Frightened 1",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Frightened 1",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d4",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Frightened: 1 stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "kFhGZ5UD": {
+        "text": "[[1d4]] Intelligence, Wisdom or Charisma damage (+1 per 2 power points)",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "yv6zuih7"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "_id": "1UbCF6ikejyflAsy",
+  "_key": "!items!1UbCF6ikejyflAsy",
+  "name": "Venemous Stare",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RVTsOlg9YCljrhWU",
+  "sort": 6052000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "nYwB9y0GH8lnuBIY": {
+        "_id": "nYwB9y0GH8lnuBIY",
+        "name": "Venemous Stare",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.wis.mod",
+          "description": "negates"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6 + max(1, floor(@class.unlevel / 2))",
+              "types": [
+                "nonlethal"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @abilities.wis.mod)"
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>As a standard action, you can activate a gaze attack with a 30-foot range (Pathfinder RPG Bestiary 300). This is an active gaze attack that can target a single creature within range. The target must make a Will save (DC = 10 + 1/2 your cleric level + your Wisdom modifier). Those that fail take 1d6 points of nonlethal damage + 1 point for every two cleric levels you possess and are fascinated until the beginning of your next turn. You can use this ability a number of times per day equal to 3 + your Wisdom modifier. This is a mind-affecting effect.</p>"
+    },
+    "tag": "scalykindVenemousStare",
+    "tags": [
+      "Scalykind"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

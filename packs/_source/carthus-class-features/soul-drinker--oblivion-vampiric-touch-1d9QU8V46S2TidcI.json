@@ -1,0 +1,83 @@
+{
+  "_id": "1d9QU8V46S2TidcI",
+  "_key": "!items!1d9QU8V46S2TidcI",
+  "name": "Oblivion (Vampiric Touch)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ru11rdOXga4uBqCg",
+  "sort": 6014000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Soul Drinker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "oE5TCbYeATkHbV68": {
+        "_id": "oE5TCbYeATkHbV68",
+        "name": "Vampiric Touch",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "0VlfQpWT": {
+        "_id": "0VlfQpWT",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "oblivionVampiricTouch",
+    "description": {
+      "value": "<p>Vampiric Touch at will as a spell-like ability for 1 soul point.</p>"
+    },
+    "tags": [
+      "Oblivion"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "oE5TCbYeATkHbV68": {
+          "spend": {
+            "tag": "soulPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.5wWriHKru7NjBZPs"
+        ],
+        "not": []
+      }
+    }
+  }
+}

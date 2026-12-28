@@ -1,0 +1,81 @@
+{
+  "_id": "znDWS1DFp7kV7ySe",
+  "_key": "!items!znDWS1DFp7kV7ySe",
+  "name": "Quickening Reinforcements",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ohmt31Qwwd5nda3g",
+  "sort": 6023000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Blacksmith"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "9jUvR4bHF0a1D9IU": {
+        "_id": "9jUvR4bHF0a1D9IU",
+        "name": "Perform the Maintenance",
+        "sort": 0,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "you and [[max(1, 1 + @abilities.con.mod)]] allies"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "25rkSODj": {
+        "_id": "25rkSODj",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The blacksmith oils the joints and treats the leather of his and his allies’ gear, granting them a +1 competence bonus to Reflex saves, plus an additional +1 for every 5 class levels the blacksmith possesses.</p>"
+    },
+    "tag": "maintenanceQuickeningReinforcements",
+    "tags": [
+      "Maintenances"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "9jUvR4bHF0a1D9IU": {
+          "to": "targets",
+          "selfToo": true,
+          "max": "max(1, 1 + @abilities.con.mod) + 1",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.uGu0rz4UejSZn7QI",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

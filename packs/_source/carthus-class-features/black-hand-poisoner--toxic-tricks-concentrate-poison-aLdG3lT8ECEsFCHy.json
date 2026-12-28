@@ -1,0 +1,75 @@
+{
+  "_id": "aLdG3lT8ECEsFCHy",
+  "_key": "!items!aLdG3lT8ECEsFCHy",
+  "name": "Concentrate Poison",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DnFgL7s3sOvdFOXS",
+  "sort": 6015000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Black Hand Poisoner"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ZvBEQZHqpNPXpH9N": {
+        "_id": "ZvBEQZHqpNPXpH9N",
+        "name": "Concentrate Two Doses",
+        "sort": 0,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "1lFTL0TB": {
+        "_id": "1lFTL0TB",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As the alchemist discovery (Advanced Player’s Guide 29).</p>"
+    },
+    "tag": "toxicTricksConcentratePoison",
+    "tags": [
+      "Toxic Tricks",
+      "Toxic Trick"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ZvBEQZHqpNPXpH9N": {
+          "spend": {
+            "tag": "toxicTrick",
+            "cost": 1
+          },
+          "note": "Frequency +50%, DC +2; ruined after 1 hour."
+        }
+      }
+    }
+  }
+}

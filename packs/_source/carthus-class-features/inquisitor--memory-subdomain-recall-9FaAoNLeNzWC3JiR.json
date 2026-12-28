@@ -1,0 +1,64 @@
+{
+  "_id": "9FaAoNLeNzWC3JiR",
+  "_key": "!items!9FaAoNLeNzWC3JiR",
+  "name": "Recall",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RVTsOlg9YCljrhWU",
+  "sort": 6375000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>With a touch, you can cause a creature to recall some bit of forgotten lore or information. The creature can retry any Knowledge skill check it has made within the past minute, gaining a insight bonus on the check equal to your Wisdom modifier. You can use this ability a number times per day equal to 3 + your Wisdom modifier.</p>"
+    },
+    "actions": {
+      "lz2izxqzxngbru67": {
+        "_id": "lz2izxqzxngbru67",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "touch"
+        },
+        "sort": 0,
+        "target": {
+          "value": "creature touched"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "3 + @abilities.wis.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "memorySubdomainRecall",
+    "tags": [
+      "Memory Subdomain"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

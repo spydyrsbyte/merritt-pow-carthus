@@ -1,0 +1,100 @@
+{
+  "_id": "zmf4EOwrxCOHwmGU",
+  "_key": "!items!zmf4EOwrxCOHwmGU",
+  "name": "Healing Salve",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sGKPJwJyVlhybuAE",
+  "sort": 6020000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "sEGkiaBFpJUPgtnG": {
+        "_id": "sEGkiaBFpJUPgtnG",
+        "name": "Heal Yourself (boost)",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "hItm3sRl5XsUXybF": {
+        "_id": "hItm3sRl5XsUXybF",
+        "name": "Heal an Adjacent Ally (strike)",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "5"
+        },
+        "target": {
+          "value": "one adjacent ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "X6c3sxIb": {
+        "_id": "X6c3sxIb",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When you initiate this boost, you may heal yourself or an adjacent ally as if you used a triage as a Medic of your level. If you choose to heal another target this maneuver is instead a strike.</p>"
+    },
+    "tag": "cardHealingSalve",
+    "tags": [
+      "Professional Gambler",
+      "Special Card"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "sEGkiaBFpJUPgtnG": {
+          "note": "Heals as a triage of a medic of your level."
+        },
+        "hItm3sRl5XsUXybF": {
+          "note": "Heals as a triage of a medic of your level."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": true,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

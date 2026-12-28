@@ -1,0 +1,77 @@
+{
+  "_id": "bBNXA3UCr4Z4Yk4G",
+  "_key": "!items!bBNXA3UCr4Z4Yk4G",
+  "name": "Major Form (Lion)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6061000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "LFdDOGl1DxE6Y0gE": {
+        "_id": "LFdDOGl1DxE6Y0gE",
+        "name": "Take the Major Form",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "P1j56Ypi": {
+        "_id": "P1j56Ypi",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Your shape changes to that of a dire lion. While in this form, you gain a base speed of 40 feet, low-light vision, and scent (30 feet). Once per day for every 2 shifter levels you have, you can utter a mighty roar, allowing you to attempt an Intimidate check with a +5 circumstance bonus to demoralize enemies within 30 feet. Allies gain a +1 morale bonus on attack and damage rolls against creatures affected by this ability. At 8th level, you gain one of the following teamwork feats as a bonus feat: Outflank, Pack Attack, Paired Opportunists, or Shake It Off. You can grant allies within 30 feet the benefits of this feat as a swift action for a number of rounds equal to 3 + your Wisdom modifier. At 15th level, you provide a flanking bonus to any ally who threatens the same opponent as you do, and you can change places with an adjacent ally as a move action that does not provoke an attack of opportunity, as if using the Swap Places feat.</p>"
+    },
+    "tag": "lionMajorFormLion",
+    "tags": [
+      "Lion"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "LFdDOGl1DxE6Y0gE": {
+          "level": 4,
+          "spend": {
+            "tag": "wildShape",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

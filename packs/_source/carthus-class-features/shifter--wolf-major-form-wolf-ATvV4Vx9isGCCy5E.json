@@ -1,0 +1,77 @@
+{
+  "_id": "ATvV4Vx9isGCCy5E",
+  "_key": "!items!ATvV4Vx9isGCCy5E",
+  "name": "Major Form (Wolf)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6120000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "MLCB5kx3CKspKsND": {
+        "_id": "MLCB5kx3CKspKsND",
+        "name": "Take the Major Form",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "07NYKfLX": {
+        "_id": "07NYKfLX",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Your shape changes to that of a dire wolf. While in this form, you gain a base speed of 50 feet, low-light vision, scent (30 feet), a bite attack (1d8 damage), and you can make a trip attempt with your bite attack. At 8th level, the range of your scent ability increases to 40 feet and you gain a +4 racial bonus on Survival checks when tracking with scent. At 15th level, you gain Improved Natural Attack (bite) (Bestiary 315).</p>"
+    },
+    "tag": "wolfMajorFormWolf",
+    "tags": [
+      "Wolf"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "MLCB5kx3CKspKsND": {
+          "level": 4,
+          "spend": {
+            "tag": "wildShape",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

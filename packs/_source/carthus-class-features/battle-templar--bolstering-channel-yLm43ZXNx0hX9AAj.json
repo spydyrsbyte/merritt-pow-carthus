@@ -1,0 +1,72 @@
+{
+  "_id": "yLm43ZXNx0hX9AAj",
+  "_key": "!items!yLm43ZXNx0hX9AAj",
+  "name": "Bolstering Channel",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Lb5Uns3HKJkGqtM5",
+  "sort": 910000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 9th level, the battle templar may channel the energy of his god while recovering his martial strength. As a standard action, the battle templar recovers a single maneuver and may channel energy as part of that action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Battle Templar"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "lkHD3e3CcDCmYnLY": {
+        "_id": "lkHD3e3CcDCmYnLY",
+        "name": "Recover and Channel",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "oD3RkIuj": {
+        "_id": "oD3RkIuj",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "bolsteringChannel",
+    "showInCombat": true
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "xax6ic4q"
+    },
+    "merritt-pow": {
+      "use": {
+        "lkHD3e3CcDCmYnLY": {
+          "recover": 1,
+          "note": "Channel energy as part of this action."
+        }
+      }
+    }
+  }
+}

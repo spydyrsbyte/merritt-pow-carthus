@@ -1,0 +1,98 @@
+{
+  "_id": "WasjxFa8KP5EkEeJ",
+  "_key": "!items!WasjxFa8KP5EkEeJ",
+  "name": "Intoxicating Petal Storm",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "75zDbLZ702mUJTJ7",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "intoxicating-petal",
+    "level": 6,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Intoxicating Petal (Strike)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Initiation Action</strong> 1 full round action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> 30ft Burst</p>\n<p><strong>Duration</strong> See text</p>\n<hr>\n<p>Your intoxicating petals rain down, sowing strife and destruction wherever they land. When you initiate this maneuver, all creatures other than yourself in the area must make a Will save or take your weapon damage + 8d6 additional damage. A successful save halves this damage. Creatures that are sprouted and fail this save become staggered for a number of rounds equal to your initiation modifier.</p><p>At 15th level and every 3 levels after, this strike deals +2d6 damage.</p>",
+      "summary": "Attack all creatures within 30ft"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "((8 + 2 * max(0, 1 + floor((@initiator.level - 15) / 3))))d6",
+      "damageTypes": [],
+      "activation": "full",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "half"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "7MGNz9Gf": {
+        "name": "Staggered, rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Staggered (Intoxicating Petal Storm)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "conditions": [
+              "staggered"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "a7OAAUjO": {
+        "text": "30-ft. burst: the damage applies to every other creature in it, no attack roll.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "h299fg8h"
+    },
+    "merritt-pow": {}
+  }
+}

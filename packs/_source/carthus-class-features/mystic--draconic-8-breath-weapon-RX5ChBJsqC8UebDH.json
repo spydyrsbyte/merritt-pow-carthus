@@ -1,0 +1,124 @@
+{
+  "_id": "RX5ChBJsqC8UebDH",
+  "_key": "!items!RX5ChBJsqC8UebDH",
+  "name": "Breath Weapon",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 8th level, you gain a breath weapon that you can use once per day. This breath weapon deals 1d6 points of damage of your energy type per bloodrager level. Those caught in the area of the breath can attempt a Reflex saving throw for half damage. The DC of this save is equal to 10 + 1/2 your bloodrager level + your Constitution modifier. The shape of the breath weapon depends on your dragon type (as indicated on the above table). At 16th level, you can use this ability twice per day. At 20th level, you can use this ability three times per day.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1 + gte(@class.unlevel, 16) + gte(@class.unlevel, 20)"
+    },
+    "actions": {
+      "e1eCpglKGEkxttIK": {
+        "_id": "e1eCpglKGEkxttIK",
+        "sort": 0,
+        "name": "Breath Weapon",
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "creatures in the area"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(@class.unlevel)d6",
+              "types": [
+                "%energy%"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "%shape%",
+          "size": "%length%",
+          "origin": {
+            "self": true
+          }
+        }
+      }
+    },
+    "tags": [
+      "8th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.0Uko6JEeNYImaSBs",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Z7J35zQ7uKYuDHpk",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.mLEfyahPNPtI1e9U",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.xNXw3qGTHh80GI3N",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.LcLOdxHgWQ0qe7a7",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.x1tp9oKtnoHUJBuW",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.YGoccFvzbv2zw67s",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.hhL20EeHXXrW3u5q",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.GCHHiTIBptoosktk",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.DVsDuYNF3q9f0qEN",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.5wCIH55Y2MCzwlqG",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.XvVsUPK7vjIAnTjt",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.4BDxgK1V7MzkbqP4",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.hBBMi490d6pzXTlx",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.SU43JkOlmUV7HbDF",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.sw2bQ2ZEewzIeQOZ",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.D6OmbaucCuVmbJgC",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.KNy4OZqB0JGBDgtn",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.HEOKqW4ixPwOTGJS",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.rJJLJN3fwTT5qgQ4",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.GXxtrY4WgeK2SUc9",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.NPCCnh64kQs5mSi5",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.2uTEDuIu0EYgBEiw",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.2PDoLtWIbhGVNr95",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.YJjKEIpLSiCkFW3Y",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.escJmzcNinldTFiC",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.hDhPObNvVsH1yP6l",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.c3Bl4evYFjQf8i9a",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Ch6vBQ2rpv3d1U7P",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.PzxaH1CHFOjiFQVi",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.l2AtkhmtnlWlHnE4"
+        ],
+        "not": []
+      }
+    }
+  }
+}

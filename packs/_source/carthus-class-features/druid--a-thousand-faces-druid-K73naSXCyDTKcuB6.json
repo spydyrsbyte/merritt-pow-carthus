@@ -1,0 +1,70 @@
+{
+  "_id": "K73naSXCyDTKcuB6",
+  "_key": "!items!K73naSXCyDTKcuB6",
+  "name": "A Thousand Faces (Druid)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "LZzPf7S0UXGfIboX",
+  "sort": 1314000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 13th level, a druid gains the ability to change her appearance at will, as if using the <em>alter self </em>spell, but only while in her normal form.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Druid"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "siyqdKzd6gs5hafL": {
+        "_id": "siyqdKzd6gs5hafL",
+        "name": "Alter Self",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "cioHXWNX": {
+        "_id": "cioHXWNX",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "aThousandFaces"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8khvle0dcc3j6igvwb15vl"
+    },
+    "merritt-pow": {
+      "use": {
+        "siyqdKzd6gs5hafL": {
+          "note": "At will, only in normal form."
+        }
+      }
+    }
+  }
+}

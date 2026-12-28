@@ -1,0 +1,124 @@
+{
+  "_id": "dzDzRd4w6QXn63F1",
+  "_key": "!items!dzDzRd4w6QXn63F1",
+  "name": "Storm Through",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "primal-fury",
+    "level": 5,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Rush)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> 1 round (see text)</p>\n<hr>\n<p>Move up to your movement speed. During this movement, you are not slowed by difficult terrain.</p><p>Each time you leave a square of difficult terrain caused by natural impediments (such as undergrowth, loose rubble, roots, or similar obstacles), you may destroy that terrain as you pass through it.</p><p>For every square of difficult terrain you destroy in this way, you gain a +2 morale bonus to damage rolls for 1 round. These bonuses stack.</p>",
+      "summary": "Move up to your movement speed, as you do, every time you leave a square with difficult terrain caused by natural impedements, you can destroy it. During this movement, you are not slowed by difficult terrain. For every square of difficult terrain you clear, you gain a +2 morale bonus to damage for 1 round."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "tSCAoS6AaFKtsPDl": {
+        "_id": "tSCAoS6AaFKtsPDl",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "pJZwXvGv": {
+        "name": "Storm Through, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Storm Through",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "b5AqEOcG": {
+                  "weaponOnly": true,
+                  "label": "Squares of difficult terrain destroyed",
+                  "amount": "20",
+                  "damage": "2*@amount"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "xrn81osh"
+    },
+    "merritt-pow": {}
+  }
+}

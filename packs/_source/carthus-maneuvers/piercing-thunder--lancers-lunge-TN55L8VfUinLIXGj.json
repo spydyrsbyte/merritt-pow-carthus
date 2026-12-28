@@ -1,0 +1,131 @@
+{
+  "_id": "TN55L8VfUinLIXGj",
+  "_key": "!items!TN55L8VfUinLIXGj",
+  "name": "Lancers Lunge",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "9OVpFK4FxehgP3tG",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "piercing-thunder",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Piercing Thunder (Rush)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> 1 Round</p>\n<hr>\n<p>As part of initiating this rush, move up to half your movement speed and then increase your reach by 5 feet until the start of your next turn. For 1 round, melee discipline weapon attacks against targets at your maximum reach deal an additional 1d6 damage. At level 9 and 18 the additional damage increases by 1d6. At level 12 the reach increases by 5 feet.</p>",
+      "summary": "Increase your reach and deal extra damage at max range."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "bekl16tJtgugPxMV": {
+        "_id": "bekl16tJtgugPxMV",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "Njx4BaPQ": {
+        "name": "Lancers Lunge, until the start of your turn",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Lancers Lunge",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "description": {
+              "value": "<p>Reach +[[5+5*gte(@initiator,12)]] ft.</p>"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "1dTp6Qrp": {
+                  "label": "Target at maximum reach",
+                  "dice": {
+                    "count": "(1+gte(@initiator, 9)+gte(@initiator, 18))",
+                    "size": "6"
+                  },
+                  "types": [
+                    "mwak"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "v6httqfu"
+    },
+    "merritt-pow": {}
+  }
+}

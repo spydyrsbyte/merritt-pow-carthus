@@ -1,0 +1,89 @@
+{
+  "_id": "zWA7xEc7fi6ilnJ5",
+  "_key": "!items!zWA7xEc7fi6ilnJ5",
+  "name": "Diamond Resilience",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "B3C2AVZG8gTGiTc9",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "VgOrTXY6": {
+        "_id": "VgOrTXY6",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>By spending 1 ki point as a swift action, the monk gains DR 2/—. At 16th level, the damage reduction increases to 4/—. At 19th level, it increases to DR 6/—. This DR lasts for 1 minute. A monk must be at least 12th level before selecting this ki power.</p>"
+    },
+    "actions": {
+      "1j2wihyct9oh4i8b": {
+        "_id": "1j2wihyct9oh4i8b",
+        "activation": {
+          "type": "swift",
+          "unchained": {
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "minute",
+          "value": "1"
+        },
+        "name": null,
+        "range": {
+          "units": "personal"
+        },
+        "sort": 0,
+        "target": {
+          "value": "self"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "diamondResilience",
+    "tags": [
+      "Ki Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "1j2wihyct9oh4i8b": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

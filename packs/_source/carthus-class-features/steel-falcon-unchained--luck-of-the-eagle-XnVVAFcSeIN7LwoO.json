@@ -1,0 +1,78 @@
+{
+  "_id": "XnVVAFcSeIN7LwoO",
+  "_key": "!items!XnVVAFcSeIN7LwoO",
+  "name": "Luck of the Eagle",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DR09CRO5Az9mPlEK",
+  "sort": 203000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 2nd level, once per day, a Steel Falcon can reroll any one d20 roll before she learns the result of that roll, but she must take the new roll, even if it is lower. At 5th level, the Steel Falcon can use the luck of the eagle twice per day.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Steel Falcon Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "vqG494VFRXjiEaHI": {
+        "_id": "vqG494VFRXjiEaHI",
+        "name": "Reroll a d20",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "3Q4zwGNr": {
+        "_id": "3Q4zwGNr",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1 + gte(@class.unlevel, 5)"
+    },
+    "tag": "luckOfTheEagle"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ior6u050z3j6ipssikre3"
+    },
+    "merritt-pow": {
+      "use": {
+        "vqG494VFRXjiEaHI": {
+          "note": "Before the result is known; the new roll counts."
+        }
+      }
+    }
+  }
+}

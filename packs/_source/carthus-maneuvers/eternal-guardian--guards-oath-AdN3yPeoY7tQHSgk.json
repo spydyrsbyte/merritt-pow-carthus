@@ -1,0 +1,117 @@
+{
+  "_id": "AdN3yPeoY7tQHSgk",
+  "_key": "!items!AdN3yPeoY7tQHSgk",
+  "name": "Guard’s Oath",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "OchKN6Lutrno5wTM",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "eternal-guardian",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [
+      "curse"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Eternal Guardian (Strike) [curse]</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>A central concept of the discipline of the Eternal Guardian is the ability to restrict an opponent’s movement—prevent their escape or halting their advance. Your basic but potent strike allows you to harry and disrupt a foe until they lay down their arms. Make a melee attack. If it hits, it curses the target, deals an additional 1d6 damage for every 4 initiator levels you possess, and the target must succeed at a Will save (DC 11 + your initiation modifier) or become unable to move within your threatened area (including with 5-foot steps and using the Withdraw action) without provoking an attack of opportunity from you for as long as they are cursed. If the target drops all weapons it is holding, it can make another saving throw to end this effect. An affected target that is not holding a weapon can draw or pick up a weapon, then drop it to gain a new saving throw, but can never gain more than one save per round against this curse.</p>",
+      "summary": "On a failed save, your foe’s movement is cursed, provoking attacks of opportunity against you even if it otherwise would not."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(floor(@initiator.level/4))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "negates"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "yogPm3jT": {
+        "name": "Cursed",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Cursed",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Cursed.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "ELJABYpm": {
+        "name": "Held in place while cursed",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Held in place while cursed",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Movement within the initiator's threatened area provokes an attack of opportunity.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvd2svu02za03hcrdrmnb5l"
+    },
+    "merritt-pow": {}
+  }
+}

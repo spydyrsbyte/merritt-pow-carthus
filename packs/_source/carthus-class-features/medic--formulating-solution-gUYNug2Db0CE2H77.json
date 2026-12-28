@@ -1,0 +1,57 @@
+{
+  "_id": "gUYNug2Db0CE2H77",
+  "_key": "!items!gUYNug2Db0CE2H77",
+  "name": "Formulating Solution",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sYzrDcL8wWTSrZqb",
+  "sort": 1618000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 16th level, the medic can take any injection she has created and create a mist that infects all creatures around her within 10 feet with the injection but the duration is halved.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Medic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "jCH04rE7tyDx1fck": {
+        "_id": "jCH04rE7tyDx1fck",
+        "name": "Injection Mist",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "target": {
+          "value": "all creatures within 10 ft."
+        }
+      }
+    },
+    "scriptCalls": {
+      "e7A0EKe4": {
+        "_id": "e7A0EKe4",
+        "name": "Release the mist",
+        "value": "const { applyAid, distanceBetween } = game.modules.get(\"merritt-pow\").api;\nconst stop = (key) => {\n  ui.notifications.warn(`MERRITT_POW.Medic.${key}`, { localize: true });\n  shared.reject = true;\n};\nif (!token) return stop(\"NoToken\");\nconst fresh = actor.items.filter((other) => {\n  const injection = other.getFlag(\"merritt-pow\", \"injection\");\n  return injection && other.system.quantity > 0 && game.time.worldTime - (injection.prepared ?? -Infinity) < 24 * 60 * 60;\n});\nif (!fresh.length) return stop(\"NoInjectionHeld\");\nconst { createFormGroup, createSelectInput } = foundry.applications.fields;\nconst id = await foundry.applications.api.DialogV2.prompt({\n  window: { title: item.name },\n  classes: [\"merritt-pow\", \"medic-dialog\"],\n  content: createFormGroup({ label: \"MERRITT_POW.Medic.Injection\", input: createSelectInput({ name: \"injection\", options: fresh.map((other) => ({ value: other.id, label: `${other.name} (${other.system.quantity})` })) }), localize: true }).outerHTML,\n  ok: { label: \"MERRITT_POW.Medic.Apply\", callback: (event, button) => button.form.elements.injection.value },\n  rejectClose: false\n});\nconst chosen = actor.items.get(id);\nif (!chosen) {\n  shared.reject = true;\n  return;\n}\nconst { buff, aftermath, strength } = chosen.getFlag(\"merritt-pow\", \"injection\");\nconst range = pf1.utils.convertDistance(10)[0];\nconst duration = 5;\nconst recipients = new Set(canvas.tokens.placeables.filter((other) => other.actor && other.actor !== actor && distanceBetween(token, other) <= range).map((other) => other.actor));\nfor (const recipient of recipients) {\n  const buffs = [{ buff, level: strength, duration, unique: true }];\n  if (recipient.statuses.has(\"fatigued\") || recipient.statuses.has(\"exhausted\")) buffs.push({ buff: aftermath, duration: 2 * duration, conditions: [\"exhausted\"], unique: true });\n  if (!await applyAid({ source: item, target: recipient, aid: { buffs } })) return void (shared.reject = true);\n}\nawait chosen.update({ \"system.quantity\": chosen.system.quantity - 1 });",
+        "category": "use"
+      }
+    },
+    "tag": "formulatingSolution"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "k042bm8u"
+    }
+  }
+}

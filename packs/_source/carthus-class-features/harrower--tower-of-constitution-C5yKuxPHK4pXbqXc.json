@@ -1,0 +1,78 @@
+{
+  "_id": "C5yKuxPHK4pXbqXc",
+  "_key": "!items!C5yKuxPHK4pXbqXc",
+  "name": "Tower of Constitution",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "wi5YQDycQsE9Zz8m",
+  "sort": 304000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Beginning at 3rd level, whenever a Harrower uses her Harrow casting ability, for each card she draws from the suit of Constitution, she heals 1d6 points of damage.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Harrower"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "RNyivmGwqpDOrswO": {
+        "_id": "RNyivmGwqpDOrswO",
+        "name": "Cards of Constitution",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "e31kvj7G": {
+        "_id": "e31kvj7G",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "towerOfConstitution"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5gv8jt10z43j6i4k7371zd"
+    },
+    "merritt-pow": {
+      "use": {
+        "RNyivmGwqpDOrswO": {
+          "amount": {
+            "min": 1,
+            "max": "6",
+            "label": "cards of Constitution (exact matches count twice)"
+          },
+          "healing": "(@amount)d6"
+        }
+      }
+    }
+  }
+}

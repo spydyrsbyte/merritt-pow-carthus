@@ -1,0 +1,84 @@
+{
+  "_id": "lmFoNSnZtSIHEIVH",
+  "_key": "!items!lmFoNSnZtSIHEIVH",
+  "name": "Curative Enhancement (Nauseated)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "GdcfGLv2ejCBkuiN",
+  "sort": 6018000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Thuvian Alchemist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "pKPGIxPrFZkSZ2Wr": {
+        "_id": "pKPGIxPrFZkSZ2Wr",
+        "name": "Remove Nauseated",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "the creature that drinks the solution"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "GoLiR9j0": {
+        "_id": "GoLiR9j0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "curativeEnhancementNauseated",
+    "description": {
+      "value": "<p>Your healing solution can remove the condition nauseated (requires Sickened). The solution uses two extracts or spells and heals one step less.</p>"
+    },
+    "tags": [
+      "Curative Enhancement"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "pKPGIxPrFZkSZ2Wr": {
+          "to": "target",
+          "removeConditions": [
+            "nauseated"
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 7,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

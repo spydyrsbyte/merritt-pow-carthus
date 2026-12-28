@@ -1,0 +1,71 @@
+{
+  "_id": "2fLdYJCLJCdkOPAz",
+  "_key": "!items!2fLdYJCLJCdkOPAz",
+  "name": "Master's Illusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RVTsOlg9YCljrhWU",
+  "sort": 6492000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 8th level, you can create an illusion that hides the appearance of yourself and any number of allies within 30 feet for 1 round per cleric level. This ability otherwise functions like the spell veil. The save DC to disbelieve this effect is equal to 10 + 1/2 your cleric level + your Wisdom modifier. The rounds do not need to be consecutive.</p>"
+    },
+    "actions": {
+      "d2zvkz1q71p6psph": {
+        "_id": "d2zvkz1q71p6psph",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "1"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.wis.mod",
+          "description": "Will negates",
+          "type": "will"
+        },
+        "sort": 0,
+        "target": {
+          "value": "allies within range"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "@class.unlevel",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "trickeryMastersIllusion",
+    "tags": [
+      "Trickery"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

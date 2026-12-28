@@ -1,0 +1,81 @@
+{
+  "_id": "bPaMWwMPHmdOhp3B",
+  "_key": "!items!bPaMWwMPHmdOhp3B",
+  "name": "Touch of Acid",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "eQcBQzV5rqbFjpny",
+  "sort": 6153000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shaman"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, the shaman can make a melee touch attack that deals 1d6 points of acid damage + 1 point for every 2 shaman levels she possesses. A shaman can use this ability a number of times per day equal to 3 + her Charisma modifier. At 11th level, any weapon she wields is treated as a corrosive weapon.</p>"
+    },
+    "actions": {
+      "t9vspwjlqblkd7b6": {
+        "_id": "t9vspwjlqblkd7b6",
+        "ability": {
+          "attack": "str",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "actionType": "mwak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6 + floor(@class.unlevel / 2)",
+              "types": [
+                "acid"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "touch"
+        },
+        "sort": 0,
+        "target": {
+          "value": "creature touched"
+        },
+        "touch": true,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "3 + @abilities.cha.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "stoneSpiritTouchOfAcid",
+    "tags": [
+      "Stone Spirit"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

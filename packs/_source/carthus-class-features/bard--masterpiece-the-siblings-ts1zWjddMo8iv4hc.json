@@ -1,0 +1,78 @@
+{
+  "_id": "ts1zWjddMo8iv4hc",
+  "_key": "!items!ts1zWjddMo8iv4hc",
+  "name": "The Siblings",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6088000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Odek0fdqGwPvowEo": {
+        "_id": "Odek0fdqGwPvowEo",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "wzs0jASR": {
+        "_id": "wzs0jASR",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>The Siblings (Oratory, Sing)</strong></p><p>You recite a draconic creation myth that turns you into a dragon.</p><p>Associated Spirit: Loathix.</p><p>Prerequisite: Perform (Oratory) 16 ranks or Perform (Sing) 16 ranks.</p><p>Cost: Feat or 6th-level bard spell known.</p><p>Effect: You perform a rendition of a draconic creation myth using a bellowing, baritone voice that grows steadily deeper as you slowly transform into a Medium chromatic or metallic dragon, as form of the dragon i. You remain in this form for as long as you maintain the performance. When the performance ends, you return to your true form.</p><p>Use: 1 bardic performance round per round.</p><p>Action: 1 full round.</p>"
+    },
+    "tag": "masterpieceTheSiblings",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Odek0fdqGwPvowEo": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "note": "Action: 1 full round."
+        }
+      }
+    }
+  }
+}

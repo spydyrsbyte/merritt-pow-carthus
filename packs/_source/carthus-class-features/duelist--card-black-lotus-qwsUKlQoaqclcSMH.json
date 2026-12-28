@@ -1,0 +1,79 @@
+{
+  "_id": "qwsUKlQoaqclcSMH",
+  "_key": "!items!qwsUKlQoaqclcSMH",
+  "name": "Black Lotus",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sGKPJwJyVlhybuAE",
+  "sort": 6038000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "YI3IIbCEmjrGvoOB": {
+        "_id": "YI3IIbCEmjrGvoOB",
+        "name": "Rush",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "poFMPNmT": {
+        "_id": "poFMPNmT",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When you initiate this rush, you may make an additional standard action this turn. Then exile this card. You must be 20th level to add this card to your deck.</p>"
+    },
+    "tag": "cardBlackLotus",
+    "tags": [
+      "Professional Gambler",
+      "Special Card"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "YI3IIbCEmjrGvoOB": {
+          "note": "One more standard action this turn. The card is exiled."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 20,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

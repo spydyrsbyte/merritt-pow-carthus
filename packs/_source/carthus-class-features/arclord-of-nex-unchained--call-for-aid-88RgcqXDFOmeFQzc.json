@@ -1,0 +1,72 @@
+{
+  "_id": "88RgcqXDFOmeFQzc",
+  "_key": "!items!88RgcqXDFOmeFQzc",
+  "name": "Call for Aid",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1616OKySnFxrPcbw",
+  "sort": 407000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, as a standard action, an Arclord of Nex can sacrifice a prepared spell of 2nd level or higher to call a creature bound to him, including an animal companion, eidolon, familiar, personally controlled construct or undead creature, creature telepathically linked to him (including by <em>telepathic bond</em>, <em>dominate person</em>, or <em>dominate monster</em>), or an outsider bound with a <em>planar binding</em> spell. The named creature appears adjacent to the Arclord, or in the nearest open space if all adjacent squares are occupied. This ability functions like <em>greater teleport</em>, except the range limit is determined by the level of the sacrificed spell: short (2nd–3rd), medium (4th–5th), long (6th–7th), unlimited (same plane) (8th), or unlimited (any plane) (9th).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Arclord of Nex Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "DLNWEDZc36kHm37k": {
+        "_id": "DLNWEDZc36kHm37k",
+        "name": "Call the Creature",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "a creature bound to you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "HHoGdgRT": {
+        "_id": "HHoGdgRT",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "callForAid"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5m9h5n00n33j6ir1ilmo0l"
+    },
+    "merritt-pow": {
+      "use": {
+        "DLNWEDZc36kHm37k": {
+          "slot": {
+            "min": "2"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "_id": "w9WskuHEgGG5sJnf",
+  "_key": "!items!w9WskuHEgGG5sJnf",
+  "name": "Soothing performance (Ashavic Dancer)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XCg3w3QoHwy2bNo9",
+  "sort": 606000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 6th level, an Ashavic dancer gains the soothing performance bardic performance.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Ashavic Dancer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "AmDAVw2TDpYOZnLy": {
+        "_id": "AmDAVw2TDpYOZnLy",
+        "name": "Soothing Performance",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ZnwAVPDp": {
+        "_id": "ZnwAVPDp",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "tag": "soothingPerformance"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5b2ini0fa73j6iebu0uum6"
+    },
+    "merritt-pow": {
+      "use": {
+        "AmDAVw2TDpYOZnLy": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 4
+          },
+          "to": "allies",
+          "feet": 30,
+          "healing": "3d8 + min(20, @classLevel)",
+          "removeConditions": [
+            "fatigued",
+            "sickened",
+            "shaken"
+          ],
+          "note": "4 rounds of continuous performance (mass cure serious wounds)."
+        }
+      }
+    }
+  }
+}

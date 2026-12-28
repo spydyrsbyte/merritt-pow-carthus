@@ -1,0 +1,85 @@
+{
+  "_id": "twD9D387TImBZYes",
+  "_key": "!items!twD9D387TImBZYes",
+  "name": "Earth Blast",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1r9qp9D4MJBhrNXg",
+  "sort": 6014000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "aB5vT0bCaOguPWZH": {
+        "_id": "aB5vT0bCaOguPWZH",
+        "name": "Blast",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one target"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "rsak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2))d6 + ceil(@class.unlevel / 2) + max(0, @abilities.con.mod) + 2 * min(@resources.burn.value, floor(@class.unlevel / 3))",
+              "types": [
+                "bludgeoning",
+                "piercing",
+                "slashing"
+              ]
+            }
+          ]
+        },
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "attackBonus": "min(@resources.burn.value, floor(@class.unlevel / 3))"
+      }
+    },
+    "description": {
+      "value": "<p>Element(s) earth; Type simple blast (Sp); Level -; Burn 0; Aura conjuration (creation) [earth]</p><p>Blast Type: physical; Damage bludgeoning, piercing, or slashing</p><p>You shape earth into clumps or shards and send them flying at a foe.</p>"
+    },
+    "tag": "blastEarthBlast",
+    "tags": [
+      "Simple Blasts"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.9X9q7rSigakvfmxt"
+        ],
+        "not": []
+      }
+    }
+  }
+}

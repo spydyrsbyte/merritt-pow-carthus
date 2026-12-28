@@ -1,0 +1,66 @@
+{
+  "_id": "gdCD5c5HH474MrGU",
+  "_key": "!items!gdCD5c5HH474MrGU",
+  "name": "Glyph of Water",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Rl2IzMpuyddIieDM",
+  "sort": 4007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "tag": "glyphOfWater",
+    "description": {
+      "value": "<p>Fluid and changeable, the glyph of water grants allies flexibility in both their movement and their thinking.</p><p><strong>At 3rd level:</strong> affected allies gain a circumstance bonus to their CMB and on Swim checks equal to the mystic’s initiation modifier.</p><p><strong>At 8th level:</strong> affected allies ignore difficult terrain when they move.</p><p><strong>At 13th level:</strong> affected allies gain the effects of a freedom of movement spell. This effect does not free them from any effects they are already suffering from, but prevents new effects from restraining him.</p><p><strong>At 19th level:</strong> affected allies gain fast healing 10.</p>"
+    },
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "changes": {
+      "sYNMGAda": {
+        "_id": "sYNMGAda",
+        "formula": "@item.dFlags.modifier",
+        "target": "cmb",
+        "type": "circumstance"
+      },
+      "fozybnRn": {
+        "_id": "fozybnRn",
+        "formula": "@item.dFlags.modifier",
+        "target": "skill.swim",
+        "type": "circumstance"
+      }
+    },
+    "contextNotes": {
+      "Y3Cy6gkYE1sqj0gg": {
+        "target": "landSpeed",
+        "text": "Ignores difficult terrain."
+      },
+      "cfwCtUxb2N8P8YvY": {
+        "target": "cmd",
+        "text": "<em>Freedom of movement</em> against new effects."
+      }
+    },
+    "scriptCalls": {
+      "L4TRoLuy": {
+        "_id": "L4TRoLuy",
+        "name": "Fast healing",
+        "value": "const { value, max } = actor.system.attributes.hp;\nif (value < max) await actor.applyDamage(-10);",
+        "category": "merritt-qol-turn-start"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "levelNeeded": {
+        "Y3Cy6gkYE1sqj0gg": 8,
+        "cfwCtUxb2N8P8YvY": 13,
+        "L4TRoLuy": 19
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "_id": "qtlhnCN2J1kw4Umx",
+  "_key": "!items!qtlhnCN2J1kw4Umx",
+  "name": "Fluctuation Movement",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "vriO8eMaOg4CTgmd",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "elemental-flux",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Elemental Flux (Boost)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>Coating your feet in the power of the elements, you alter your movement to grant you a burst of speed and maneuverability. This boost has one of the following effects, based on your active element:</p><ul><li><strong>Air</strong>: You can jump off the air itself with but a single movement. You may make an Acrobatics check to jump without the need for a running start as part of initiating this boost, and can use this to jump even on air. This jump does not provoke Attacks of Opportunity. You gain a +2 bonus to Acrobatics checks made to jump, +1 for every 4 Initiator Level.</li><li><strong>Earth</strong>: Your stride gains the certainty of the earth. You ignore difficult terrain.</li><li><strong>Fire</strong>: You gain the hungering speed of fire. Your base land speed increases by 10 feet, +5 feet for every 5 Initiator Levels.</li><li><strong>Water</strong>: you twist and turn like a river. When you move in a straight line, such as by charging, running or certain maneuvers, you may turn up to 90 degrees 1 time, +1 for every 6 Initiator Levels. </li></ul>",
+      "summary": "You gain a movement method or bonus based on your active element."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "np6OmTD1uJ9qei3J": {
+        "_id": "np6OmTD1uJ9qei3J",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "8wlx1q1V": {
+        "name": "Fire: land speed",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Fire: land speed",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "changes": {
+              "CVCUV1sD": {
+                "_id": "CVCUV1sD",
+                "formula": "10+5*floor(@initiator/5)",
+                "target": "landSpeed",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      },
+      "Kgvu5Dpy": {
+        "name": "Air: jump",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Air: jump",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "changes": {
+              "WYMaD93u": {
+                "_id": "WYMaD93u",
+                "formula": "2+floor(@initiator/4)",
+                "target": "skill.acrobatics",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvblbly02qa03hcpyymiyu6"
+    },
+    "merritt-pow": {}
+  }
+}

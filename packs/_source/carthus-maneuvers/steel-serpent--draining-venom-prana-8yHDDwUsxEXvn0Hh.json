@@ -1,0 +1,154 @@
+{
+  "_id": "8yHDDwUsxEXvn0Hh",
+  "_key": "!items!8yHDDwUsxEXvn0Hh",
+  "name": "Draining Venom Prana",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "Cb5sAJnHWYFrx8Tq",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "steel-serpent",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [
+      "Poison"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Steel Serpent (Boost) [Poison]</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Melee attack or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>By forming a deadly weakening sheen of <em>ki </em>poison along his weapon, the disciple strikes at his foe’s physical might. The next attack that the disciple makes inflicts 2 points of Strength, Dexterity or Intelligence damage and to his opponent and fatigues them unless the foe succeeds on a Fortitude save. This is a supernatural ability.</p>",
+      "summary": "Next attack inflicts an additional Strength damage."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "phHgzPRt1N3hQbGF": {
+        "_id": "phHgzPRt1N3hQbGF",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "CTr8cR2K": {
+        "name": "Draining Venom Prana, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Draining Venom Prana",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "R8PTKpQx": {
+                  "weaponOnly": true,
+                  "always": true,
+                  "first": true,
+                  "once": true,
+                  "save": {
+                    "type": "fort",
+                    "dc": "10+2+@initiation",
+                    "description": "negates fatigued and [[2]] Strength, Dexterity or Intelligence damage"
+                  },
+                  "label": "Draining Venom Prana"
+                }
+              }
+            }
+          }
+        }
+      },
+      "tjnbA1fd": {
+        "name": "Fatigued",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Fatigued (Draining Venom Prana)",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "fatigued"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6p8eku00wp03hcypgjta90"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "_id": "DFcLzQGRTg2HB2E8",
+  "_key": "!items!DFcLzQGRTg2HB2E8",
+  "name": "Record Breaker",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "8sEALkW7fl6ScsYq",
+  "sort": 504000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 5th level, a darechaser can push herself to surpass known mortal limits. Once per day, she can use her dare ability to add 2 × the normal number of bonus dice to a d20 roll. If she applies this benefit to a check modified by her adrenaline rush, she instead rolls and adds 3 × the number of bonus dice.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Darechaser Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ztnYzR9IPD8CVVIU": {
+        "_id": "ztnYzR9IPD8CVVIU",
+        "name": "Double the Dice of a Dare",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Wm2VHhXZ": {
+        "_id": "Wm2VHhXZ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "recordBreaker"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5a3h0j0bs73j6irlfpsrk0"
+    },
+    "merritt-pow": {
+      "use": {
+        "ztnYzR9IPD8CVVIU": {
+          "note": "Three times the dice on a check that adrenaline rush modifies."
+        }
+      }
+    }
+  }
+}

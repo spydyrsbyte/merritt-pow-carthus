@@ -1,0 +1,91 @@
+{
+  "_id": "Qa3VMtsvIbBbfk16",
+  "_key": "!items!Qa3VMtsvIbBbfk16",
+  "name": "Contravening Armament",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XggXRcci0PRDi7BN",
+  "sort": 302000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 3rd level, an envoy of balance’s natural and manufactured weapons bypass alignment-based damage reduction. As a standard action, she can touch an ally to transfer this ability to him for 1 minute, during which time the envoy of balance can’t benefit from the ability. The envoy of balance can transfer this ability a number of times per day equal to 1/2 her class level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Envoy of Balance"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "1wzl0S7eaJ9jx355": {
+        "target": "damage",
+        "text": "Bypasses alignment-based damage reduction."
+      }
+    },
+    "actions": {
+      "mPg2cNCG13SdIPii": {
+        "_id": "mPg2cNCG13SdIPii",
+        "name": "Give It to an Ally",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one ally"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "o70FQHT4": {
+        "_id": "o70FQHT4",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "max(1, floor(@class.unlevel / 2))"
+    },
+    "tag": "contraveningArmament"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5j9fck0a183j6i758pkm1y"
+    },
+    "merritt-pow": {
+      "use": {
+        "mPg2cNCG13SdIPii": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.idug8q8ySIKY9Tnv",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "_id": "wH2cDNsDTAedZvb2",
+  "_key": "!items!wH2cDNsDTAedZvb2",
+  "name": "Paint Bomb",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "yFFsKY53XAQQhjsv",
+  "sort": 504000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, a Pain Paintercan throw an alchemical splash weapon full of paint. This functions as the Alchemist’s Bombs class feature, except as noted below. This bomb deals no damage, but applies a single Paint condition to all creatures within its splash radius (5 feet). Creatures struck by the Paint Bomb cannot make a saving throw; however, creatures in the splash radius can (at a DC of 10 + the Pain Painter's Class level + her Charisma modifier). This ability can be used a number of times per day equal to the Pain Painter's Class level plus her Charisma modifier.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pain Painter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "EL2ukV0hHOPea0dL": {
+        "target": "effect",
+        "text": "A paint bomb applies one paint; use the paint's own action for the targets that are hit."
+      }
+    },
+    "actions": {
+      "nqSOZZDQxFog5PyZ": {
+        "_id": "nqSOZZDQxFog5PyZ",
+        "name": "Throw",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "20"
+        },
+        "target": {
+          "value": "one creature, splash 5 ft."
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "rsak",
+        "save": {
+          "type": "ref",
+          "dc": "10 + @class.unlevel + @abilities.cha.mod",
+          "description": "negates (splash)"
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "5"
+        }
+      },
+      "GiEhPhYeEcu8yQHb": {
+        "_id": "GiEhPhYeEcu8yQHb",
+        "name": "Throw (Painful Pigments)",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "20"
+        },
+        "target": {
+          "value": "one creature, splash 5 ft."
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "rsak",
+        "save": {
+          "type": "ref",
+          "dc": "10 + @class.unlevel + @abilities.cha.mod",
+          "description": "half (splash)"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2))d6 + @abilities.int.mod",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "5"
+        }
+      }
+    },
+    "scriptCalls": {
+      "06HkHdLw": {
+        "_id": "06HkHdLw",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, @class.unlevel + @abilities.cha.mod)"
+    },
+    "tag": "paintBomb"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "t24m5lxw"
+    },
+    "merritt-pow": {
+      "use": {
+        "GiEhPhYeEcu8yQHb": {
+          "level": 9
+        }
+      }
+    }
+  }
+}

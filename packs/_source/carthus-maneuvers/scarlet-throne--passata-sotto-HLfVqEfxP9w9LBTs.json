@@ -1,0 +1,134 @@
+{
+  "_id": "HLfVqEfxP9w9LBTs",
+  "_key": "!items!HLfVqEfxP9w9LBTs",
+  "name": "Passata Sotto",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "LAI6FJUwoPt7CChb",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "scarlet-throne",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Scarlet Throne (Rush)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> Self</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>Your next attack this turn has your reach increased by 5 feet, and if you make it immediately after initiating this maneuver, it also targets the creature's flat-footed armor class. Both of these bonuses are lost if you've moved this turn. After initiating this maneuver, you suffer a -4 penalty to armor class for 1 round and cannot move (including 5ft steps).</p>",
+      "summary": "Your next attack this turn has your reach increased by 5 feet, and if you make it immediately after initiating this maneuver, it also targets the creature's flat-footed armor class. Both of these bonuses are lost if you move from your current square. After initiating this maneuver, you suffer a -4 penalty to armor class for 1 round."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "wo9YmKWWJOyJ3PFE": {
+        "_id": "wo9YmKWWJOyJ3PFE",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "Self"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "cV5DapDp": {
+        "name": "Passata Sotto, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Passata Sotto",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "changes": {
+              "M6B6VBlI": {
+                "_id": "M6B6VBlI",
+                "formula": "-4",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "RnOTzim6": {
+                  "weaponOnly": true,
+                  "label": "Next attack",
+                  "first": true,
+                  "once": true,
+                  "checked": true,
+                  "note": "reach +5 ft.; flat-footed if made at once"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "wb9amtgf"
+    },
+    "merritt-pow": {}
+  }
+}

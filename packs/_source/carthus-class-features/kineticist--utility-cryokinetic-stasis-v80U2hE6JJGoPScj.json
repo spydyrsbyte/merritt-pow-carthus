@@ -1,0 +1,89 @@
+{
+  "_id": "v80U2hE6JJGoPScj",
+  "_key": "!items!v80U2hE6JJGoPScj",
+  "name": "Cryokinetic Stasis",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EmhExrN5fVC6lq5a",
+  "sort": 6282000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Vg7GJOshXnQTgVyD": {
+        "_id": "Vg7GJOshXnQTgVyD",
+        "name": "Use",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "EjCaR3kM": {
+        "_id": "EjCaR3kM",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> water; <strong>Type</strong> utility (Sp); <strong>Level</strong> 8; <strong>Burn</strong> 1</p><hr><p>You encase yourself or a willing target in an icy sheen, placing the target in a state of suspended animation, as per @UUID[Compendium.pf1.spells.qptzjtg2m9cqnuwh]{Temporal Stasis} except fire spells and spell-like abilities of 3rd level or higher count as if the caster used @UUID[Compendium.pf1.spells.Item.gmgwyjfpeuuc4t4o]{dispel magic} against the stasis. Otherwise, no other force or effect can harm the target.</p>"
+    },
+    "tag": "utilityCryokineticStasis",
+    "tags": [
+      "Utility Wild Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Vg7GJOshXnQTgVyD": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 16,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

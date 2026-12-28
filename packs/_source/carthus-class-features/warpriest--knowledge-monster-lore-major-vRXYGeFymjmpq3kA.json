@@ -1,0 +1,94 @@
+{
+  "_id": "vRXYGeFymjmpq3kA",
+  "_key": "!items!vRXYGeFymjmpq3kA",
+  "name": "Monster Lore (major)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6052000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "yilfTvGYbQNkCa3a": {
+        "target": "attack",
+        "text": "Monster Lore: +2 insight bonus"
+      },
+      "byLeSoV9wbGN1zoi": {
+        "target": "ac",
+        "text": "Monster Lore: +2 insight bonus"
+      },
+      "VSOK26aIONJCNECc": {
+        "target": "allSavingThrows",
+        "text": "Monster Lore: +2 insight bonus"
+      },
+      "QiPwXtFWDRrSqjD1": {
+        "target": "skills",
+        "text": "Monster Lore: +2 insight bonus"
+      }
+    },
+    "actions": {
+      "XF5uYnrFilOVaFOI": {
+        "_id": "XF5uYnrFilOVaFOI",
+        "name": "Monster Lore",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Y1GWnP83": {
+        "_id": "Y1GWnP83",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 10th level, when you succeed at a Knowledge check against an opponent to learn about its abilities or weaknesses (or succeed at a touch attack using the lore keeper blessing, above), you can as a swift action gain a +2 insight bonus on attacks, saving throws, and ability and skill checks, as well as to your AC against that creature. This effect lasts for 1 minute.</p>"
+    },
+    "tag": "knowledgeMonsterLoreMajor",
+    "tags": [
+      "Knowledge"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "XF5uYnrFilOVaFOI": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

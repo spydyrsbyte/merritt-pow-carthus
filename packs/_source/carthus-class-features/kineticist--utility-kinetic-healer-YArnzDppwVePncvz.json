@@ -1,0 +1,96 @@
+{
+  "_id": "YArnzDppwVePncvz",
+  "_key": "!items!YArnzDppwVePncvz",
+  "name": "Kinetic Healer",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EmhExrN5fVC6lq5a",
+  "sort": 6234000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "0KTB2U6n511uavtM": {
+        "target": "damage",
+        "text": "Kinetic Healer: SR yes With a touch, you can heal a willing living creature of an amount of damage equal to your kinetic blast's damage."
+      }
+    },
+    "actions": {
+      "hR6QdDCkue4D9Bm2": {
+        "_id": "hR6QdDCkue4D9Bm2",
+        "name": "Use",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "mi2FVGmV": {
+        "_id": "mi2FVGmV",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> aether, water; <strong>Type</strong> utility (Sp); <strong>Level</strong> 1; <strong>Burn</strong> 1<br><strong>Saving Throw</strong> none; <strong>SR</strong> yes</p><hr><p>With a touch, you can heal a willing living creature of an amount of damage equal to your kinetic blast’s damage. Instead of paying the burn cost yourself, you can cause the recipient to take 1 point of burn. If you do so, the recipient takes 1 point of nonlethal damage per Hit Die he possesses, as usual for burn; this damage can’t be healed by any means until the recipient takes a full night’s rest.</p>"
+    },
+    "tag": "utilityKineticHealer",
+    "tags": [
+      "Utility Wild Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "hR6QdDCkue4D9Bm2": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.gexaLLYXNboyG6fD",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

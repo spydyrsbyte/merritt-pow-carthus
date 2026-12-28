@@ -1,0 +1,76 @@
+{
+  "_id": "ElUxsf6lplE5TQcS",
+  "_key": "!items!ElUxsf6lplE5TQcS",
+  "name": "Applied Engineering",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XFfT5yWtId571sDA",
+  "sort": 6023000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Investigator"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "G31PSmnRlv39YEf8": {
+        "_id": "G31PSmnRlv39YEf8",
+        "name": "Applied Engineering",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "NAO72Fay": {
+        "_id": "NAO72Fay",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The investigator can leverage his knowledge of engineering to solve tasks that normally require brute strength or keen eyes. He can expend one use of inspiration as a full-round action to study an object or area and attempt a Knowledge check. On his next turn, he can use the result of that Knowledge check in place of a Strength check to break the object or in place of a Perception check to locate hidden doors or compartments in that area.</p>"
+    },
+    "tag": "investigatorTalentsAppliedEngineering",
+    "tags": [
+      "Investigator Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "G31PSmnRlv39YEf8": {
+          "spend": {
+            "tag": "inspiration",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

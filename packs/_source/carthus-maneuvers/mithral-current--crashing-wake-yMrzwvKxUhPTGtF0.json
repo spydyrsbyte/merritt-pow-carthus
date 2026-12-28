@@ -1,0 +1,75 @@
+{
+  "_id": "yMrzwvKxUhPTGtF0",
+  "_key": "!items!yMrzwvKxUhPTGtF0",
+  "name": "Crashing Wake",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "dfBTfzAPdxUxdrFh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "mithral-current",
+    "level": 5,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Mithral Current (Rush)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Prerequisites</strong> Two Mithral Current maneuvers</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> Adjacent opponents (see text)</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>You rush across the battlefield, striking all foes in your path. When you initiate this maneuver, you can move up to your move speed, provoking attacks of opportunity as normal. Make a single attack against each opponent adjacent to you at any point during your movement. If an attack hits, it deals weapon damage as normal, plus an additional 3d10 points of damage. This damage improves by 1d10 at 15th and 20th level.</p>",
+      "summary": "You move up to your move speed and can attack each opponent adjacent to you at any point in the movement. These attacks deal bonus damage."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(3+gte(@initiator.level, 15)+gte(@initiator.level, 20))d10",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvlnmbs043703hcsoa8bqyr"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "tY8ZQkme": {
+          "any": true,
+          "label": "Further opponents along the path",
+          "amount": "10",
+          "attacks": "@amount"
+        }
+      }
+    }
+  }
+}

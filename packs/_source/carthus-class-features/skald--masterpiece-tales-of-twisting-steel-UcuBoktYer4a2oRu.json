@@ -1,0 +1,74 @@
+{
+  "_id": "UcuBoktYer4a2oRu",
+  "_key": "!items!UcuBoktYer4a2oRu",
+  "name": "Tales of Twisting Steel",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6250000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "r71OWZTlMAAXFchK": {
+        "_id": "r71OWZTlMAAXFchK",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Z0OxVHPu": {
+        "_id": "Z0OxVHPu",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Tales of Twisting Steel (Act, Oratory)</strong></p><p>This medley of tales inspires listeners to new heights of bravery and self sacrifice.</p><p>Prerequisite: Perform (act) 3 ranks or Perform (oratory) 3 ranks.</p><p>Cost: Feat or 2nd-level bard spell known.</p><p>Effect: This collection includes the stories of The Big Sky, The Rabbit Prince, and The Sickness, among others. When you complete the performance, choose one adjacent creature. You and that creature are affected as if you had cast shield other.</p><p>Use: 3 bardic performance rounds.</p><p>Action: 3 rounds.</p>"
+    },
+    "tag": "masterpieceTalesOfTwistingSteel",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "r71OWZTlMAAXFchK": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 3
+          },
+          "note": "Action: 3 rounds."
+        }
+      }
+    }
+  }
+}

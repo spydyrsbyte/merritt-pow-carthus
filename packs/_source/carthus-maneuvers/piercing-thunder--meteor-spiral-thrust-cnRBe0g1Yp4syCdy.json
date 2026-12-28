@@ -1,0 +1,167 @@
+{
+  "_id": "cnRBe0g1Yp4syCdy",
+  "_key": "!items!cnRBe0g1Yp4syCdy",
+  "name": "Meteor Spiral Thrust",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "9OVpFK4FxehgP3tG",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "piercing-thunder",
+    "level": 5,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Piercing Thunder (Strike)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Prerequisites</strong> Two Piercing Thunder maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>You put a vicious twist in your thrust, delivering a powerful blow that penetrates armor and body alike. Make a melee attack. If it hits it deals an additional 6d6 damage which increases by 2d6 at 12th level and every 3 levels after.</p><p>Additionally the target must succeed on a Fortitude saving throw or become Nauseated for 1 round and sickened for 1d4 rounds after.</p><p>At Initiator Level 15, the damage from this strike increases to +45 damage, +3 damage per Initiator Level beyond 15 and the duration of the Nauseated condition increases to 1d3 rounds and sickened for 1 minute after.</p>",
+      "summary": "Your attack deals extra damage, and may nauseate the target."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((6 + 2 * max(0, 1 + floor((@initiator.level - 12) / 3)))*(1-gte(@initiator.level, 15)))d6+3*@initiator.level*gte(@initiator.level, 15)",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "fort",
+        "dc": "",
+        "description": "negates"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "SymUvGnh": {
+        "name": "Nauseated, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Nauseated (Meteor Spiral Thrust)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "nauseated"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "MCmkh3KO": {
+        "name": "Nauseated, 1d3 rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Nauseated (Meteor Spiral Thrust)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d3",
+              "end": "initiative"
+            },
+            "conditions": [
+              "nauseated"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "YTvTSnxG": {
+        "name": "Sickened, 1d4 rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Sickened (Meteor Spiral Thrust)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d4",
+              "end": "initiative"
+            },
+            "conditions": [
+              "sickened"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "ngRKTACL": {
+        "name": "Sickened, 1 minute",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Sickened (Meteor Spiral Thrust)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "minute",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "sickened"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvmckl504bv03hcb6dmukzw"
+    },
+    "merritt-pow": {}
+  }
+}

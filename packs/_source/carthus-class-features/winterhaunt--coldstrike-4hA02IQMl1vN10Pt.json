@@ -1,0 +1,67 @@
+{
+  "_id": "4hA02IQMl1vN10Pt",
+  "_key": "!items!4hA02IQMl1vN10Pt",
+  "name": "Coldstrike",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DCwuZXcaynEUIKG7",
+  "sort": 404000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Starting at 4th level, every time a winterhaunt deals cold damage with a spell, spell-like ability, or supernatural ability (including an uldra's icy touch or a white dragon's breath weapon), he deals an additional 1d6 points of cold damage. Magic weapons that deal cold damage (such as frost weapons) do not trigger this additional cold damage, since the source of the cold damage is the weapon itself, not the winterhaunt.</p><p>The winterhaunt's coldstrike damage increases to +2d6 points of cold damage at 8th level.</p><p>When his cloak of winter's chill is active, he adds an additional 1d6 points of damage with his coldstrike ability (to a total of +2d6 at 4th level and +3d6 at 8th level).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Winterhaunt"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "coldstrike"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8h2fgv017l3j6inh60xrjc"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "spell": {
+          "label": "Coldstrike (cold damage)",
+          "spells": true,
+          "dice": {
+            "count": "1 + gte(@classLevel, 8) + @dFlags.wintersChill.on",
+            "size": "6"
+          },
+          "damageTypes": [
+            "cold"
+          ]
+        },
+        "ability": {
+          "label": "Coldstrike (cold damage of an ability)",
+          "types": [
+            "msak",
+            "rsak",
+            "spellsave",
+            "save"
+          ],
+          "dice": {
+            "count": "1 + gte(@classLevel, 8) + @dFlags.wintersChill.on",
+            "size": "6"
+          },
+          "damageTypes": [
+            "cold"
+          ]
+        }
+      }
+    }
+  }
+}

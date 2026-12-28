@@ -1,0 +1,76 @@
+{
+  "_id": "bW8JhXBPf1fPT3Ut",
+  "_key": "!items!bW8JhXBPf1fPT3Ut",
+  "name": "Maneuvers (Roil Dancer)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "gGnwMXWmH8QPehAf",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "2luLVPAPJYpj7f6B": {
+        "_id": "2luLVPAPJYpj7f6B",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "VfH71R4m": {
+        "_id": "VfH71R4m",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "maneuvers",
+    "showInCombat": true,
+    "description": {
+      "value": "<p>A roil dancer begins his career with knowledge of three martial maneuvers. The disciplines available to him are Elemental Flux, Mithral Current, Solar Wind, and Thrashing Dragon. A roil dancer gains Perform and Spellcraft as class skills.</p><p>A roil dancer's initiation modifier is Constitution. In order for the roil dancer to recover maneuvers, he must use his gather power ability (see below). Alternately, the roil dancer may take a moment to brace himself against his power, recovering a single maneuver as a standard action.</p><table><tr><th>Level</th><th>Maximum Maneuver Level</th><th>Maneuvers Known</th><th>Maneuvers Readied</th></tr><tr><td>1st</td><td>1</td><td>3</td><td>3</td></tr><tr><td>2nd</td><td>1</td><td>4</td><td>3</td></tr><tr><td>3rd</td><td>1</td><td>5</td><td>3</td></tr><tr><td>4th</td><td>2</td><td>6</td><td>4</td></tr><tr><td>5th</td><td>2</td><td>6</td><td>4</td></tr><tr><td>6th</td><td>2</td><td>6</td><td>4</td></tr><tr><td>7th</td><td>3</td><td>7</td><td>4</td></tr><tr><td>8th</td><td>3</td><td>7</td><td>4</td></tr><tr><td>9th</td><td>4</td><td>8</td><td>4</td></tr><tr><td>10th</td><td>4</td><td>8</td><td>5</td></tr><tr><td>11th</td><td>5</td><td>9</td><td>5</td></tr><tr><td>12th</td><td>5</td><td>9</td><td>5</td></tr><tr><td>13th</td><td>6</td><td>10</td><td>5</td></tr><tr><td>14th</td><td>6</td><td>11</td><td>5</td></tr><tr><td>15th</td><td>6</td><td>11</td><td>6</td></tr><tr><td>16th</td><td>6</td><td>12</td><td>6</td></tr><tr><td>17th</td><td>6</td><td>13</td><td>6</td></tr><tr><td>18th</td><td>7</td><td>14</td><td>6</td></tr><tr><td>19th</td><td>7</td><td>14</td><td>6</td></tr><tr><td>20th</td><td>7</td><td>15</td><td>7</td></tr></table>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "disciplines": {
+        "list": [
+          "elemental-flux",
+          "mithral-current",
+          "solar-wind",
+          "thrashing-dragon"
+        ]
+      },
+      "use": {
+        "2luLVPAPJYpj7f6B": {
+          "recover": 1,
+          "recoverOnly": true
+        }
+      }
+    }
+  }
+}

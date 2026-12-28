@@ -1,0 +1,71 @@
+{
+  "_id": "Wpjkm3M5ftW2TJBc",
+  "_key": "!items!Wpjkm3M5ftW2TJBc",
+  "name": "Bypass Ward",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "bKglxFz7j6h04tz7",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Ancient ruins often contain locked and sometimes warded doors; as such, a balanced scale can pick the lock of even a magically locked door (such as one sealed by <em>arcane lock</em> or <em>hold portal</em>). The DC to lockpick such a portal is not increased by the warding spell. A balanced scale also gains a +2 sacred bonus to Disable Device checks. As a full-round action, a balanced scale can make an Open Lock check to disable a magical trap (such as a <em>glyph of warding</em>) for 1 minute.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Balanced Scale of Eldas"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "oGVfOxIt": {
+        "_id": "oGVfOxIt",
+        "formula": "2",
+        "target": "skill.disableDevice",
+        "type": "sacred"
+      }
+    },
+    "actions": {
+      "oD5tTITh82AqayR0": {
+        "_id": "oD5tTITh82AqayR0",
+        "name": "Disable a Magical Trap",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one magical trap"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "tag": "bypassWard"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5bbdf00gdo3j6in227uls3"
+    }
+  }
+}

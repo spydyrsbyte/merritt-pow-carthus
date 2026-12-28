@@ -1,0 +1,152 @@
+{
+  "_id": "dC8UPUqIcTqUlCiI",
+  "_key": "!items!dC8UPUqIcTqUlCiI",
+  "name": "Healing",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RVTsOlg9YCljrhWU",
+  "sort": 6045000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "CCOx8yp4S63VoISM": {
+        "_id": "CCOx8yp4S63VoISM",
+        "name": "Pronounce Judgment",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "7DFbbpyGMTr2gJVM": {
+        "_id": "7DFbbpyGMTr2gJVM",
+        "name": "Change or Add",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "iAcpRDeWnUqFRgP8": {
+        "_id": "iAcpRDeWnUqFRgP8",
+        "name": "End",
+        "sort": 200000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "F3tEgnwY": {
+        "_id": "F3tEgnwY",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Your touch staves off pain and death, and your healing magic is particularly vital and potent.</p><p><strong>Domain Spells:</strong> 1st—remove sickness, 2nd—lesser restoration, 3rd—remove disease, 4th—restoration, 5th—breath of life, 6th—heal, 7th—regenerate, 8th—mass cure critical wounds, 9th—mass heal.</p>"
+    },
+    "tag": "groupHealing",
+    "tags": [
+      "Domain or Inquisition"
+    ],
+    "links": {
+      "supplements": [
+        {
+          "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.g812KZbBEk8MHk6j",
+          "level": 1,
+          "name": "Rebuke Death"
+        },
+        {
+          "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.SGcGFaLGS9dn31BO",
+          "level": 2,
+          "name": "Healing Channel"
+        },
+        {
+          "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.3SQJWfpHnTMsflX2",
+          "level": 6,
+          "name": "Healer's Blessing"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "CCOx8yp4S63VoISM": {
+          "spend": {
+            "tag": "judgment",
+            "cost": 1
+          },
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 8) + gte(@classLevel, 16)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.rBAjD4q84Mjvc7an",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "7DFbbpyGMTr2gJVM": {
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 8) + gte(@classLevel, 16)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.rBAjD4q84Mjvc7an",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "iAcpRDeWnUqFRgP8": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.rBAjD4q84Mjvc7an"
+          ]
+        }
+      }
+    }
+  }
+}

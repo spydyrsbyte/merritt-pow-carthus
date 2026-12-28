@@ -1,0 +1,88 @@
+{
+  "_id": "3bBCToOdgtMLttUN",
+  "_key": "!items!3bBCToOdgtMLttUN",
+  "name": "Inspire greatness (Bard)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BQ6XjDqP8QSlFO5Y",
+  "sort": 917000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A bard of 9th level or higher can use his performance to inspire greatness in himself or a single willing ally within 30 feet, granting extra fighting capability. For every three levels the bard attains beyond 9th, he can target an additional ally while using this performance (up to a maximum of four targets at 18th level). To inspire greatness, all of the targets must be able to see and hear the bard. A creature inspired with greatness gains 2 bonus Hit Dice (d10s), the commensurate number of temporary hit points (apply the target's Constitution modifier, if any, to these bonus Hit Dice), a +2 competence bonus on attack rolls, and a +1 competence bonus on Fortitude saves. The bonus Hit Dice count as regular Hit Dice for determining the effect of spells that are Hit Dice dependent. Inspire greatness is a mind-affecting ability and it relies on audible and visual components.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ufjRMHcLDKxX1cDC": {
+        "_id": "ufjRMHcLDKxX1cDC",
+        "name": "Inspire Greatness",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "[[1 + max(0, floor((@class.unlevel - 9) / 3))]] creatures within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Q22wSevT": {
+        "_id": "Q22wSevT",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "tag": "inspireGreatness"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv7movq20meo3j6g9h31xmrj"
+    },
+    "merritt-pow": {
+      "use": {
+        "ufjRMHcLDKxX1cDC": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "to": "targets",
+          "feet": 30,
+          "max": "1 + max(0, floor((@classLevel - 9) / 3))",
+          "selfToo": true,
+          "temporary": {
+            "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.y44i26sRjhUQBF9e",
+            "amount": "2d10"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Xvqx2p20uEFK4Kct"
+            }
+          ],
+          "note": "The Constitution bonus of the target is added twice to the temporary hit points."
+        }
+      }
+    }
+  }
+}

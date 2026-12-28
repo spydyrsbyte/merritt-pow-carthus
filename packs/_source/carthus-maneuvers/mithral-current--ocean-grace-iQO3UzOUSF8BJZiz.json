@@ -1,0 +1,156 @@
+{
+  "_id": "iQO3UzOUSF8BJZiz",
+  "_key": "!items!iQO3UzOUSF8BJZiz",
+  "name": "Ocean Grace",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "dfBTfzAPdxUxdrFh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "mithral-current",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Mithral Current (Rush)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> self</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>You gain a +3 dodge bonus to your AC against the next attack against you. If the attack misses you can immediately make a 5ft step, even if you have already taken one this round and gain a +1 bonus to your AC and CMD until the start of your next turn. At 5th level and every 5 levels after increase both bonuses by +1.</p>",
+      "summary": "You gain a dodge bonus to your AC against the next attack against you. If the attack misses you can immediately make a 5ft step and a smaller dodge bonus to AC."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "UzNh2D7SOBGDMHGI": {
+        "_id": "UzNh2D7SOBGDMHGI",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "self"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "fyGiG2u6": {
+        "name": "Next attack",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Next attack",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "F0buARUd": {
+                "_id": "F0buARUd",
+                "formula": "3+floor(@initiator/5)",
+                "target": "ac",
+                "type": "dodge"
+              }
+            }
+          },
+          "flags": {}
+        }
+      },
+      "Hx04y8Fi": {
+        "name": "After a miss",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "After a miss",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "changes": {
+              "8pdlvsvQ": {
+                "_id": "8pdlvsvQ",
+                "formula": "1+floor(@initiator/5)",
+                "target": "ac",
+                "type": "untyped"
+              },
+              "WEkaXXmC": {
+                "_id": "WEkaXXmC",
+                "formula": "1+floor(@initiator/5)",
+                "target": "cmd",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cpa27u4b"
+    },
+    "merritt-pow": {}
+  }
+}

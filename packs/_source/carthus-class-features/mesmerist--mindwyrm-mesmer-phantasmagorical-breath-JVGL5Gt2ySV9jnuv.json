@@ -1,0 +1,77 @@
+{
+  "_id": "JVGL5Gt2ySV9jnuv",
+  "_key": "!items!JVGL5Gt2ySV9jnuv",
+  "name": "Phantasmagorical Breath",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "SPoAJS9vCMvEEp1d",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "7Jq99dRTWeRfg0A7": {
+        "_id": "7Jq99dRTWeRfg0A7",
+        "name": "Phantasmagorical Breath",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "creatures in the area"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(1 + floor((@class.unlevel - 1) / 2))d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "cone",
+          "size": "30"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 2 + @abilities.cha.mod)"
+    },
+    "tag": "phantasmagoricalBreath",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 1st level, a mindwyrm mesmer has learned to mimic a true dragon’s destructive breath using his psychic ability. A number of times per day equal to two plus his Charisma bonus (minimum 1), a mindwyrm mesmer can unleash his phantasmagoric breath in either a 30-foot cone or a 60-foot line as a standard action. The breath induces a psychosomatic response in creatures caught in the area, dealing 1d6 points of energy damage at 1st level, plus an additional 1d6 points of energy damage at 3rd level and for every 2 mesmerist levels thereafter. The mindwyrm mesmer selects the type of energy damage this deals (acid, cold, electricity, or fire) when this ability is first gained; once made, this choice can’t be changed. Creatures affected can attempt a Will save (DC = 10 + 1/2 the mindwyrm mesmer’s mesmerist level + his Charisma modifier) to realize the true nature of the attack, which halves the damage. This is a mind-affecting effect. At 6th, 11th and 16th level you may chose an additional damage type to be able to deal.</p><p><em>This ability replaces painful stare.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

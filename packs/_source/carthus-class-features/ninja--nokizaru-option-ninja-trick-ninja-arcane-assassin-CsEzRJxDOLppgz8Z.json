@@ -1,0 +1,93 @@
+{
+  "_id": "CsEzRJxDOLppgz8Z",
+  "_key": "!items!CsEzRJxDOLppgz8Z",
+  "name": "Arcane Assassin",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xhyHLOTcsG0lRLWA",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "maZFtRsuK5lpILtj": {
+        "_id": "maZFtRsuK5lpILtj",
+        "name": "Arcane Assassin",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak",
+        "touch": true,
+        "ability": {
+          "attack": "str",
+          "critMult": 2
+        }
+      }
+    },
+    "scriptCalls": {
+      "2tjcYRu6": {
+        "_id": "2tjcYRu6",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "arcaneAssassin",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The nokizaru can spend a ki point whenever he casts a spell with a range of “touch” from the nokizaru spell list to deliver the spell through any weapon he is wielding as part of a melee attack. Instead of the free melee touch attack normally allowed to deliver the spell, the nokizaru can make one free melee attack with his weapon (at his highest base attack bonus) as part of casting this spell. If successful, this melee attack deals its normal damage as well as the effects of the spell. This attack uses the weapon’s critical range (20, 19–20, or 18–20 and modified by the keen weapon property or similar effects), but the spell effect only deals ×2 damage on a successful critical hit, while the weapon damage uses its own critical modifier.</p>"
+    },
+    "tags": [
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "maZFtRsuK5lpILtj": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [
+          "Compendium.merritt-pow-carthus.carthus-archetypes.Item.vvL4OwO3TFANMkyc"
+        ],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

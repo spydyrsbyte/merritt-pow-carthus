@@ -1,0 +1,91 @@
+{
+  "_id": "psFHD47xxeR5c7oS",
+  "_key": "!items!psFHD47xxeR5c7oS",
+  "name": "Silk Lasso",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6397000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "qXn5sEiomTwjg144": {
+        "_id": "qXn5sEiomTwjg144",
+        "name": "Silk Lasso",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "rsak",
+        "touch": true,
+        "ability": {
+          "attack": "dex",
+          "critMult": 2
+        }
+      }
+    },
+    "scriptCalls": {
+      "ofZ3joRb": {
+        "_id": "ofZ3joRb",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>As a standard action, a Tsuchigumo ninja can spend a Ki point to launch her silk rope as a ranged touch attack up to 50ft. On a successful hit, a creature hit by this ninja trick is entangled until it breaks through the rope or succeeds an Escape Artist check. (DC 10 + half her ninja level + her charisma modifier) A Tsuchigumo ninja's Silk Lasso can also tether to any overhead unoccupied surface or structure that is at least one 5-foot square in size and can support the ninja’s weight. If the Tsuchigumo ninja succeeds at a ranged touch attack against AC 10, her silk rope tethers to the surface and allows the ninja to swing or climb up the rope as part of her move action.</p>"
+    },
+    "tag": "tsuchigumoClanSilkLasso",
+    "tags": [
+      "Clan",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "qXn5sEiomTwjg144": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.oh1Adl0uHvGdGYsf"
+        ],
+        "not": []
+      }
+    }
+  }
+}

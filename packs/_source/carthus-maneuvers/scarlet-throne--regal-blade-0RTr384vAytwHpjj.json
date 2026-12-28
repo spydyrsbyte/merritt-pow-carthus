@@ -1,0 +1,132 @@
+{
+  "_id": "0RTr384vAytwHpjj",
+  "_key": "!items!0RTr384vAytwHpjj",
+  "name": "Regal Blade",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "LAI6FJUwoPt7CChb",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "scarlet-throne",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Scarlet Throne (Rush)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>A disciple of the Scarlet Throne learns that in moments of precise focus, a single stroke of the blade can fell a potent enemy. The disciple may add a +1 insight bonus to his attack roll and +1d8 insight bonus to his damage roll on a single melee attack made during this turn.</p><p>These bonuses increase by +1 and +1d8 for every 4 Initiator Levels you possess. </p>",
+      "summary": "Add +1 to attack roll and +1d8 to damage roll on a single melee attack."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "gAkGCNVq4j1WPaGf": {
+        "_id": "gAkGCNVq4j1WPaGf",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "Hckb5ZiE": {
+        "name": "Regal Blade, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Regal Blade",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "nUwWejZR": {
+                  "always": true,
+                  "first": true,
+                  "once": true,
+                  "attack": "1+floor(@initiator/4)",
+                  "type": "insight",
+                  "dice": {
+                    "count": "(1+floor(@initiator/4))",
+                    "size": "8"
+                  },
+                  "types": [
+                    "mwak"
+                  ],
+                  "label": "Regal Blade"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6mcxkf00dl03hcynqw0oqn"
+    },
+    "merritt-pow": {}
+  }
+}

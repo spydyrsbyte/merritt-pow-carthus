@@ -1,0 +1,66 @@
+{
+  "_id": "eKCFfPla29U6crMm",
+  "_key": "!items!eKCFfPla29U6crMm",
+  "name": "Last Laugh",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "elCS0F3HX6M6VBaJ",
+  "sort": 1010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>Once per day, when a creature would kill you, you can attempt to turn them into a Harlequin as an immediate action. The creature makes a Will saving throw (DC 20 + your Charisma modifier). If they fail the save, their soul is forfeited to Higeki, and you take possession of their body permanently. Their body immediately morphs into your previous body, and your previous body becomes a lifeless corpse. If the creature passes the saving throw, the ability fails.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Harlequin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "sRipbRoCYTdv8aBN": {
+        "_id": "sRipbRoCYTdv8aBN",
+        "name": "Take Over Your Killer",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the creature that would kill you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "20 + @abilities.cha.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "lastLaugh"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "j45rzkud"
+    }
+  }
+}

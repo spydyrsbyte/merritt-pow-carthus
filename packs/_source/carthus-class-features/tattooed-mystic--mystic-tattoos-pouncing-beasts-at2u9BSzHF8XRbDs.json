@@ -1,0 +1,86 @@
+{
+  "_id": "at2u9BSzHF8XRbDs",
+  "_key": "!items!at2u9BSzHF8XRbDs",
+  "name": "Pouncing Beasts",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YK3KOb5ar8RzqQft",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Tattooed Mystic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "DsQEQ2H0JzyWerOe": {
+        "_id": "DsQEQ2H0JzyWerOe",
+        "name": "Summon as a Standard Action",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "9GlEmMaf": {
+        "_id": "9GlEmMaf",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 1,
+      "maxFormula": "4"
+    },
+    "description": {
+      "value": "<p>These bestial pictographs seem poised to leap off the mystic’s skin. The mystic can cast summon monster and summon nature’s ally spells of up to 3rd level as a standard action, rather than a full-round action, provided all the creatures summoned enter play adjacent to him. The maximum spell level the tattoo can affect increases by 2 each time it’s selected, to a maximum of 9th level.</p>"
+    },
+    "tag": "mysticTattoosPouncingBeasts",
+    "tags": [
+      "Mystic Tattoos"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "DsQEQ2H0JzyWerOe": {
+          "slot": {
+            "min": "1"
+          },
+          "note": "Summon monster or summon nature's ally up to level [[min(9, 1 + 2 * @item.uses.value)]], adjacent to you."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": true,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

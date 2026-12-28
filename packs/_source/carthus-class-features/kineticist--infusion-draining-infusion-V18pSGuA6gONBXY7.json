@@ -1,0 +1,93 @@
+{
+  "_id": "V18pSGuA6gONBXY7",
+  "_key": "!items!V18pSGuA6gONBXY7",
+  "name": "Draining Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6114000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "8TvTyGykHKc7ANc9": {
+        "target": "fort",
+        "text": "Draining Infusion: Burn 1 Associated Blasts any simple Saving Throw Fortitude partial;"
+      }
+    },
+    "actions": {
+      "98uICtTNVPdevBIV": {
+        "_id": "98uICtTNVPdevBIV",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Fortitude partial"
+        }
+      }
+    },
+    "scriptCalls": {
+      "TsX49qfc": {
+        "_id": "TsX49qfc",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> universal; <strong>Type</strong> substance infusion; <strong>Level</strong> 1; <strong>Burn</strong> 1<br><strong>Associated Blasts</strong> any simple<br><strong>Saving Throw</strong> Fortitude partial; see text</p><hr><p>You can drain elemental energy and matter from your foes to strengthen your next attack. When you use this infusion, your kinetic blast affects only creatures with a subtype matching your kinetic blast’s element (for instance, a fire blast would damage only creatures of the fire subtype). Against such creatures, your blast targets touch AC (if it requires an attack roll) and always allows spell resistance. Because you are draining energy from the target, your blast doesn’t apply your elemental overflow bonuses or Constitution modifier. The target can attempt a Fortitude save to take 1/4 the normal amount of damage.</p><p>Draining infusion ignores any damage reduction, resistances, and immunities the creature might possess. If at least one creature fails its saving throw against your draining infusion, you can reduce the total burn cost of any one blast wild talent used before the end of your next turn by 1, or by 2 if you have the @UUID[Compendium.pf1.class-abilities.Item.hArwE7SbM3qGvlMs]{supercharge} ability. If you use draining infusion again before applying this reduction, you still deal the damage from that draining infusion, but the burn reductions don’t stack.</p>"
+    },
+    "tag": "infusionDrainingInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "98uICtTNVPdevBIV": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    }
+  }
+}

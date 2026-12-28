@@ -1,0 +1,52 @@
+{
+  "_id": "IYD5WgnUzYvAkEtG",
+  "_key": "!items!IYD5WgnUzYvAkEtG",
+  "name": "Sneak Attack",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "qCCttqWiBBH00RXp",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skipper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "sneakAttack",
+    "description": {
+      "value": "<p>A ghostwalker of 3rd level gains the sneak attack ability as a rogue of half her skipper level (rounded down) as long as she is maintaining psionic focus. If a character already has sneak attack from another class, the levels from the classes that grant sneak attack stack to determine the effective rogue level for the sneak attack's extra damage dice. For example a skipper 3/rogue 1 has a +1d6 sneak attack like a 2nd-level rogue, a skipper 8/rogue 1 has a +3d6 sneak attack like a 5th-level rogue, and so on.</p><p><em>This replaces inertial strike.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "sneak": {
+          "label": "Sneak Attack",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "dice": {
+            "count": "ceil(@classLevel / 2)",
+            "size": "6"
+          },
+          "damageTypes": [
+            "precision"
+          ]
+        }
+      }
+    }
+  }
+}

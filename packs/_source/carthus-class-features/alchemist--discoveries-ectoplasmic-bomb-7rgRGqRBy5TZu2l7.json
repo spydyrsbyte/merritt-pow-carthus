@@ -1,0 +1,100 @@
+{
+  "_id": "7rgRGqRBy5TZu2l7",
+  "_key": "!items!7rgRGqRBy5TZu2l7",
+  "name": "Ectoplasmic Bomb",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Swdek9ZSMSVbUdpt",
+  "sort": 6023000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Alchemist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "description": {
+      "value": "<p>The alchemist can infuse her bombs with a special unction that damages incorporeal creatures and reveals the presence of undead creatures hiding in the area. Incorporeal creatures struck by an ectoplasmic bomb take full damage from the bomb. In addition, squares in the affected area of the bomb begin to faintly glow in the spaces where undead creatures have traveled in the last minute, including undead benefiting from invisibility or other forms of obscurity (such as ethereal jaunt), effectively creating a glowing trail. Any undead creatures in the affected area at the time of the explosion likewise glow faintly. This glowing effect lasts for 1 minute, and is otherwise identical to faerie fire.</p>"
+    },
+    "actions": {
+      "TWrYU9gCN925d4Me": {
+        "_id": "TWrYU9gCN925d4Me",
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20,
+          "damage": "int",
+          "damageMult": 1
+        },
+        "actionType": "twak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "size": "5",
+          "type": "circle"
+        },
+        "damage": {
+          "nonCritParts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2) - 1)d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ],
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "minute",
+          "value": "1"
+        },
+        "img": "systems/pf1/icons/items/inventory/bomb.jpg",
+        "name": "Throw",
+        "notes": {
+          "effect": [
+            "[[ceil(@class.unlevel / 2) + @abilities.int.mod]] Splash Damage"
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "20"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Reflex halves splash damage",
+          "type": "ref"
+        },
+        "sort": 0,
+        "splash": true,
+        "touch": true,
+        "uses": {}
+      }
+    },
+    "tag": "discoveriesEctoplasmicBomb",
+    "tags": [
+      "Discoveries"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

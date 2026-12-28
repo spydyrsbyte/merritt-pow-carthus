@@ -1,0 +1,90 @@
+{
+  "_id": "IY7rGdiksNpBen2t",
+  "_key": "!items!IY7rGdiksNpBen2t",
+  "name": "Enduring Zeal",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "dCq3ugSLTmj9AkIX",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Zealot"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "lHGXQBWdGpVvNQfE": {
+        "_id": "lHGXQBWdGpVvNQfE",
+        "name": "Zeal (extended)",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "your collective and you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "nU40m0yd": {
+        "_id": "nU40m0yd",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When the zealot activates his zeal class feature, he can spend up to 1 power point per zealot level to extend the duration of his zeal by a number of rounds equal to the power points spent.</p>"
+    },
+    "tag": "enduringZeal",
+    "tags": [
+      "Conviction"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "lHGXQBWdGpVvNQfE": {
+          "amount": {
+            "max": "@classLevel",
+            "label": "power points"
+          },
+          "spend": {
+            "tag": "powerPoints",
+            "cost": "@amount"
+          },
+          "to": "bearers",
+          "tag": "collectiveMember",
+          "selfToo": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.53nXJXiVvKO291mE",
+              "level": "1 + floor(@classLevel / 5)",
+              "duration": "1 + @amount"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

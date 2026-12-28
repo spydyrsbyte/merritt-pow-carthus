@@ -1,0 +1,104 @@
+{
+  "_id": "VGoRa3bFJvniSF2E",
+  "_key": "!items!VGoRa3bFJvniSF2E",
+  "name": "Minor Form (Electric Eel)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6034000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "u5WWZIPnAzf1H6bZ": {
+        "_id": "u5WWZIPnAzf1H6bZ",
+        "name": "Take the Minor Form",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "d2fJVDKAj8tDRBjZ": {
+        "_id": "d2fJVDKAj8tDRBjZ",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "XsXO7fhX": {
+        "_id": "XsXO7fhX",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Your attacks deal 1 point of electricity damage in addition to their normal damage. This additional electricity damage increases to 1d3 at 8th level and 1d6 at 15th level.</p>"
+    },
+    "tag": "electricEelMinorFormElectricEel",
+    "tags": [
+      "Electric Eel"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "u5WWZIPnAzf1H6bZ": {
+          "spend": {
+            "tag": "shifterAspect",
+            "cost": 1
+          },
+          "group": {
+            "name": "minorForm",
+            "max": "1 + gte(@classLevel, 9) + gte(@classLevel, 14)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.By2AjQFrFaZ2hErW",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "d2fJVDKAj8tDRBjZ": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.By2AjQFrFaZ2hErW"
+          ]
+        }
+      }
+    }
+  }
+}

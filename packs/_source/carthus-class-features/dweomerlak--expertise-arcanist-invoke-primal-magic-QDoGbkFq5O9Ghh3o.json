@@ -1,0 +1,70 @@
+{
+  "_id": "QDoGbkFq5O9Ghh3o",
+  "_key": "!items!QDoGbkFq5O9Ghh3o",
+  "name": "Invoke Primal Magic",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6048000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "uuMBdmRV": {
+        "_id": "uuMBdmRV",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When an event within 30 feet of the arcanist would trigger a chance for a primal magic effect, the arcanist can spend 1 point from her arcane reservoir as an immediate action to increase the chance to 100%.</p>"
+    },
+    "actions": {
+      "82p8mnoavzobw0xz": {
+        "_id": "82p8mnoavzobw0xz",
+        "activation": {
+          "type": "immediate",
+          "unchained": {
+            "type": "reaction"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "arcanistExploitsInvokePrimalMagic",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "82p8mnoavzobw0xz": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

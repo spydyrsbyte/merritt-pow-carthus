@@ -1,0 +1,110 @@
+{
+  "_id": "6urpWK0YtnSnmrji",
+  "_key": "!items!6urpWK0YtnSnmrji",
+  "name": "Ghostly Grace",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XCg3w3QoHwy2bNo9",
+  "sort": 403000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, during an Ashavic dancer’s Ashavic performance, all weapon attacks he makes are treated as if they had the ghost touch weapon special ability, and his spells have their full effect against incorporeal creatures, as per the Ectoplasmic Spell<sup>APG</sup> feat. At 9th level, allies within 30 feet also receive these benefits during his Ashavic performance.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Ashavic Dancer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "wVDkuboesYercECF": {
+        "_id": "wVDkuboesYercECF",
+        "name": "Dance with Ghostly Grace",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "88zkme2KHQqeLARp": {
+        "_id": "88zkme2KHQqeLARp",
+        "name": "Share with Allies",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "CZT9V1dv": {
+        "_id": "CZT9V1dv",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "ghostlyGrace"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5b2ini0fa73j6iebu0uum6"
+    },
+    "merritt-pow": {
+      "use": {
+        "wVDkuboesYercECF": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.KAksqAqHkI8SbpkC",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "88zkme2KHQqeLARp": {
+          "level": 9,
+          "to": "allies",
+          "feet": 30,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.0t7ZZ9lMsLLVRFCj",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

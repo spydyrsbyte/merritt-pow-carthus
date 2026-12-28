@@ -1,0 +1,106 @@
+{
+  "_id": "o2G6DRPCg0AopuNd",
+  "_key": "!items!o2G6DRPCg0AopuNd",
+  "name": "Stalking Serpent’s Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "Cb5sAJnHWYFrx8Tq",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "steel-serpent",
+    "level": 6,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Steel Serpent (Strike)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Make a Heal check as if you were making a feint attempt (replacing your Bluff with Heal) followed by an attack action. If the Heal check succeeds, the target is flat-footed and staggered until the start of your next turn and this attack’s damage increases by 6d8, +1d8 per 2 Initiator Levels beyond 12.</p>",
+      "summary": "Strike a foe flat footed for extra damage"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "heal",
+      "bonus": ""
+    },
+    "effects": {
+      "GmbfsqEK": {
+        "name": "Staggered and Flat-footed, until the start of your turn",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Staggered and Flat-footed (Stalking Serpent’s Strike)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "conditions": [
+              "staggered",
+              "flatFooted"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "y2xs5xcm"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "fVFFbGXE": {
+          "any": true,
+          "label": "Heal check succeeded",
+          "dice": {
+            "count": "(6+max(0,floor((@initiator-12)/2)))",
+            "size": "8"
+          },
+          "checked": true,
+          "note": "target is flat-footed"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "_id": "CaDTjzYA3sVf65tl",
+  "_key": "!items!CaDTjzYA3sVf65tl",
+  "name": "Augment Warp",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "aucYIc64aYkI3Fse",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpmind"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "c8AxyfhRxc13bac3": {
+        "_id": "c8AxyfhRxc13bac3",
+        "name": "Spend a Slot for Distance",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "2xzIT80y": {
+        "_id": "2xzIT80y",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>By spending spell slots, a warpmind can augment her warp ability to travel further. For each spell slot spent she adds an additional 5ft to her warp. 2nd level spells count as 2 spell slots, 3rd level count as 3, etc.</p>"
+    },
+    "tag": "techniqueAugmentWarp",
+    "tags": [
+      "Teletechniques"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "c8AxyfhRxc13bac3": {
+          "spend": {
+            "tag": "teletechniques",
+            "cost": 1
+          },
+          "slot": {
+            "min": 1,
+            "max": 9
+          },
+          "note": "+[[5 * @slot]] feet of warp distance."
+        }
+      }
+    }
+  }
+}

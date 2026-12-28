@@ -1,0 +1,141 @@
+{
+  "_id": "QNCuZaTwk7ol7xmQ",
+  "_key": "!items!QNCuZaTwk7ol7xmQ",
+  "name": "Confusion Bomb",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Swdek9ZSMSVbUdpt",
+  "sort": 6013000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Alchemist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The alchemist’s bombs twist the target’s perception of friend and foe. A creature that takes a direct hit from a confusion bomb takes damage from the bomb. The creature is also under the effect of a confusion spell for 1 round per caster level of the alchemist unless they succeed at a Will save. Reduce the amount of normal damage dealt by the bomb by 2d6 (so a bomb that would normally deal 6d6+4 points of damage deals 4d6+4 points of damage instead).</p><p>An alchemist must be at least 8th level before selecting this discovery.</p>"
+    },
+    "actions": {
+      "DaQKWm6ld4YlJut8": {
+        "_id": "DaQKWm6ld4YlJut8",
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20,
+          "damage": "int",
+          "damageMult": 1
+        },
+        "actionType": "twak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "size": "5",
+          "type": "circle"
+        },
+        "damage": {
+          "nonCritParts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2) - 3)d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ],
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "img": "systems/pf1/icons/items/inventory/bomb.jpg",
+        "name": "Throw",
+        "notes": {
+          "effect": [
+            "[[ceil(@class.unlevel / 2) + @abilities.int.mod]] Splash Damage"
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "20"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Reflex halves splash damage",
+          "type": "ref"
+        },
+        "sort": 0,
+        "splash": true,
+        "touch": true,
+        "uses": {}
+      },
+      "iS5LmbTN9J8yzpao": {
+        "_id": "iS5LmbTN9J8yzpao",
+        "actionType": "spellsave",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "areaTemplate": {
+          "size": "15",
+          "type": "circle"
+        },
+        "duration": {
+          "units": "round",
+          "value": "@class.level"
+        },
+        "name": "Confusion",
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Will negates",
+          "type": "will"
+        },
+        "sort": 100000,
+        "target": {
+          "value": "Creature directly hit"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "discoveriesConfusionBomb",
+    "tags": [
+      "Discoveries"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 8,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

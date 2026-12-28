@@ -1,0 +1,77 @@
+{
+  "_id": "tbOhjr3ck3giJzzs",
+  "_key": "!items!tbOhjr3ck3giJzzs",
+  "name": "War's Memory",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5019000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 12th level, you can manifest an illusion of an ancestor’s bloody battlefield once per day. This functions as hallucinatory terrain, except it can create only battlefields drawn from a civilization’s past, and the effect ends when your bloodrage ends. The saving throw to disbelieve is equal to 10 + 1/2 your bloodrager level + your Constitution modifier. The horrifying scene causes creatures within the area of effect to take a –2 penalty on saves versus fear effects until they disbelieve the illusion. If a creature fails the Will save to disbelieve the illusion, it gains the shaken condition until your bloodrage ends, or until it leaves the area of effect. This is an illusion (glamer) and fear effect.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "actions": {
+      "gJ9B3aUayFXYTdv5": {
+        "_id": "gJ9B3aUayFXYTdv5",
+        "sort": 0,
+        "name": "War's Memory",
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "creatures in the area"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "disbelief; shaken on a failure, -2 against fear before"
+        }
+      }
+    },
+    "tags": [
+      "12th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.iHnGo6h6ytOe2v65"
+        ],
+        "not": []
+      }
+    }
+  }
+}

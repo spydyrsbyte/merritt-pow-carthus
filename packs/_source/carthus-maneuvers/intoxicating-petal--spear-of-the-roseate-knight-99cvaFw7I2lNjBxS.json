@@ -1,0 +1,96 @@
+{
+  "_id": "99cvaFw7I2lNjBxS",
+  "_key": "!items!99cvaFw7I2lNjBxS",
+  "name": "Spear of the Roseate Knight",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "75zDbLZ702mUJTJ7",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "intoxicating-petal",
+    "level": 3,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Intoxicating Petal (Strike)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> 15ft + 5ft/2 levels</p>\n<p><strong>Area</strong> Line attack</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>With a scattering of petals, you launch a spear of thorns which wraps around your foes. When you initiate this strike, make a line attack with a range of 5 feet for every 2 initiator levels you possess. Each creature in the line takes your weapon's damage plus an additional 3d6 and is inflicted with [sprout 2]. A successful Reflex save halves the damage and negates the sprout.</p><p>At 10th level and every 4 levels after, increase the damage dealt by +1d6 and sprout inflicted by 1.</p>",
+      "summary": "Attack in a line and inflict sprout"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "((3 + max(0, 1 + floor((@initiator.level - 10) / 4))))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "ref",
+        "dc": "",
+        "description": "half and negates sprout"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "psRCyu67": {
+        "name": "Sprout s(2,10,4)",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Sprout s(2,10,4)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Sprout: [[(2 + max(0, 1 + floor((@initiator - 10) / 4)))]] stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "BcGYA00O": {
+        "text": "Line of [[5*floor(@initiator.level/2)]] ft.: the damage applies to every creature in it.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "nl0tbal7"
+    },
+    "merritt-pow": {}
+  }
+}

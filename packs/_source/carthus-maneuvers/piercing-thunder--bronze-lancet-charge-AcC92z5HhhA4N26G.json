@@ -1,0 +1,132 @@
+{
+  "_id": "AcC92z5HhhA4N26G",
+  "_key": "!items!AcC92z5HhhA4N26G",
+  "name": "Bronze Lancet Charge",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "9OVpFK4FxehgP3tG",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "piercing-thunder",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Piercing Thunder (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 full-round action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>You make a thunderous charge and deliver a powerful attack. Make a charge attack that does not provoke attacks of opportunity from the target of your charge (though you still provoke from any other creatures), do not take the normal -2 AC penalty from making a charge, and the first attack you make as part of this charge deals +1d6 damage per 2 Initiator Levels. </p><p>At 6th level the bonus damage increases to +4d6, +2d6 per 3 Initiator Levels beyond 6, and at if you hit the target must succeed at a Reflex Save or be knocked prone.</p><p>At Initiator Level 16, the bonus damage increases to +16d6, +1d6 per Initiator Level beyond 16, and if the target fails their reflex save and falls prone, they’re additionally entangled until they spend a move action to remove it.</p>",
+      "summary": "Charge attack that deals extra damage and does not provoke attacks of opportunity from the target of your charge."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "full",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "ref",
+        "dc": "",
+        "description": "level 6: negates prone"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "Gflflbmp": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Bronze Lancet Charge)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "A8C9BJD6": {
+        "name": "Level 16: entangled",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Level 16: entangled",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "entangled"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvmbjn8049103hcpkb1wq3c"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "MfLr0uWT": {
+          "any": true,
+          "label": "First attack",
+          "dice": {
+            "count": "(max(1,floor(@initiator / 2))*(1-gte(@initiator, 6))+(4+2*floor((@initiator-6)/3))*gte(@initiator, 6)*(1-gte(@initiator, 16))+@initiator*gte(@initiator, 16))",
+            "size": "6"
+          },
+          "first": true,
+          "checked": true
+        },
+        "HVRcP8jF": {
+          "any": true,
+          "label": "Charge",
+          "attack": "2",
+          "checked": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "_id": "O2zqCZIeO79mClpq",
+  "_key": "!items!O2zqCZIeO79mClpq",
+  "name": "Throwing Shell",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "w7fz5y40mfcFhs2F",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "iron-tortoise",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Iron Tortoise (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>Using a special technique developed for surprisingly effective ranged attacks, the disciple of the Iron Tortoise knows how to deliver his shield in a powerful throw in a manner similar to a champion discus thrower. </p><p>The initiator throws his shield (light or heavy shields; this does not work with bucklers or tower shields) with a range increment of 20 ft. as a ranged attack, inflicting damage as if the character had just shield bashed his opponent and inflicting an additional 1d8 points of damage for every 2 initiator levels you possess and the shield falls to a space adjacent of his target (the player may choose which space it lands in). After this attack is done, the shield returns to you and you may catch the shield as a free action and regain use of your shield.</p><p>At Initiator Level 8 the range increment of this attack increases to 40 feet and the bonus damage to +2d8 per 3 Initiator Levels.</p><p>At Initiator Level 16 the range increment of this attack increases to 60 feet and the bonus damage to +1d8 per Initiator Levels.</p>",
+      "summary": "Hurl shield at target, inflicting shield bash damage and an additional 1d6 points of damage."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "ranged",
+      "attackBonus": "",
+      "damage": "(max(1,floor(@initiator.level / 2))*(1-gte(@initiator.level, 8))+2*floor(@initiator.level/3)*gte(@initiator.level, 8)*(1-gte(@initiator.level, 16))+@initiator.level*gte(@initiator.level, 16))d8",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvj8b4103hs03hcezeczebb"
+    },
+    "merritt-pow": {}
+  }
+}

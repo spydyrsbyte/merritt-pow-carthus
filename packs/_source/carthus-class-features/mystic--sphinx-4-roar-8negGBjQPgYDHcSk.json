@@ -1,0 +1,78 @@
+{
+  "_id": "8negGBjQPgYDHcSk",
+  "_key": "!items!8negGBjQPgYDHcSk",
+  "name": "Roar",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5209000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 4th level, the bloodrager learns the secrets of the sphinx’s roar. He can roar as a standard action a number of times per day equal to 3 + his Charisma modifier. Enemies within 60 feet of the bloodrager that can hear the roar must succeed at a Will save (DC = 10 + half the bloodrager’s character level + his Charisma modifier) or become frightened for 1d6 rounds. At 10th level, the bloodrager can instead cause the targets to be panicked or stunned (bloodrager’s choice) and deafened for the duration; at 16th level, the bloodrager can instead cause the targets to be paralyzed for 1 round. Whether or not the save is successful, a creature cannot be the target of the bloodrager’s roar again for 24 hours.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @abilities.cha.mod)"
+    },
+    "actions": {
+      "Hix1uaAMwhiS6XnN": {
+        "_id": "Hix1uaAMwhiS6XnN",
+        "sort": 0,
+        "name": "Roar",
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "enemies that can hear"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "negates; frightened 1d6 rounds, from 10th level panicked or stunned and deafened, from 16th level paralyzed 1 round"
+        }
+      }
+    },
+    "tags": [
+      "4th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.i7vHLrTGnjJ6xTaO"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "_id": "MUIVejQJq1ZEl5Z3",
+  "_key": "!items!MUIVejQJq1ZEl5Z3",
+  "name": "Thunderous Throw",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YVUh9d7vtTMVN3H7",
+  "sort": 204000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Beginning at 2nd level, you build up incredible tension as you ready yourself to throw your weapon, which becomes visible around you like heat waves. When you release your weapon, that power rushes out with your weapon. As a swift action, you can choose to treat your ranged attack rolls with thrown weapons as melee attacks for the rest of your turn. You use your melee attack bonus, including Strength bonus, feats, and so forth, to determine your attack bonus for each attack as normal, but you apply the standard modifiers for range penalties. This ability allows you to apply 1-1/2 times your Strength bonus to damage if you wield the thrown weapon with two hands, and you can use Power Attack with your thrown weapon attacks.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Bloodstorm Blade"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "uv1LKzS8vCe4S7Hm": {
+        "_id": "uv1LKzS8vCe4S7Hm",
+        "name": "Charge the Throw",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "KDgk6DG0": {
+        "_id": "KDgk6DG0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "thunderousThrow"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "qsu3otqw"
+    },
+    "merritt-pow": {
+      "use": {
+        "uv1LKzS8vCe4S7Hm": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.vf3CNWWeQ3YHBXIX",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

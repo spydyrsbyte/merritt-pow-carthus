@@ -1,0 +1,77 @@
+{
+  "_id": "hF78mE0nTdbgYntb",
+  "_key": "!items!hF78mE0nTdbgYntb",
+  "name": "Ki Pool",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "rHtysx2THF3oPcLo",
+  "sort": 6004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "KY4MuhnXHlsg3D2E": {
+        "_id": "KY4MuhnXHlsg3D2E",
+        "name": "Ki Pool",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "yP3RH8Jt": {
+        "_id": "yP3RH8Jt",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "kiPool",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 3rd level, in addition to the normal abilities of his ki pool, a far strike monk can spend 1 point from his ki pool to increase the range increment of a thrown weapon by 20 feet for 1 round.</p><p><em>This ability alters Ki Pool.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "KY4MuhnXHlsg3D2E": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

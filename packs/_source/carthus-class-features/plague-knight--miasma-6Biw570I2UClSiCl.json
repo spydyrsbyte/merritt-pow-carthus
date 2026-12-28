@@ -1,0 +1,80 @@
+{
+  "_id": "6Biw570I2UClSiCl",
+  "_key": "!items!6Biw570I2UClSiCl",
+  "name": "Miasma",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "OGrkoaoC4qqqPWL7",
+  "sort": 608000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Upon reaching 6th level, you can exude a 10-foot aura of Miasma for a number of rounds equal to your Plague Knight level. Activating this aura is a swift action, but maintaining it on subsequent rounds is a free action. Creatures in this aura must roll twice and take the worst result against your Pestilence class feature. (If they would normally be immune to disease, they only roll a single time.) Additionally, any time a creature in the aura is struck by an attack that deals bludgeoning, piercing, or slashing damage, it must immediately make a new save against each disease it is currently suffering from, as though the frequency of the disease had occurred.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Plague Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "IS3ejwhstEV1f2ti": {
+        "_id": "IS3ejwhstEV1f2ti",
+        "name": "Exude the Miasma",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "gcBeg5Yo": {
+        "_id": "gcBeg5Yo",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "miasma"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "kyipaofb"
+    },
+    "merritt-pow": {
+      "use": {
+        "IS3ejwhstEV1f2ti": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.tUvYHxyG29dvFJBC",
+              "level": "@classLevel",
+              "duration": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

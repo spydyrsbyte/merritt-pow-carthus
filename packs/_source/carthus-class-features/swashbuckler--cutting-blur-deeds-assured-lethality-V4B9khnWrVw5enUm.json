@@ -1,0 +1,73 @@
+{
+  "_id": "V4B9khnWrVw5enUm",
+  "_key": "!items!V4B9khnWrVw5enUm",
+  "name": "Assured Lethality",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vXMKYGDKGdY5RCni",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "cLR36cZEhH7lElxP": {
+        "_id": "cLR36cZEhH7lElxP",
+        "name": "Assured Lethality",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "AlsYoSF9": {
+        "_id": "AlsYoSF9",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "assuredLethality",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Starting at 19th level, the cutting blur may spend 1 grit or panache point as part of making an attack to cause it to ignore all damage reduction, hardness, energy resistance, or immunities the target possesses against the attack.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "cLR36cZEhH7lElxP": {
+          "spend": {
+            "tag": "panache",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

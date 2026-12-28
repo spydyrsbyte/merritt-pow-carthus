@@ -1,0 +1,87 @@
+{
+  "_id": "HrKi3lqrYoaUpqWN",
+  "_key": "!items!HrKi3lqrYoaUpqWN",
+  "name": "Hag Transformation",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 12th level, your form grows more twisted and powerful while bloodraging, but clumsy, blind aggression clouds your mind. Your morale bonus to Strength increases by 2, and you gain low-light vision and darkvision (60 feet), but you take a –2 penalty to both Dexterity and Wisdom for the duration of your bloodrage. At 16th level, you apply your morale bonus on Will saving throws while bloodraging to Fortitude and Reflex saving throws against spells and spell-like abilities.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "changes": {
+      "zQGTd0xi": {
+        "_id": "zQGTd0xi",
+        "formula": "2",
+        "target": "str",
+        "type": "morale"
+      },
+      "ny8u3iZE": {
+        "_id": "ny8u3iZE",
+        "formula": "-2",
+        "target": "dex",
+        "type": "untyped"
+      },
+      "AWkbirJC": {
+        "_id": "AWkbirJC",
+        "formula": "-2",
+        "target": "wis",
+        "type": "untyped"
+      },
+      "3065Qspf": {
+        "_id": "3065Qspf",
+        "formula": "max(60, @traits.senses.dv.total)",
+        "target": "sensedv",
+        "type": "untyped",
+        "operator": "set",
+        "priority": -1
+      }
+    },
+    "contextNotes": {
+      "CaGOHqTQ2IBxy2Aa": {
+        "target": "allSavingThrows",
+        "text": "From 16th level, the morale bonus on Will saves from a bloodrage also applies to Fortitude and Reflex saves against spells."
+      }
+    },
+    "changeFlags": [
+      "lowLightVision"
+    ],
+    "tags": [
+      "12th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.CCFTLFVGcHqbQHWb"
+        ],
+        "not": []
+      }
+    }
+  }
+}

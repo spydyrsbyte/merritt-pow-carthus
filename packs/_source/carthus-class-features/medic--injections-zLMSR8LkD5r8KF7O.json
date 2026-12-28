@@ -1,0 +1,93 @@
+{
+  "_id": "zLMSR8LkD5r8KF7O",
+  "_key": "!items!zLMSR8LkD5r8KF7O",
+  "name": "Injections",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sYzrDcL8wWTSrZqb",
+  "sort": 509000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Beginning of 5th level, the medic can prepare injections to enhance herself and her allies.</p><p>The medic can prepare a number of injections equal to half her medic level + her initiation modifier per day. Most medics create a number of syringes at the start of the day equal to the total number of injections they can create in that day and takes an hour to prepare. The medic must pick specific injections (see below) during this time.</p><p>All injections have a duration of 1 minute and become inert if not used during the day they were created. After the duration of the injections is over, the recipients are fatigued for twice the amount of time. If the recipient receives another injection while fatigued, they become exhausted instead. It takes a standard action to use, but the medic can hand out the injections.</p><ul><li>Adrenaline Shot (Ex): The recipient of this injection gains effects of Haste.</li><li>Feline Vision (Ex): The recipient of this injection gains 30ft of dark vision and a +4 competence bonus to Perception skill checks.</li><li>Mental Boost (Ex): The recipient of this injection gains a +2 alchemical bonus to Intelligence, Wisdom, and Charisma.</li><li>Physical Boost (Ex): The recipient of this injection gains a +2 alchemical bonus to Strength, Dexterity, and Constitution.</li><li>Regenerative Serum (Ex): The recipient of this injection gains Fast Healing 2.</li></ul>"
+    },
+    "associations": {
+      "classes": [
+        "Medic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "max(1, floor(@class.unlevel / 2) + @abilities.int.mod)"
+    },
+    "actions": {
+      "MxaMYEAnxSFCVr68": {
+        "_id": "MxaMYEAnxSFCVr68",
+        "name": "Prepare Injections",
+        "sort": 0,
+        "activation": {
+          "type": "hour",
+          "cost": 1
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "dUzpqYZ1": {
+        "_id": "dUzpqYZ1",
+        "name": "Prepare injections",
+        "value": "const text = (key, data = {}) => game.i18n.format(`MERRITT_POW.Medic.${key}`, data);\nconst kinds = item.getFlag(\"merritt-pow\", \"injections\");\nconst available = item.charges;\nif (available < 1) {\n  ui.notifications.warn(text(\"NoInjections\"));\n  shared.reject = true;\n  return;\n}\nconst { createFormGroup, createSelectInput } = foundry.applications.fields;\nconst amounts = Array.from({ length: available + 1 }, (_, count) => ({ value: String(count), label: String(count) }));\nconst counts = await foundry.applications.api.DialogV2.prompt({\n  window: { title: action.name },\n  classes: [\"merritt-pow\", \"medic-dialog\"],\n  position: { width: 440 },\n  content: `<p class=\"hint\">${text(\"InjectionsLeft\", { count: available })}</p>${Object.entries(kinds).map(([key, { name }]) => createFormGroup({ label: name, input: createSelectInput({ name: key, options: amounts, value: \"0\" }) }).outerHTML).join(\"\")}`,\n  ok: { label: text(\"Prepare\"), callback: (event, button) => Object.fromEntries(Object.keys(kinds).map((key) => [key, Number(button.form.elements[key].value)])) },\n  render: (event, dialog) => {\n    const selects = [...dialog.element.querySelectorAll(\"select\")];\n    const update = () => {\n      const left = available - selects.reduce((sum, select) => sum + Number(select.value), 0);\n      for (const select of selects) for (const option of select.options) option.disabled = Number(option.value) > Number(select.value) + left;\n    };\n    for (const select of selects) select.addEventListener(\"change\", update);\n  },\n  rejectClose: false\n});\nconst total = counts ? Object.values(counts).reduce((sum, count) => sum + count, 0) : 0;\nif (!total || total > available) {\n  shared.reject = true;\n  return;\n}\nconst now = game.time.worldTime;\nconst day = 24 * 60 * 60;\nconst stale = actor.items.filter((other) => {\n  const injection = other.getFlag(\"merritt-pow\", \"injection\");\n  return injection?.preparedBy === item.uuid && (now - injection.prepared >= day || !(other.system.quantity > 0));\n});\nif (stale.length) await actor.deleteEmbeddedDocuments(\"Item\", stale.map((other) => other.id));\nconst level = item.$meta.class?.system.level ?? 0;\nconst strength = level >= 15 ? 3 : level >= 10 ? 2 : 1;\nconst knows = (key) => actor.items.some((other) => other.type === \"feat\" && other.isActive && other.getFlag(\"merritt-pow\", \"expertise\") === key);\nconst quick = knows(\"swiftInjections\") ? \"swift\" : knows(\"fasterInjections\") ? \"move\" : \"\";\nconst created = [];\nfor (const [key, count] of Object.entries(counts)) {\n  if (!count) continue;\n  const data = game.items.fromCompendium(await fromUuid(kinds[key].item), { clearFolder: true });\n  data.system.quantity = count;\n  foundry.utils.mergeObject(data, { flags: { \"merritt-pow\": { injection: { prepared: now, preparedBy: item.uuid, strength } } } });\n  if (quick) {\n    const [standard] = Object.values(data.system.actions);\n    const id = foundry.utils.randomID();\n    data.system.actions[id] = { ...foundry.utils.deepClone(standard), _id: id, name: text(quick === \"swift\" ? \"InjectSwift\" : \"InjectMove\"), sort: 1, activation: { type: quick, unchained: { type: \"action\", cost: 1 } } };\n  }\n  created.push(data);\n}\nawait actor.createEmbeddedDocuments(\"Item\", created);\nawait item.addCharges(-total);",
+        "category": "use"
+      }
+    },
+    "tag": "injections"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "k042bm8u"
+    },
+    "merritt-pow": {
+      "injections": {
+        "adrenalineShot": {
+          "name": "Adrenaline Shot",
+          "item": "Compendium.merritt-pow-carthus.carthus-class-features.Item.U6NVKDWl9OAVfOvq"
+        },
+        "felineVision": {
+          "name": "Feline Vision",
+          "item": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Qh3PO98PnsOna36S"
+        },
+        "mentalBoost": {
+          "name": "Mental Boost",
+          "item": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Wb5DPwEOXoyMpdbS"
+        },
+        "physicalBoost": {
+          "name": "Physical Boost",
+          "item": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Q3uHohIj1BBoqYHA"
+        },
+        "regenerativeSerum": {
+          "name": "Regenerative Serum",
+          "item": "Compendium.merritt-pow-carthus.carthus-class-features.Item.sSyGYEcyTlqvvLEb"
+        }
+      }
+    }
+  }
+}

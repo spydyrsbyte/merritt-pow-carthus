@@ -1,0 +1,89 @@
+{
+  "_id": "1x1b81U80RDHaMej",
+  "_key": "!items!1x1b81U80RDHaMej",
+  "name": "Tonic",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RVTsOlg9YCljrhWU",
+  "sort": 6509000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "HZ01bUK9j1BcaMGK": {
+        "_id": "HZ01bUK9j1BcaMGK",
+        "name": "Tonic",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "heal",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, floor(@class.unlevel / 4)))d8",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "gBVrPV32": {
+        "_id": "gBVrPV32",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 8th level, when you prepare your spells for the day, you can create an invigorating tonic. The tonic retains its potency for 24 hours, after which time, it reverts to plain water. When a living creature drinks the tonic as a move action, it removes the fatigued, exhausted, sickened, and nauseated conditions. It also heals 1d8 hit points of damage for every four cleric levels you possess and grants a +2 circumstance bonus on Fortitude saving throws and Strength-based skill checks for 1 hour. You can create one tonic per day at 8th level, and one additional tonic per day for every four levels beyond 8th.</p>"
+    },
+    "tag": "healthTonic",
+    "tags": [
+      "Health"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "HZ01bUK9j1BcaMGK": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.FpKC30r13ECrZI66"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

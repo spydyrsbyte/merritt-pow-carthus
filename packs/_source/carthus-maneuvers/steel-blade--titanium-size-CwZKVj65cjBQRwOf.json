@@ -1,0 +1,132 @@
+{
+  "_id": "CwZKVj65cjBQRwOf",
+  "_key": "!items!CwZKVj65cjBQRwOf",
+  "name": "Titanium Size",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "YDn0a1BPHkQrU4wz",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "steel-blade",
+    "level": 6,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Steel Blade (Boost)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> Self</p>\n<p><strong>Duration</strong> Initiation Modifier rounds</p>\n<hr>\n<p>You grow in size as per the enlarge person spell (gain a +2 size bonus to Strength, a –2 size penalty to Dexterity and adjust reach, space occupied, attack rolls, AC, CMB, CMD and skill checks as appropriate) for a number of rounds equal to your initiator modifier.</p>",
+      "summary": "Grow in size"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "MCcEoIsSsy1OkA2x": {
+        "_id": "MCcEoIsSsy1OkA2x",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "Self"
+        },
+        "duration": {
+          "units": "seeText"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "lCJe2nFm": {
+        "name": "Titanium Size, rounds",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Titanium Size",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "changes": {
+              "MtNXXVHT": {
+                "_id": "MtNXXVHT",
+                "formula": "1",
+                "target": "size",
+                "type": "untyped"
+              },
+              "FBa7XZoW": {
+                "_id": "FBa7XZoW",
+                "formula": "2",
+                "target": "str",
+                "type": "size"
+              },
+              "IMFgiQPt": {
+                "_id": "IMFgiQPt",
+                "formula": "-2",
+                "target": "dex",
+                "type": "size"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ija5jr6d"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "_id": "0l1sz6E7pGNWj57B",
+  "_key": "!items!0l1sz6E7pGNWj57B",
+  "name": "Mixing Pigments",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "yFFsKY53XAQQhjsv",
+  "sort": 303000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, a Pain Paintercan add two colors of paint to her paintbrush as a free action. At 7th level, she can add three colors of paint in this way.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pain Painter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "aGbEDKhNH0mjHShL": {
+        "_id": "aGbEDKhNH0mjHShL",
+        "name": "Mix Colors on the Brush",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ZzJ9A0Bm": {
+        "_id": "ZzJ9A0Bm",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "mixingPigments"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "t24m5lxw"
+    },
+    "merritt-pow": {
+      "use": {
+        "aGbEDKhNH0mjHShL": {
+          "note": "Up to [[2 + gte(@classLevel, 7)]] colors."
+        }
+      }
+    }
+  }
+}

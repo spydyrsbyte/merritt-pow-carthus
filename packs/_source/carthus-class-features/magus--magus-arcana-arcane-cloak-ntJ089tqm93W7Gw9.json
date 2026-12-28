@@ -1,0 +1,80 @@
+{
+  "_id": "ntJ089tqm93W7Gw9",
+  "_key": "!items!ntJ089tqm93W7Gw9",
+  "name": "Arcane Cloak",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BP1SE6X7otbSXooU",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Magus"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "PuG6NN7I": {
+        "_id": "PuG6NN7I",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The magus can expend 1 point from his arcane pool to add his Intelligence bonus to Stealth checks and Bluff checks to create a diversion in order to hide. This bonus lasts for 1 minute.</p>"
+    },
+    "actions": {
+      "sn3xq2e8yk035mj4": {
+        "_id": "sn3xq2e8yk035mj4",
+        "activation": {
+          "type": "swift",
+          "unchained": {
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "minute",
+          "value": "1"
+        },
+        "name": null,
+        "range": {
+          "units": "personal"
+        },
+        "sort": 0,
+        "target": {
+          "value": "self"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "magusArcanaArcaneCloak",
+    "tags": [
+      "Magus Arcana"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "sn3xq2e8yk035mj4": {
+          "spend": {
+            "tag": "arcanePool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

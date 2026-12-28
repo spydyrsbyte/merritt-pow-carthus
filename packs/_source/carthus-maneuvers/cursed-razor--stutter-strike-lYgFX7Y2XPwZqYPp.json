@@ -1,0 +1,115 @@
+{
+  "_id": "lYgFX7Y2XPwZqYPp",
+  "_key": "!items!lYgFX7Y2XPwZqYPp",
+  "name": "Stutter Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "yA29ROidH7wBuhzr",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "cursed-razor",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Cursed Razor (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>With just the faintest edge of dark energies, you can afflict your victims with a word-eating curse. Make a melee or ranged attack that curses the target and deals an additional 1d6 damage for every 4 initator levels you possess The target must make a will save or take a -4 penalty on language-dependent skill checks and suffer a 25% chance of failure when casting spells (or equivalent) with verbal components for as long as they are cursed. </p><p>These penalties increase by -2 and 25% per for every 6 initiator levels you possess.</p><p>At Initiator Level 10 the damage from this attack increases to 5d6 + 1d6 per 2 Initiator Levels beyond 10.</p>",
+      "summary": "Your melee attack curses the target and causes them to take a –4 penalty on language-based skill checks, and suffer a 25% failure chance on spells with verbal components."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "(floor(@initiator.level/4)*(1-gte(@initiator.level, 10))+(5+floor((@initiator.level-10)/2))*gte(@initiator.level, 10))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "negates"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "QCq0GO6a": {
+        "name": "Cursed",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Cursed",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Cursed.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "07PFsNdN": {
+        "name": "Stutter",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Stutter",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>While cursed: -[[4+2*floor(@initiator/6)]] on language-dependent skills, [[min(100,25+25*floor(@initiator/6))]]% failure of verbal components.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvaqhpv02ip03hcr5wnxjgz"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "_id": "8JuPn8l9iUyaRcQD",
+  "_key": "!items!8JuPn8l9iUyaRcQD",
+  "name": "Tower of Wisdom",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "wi5YQDycQsE9Zz8m",
+  "sort": 508000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, whenever a Harrower uses her Harrow casting ability, for each card she draws from the suit of Wisdom, she increases the spell’s effective caster level by +1.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Harrower"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "gzPB2SYg7icsgMmg": {
+        "_id": "gzPB2SYg7icsgMmg",
+        "name": "Cards of Wisdom",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Ow2LY2gM": {
+        "_id": "Ow2LY2gM",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "towerOfWisdom"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5gv8jt10z43j6i4k7371zd"
+    },
+    "merritt-pow": {
+      "use": {
+        "gzPB2SYg7icsgMmg": {
+          "amount": {
+            "min": 1,
+            "max": "6",
+            "label": "cards of Wisdom (exact matches count twice)"
+          },
+          "note": "Caster level of the spell +[[@amount]]."
+        }
+      }
+    }
+  }
+}

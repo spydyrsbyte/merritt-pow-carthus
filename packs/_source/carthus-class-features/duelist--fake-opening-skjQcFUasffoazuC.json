@@ -1,0 +1,75 @@
+{
+  "_id": "skjQcFUasffoazuC",
+  "_key": "!items!skjQcFUasffoazuC",
+  "name": "Fake Opening",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "HuuuaDeVxsaMBf34",
+  "sort": 304000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Beginning at 3rd level,whenever Duelist makes a melee attack and hits her opponent, she can use a free action to grant that opponent a +3 bonus on attack and damage rolls against her until the end of her next turn or until the opponent attacks her, whichever happens first. If that opponent attacks her then he provokes an attack of opportunity.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "fnfLMFm8NurknPGe": {
+        "_id": "fnfLMFm8NurknPGe",
+        "name": "Offer an Opening",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "opponent hit"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "xOxWoghC": {
+        "_id": "xOxWoghC",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "fakeOpening"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls6ecpq30kf13j6ijwl42l1r"
+    },
+    "merritt-pow": {
+      "use": {
+        "fnfLMFm8NurknPGe": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Hxoo8HH5m66RrmnD"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

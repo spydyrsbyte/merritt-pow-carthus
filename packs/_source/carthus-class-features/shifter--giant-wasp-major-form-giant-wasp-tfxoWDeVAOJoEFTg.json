@@ -1,0 +1,77 @@
+{
+  "_id": "tfxoWDeVAOJoEFTg",
+  "_key": "!items!tfxoWDeVAOJoEFTg",
+  "name": "Major Form (Giant Wasp)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6052000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "IHESAZCfySU20xHy": {
+        "_id": "IHESAZCfySU20xHy",
+        "name": "Take the Major Form",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Mm6opaZD": {
+        "_id": "Mm6opaZD",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Your shape changes to that of a giant wasp. This ability uses the vermin shape spell, rather than beast shape, for the purposes of wild shape. While in this form, you gain a fly speed of 40 feet (clumsy), and swarms and vermin do not attack you unless magically commanded to do so. At 8th level, this fly speed increases to 60 feet (average), and you gain a sting attack usable a number of times per day equal to 3 + your Wisdom modifier, which applies the following poison.</p>"
+    },
+    "tag": "giantWaspMajorFormGiantWasp",
+    "tags": [
+      "Giant Wasp"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "IHESAZCfySU20xHy": {
+          "level": 4,
+          "spend": {
+            "tag": "wildShape",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

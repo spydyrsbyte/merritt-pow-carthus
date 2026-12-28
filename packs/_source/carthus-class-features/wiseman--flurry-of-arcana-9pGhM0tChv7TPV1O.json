@@ -1,0 +1,78 @@
+{
+  "_id": "9pGhM0tChv7TPV1O",
+  "_key": "!items!9pGhM0tChv7TPV1O",
+  "name": "Flurry of Arcana",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "FxP2fDxYxzGPGKga",
+  "sort": 202000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Beginning at 2nd level, a Wiseman gains the ability to blend magic and might. While making a Flurry of Blows with his Unarmed Strikes, a Wiseman can take a -2 penalty on all of his attack rolls to cast a spell with a casting time of 1 standard action. If the spell requires an attack roll, that attack roll also takes the -2 penalty. If the spell has a range of &quot;touch&quot;, the Wiseman can choose to deliver it through an unarmed strike instead of through a touch attack. Doing so requires he make a melee attack roll at his highest Base Attack Bonus (with the -2 penalty) as part of casting the spell, and if successful, he deals his normal unarmed strike damage in addition to the effects of the spell. Activating this ability requires the expenditure of a Ki point as a free action. This otherwise functions as the Magus' Spell Combat and Spellstrike abilities, including the restriction that he must have a hand free to cast the spell.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Wiseman"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "NU5jNFEPwr5pxlz4": {
+        "_id": "NU5jNFEPwr5pxlz4",
+        "name": "Cast during a Flurry",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "CgJ9grFz": {
+        "_id": "CgJ9grFz",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "flurryOfArcana"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cm0hj2ufu001803hbttalb38v"
+    },
+    "merritt-pow": {
+      "use": {
+        "NU5jNFEPwr5pxlz4": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.fH7t1WL165clOCqM"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

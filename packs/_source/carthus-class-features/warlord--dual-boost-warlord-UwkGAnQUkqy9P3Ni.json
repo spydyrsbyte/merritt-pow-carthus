@@ -1,0 +1,80 @@
+{
+  "_id": "UwkGAnQUkqy9P3Ni",
+  "_key": "!items!UwkGAnQUkqy9P3Ni",
+  "name": "Dual Boost (Warlord)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "UfSBNBNG60EmfN9P",
+  "sort": 609000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Knowledgeable in the ways of making the best of any situation through pluck and verve, the warlord is capable of applying multiple martial principles simultaneously. At 6th level, once per day the warlord may initiate two boost type maneuvers as part of the same swift action. He may use this an additional time per day at 12th level, and three times per day at 18th level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Warlord"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "FzNKnjTNFtICFsOa": {
+        "_id": "FzNKnjTNFtICFsOa",
+        "name": "Dual Boost",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "SrFK1BTT": {
+        "_id": "SrFK1BTT",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "max(1, floor(@class.unlevel / 6))"
+    },
+    "tag": "dualBoost"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cly10d93i0dhc3j6i4oq1gz95"
+    },
+    "merritt-pow": {
+      "use": {
+        "FzNKnjTNFtICFsOa": {
+          "initiate": {
+            "types": [
+              "boost"
+            ],
+            "count": 2
+          }
+        }
+      }
+    }
+  }
+}

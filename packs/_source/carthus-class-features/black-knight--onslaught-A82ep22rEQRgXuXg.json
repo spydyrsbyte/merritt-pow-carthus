@@ -1,0 +1,97 @@
+{
+  "_id": "A82ep22rEQRgXuXg",
+  "_key": "!items!A82ep22rEQRgXuXg",
+  "name": "Onslaught",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1iC2BP5wVruJLMw5",
+  "sort": 6058000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Black Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "FH0poKbaiJAh8JAQ": {
+        "_id": "FH0poKbaiJAh8JAQ",
+        "name": "Onslaught",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "g11qeEPZ": {
+        "_id": "g11qeEPZ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "gte(@class.unlevel, 3) + gte(@class.unlevel, 6) + gte(@class.unlevel, 9)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Once per day as a free action, a Black Knight increases his base speed by +10 feet and gains a +4 bonus to his Strength for 1 round. If the Black Knight is ounted, these bonuses also apply to his mount.</p>"
+    },
+    "tag": "onslaught",
+    "tags": [
+      "Black Knight Discipline",
+      "Discipline of your order",
+      "Discipline of all orders"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "FH0poKbaiJAh8JAQ": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.h0njKP4XDGGQCyo1",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.fbdl8XnvQTBXrYHY"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "_id": "dECosIKxbxiZMPCn",
+  "_key": "!items!dECosIKxbxiZMPCn",
+  "name": "Salt of the Earth",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "tpDiEhbcKNVrwD27",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "ironclad-cuisenaire",
+    "level": 7,
+    "prerequisite": 3,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Ironclad Cuisenaire (Strike)</p>\n<p><strong>Level</strong> 7</p>\n<p><strong>Prerequisites</strong> Three Ironclad Cuisenaire Maneuvers</p>\n<p><strong>Initiation Action</strong> Standard</p>\n<p><strong>Range</strong> Melee Attack</p>\n<p><strong>Target</strong> One Creature</p>\n<p><strong>Saving Throw</strong> Fortitude partial</p>\n<hr>\n<p><em>It is absolutely essential for animal life, but can be harmful to animals and plants in excess. Salt is one of the oldest, most ubiquitous food seasonings and salting is an important method of food preservation.</em></p><p>With a successful melee attack, you deal your normal weapon damage as well as 8d6 desiccation damage (8d10 for plants and creatures with the [Water] subtype).</p><p>In addition, the target must make a fortitude save (DC=17 + init modifier) or become staggered for 5 rounds.</p>",
+      "summary": "Deal 8d6 additional damage. May stagger foe"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "fort",
+        "dc": "",
+        "description": "negates staggered"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "OkiezSiE": {
+        "name": "Staggered, 5 rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Staggered (Salt of the Earth)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "5",
+              "end": "initiative"
+            },
+            "conditions": [
+              "staggered"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "yvjyq0ig"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "3DReNRMg": {
+          "any": true,
+          "label": "Plant or water creature",
+          "dice": {
+            "count": "8",
+            "size": "10"
+          }
+        },
+        "U45FGu0Q": {
+          "any": true,
+          "label": "Any other target",
+          "dice": {
+            "count": "8",
+            "size": "6"
+          },
+          "checked": true
+        }
+      }
+    }
+  }
+}

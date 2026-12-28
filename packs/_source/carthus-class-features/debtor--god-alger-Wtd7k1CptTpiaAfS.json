@@ -1,0 +1,101 @@
+{
+  "_id": "Wtd7k1CptTpiaAfS",
+  "_key": "!items!Wtd7k1CptTpiaAfS",
+  "name": "Alger",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6028000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "kz75zVJeVW1UIYUv": {
+        "_id": "kz75zVJeVW1UIYUv",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "QBYG4nTdQpclWeb1": {
+        "_id": "QBYG4nTdQpclWeb1",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "yBRzlRnW": {
+        "_id": "yBRzlRnW",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtAlger",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Winter</p><p>1st—frostbite 2nd—winter's grasp 3rd—ice spears 4th—icy simulacrum 5th—cone of cold 6th—freezing sphere 7th—ice body 8th—polar ray 9th—p</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "kz75zVJeVW1UIYUv": {
+          "refill": {
+            "tag": "debtAlger",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

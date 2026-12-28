@@ -1,0 +1,85 @@
+{
+  "_id": "yaOkaON9Amm53J4u",
+  "_key": "!items!yaOkaON9Amm53J4u",
+  "name": "Dragon Totem Breath",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "wqED5moVvDEcdOdO",
+  "sort": 6160000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Barbarian"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "vUhObNMOHhNI7VHm": {
+        "_id": "vUhObNMOHhNI7VHm",
+        "name": "Dragon Totem Breath",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "creatures in the area"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, floor(@class.unlevel / 2)))d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "cone",
+          "size": "30"
+        }
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>By spending two rounds of rage, the barbarian expels a breath weapon as a standard action, inflicting damage of the same type as her totem dragon. This breath takes the shape of a 30-foot cone (gold, green, red, silver, white) or 60-foot line (black, blue, brass, bronze, copper, umbral) and deals 1d6 points of damage per two barbarian levels. A Reflex save (DC 10 + 1/2 the barbarian’s level + her Constitution modifier) halves this damage. A barbarian must have the dragon totem rage power and be at least 8th level to select this rage power.</p>"
+    },
+    "tag": "ragePowersDragonTotemBreath",
+    "tags": [
+      "Rage Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 8,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

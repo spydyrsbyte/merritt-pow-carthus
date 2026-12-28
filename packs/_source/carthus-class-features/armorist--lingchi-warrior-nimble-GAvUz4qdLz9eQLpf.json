@@ -1,0 +1,40 @@
+{
+  "_id": "GAvUz4qdLz9eQLpf",
+  "_key": "!items!GAvUz4qdLz9eQLpf",
+  "name": "Nimble",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "CvZYkcDoUTQ0LNi0",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Armorist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "nimble",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, a lingchi warrior gains a +1 dodge bonus to AC while wearing light or no armor. Anything that causes the lingchi warrior to lose her Dexterity bonus to AC also causes her to lose this dodge bonus. This bonus increases by 1 for every 4 levels beyond 3rd (to a maximum of +5 at 19th level).</p><p><em>This ability replaces armor training.</em></p>"
+    },
+    "changes": {
+      "rivltfwf": {
+        "_id": "rivltfwf",
+        "formula": "floor((@class.unlevel + 1) / 4)",
+        "target": "ac",
+        "type": "dodge"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

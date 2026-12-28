@@ -1,0 +1,78 @@
+{
+  "_id": "ValdpG7Yd73oJE2F",
+  "_key": "!items!ValdpG7Yd73oJE2F",
+  "name": "Elbow Smash",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "HDkhtOfcd5LdKIfz",
+  "sort": 6039000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "description": {
+      "value": "<p>The monk follows up a punch with a strike from his elbow. If the attack hits, the monk can make an additional attack using the same attack bonus as the punch at a –5 penalty. If this second attack hits, it deals damage as normal, but all of the damage is nonlethal. The monk must attack with a fist to use this style strike.</p>"
+    },
+    "actions": {
+      "VwTZZ4BV9ApVRQAw": {
+        "_id": "VwTZZ4BV9ApVRQAw",
+        "ability": {
+          "attack": "_default",
+          "critMult": 2,
+          "critRange": 20,
+          "damage": "_default"
+        },
+        "actionType": "mwak",
+        "activation": {
+          "type": "attack",
+          "unchained": {
+            "type": "attack"
+          }
+        },
+        "ammo": {
+          "type": "none"
+        },
+        "attackBonus": "-5",
+        "damage": {
+          "parts": [
+            {
+              "formula": "sizeRoll(max(1, ceil(@class.unlevel / 11)), 6 + ((floor(@class.unlevel / 4) % 3) * 2), @size)",
+              "types": [
+                "nonlethal",
+                "bludgeoning"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "held": "1h",
+        "name": null,
+        "nonlethal": true,
+        "range": {
+          "units": "melee"
+        },
+        "sort": 0,
+        "uses": {}
+      }
+    },
+    "tag": "elbowSmash",
+    "tags": [
+      "Style Strike"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

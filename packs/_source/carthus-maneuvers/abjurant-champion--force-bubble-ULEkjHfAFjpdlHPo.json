@@ -1,0 +1,116 @@
+{
+  "_id": "ULEkjHfAFjpdlHPo",
+  "_key": "!items!ULEkjHfAFjpdlHPo",
+  "name": "Force bubble",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "AzG5FvS4KKRlZR55",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "abjurant-champion",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Abjurant Champion (Boost)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Prerequisites</strong> None</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>You and adjacent allies are sheathed in force. This force blocks magic missiles, and if a foe attacks someone affected by this ability, before the end of your next turn, that foe is dealt 1d4+1 force damage. This effect can only trigger once per enemy per turn.</p><p>The damage from this boost increases by 1d4+1 at initiator level 5 and every 5 levels after.</p>",
+      "summary": "You and adjacent allies are shielded from magic missiles and foes that attack you suffer damage."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "ktCC5xhBRL7ja2Dt": {
+        "_id": "ktCC5xhBRL7ja2Dt",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "ptlxDm2f": {
+        "name": "Force bubble, until the end of the next turn",
+        "to": "allies",
+        "feet": "5",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Force bubble",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnEnd"
+            },
+            "description": {
+              "value": "<p>Blocks magic missiles. The first attack of each foe each turn deals [[/r (1+floor(@initiator/5))d4+1+floor(@initiator/5)]] force damage to that foe.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "wtojm093"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "_id": "XydP60AnKuvluhCw",
+  "_key": "!items!XydP60AnKuvluhCw",
+  "name": "Outis",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6027000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "M6iAtDCaWKIoHA4G": {
+        "_id": "M6iAtDCaWKIoHA4G",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "96l09qXo0pOFB97S": {
+        "_id": "96l09qXo0pOFB97S",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "BO4krewG": {
+        "_id": "BO4krewG",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtOutis",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Evil</p><p>1st—protection from good, 2nd—align weapon (evil only), 3rd—magic circle against good, 4th—unholy blight, 5th—dispel good, 6th—create undead, 7th—blasphemy, 8th—unholy aura, 9th—summon monster IX (evil spell only).</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "M6iAtDCaWKIoHA4G": {
+          "refill": {
+            "tag": "debtOutis",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

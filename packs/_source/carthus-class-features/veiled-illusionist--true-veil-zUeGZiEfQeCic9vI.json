@@ -1,0 +1,113 @@
+{
+  "_id": "zUeGZiEfQeCic9vI",
+  "_key": "!items!zUeGZiEfQeCic9vI",
+  "name": "True veil",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "2ui7xKJEK9EyIriC",
+  "sort": 1004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 10th level, a veiled illusionist can spend 1 point from her veil pool to imbue her disguise with a measure of reality. The veiled illusionist’s disguise self spell-like ability is treated as a polymorph effect, though it retains the illusion school and gains the shadow descriptor. Other creatures no longer get a Will save to recognize the effect as an illusion, though they can still make Perception checks to realize the veiled illusionist is using a disguise.</p><p>If disguised as a humanoid using her veil pool ability, the veiled illusionist gains the benefit of alter self. If disguised as a cyclops or naga, she gains a +4 size bonus to Strength, a –2 penalty to Dexterity, a +4 natural armor bonus, and any of the following abilities possessed by the creature whose form she has taken: burrow 30 feet, climb 90 feet, fly 90 feet (good maneuverability), swim 90 feet, darkvision 60 feet, low-light vision, ferocity, guarded thoughts, poison, and spit. The effect lasts for a number of minutes equal to the veiled illusionist’s level if she is disguised as a humanoid, or rounds per level if disguised as a cyclops or naga.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Veiled Illusionist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "B7sEdyiLpeOwjIs7": {
+        "_id": "B7sEdyiLpeOwjIs7",
+        "name": "Make the Disguise Real",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Y8djBw6n": {
+        "_id": "Y8djBw6n",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "trueVeil"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5iwh0207033j6iqh88tiuw"
+    },
+    "merritt-pow": {
+      "use": {
+        "B7sEdyiLpeOwjIs7": {
+          "spend": {
+            "tag": "veilPool",
+            "cost": 1
+          },
+          "choose": [
+            {
+              "name": "Humanoid (alter self, Medium)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.BZZG8HpSAxtCJc0D",
+                  "duration": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Humanoid (alter self, Small)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.GxMxIbDwqeCvC41K",
+                  "duration": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Cyclops",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.WGK27hqc8cpKA8ZH",
+                  "duration": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Naga",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.FLGRBxUNPFbec7di",
+                  "duration": "@classLevel"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

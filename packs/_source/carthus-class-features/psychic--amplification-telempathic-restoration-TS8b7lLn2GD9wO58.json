@@ -1,0 +1,70 @@
+{
+  "_id": "TS8b7lLn2GD9wO58",
+  "_key": "!items!TS8b7lLn2GD9wO58",
+  "name": "Telempathic Restoration",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "MGCndodcKBVjo5gM",
+  "sort": 6107000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Psychic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "BGAEwhI0": {
+        "_id": "BGAEwhI0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When the psychic casts @UUID[Compendium.pf1.spells.zuqlok69lapqc6lg]{Telepathic Bond}, she can spend 1 point from her phrenic pool to remove the dazed, frightened, panicked, shaken, or stunned condition from one target of the bond. Doing so removes the status from the target of the linked spell, but applies it immediately (with any remaining duration) to the psychic.</p>"
+    },
+    "actions": {
+      "2umnlenlotmpv45m": {
+        "_id": "2umnlenlotmpv45m",
+        "activation": {
+          "type": "free",
+          "unchained": {
+            "type": "free"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "amplificationTelempathicRestoration",
+    "tags": [
+      "Phrenic Amplifications"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "2umnlenlotmpv45m": {
+          "spend": {
+            "tag": "phrenicPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

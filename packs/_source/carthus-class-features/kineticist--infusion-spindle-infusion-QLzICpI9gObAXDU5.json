@@ -1,0 +1,102 @@
+{
+  "_id": "QLzICpI9gObAXDU5",
+  "_key": "!items!QLzICpI9gObAXDU5",
+  "name": "Spindle Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6128000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "aNRNfZGc0jCBxG4p": {
+        "target": "ref",
+        "text": "Spindle Infusion: Burn 2 Associated Blasts any Saving Throw Reflex negates (see text) You throw a long, roughly 5-foot-by-10-foot spindle of elemental matter or energy (or nearby unattended objects in the case of telekineticists) up to 30 feet away, damaging all creatures and o"
+      }
+    },
+    "actions": {
+      "hSEQpCIre3ErUBN6": {
+        "_id": "hSEQpCIre3ErUBN6",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.dex.mod",
+          "description": "Reflex negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "FpgOAy0f": {
+        "_id": "FpgOAy0f",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> universal; <strong>Type</strong> form infusion; <strong>Level</strong> 2; <strong>Burn</strong> 2<br><strong>Associated Blasts</strong> any<br><strong>Saving Throw</strong> Reflex negates (see text)</p><hr><p>You throw a long, roughly 5-foot-by-10-foot spindle of elemental matter or energy (or nearby unattended objects in the case of telekineticists) up to 30 feet away, damaging all creatures and objects within any two adjacent 5-foot squares unless they succeed at a Reflex save.</p><p>An energy blast infused with spindle deals its normal damage to each target, while a physical blast infused with spindle deals half its normal damage to each target. The saving throw DC is Dexterity-based.</p>"
+    },
+    "tag": "infusionSpindleInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "hSEQpCIre3ErUBN6": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "2",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

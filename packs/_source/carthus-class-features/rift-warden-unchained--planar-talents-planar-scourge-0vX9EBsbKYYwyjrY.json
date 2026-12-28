@@ -1,0 +1,114 @@
+{
+  "_id": "0vX9EBsbKYYwyjrY",
+  "_key": "!items!0vX9EBsbKYYwyjrY",
+  "name": "Planar Scourge",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YDs0UTE17BRyFBFW",
+  "sort": 6011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Rift Warden Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Fw93iO7TvtiJAvAA": {
+        "_id": "Fw93iO7TvtiJAvAA",
+        "name": "Afflict a Creature that Failed Its Save",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "an extraplanar creature that failed its save against the planar channel"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "DkwQPuJI": {
+        "_id": "DkwQPuJI",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>An extraplanar creature that fails its save against the Riftwarden’s planar channel gains the shaken or sickened, chosen by the Riftwarden, for 1d4 rounds. She may instead choose to halve the damage to make a creature staggered instead. The Riftwarden must be 3rd level to select this talent.</p>"
+    },
+    "tag": "planarTalentsPlanarScourge",
+    "tags": [
+      "Planar Talents",
+      "Planar Talent"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Fw93iO7TvtiJAvAA": {
+          "to": "targets",
+          "max": "99",
+          "choose": [
+            {
+              "name": "Shaken",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.0LflbY47RhvI2DAB",
+                  "duration": "1d4"
+                }
+              ]
+            },
+            {
+              "name": "Sickened",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.H3hOH6xVjrairwwK",
+                  "duration": "1d4"
+                }
+              ]
+            },
+            {
+              "name": "Staggered (half damage)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.kOq8fNFOBOj2ABkO",
+                  "duration": "1d4"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 3,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

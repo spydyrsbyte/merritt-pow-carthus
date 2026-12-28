@@ -1,0 +1,88 @@
+{
+  "_id": "dA065mHEs21Gc17r",
+  "_key": "!items!dA065mHEs21Gc17r",
+  "name": "Ki Insight",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XugwHt6JxGTYoDvW",
+  "sort": 6040000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stalker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "x1aO2nIyj7rIfDtd": {
+        "_id": "x1aO2nIyj7rIfDtd",
+        "name": "Ki Insight",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "UgMIEbxP": {
+        "_id": "UgMIEbxP",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 1st level, the stalker may spend 1 point of ki to grant himself a +4 insight bonus to a single Perception or Sense Motive check as an immediate action, as he uses his ki to feel out the vibrations of others and their hidden motives.</p>"
+    },
+    "tag": "kiInsight"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "x1aO2nIyj7rIfDtd": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          },
+          "choose": [
+            {
+              "name": "Perception",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.HVDsM0v9Hg4aBPON"
+                }
+              ]
+            },
+            {
+              "name": "Sense Motive",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.d7F9t4kh59IhVCxT"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

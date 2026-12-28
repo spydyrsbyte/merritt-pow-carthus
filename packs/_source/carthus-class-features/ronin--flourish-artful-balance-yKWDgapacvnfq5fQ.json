@@ -1,0 +1,86 @@
+{
+  "_id": "yKWDgapacvnfq5fQ",
+  "_key": "!items!yKWDgapacvnfq5fQ",
+  "name": "Artful Balance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vMY7nkdaTya8kq7a",
+  "sort": 6014000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ronin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "2jLZ6juwNIWKYghu": {
+        "_id": "2jLZ6juwNIWKYghu",
+        "name": "Take the Posture",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "xQ2p1j3R": {
+        "_id": "xQ2p1j3R",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>While wearing light or no armor and not using a shield, the Ronin adds his weapon’s critical modifier to his armor class as a Shield bonus. At 5th level, he also adds this bonus to his Initiative checks.</p>"
+    },
+    "tag": "flourishArtfulBalance",
+    "tags": [
+      "Warrior’s Flourish"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "2jLZ6juwNIWKYghu": {
+          "amount": {
+            "min": 2,
+            "max": "4",
+            "label": "critical multiplier"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.tOev0qxY5ef7HId5",
+              "level": "@amount",
+              "values": {
+                "ronin": "@classLevel"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

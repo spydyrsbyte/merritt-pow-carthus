@@ -1,0 +1,69 @@
+{
+  "_id": "bhYT4Kbfpaq6UH1f",
+  "_key": "!items!bhYT4Kbfpaq6UH1f",
+  "name": "Channel Casting (Searing Light)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "v6cHI9FRPgBeaOi6",
+  "sort": 6011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Soul Warden"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "M3VtO75qIbvKEi2b": {
+        "_id": "M3VtO75qIbvKEi2b",
+        "name": "Cast Searing Light",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "h539T59J": {
+        "_id": "h539T59J",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "channelCastingSearingLight",
+    "description": {
+      "value": "<p>Searing Light can be cast by expending a use of channel damage. From the next level on, it is on the spell list of one of your classes as a spell of level 3.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "M3VtO75qIbvKEi2b": {
+          "spend": {
+            "tag": "channelDamage",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

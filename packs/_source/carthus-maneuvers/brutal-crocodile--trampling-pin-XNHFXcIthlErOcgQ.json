@@ -1,0 +1,128 @@
+{
+  "_id": "XNHFXcIthlErOcgQ",
+  "_key": "!items!XNHFXcIthlErOcgQ",
+  "name": "Trampling Pin",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "obETJ8xmkcicYZ5h",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "brutal-crocodile",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Brutal Crocodile (Boost)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Grappled</p>\n<p><strong>Target</strong> One creature grappled by you</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>You slam your foe into the ground with excessive force and hold them down. Initiate this maneuver as you successfully pin a grappled creature. The target takes 1d8 damage plus 1d8 damage for every 4 initiator levels you possess and must make a fortitude save or be knocked prone.</p>",
+      "summary": "Deal damage to a foe you pin and knock them prone"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "03Vsvp3gHrJjyFFA": {
+        "_id": "03Vsvp3gHrJjyFFA",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(1+floor(@initiator.level/4))d8",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "One creature grappled by you"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "fort",
+          "dc": "@initiator.dc",
+          "description": "negates prone"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "3C3MnMKV": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Trampling Pin)",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnv9vjxc02b403hcq97sb47d"
+    },
+    "merritt-pow": {}
+  }
+}

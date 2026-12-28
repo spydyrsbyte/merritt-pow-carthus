@@ -1,0 +1,70 @@
+{
+  "_id": "1Z0hfFXyI9ePbhPR",
+  "_key": "!items!1Z0hfFXyI9ePbhPR",
+  "name": "Showman's Flourish (Cutting Blur)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vXMKYGDKGdY5RCni",
+  "sort": 6004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "etYPck4jibAGz2el": {
+        "_id": "etYPck4jibAGz2el",
+        "name": "Showman's Flourish",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "h8ytejKe": {
+        "_id": "h8ytejKe",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "showmansFlourish",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Starting a 3rd level, a cutting blur may spend 1 grit or panache point as a swift action to gain a competence bonus to their next Acrobatics, Climb, Perform, or Ride check or their next Bluff check to feint. This bonus is equal to the cutting blur's initiator level.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "etYPck4jibAGz2el": {
+          "spend": {
+            "tag": "panache",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

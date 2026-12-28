@@ -1,0 +1,32 @@
+{
+  "_id": "TeZm4T0XAAdLB355",
+  "_key": "!items!TeZm4T0XAAdLB355",
+  "name": "Bonfire Renewal",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Rl2IzMpuyddIieDM",
+  "sort": 5298000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "tag": "candleRenewal",
+    "description": {
+      "value": "<p>Fast healing.</p>"
+    },
+    "duration": {
+      "units": "perm"
+    },
+    "scriptCalls": {
+      "4gv0cKGG": {
+        "_id": "4gv0cKGG",
+        "name": "Fast healing",
+        "value": "const { value, max } = actor.system.attributes.hp;\nconst healing = Math.min(item.system.flags?.dictionary?.level ?? 0, max - value);\nif (healing > 0) await actor.applyDamage(-healing);",
+        "category": "merritt-qol-turn-start"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

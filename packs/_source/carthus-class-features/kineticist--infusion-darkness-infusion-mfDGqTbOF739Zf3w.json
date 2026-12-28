@@ -1,0 +1,98 @@
+{
+  "_id": "mfDGqTbOF739Zf3w",
+  "_key": "!items!mfDGqTbOF739Zf3w",
+  "name": "Darkness Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6086000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "wACpImnp6hMnRFip": {
+        "target": "mattack",
+        "text": "Darkness Infusion: Treat each square of the path of your ranged attack kinetic blast, the target square of your melee attack kinetic blast, or the area of your area of effect kinetic blast as the center of a darkness effect that lasts until the end of your next turn."
+      }
+    },
+    "actions": {
+      "86r1kyKsqCva13AM": {
+        "_id": "86r1kyKsqCva13AM",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "x5AHKCGH": {
+        "_id": "x5AHKCGH",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> void; <strong>Type</strong> substance infusion; <strong>Level</strong> 3; <strong>Burn</strong> 2<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.N5UmVtEo0EuKmWSp]{gravity}, @UUID[Compendium.pf1.class-abilities.Item.5nsEctu8uFhluFt9]{negative}, @UUID[Compendium.pf1.class-abilities.Item.4rTbkpI9ZRgKrNrP]{void}<br><strong>Saving Throw</strong> none</p><hr><p>Your kinetic blast creates darkness. Treat each square of the path of your ranged attack kinetic blast, the target square of your melee attack kinetic blast, or the area of your area of effect kinetic blast as the center of a darkness effect that lasts until the end of your next turn.</p><p>This effect counts as a 3rd-level @UUID[Compendium.pf1.spells.Item.tsndfcfijmgxs37p]{darkness} spell.</p>"
+    },
+    "tag": "infusionDarknessInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "86r1kyKsqCva13AM": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "2",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ICX83ovP7v4SG0HH"
+        ],
+        "not": []
+      }
+    }
+  }
+}

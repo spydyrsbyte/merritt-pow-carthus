@@ -1,0 +1,108 @@
+{
+  "_id": "IYnOjFakDsHBxcLj",
+  "_key": "!items!IYnOjFakDsHBxcLj",
+  "name": "Vindictive Smite",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "rvIsjFfvg8my8GZe",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Paladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "1uATnxHbqZdKNXJU": {
+        "target": "ac",
+        "text": "+[[max(0, @abilities.cha.mod)]] deflection against attacks by the target of the smite"
+      }
+    },
+    "actions": {
+      "HAVqcEkAZ8cHEl3m": {
+        "_id": "HAVqcEkAZ8cHEl3m",
+        "name": "Vindictive Smite",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one target in sight"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + floor((@class.unlevel - 1) / 3)"
+    },
+    "tag": "smiteEvil",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A vindictive bastard is particularly ruthless against those who have harmed her or her allies. Once per day as a swift action, she can smite one target within sight who has dealt hit point damage to her or an ally. She adds her Charisma modifier to her attack rolls and adds her paladin level to damage rolls against the target of her smite. In addition, while vindictive smite is in effect, the vindictive bastard gains a deflection bonus equal to her Charisma bonus (if any) to her AC against attacks by the target of the smite. If the target of vindictive smite has rendered an ally of the vindictive bastard unconscious or dead within the last 24 hours, the bonus on damage rolls on the first attack that hits increases by 2 for every paladin level she has.</p><p>The vindictive smite effect remains until the target of the smite is dead or the next time the vindictive bastard rests and regains her uses of this ability. At 4th level and every 3 levels thereafter, the vindictive bastard can invoke her vindictive smite one additional time per day, to a maximum of seven times per day at 19th level.</p><p><em>This replaces smite evil.</em></p>"
+    },
+    "scriptCalls": {
+      "k9KiHsjp": {
+        "_id": "k9KiHsjp",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "HAVqcEkAZ8cHEl3m": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.ExdHi8U1caEnNu8F"
+            }
+          ],
+          "note": "The target must have dealt damage to her or an ally."
+        }
+      },
+      "attackOptions": {
+        "smite": {
+          "label": "Vindictive Smite",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "target": "smiteEvilTarget",
+          "attack": "max(0, @abilities.cha.mod)",
+          "damage": "@classLevel"
+        },
+        "strong": {
+          "label": "Vindictive Smite: first hit when the target felled an ally in the last 24 hours",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "damage": "2 * @classLevel"
+        }
+      }
+    }
+  }
+}

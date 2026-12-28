@@ -1,0 +1,53 @@
+{
+  "_id": "orEGPduL8LESxIQ5",
+  "_key": "!items!orEGPduL8LESxIQ5",
+  "name": "Wasting Weapon",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "OGrkoaoC4qqqPWL7",
+  "sort": 203000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>You gain a +1 Profane bonus to attack and damage rolls made with weapons, unarmed strikes, and natural attacks against creatures suffering from at least one disease. This bonus increases to +2 at 5th level, and +3 at 8th level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Plague Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "wastingWeapon"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "kyipaofb"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "wasting": {
+          "label": "Wasting Weapon: diseased target",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "target": "plagueDiseased",
+          "type": "profane",
+          "attack": "1 + gte(@classLevel, 5) + gte(@classLevel, 8)",
+          "damage": "1 + gte(@classLevel, 5) + gte(@classLevel, 8)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "_id": "UUf7QTgUjiB3IFtH",
+  "_key": "!items!UUf7QTgUjiB3IFtH",
+  "name": "Staff of Order",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RVTsOlg9YCljrhWU",
+  "sort": 6519000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 8th level, you can give a weapon touched the axiomatic special weapon quality for a number of rounds equal to 1/2 your cleric level. You can use this ability once per day at 8th level, and an additional time per day for every four levels beyond 8th.</p>"
+    },
+    "actions": {
+      "iiify8ozt0i4k0ui": {
+        "_id": "iiify8ozt0i4k0ui",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "description": "<p>An axiomatic weapon is infused with lawful power. It makes the weapon law-aligned and thus bypasses the corresponding damage reduction. It deals an extra 2d6 points of damage against chaotic creatures. It bestows one permanent negative level (Core Rulebook 562) on any chaotic creature attempting to wield it. The negative level remains as long as the weapon is in hand and disappears when the weapon is no longer wielded. This negative level cannot be overcome in any way (including restoration spells) while the weapon is wielded.</p>",
+        "duration": {
+          "units": "round",
+          "value": "floor(@class.unlevel / 2)"
+        },
+        "name": null,
+        "range": {
+          "units": "touch"
+        },
+        "sort": 0,
+        "target": {
+          "value": "weapon touched"
+        },
+        "touch": true,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "floor((@class.unlevel - 4) / 4)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "lawStaffOfOrder",
+    "tags": [
+      "Law"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

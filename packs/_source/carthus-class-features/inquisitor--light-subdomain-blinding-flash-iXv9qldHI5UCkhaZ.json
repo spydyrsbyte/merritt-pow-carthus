@@ -1,0 +1,63 @@
+{
+  "_id": "iXv9qldHI5UCkhaZ",
+  "_key": "!items!iXv9qldHI5UCkhaZ",
+  "name": "Blinding Flash",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RVTsOlg9YCljrhWU",
+  "sort": 6204000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, you can emit a flash of light from your holy symbol or divine focus. The most powerful light emanates out 20 feet from you. Creatures with fewer Hit Dice than your cleric level within this area are blinded for 1d4 rounds unless they succeed at a Fortitude save. All creatures in this area are dazzled for a number of rounds equal to 1/2 your cleric level (minimum 1). You can use this ability a number of times per day equal to 3 + your Wisdom modifier.</p>"
+    },
+    "actions": {
+      "p4wg1fed9ii238fk": {
+        "_id": "p4wg1fed9ii238fk",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "floor(@class.unlevel / 2)"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "20"
+        },
+        "sort": 0,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "3 + @abilities.wis.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "lightSubdomainBlindingFlash",
+    "tags": [
+      "Light Subdomain"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

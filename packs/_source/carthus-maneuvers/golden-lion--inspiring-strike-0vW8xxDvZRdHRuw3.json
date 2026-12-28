@@ -1,0 +1,105 @@
+{
+  "_id": "0vW8xxDvZRdHRuw3",
+  "_key": "!items!0vW8xxDvZRdHRuw3",
+  "name": "Inspiring Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "yRbb4lkqeQxmdxsw",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "golden-lion",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Golden Lion (Strike)</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Make a melee attack. If it hits you may choose an ally within close range. The next successful attack they make before the start of your next turn deals an additional 1d6 damage plus 1d6 damage at 4th level and every 4 levels after.</p><p>After initiating this strike you may immediately re-prepare it.</p>",
+      "summary": "Attack a foe then the next ally to hit them deals extra damage."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "XGoGkdZN": {
+        "name": "Ally: next attack",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Ally: next attack",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "edJDngfD": {
+                  "weaponOnly": true,
+                  "always": true,
+                  "dice": {
+                    "count": "((1 + max(0, 1 + floor((@initiator - 4) / 4))))",
+                    "size": "6"
+                  },
+                  "first": true,
+                  "once": true,
+                  "label": "Ally: next attack"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ecrzs9j8"
+    },
+    "merritt-pow": {}
+  }
+}

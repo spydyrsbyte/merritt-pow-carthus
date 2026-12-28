@@ -1,0 +1,144 @@
+{
+  "_id": "UCo2c4y2MuLwieEM",
+  "_key": "!items!UCo2c4y2MuLwieEM",
+  "name": "Grim Guard’s Laughter",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "OchKN6Lutrno5wTM",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "eternal-guardian",
+    "level": 4,
+    "prerequisite": 1,
+    "descriptors": [
+      "fear"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Eternal Guardian (Strike) [fear]</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> One Eternal Guardian maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack and 30 ft. (see text)</p>\n<p><strong>Target</strong> One creature (see text)</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Your deep, disturbing laughter echoes throughout the battlefield filling your foes with dread and causing their wills to falter. Make a melee attack. If it hits, it deals weapon damage as normal plus an additional 4d6 points of damage, and you can make an Intimidate check, treating that check as a demoralize attempt against every opponent within 30 feet. If you successfully demoralize a cursed creature with this strike, that creature must make a will save or gain 2 stacks of frightened for one round in addition to becoming demoralized.</p><p>The damage of this maneuver increases by 1d6 at 10th level and every 2 levels after.</p><p>At Initiator Level 14, if they fail their Will save they are frightened for 1d4 rounds instead</p>",
+      "summary": "Your attack deals bonus damage and you can intimidate all opponents within 30 feet. If your target is cursed, they also may become frightened."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((4 + max(0, 1 + floor((@initiator.level - 10) / 2))))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "cursed target: negates frightened"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "intimidate",
+      "bonus": ""
+    },
+    "effects": {
+      "BZYdQMUH": {
+        "name": "Shaken, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Shaken (Grim Guard’s Laughter)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "shaken"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "15Iujaol": {
+        "name": "Frightened 2",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Frightened 2",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Frightened: 2 stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "NlBOVQPz": {
+        "name": "Frightened 2",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Frightened 2",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d4",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Frightened: 2 stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvd4fkk031d03hclvdy549i"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "_id": "8qzPSic8GtV7yPCl",
+  "_key": "!items!8qzPSic8GtV7yPCl",
+  "name": "Reflexive Twist",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "4BV7xvwmF6uHdckQ",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "thrashing-dragon",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Thrashing Dragon (Counter)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> One melee attack</p>\n<p><strong>Target</strong> Personal</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>With his athletic abilities and reflexes honed to a razor’s edge, the Thrashing Dragon disciple may incorporate reflexive evasions into his fighting dance at a moment’s notice to defend himself from danger. Before making a saving throw you can make an acrobatics check against the saving throw DC. On a success, gain a +2 Insight bonus on your saving throw, +1 per 5 Acrobatics ranks, +1 per 5 you beat the save DC</p>",
+      "summary": "Make an Acrobatics check to gain a bonus against a save."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "Wty0GjMpKqlI27I2": {
+        "_id": "Wty0GjMpKqlI27I2",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "Personal"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "acrobatics",
+      "bonus": ""
+    },
+    "effects": {
+      "zVNm98Sz": {
+        "name": "Saving throw on a success (+1 per 5 above)",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Saving throw on a success (+1 per 5 above)",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "4oPC2jSx": {
+                "_id": "4oPC2jSx",
+                "formula": "2+floor(@skills.acrobatics.rank/5)",
+                "target": "allSavingThrows",
+                "type": "insight"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6qnqtq018u03hc5dgyuxcy"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "_id": "Ku6S7ovyXBQD13lM",
+  "_key": "!items!Ku6S7ovyXBQD13lM",
+  "name": "Resiliency",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6221000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "aeDgHCHVyt4xv0Z6": {
+        "_id": "aeDgHCHVyt4xv0Z6",
+        "name": "Resiliency",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "negates"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Once per day, when you are brought below 0 hit points but not killed, you can act is if you are disabled for 1 round. At the end of your next turn, unless you are brought to above 0 hit points, you immediately fall unconscious and begin dying. At 7th level, you gain Diehard as a bonus feat, even if you do not meet the prerequisite. At 15th level, three times per day, if you are disabled and take a standard action (or any otherwise strenuous action), you avoid taking 1 point of damage if you succeed at a DC 15 Fortitude saving throw.</p>"
+    },
+    "changes": {
+      "OkKBUhzJ": {
+        "_id": "OkKBUhzJ",
+        "formula": "if(gte(@class.unlevel, 7), 1)",
+        "target": "bonusFeats",
+        "type": "untyped"
+      }
+    },
+    "uses": {
+      "maxFormula": "1 + if(gte(@class.unlevel, 15), 2)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "godclawMysteryResiliency",
+    "tags": [
+      "Revelations"
+    ],
+    "links": {
+      "supplements": [
+        {
+          "uuid": "Compendium.pf1.feats.Item.O0e0UCim27GPKFuW",
+          "level": 7,
+          "name": "Diehard"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.NByKGXkQ28dmIS3m"
+        ],
+        "not": []
+      }
+    }
+  }
+}

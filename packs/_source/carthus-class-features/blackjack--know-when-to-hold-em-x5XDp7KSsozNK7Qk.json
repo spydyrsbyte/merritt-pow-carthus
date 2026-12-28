@@ -1,0 +1,56 @@
+{
+  "_id": "x5XDp7KSsozNK7Qk",
+  "_key": "!items!x5XDp7KSsozNK7Qk",
+  "name": "Know When To Hold ‘Em",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Y7XFbGY8FMTxvfe4",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A Blackjack gains a bonus equal to half her Class level on all Bluff, Profession (Gambler), and Sleight of Hand checks.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Blackjack"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "DmyblO4a": {
+        "_id": "DmyblO4a",
+        "formula": "floor(@class.unlevel / 2)",
+        "target": "skill.bluff",
+        "type": "untyped"
+      },
+      "dZlWzeqc": {
+        "_id": "dZlWzeqc",
+        "formula": "floor(@class.unlevel / 2)",
+        "target": "skill.sleightOfHand",
+        "type": "untyped"
+      }
+    },
+    "contextNotes": {
+      "p5Wu47XpNJqvifBV": {
+        "target": "skill.profession",
+        "text": "+[[floor(@class.unlevel / 2)]] on Profession (gambler)"
+      }
+    },
+    "tag": "knowWhenToHoldEm"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "riprqo19"
+    }
+  }
+}

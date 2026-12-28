@@ -1,0 +1,82 @@
+{
+  "_id": "OhcyuzNLfRJCwZay",
+  "_key": "!items!OhcyuzNLfRJCwZay",
+  "name": "Domain Specialization (Artifice)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kmkVWiqcTOm4Umcp",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Divine Scion Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "XtA9RhHC": {
+        "_id": "XtA9RhHC",
+        "formula": "4",
+        "target": "skill.craft",
+        "type": "sacred"
+      }
+    },
+    "actions": {
+      "rhS9hR9KeC1RxXDA": {
+        "_id": "rhS9hR9KeC1RxXDA",
+        "name": "Crafter’s Fortune",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "9xPCgpsz": {
+        "_id": "9xPCgpsz",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "3"
+    },
+    "tag": "domainSpecializationArtifice",
+    "description": {
+      "value": "<p>crafter’s fortune 3/day; +4 on Craft checks</p>"
+    },
+    "tags": [
+      "Domain Specialization"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "rhS9hR9KeC1RxXDA": {
+          "note": "Caster level [[@attributes.hd.total]]."
+        }
+      }
+    }
+  }
+}

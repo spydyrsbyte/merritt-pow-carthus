@@ -1,0 +1,74 @@
+{
+  "_id": "IVAYm3iHh5EwwZar",
+  "_key": "!items!IVAYm3iHh5EwwZar",
+  "name": "Shadow Dodge",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ROENyimHfoRnVkvl",
+  "sort": 6040000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Qxm3MjbZQdGSVW1Y": {
+        "_id": "Qxm3MjbZQdGSVW1Y",
+        "name": "Shadow Dodge",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "nnPGnJVP": {
+        "_id": "nnPGnJVP",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When attacked, the ninja can disappear in a burst of smoke or shadow and reappear someplace nearby. When an opponent makes an attack against the ninja, she can spend 1 ki point and expend a use of an attack of opportunity to attempt to dodge the attack. The ninja makes a Stealth check with a –5 penalty for each light level brighter than dim light that she is currently in when she uses this ability. If her result is greater than the attacking creature’s CMD, the creature’s attack automatically misses. The ninja must declare the use of this ability after the creature’s attack is announced, but before its attack roll is made. Upon successfully dodging an attack and if she has at least 1 ki point, the ninja can as an immediate action move up to her speed. If after ending her movement she has cover or concealment, she uses the result of her Stealth check to hide. This movement doesn’t provoke attacks of opportunity. The ninja can only use this ability while wearing light or no armor, and while carrying no heavier than a light load. A ninja with the opportune parry and riposte swashbuckler deed cannot use both that deed and this ability against the same attack.</p>"
+    },
+    "tag": "ninjaTricksShadowDodge",
+    "tags": [
+      "Ninja Tricks",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Qxm3MjbZQdGSVW1Y": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

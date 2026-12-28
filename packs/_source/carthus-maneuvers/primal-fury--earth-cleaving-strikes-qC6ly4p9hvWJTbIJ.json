@@ -1,0 +1,154 @@
+{
+  "_id": "qC6ly4p9hvWJTbIJ",
+  "_key": "!items!qC6ly4p9hvWJTbIJ",
+  "name": "Earth-Cleaving Strikes",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "primal-fury",
+    "level": 7,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Boost)</p>\n<p><strong>Level</strong> 7</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> One attack</p>\n<p><strong>Duration</strong> 1 minute.</p>\n<hr>\n<p>Your next attack is filled with incredible might and deals an extra amount of damage equal to your level + your strength modifier. In addition a rippling wave shatters around from your strike creating difficult terrain in a 15ft burst from your target for 1 minute. All other creatures in that area also take damage equal to the damage caused by this maneuver and must make a reflex save or fall prone.</p>",
+      "summary": "Deal extra damage with a strike and make difficult terrain"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "gcH2QIC8z70OUeRb": {
+        "_id": "gcH2QIC8z70OUeRb",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "One attack"
+        },
+        "duration": {
+          "units": "seeText"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "GtumKiyG": {
+        "name": "Earth-Cleaving Strikes, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Earth-Cleaving Strikes",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "L07W463M": {
+                  "weaponOnly": true,
+                  "always": true,
+                  "first": true,
+                  "once": true,
+                  "damage": "@initiator+@abilities.str.mod",
+                  "label": "Earth-Cleaving Strikes"
+                }
+              }
+            }
+          }
+        }
+      },
+      "uEGsRHUh": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Earth-Cleaving Strikes)",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "3zH7d5JK": {
+        "text": "Other creatures within 15 ft. of the target: [[@initiator.level+@abilities.str.mod]] damage and @Save[ref;dc=@initiator.dc] negates prone.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "dhifu80l"
+    },
+    "merritt-pow": {}
+  }
+}

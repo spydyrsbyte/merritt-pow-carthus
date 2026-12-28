@@ -1,0 +1,125 @@
+{
+  "_id": "xSZclVJLd30RFDIT",
+  "_key": "!items!xSZclVJLd30RFDIT",
+  "name": "Sharpened Talons",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "4BV7xvwmF6uHdckQ",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "thrashing-dragon",
+    "level": 4,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Thrashing Dragon (Boost)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> One Thrashing Dragon maneuver</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>As a dragon might drag his claws across a castle wall to hone their edge, the disciple has learned to give his own attacks a deadly edge for his next attack. When two-weapon fighting, the disciple’s attacks with those weapons inflict an additional 2d6 points of damage for the round. This damage improves by +1d6 at 12th and every 4 levels after.</p>",
+      "summary": "When two-weapon fighting, the disciple inflicts additional for one round."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "4qgmFICpSQn3HaTu": {
+        "_id": "4qgmFICpSQn3HaTu",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "T72sWhPO": {
+        "name": "Sharpened Talons, this turn",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Sharpened Talons",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "2KNgvTuc": {
+                  "weaponOnly": true,
+                  "always": true,
+                  "dice": {
+                    "count": "((2 + max(0, 1 + floor((@initiator - 12) / 4))))",
+                    "size": "6"
+                  },
+                  "label": "Sharpened Talons"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6qoeqr01ao03hc6bl6a8bc"
+    },
+    "merritt-pow": {}
+  }
+}

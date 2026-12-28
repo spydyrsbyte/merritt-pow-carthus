@@ -1,0 +1,72 @@
+{
+  "_id": "VPTJNiXWKLT3hQl8",
+  "_key": "!items!VPTJNiXWKLT3hQl8",
+  "name": "Throwing Magus",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BP1SE6X7otbSXooU",
+  "sort": 6065000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Magus"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "hxS1i0PVXx7H1Rai": {
+        "_id": "hxS1i0PVXx7H1Rai",
+        "name": "Throwing Magus",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "wEi0RSeR": {
+        "_id": "wEi0RSeR",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Whenever the magus enhances his weapon using his arcane pool, he can spend 1 additional point from his arcane pool to add the returning and throwing abilities to the list of available weapon special abilities. When the magus throws a weapon enhanced by his arcane pool and hits a foe, he regains 1 arcane pool point. The magus can regain a number of arcane pool points per day equal to his Intelligence modifier in this way. If he throws his held weapon and draws another in the same round, he can enhance the newly drawn weapon with his arcane pool as a free action instead of a swift action.</p>"
+    },
+    "tag": "magusArcanaThrowingMagus",
+    "tags": [
+      "Magus Arcana"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "hxS1i0PVXx7H1Rai": {
+          "spend": {
+            "tag": "arcanePool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

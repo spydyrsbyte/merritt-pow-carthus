@@ -1,0 +1,71 @@
+{
+  "_id": "tgm3r7INcdH2Ud2B",
+  "_key": "!items!tgm3r7INcdH2Ud2B",
+  "name": "Fate Weaver",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "LMFxRY4EtVdxNueg",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "i7YBH5b6RJrKEQuD": {
+        "_id": "i7YBH5b6RJrKEQuD",
+        "name": "Fate Weaver",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "aKgHHuIf": {
+        "_id": "aKgHHuIf",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "fateWeaver",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 12th level, a nornkith can spend 1 ki point as an immediate action to force a creature within 60 feet to reroll one saving throw before the results of the roll are revealed. The creature must take the result of the second roll, even if it’s worse than the original roll. Whether the new result is a success or failure, the creature cannot be the target of this ability again for 1 day.</p><p><em>This ability replaces the ki power gained at 12th level.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "i7YBH5b6RJrKEQuD": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

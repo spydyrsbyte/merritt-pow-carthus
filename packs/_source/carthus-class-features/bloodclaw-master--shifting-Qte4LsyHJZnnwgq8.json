@@ -1,0 +1,102 @@
+{
+  "_id": "Qte4LsyHJZnnwgq8",
+  "_key": "!items!Qte4LsyHJZnnwgq8",
+  "name": "Shifting",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7EwbB2kHdLmjqYkg",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You can become more like a tiger by focusing your feral nature. Once per day, as a free action, you can enter a state that is superficially similar to a barbarian's rage. While you are shifting, your appearance takes on tiger like aspects: Your claws become more prominent, the irises of your eyes become narrow, catlike slits, your ears grow more pointed, and so on. While shifting, you gain a +2 bonus to Strength, gain darkvision 60ft, and your claw attack damage increases by one damage dice (from 1d4 to 1d6 for a medium character). While shifted your claws can be treated as manufactured weapons instead of natural attacks (allowing you to two-weapon fight and make iterative attacks with them). Shifting lasts until the end of the combat. At 3rd level and again at 5th level, you gain an additional daily use of your shifting ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Bloodclaw Master"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "rtnAcy5mBaFBC7ho": {
+        "_id": "rtnAcy5mBaFBC7ho",
+        "name": "Shift",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "ww79zMToQy7WpcyC": {
+        "_id": "ww79zMToQy7WpcyC",
+        "name": "Shift Back",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Ts7j1Pb8": {
+        "_id": "Ts7j1Pb8",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + gte(@class.unlevel, 3) + gte(@class.unlevel, 5)"
+    },
+    "tag": "shifting"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "m8wqs8jo"
+    },
+    "merritt-pow": {
+      "use": {
+        "rtnAcy5mBaFBC7ho": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.5HjF1IA9ZIvkG3jd",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "ww79zMToQy7WpcyC": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.5HjF1IA9ZIvkG3jd"
+          ]
+        }
+      }
+    }
+  }
+}

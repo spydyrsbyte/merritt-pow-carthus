@@ -1,0 +1,115 @@
+{
+  "_id": "kvBNdqLkKlZWVviP",
+  "_key": "!items!kvBNdqLkKlZWVviP",
+  "name": "Shoulder Rush",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "primal-fury",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>The disciple of Primal Fury uses his aggression to take opportunities whenever possible, and a solid shoulder into a foe at an opportune moment can tip the scales of war in the disciple’s favor. As a standard action, the initiator may make a bull rush or overrun attempt with a +2 circumstance bonus, and this attempt does not provoke attacks of opportunity. This bonus increases by +1 for every 3 initiator levels you possess. </p><p>You may increase the action to initiate this Strike to a full round action. If you do, you may make a charge and make the bull rush or overrun attempt instead of the attack normally granted by the charge.</p>",
+      "summary": "Make a bull rush or overrun attempt with a bonus; attempt does not provoke attacks of opportunity."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "h4rh7r2uKykUj2Sc": {
+        "_id": "h4rh7r2uKykUj2Sc",
+        "name": "Initiate",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "mcman",
+        "maneuverType": "bullRush",
+        "attackBonus": "2+floor(@initiator.level/3)",
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      },
+      "7HsGdItS6IZhQ0TE": {
+        "_id": "7HsGdItS6IZhQ0TE",
+        "name": "Initiate",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "mcman",
+        "maneuverType": "overrun",
+        "attackBonus": "2+floor(@initiator.level/3)",
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvms46o04gz03hckgu1fprs"
+    },
+    "merritt-pow": {}
+  }
+}

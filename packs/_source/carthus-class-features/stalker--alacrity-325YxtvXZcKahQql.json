@@ -1,0 +1,96 @@
+{
+  "_id": "325YxtvXZcKahQql",
+  "_key": "!items!325YxtvXZcKahQql",
+  "name": "Alacrity",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ANqKBuXHSG80EYrN",
+  "sort": 6010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stalker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "IDR7Ov1y": {
+        "_id": "IDR7Ov1y",
+        "formula": "10 * lte(@armor.type, 1) * eq(@shield.type, 0) * eq(@attributes.encumbrance.level, 0)",
+        "target": "landSpeed",
+        "type": "enh"
+      },
+      "BNm2r8Nt": {
+        "_id": "BNm2r8Nt",
+        "formula": "max(0, @abilities.wis.mod) * lte(@armor.type, 1) * eq(@shield.type, 0) * eq(@attributes.encumbrance.level, 0)",
+        "target": "skill.acrobatics",
+        "type": "untyped"
+      }
+    },
+    "actions": {
+      "Wht9yvAooPGyeaRF": {
+        "_id": "Wht9yvAooPGyeaRF",
+        "name": "Speed Burst",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "H9FADBZ8": {
+        "_id": "H9FADBZ8",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A stalker’s land speed is faster than the norm for his race, gaining a +10-ft. enhancement bonus to his base speed and he may add his stalker initiation modifier to Acrobatics checks, due to his nimble and finely honed body. The stalker enjoys this benefit only when he is wearing no armor or light armor, not using a shield, and not carrying a medium or heavy load. As a swift action, the character may spend a point of ki to pour extra speed to his step to increase this bonus from 10-ft. to an additional 30-ft. for one minute, but he is fatigued afterward for 1d4 minutes as he catches his breath.</p>"
+    },
+    "tag": "alacrity",
+    "tags": [
+      "Stalker Art"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Wht9yvAooPGyeaRF": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.EKVSUrJfSdOR9pFb"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

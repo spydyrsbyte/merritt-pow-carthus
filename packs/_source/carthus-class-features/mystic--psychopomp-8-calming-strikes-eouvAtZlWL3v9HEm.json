@@ -1,0 +1,79 @@
+{
+  "_id": "eouvAtZlWL3v9HEm",
+  "_key": "!items!eouvAtZlWL3v9HEm",
+  "name": "Calming Strikes",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5251000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 8th level, when you hit an enemy under the effects of a spell or ability granting them a morale bonus, they must make a Will save (DC = 10 + ½ your bloodrager level + your Charisma modifier) or have their moral bonus suppressed for 1 round. At 16th level, this ability suppresses morale bonuses for a number of rounds equal to your Charisma bonus (minimum 1). A target only needs to make a saving throw once per round.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "actions": {
+      "OJmywwnSz2XYyjVB": {
+        "_id": "OJmywwnSz2XYyjVB",
+        "sort": 0,
+        "name": "Calming Strikes",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "the creature hit"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "negates; morale bonuses suppressed"
+        },
+        "duration": {
+          "units": "round",
+          "value": "ifelse(gte(@class.unlevel, 16), max(1, @abilities.cha.mod), 1)"
+        }
+      }
+    },
+    "tags": [
+      "8th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.dQWBfGDjkOj7tf85"
+        ],
+        "not": []
+      }
+    }
+  }
+}

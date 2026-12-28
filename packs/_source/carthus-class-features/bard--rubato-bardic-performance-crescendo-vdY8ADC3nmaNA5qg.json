@@ -1,0 +1,70 @@
+{
+  "_id": "vdY8ADC3nmaNA5qg",
+  "_key": "!items!vdY8ADC3nmaNA5qg",
+  "name": "Crescendo",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "mzXlhU45gRQAzgx2",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "4xpvBtf4Wn3wGSee": {
+        "_id": "4xpvBtf4Wn3wGSee",
+        "name": "Crescendo",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "XkezANVs": {
+        "_id": "XkezANVs",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "crescendo",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 14th level, a rubato can maximize his strikes with tempo, smiting his enemies with the triumphant rise of the Primal Song. Unlike other bardic performances, he may activate this performance while maintaining another performance. When the rubato initiates a strike with an initiation action of 1 standard action, he can expend 4 rounds of bardic performance and 4 points of tempo to maximize the damage (including ability damage, if appropriate) dealt by that strike. Treat all damage dice rolled as part of the strike as though they had achieved the maximum result. This does not affect any other part of the strike, such as attack rolls or rolls to determine the duration of its effects. This ability replaces frightening tune.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "4xpvBtf4Wn3wGSee": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 4
+          }
+        }
+      }
+    }
+  }
+}

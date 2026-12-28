@@ -1,0 +1,86 @@
+{
+  "_id": "h3EVz8mJbhp4oP8y",
+  "_key": "!items!h3EVz8mJbhp4oP8y",
+  "name": "Mercy: Nauseated",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "nGNycFwKgQDKorBC",
+  "sort": 6035000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Paladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "bNdUpDcpraqVuT7a": {
+        "_id": "bNdUpDcpraqVuT7a",
+        "name": "Apply to the Healed Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "creature healed"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "vuQzjovc": {
+        "_id": "vuQzjovc",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The target is no longer nauseated. The paladin must have the sickened mercy before selecting this mercy.</p>"
+    },
+    "tag": "mercyNauseated",
+    "tags": [
+      "Mercy"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "bNdUpDcpraqVuT7a": {
+          "to": "target",
+          "selfToo": true,
+          "removeConditions": [
+            "nauseated"
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 9,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

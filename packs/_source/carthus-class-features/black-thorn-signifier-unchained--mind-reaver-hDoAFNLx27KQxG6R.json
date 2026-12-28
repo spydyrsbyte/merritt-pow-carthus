@@ -1,0 +1,128 @@
+{
+  "_id": "hDoAFNLx27KQxG6R",
+  "_key": "!items!hDoAFNLx27KQxG6R",
+  "name": "Mind Reaver",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "os31PPBtiigE2oSS",
+  "sort": 214000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 2nd level, a Black Thorn signifier becomes able to spontaneously cast following spells by expending appropriate spellslot: </p><p>At 2nd level he may expend a 1st level spell slot to cast - Detect Thoughts, </p><p>At 3rd level he may expend a 2nd level spell slot to cast - Detect Anxieties or Enshroud thoughts, </p><p>At 4th level he may expend a 3rd level spell slot to cast - Detect Desires. </p><p>He adds half of his black thorn signifier level (rounded up) as a bonus to DC of those spells, when cast in this way.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Black Thorn Signifier Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "6llBacs0ndUoKyMq": {
+        "_id": "6llBacs0ndUoKyMq",
+        "name": "Detect Thoughts",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "urqj8OBcW7xQLkLF": {
+        "_id": "urqj8OBcW7xQLkLF",
+        "name": "Detect Anxieties or Enshroud Thoughts",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "IC5GOZxRDTohhWii": {
+        "_id": "IC5GOZxRDTohhWii",
+        "name": "Detect Desires",
+        "sort": 200000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "A7zjIaTX": {
+        "_id": "A7zjIaTX",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "mindReaver"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5olfzr0dk83j6irksd9dnl"
+    },
+    "merritt-pow": {
+      "use": {
+        "6llBacs0ndUoKyMq": {
+          "level": 2,
+          "slot": {
+            "min": "1",
+            "max": "1"
+          },
+          "note": "DC +[[ceil(@classLevel / 2)]]."
+        },
+        "urqj8OBcW7xQLkLF": {
+          "level": 3,
+          "slot": {
+            "min": "2",
+            "max": "2"
+          },
+          "note": "DC +[[ceil(@classLevel / 2)]]."
+        },
+        "IC5GOZxRDTohhWii": {
+          "level": 4,
+          "slot": {
+            "min": "3",
+            "max": "3"
+          },
+          "note": "DC +[[ceil(@classLevel / 2)]]."
+        }
+      }
+    }
+  }
+}

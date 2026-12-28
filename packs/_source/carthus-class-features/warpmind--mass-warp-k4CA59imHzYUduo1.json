@@ -1,0 +1,90 @@
+{
+  "_id": "k4CA59imHzYUduo1",
+  "_key": "!items!k4CA59imHzYUduo1",
+  "name": "Mass Warp",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "TN1ewlSozXfCXIQg",
+  "sort": 1307000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 13th level, the warpmind learns the secret to teleporting multiple creatures at once. By expending her psionic focus, the warpmind can attempt to use her warp ability on multiple targets instead of one. The total number of Hit Dice the warpmind can affect with this power is equal to twice her warpmind level. If there are more potential targets than the warpmind can affect, she chooses them one at a time until she reaches the limit of Hit Dice she can affect. Each target makes their own Will save, and each target can be moved up to the warpmind's full warp distance. Using this ability counts as two daily uses of the warpmind's teletechnique abilities.</p><hr>"
+    },
+    "associations": {
+      "classes": [
+        "Warpmind"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "g329Txqp2GukbkHS": {
+        "_id": "g329Txqp2GukbkHS",
+        "name": "Warp Several Creatures",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "several creatures"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(1 + floor(@class.unlevel / 3))d8 + (1 + floor(@class.unlevel / 3)) * @dFlags.warpMastery.on",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "k4X806NO": {
+        "_id": "k4X806NO",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "massWarp"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "awene6m3"
+    },
+    "merritt-pow": {
+      "use": {
+        "g329Txqp2GukbkHS": {
+          "ends": "psionicFocus",
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "note": "Warp distance: [[5 * (1 + floor(@classLevel / 2))]] feet. Up to [[2 * @classLevel]] Hit Dice in total."
+        }
+      }
+    }
+  }
+}

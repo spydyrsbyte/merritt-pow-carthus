@@ -1,0 +1,106 @@
+{
+  "_id": "cCqi70qZnuQFqwaE",
+  "_key": "!items!cCqi70qZnuQFqwaE",
+  "name": "Battering Shove",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "primal-fury",
+    "level": 3,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Rush)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Melee touch attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Make a melee touch attack against a creature. If the attack hits, the target takes bludgeoning damage equal to your Strength modifier.</p><p>You may then immediately attempt a bull rush combat maneuver against the target as a free action. This bull rush attempt does not provoke attacks of opportunity.</p>",
+      "summary": "Make a melee touch attack against target. If successful the target takes bludgeoning damage equal to your strength modifier and you may bull rush them as a free action."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "2lUmYWJVeFQRSjtA": {
+        "_id": "2lUmYWJVeFQRSjtA",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "msak",
+        "touch": true,
+        "damage": {
+          "parts": [
+            {
+              "formula": "@abilities.str.mod",
+              "types": [
+                "bludgeoning"
+              ]
+            }
+          ]
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "gq8R6FiH": {
+        "text": "Free bull rush: [[1d20+@attributes.cmb.total]].",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "bkrovqa8"
+    },
+    "merritt-pow": {}
+  }
+}

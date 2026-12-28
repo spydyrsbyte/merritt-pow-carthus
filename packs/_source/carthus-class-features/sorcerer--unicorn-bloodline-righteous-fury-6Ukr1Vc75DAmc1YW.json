@@ -1,0 +1,82 @@
+{
+  "_id": "6Ukr1Vc75DAmc1YW",
+  "_key": "!items!6Ukr1Vc75DAmc1YW",
+  "name": "Righteous Fury",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vprAhKHrtJcVy11S",
+  "sort": 6213000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Sorcerer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 9th level, once per day you can create a spear of pure light and throw it at a creature within 60 feet as a standard action. This is a ranged touch attack that uses your Charisma modifier in place of your Dexterity modifier to determine the attack bonus. The spear deals 1d6 points of damage per sorcerer level and ignores all damage reduction and hardness. This damage increases to 1d8 points of damage per sorcerer level against an evil creature. At 13th level, you can use this ability twice per day. At 17th level, you can use this ability three times per day.</p>"
+    },
+    "actions": {
+      "0d6ttwjagp4mx552": {
+        "_id": "0d6ttwjagp4mx552",
+        "ability": {
+          "attack": "cha",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "actionType": "rsak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(@class.unlevel)d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "spec",
+          "value": "60 ft."
+        },
+        "sort": 0,
+        "target": {
+          "value": "one creature"
+        },
+        "touch": true,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "floor((@class.unlevel - 1) / 4) -1",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "unicornBloodlineRighteousFury",
+    "tags": [
+      "Unicorn Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

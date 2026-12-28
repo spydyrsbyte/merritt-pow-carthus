@@ -1,0 +1,134 @@
+{
+  "_id": "KpMBEC3jgbLyhh9K",
+  "_key": "!items!KpMBEC3jgbLyhh9K",
+  "name": "Grappler Gambit",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "GH0BexgKT0UIh15m",
+  "sort": 6022000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warlord"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "c6Y1O9xHE1pS8xYN": {
+        "_id": "c6Y1O9xHE1pS8xYN",
+        "name": "Begin the Gambit",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "Kd4ZJ8TjMfL6AthA": {
+        "_id": "Kd4ZJ8TjMfL6AthA",
+        "name": "Success",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "TEzF4DtEADGwQl81": {
+        "_id": "TEzF4DtEADGwQl81",
+        "name": "Failure (Rake)",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "8K8w9cB9": {
+        "_id": "8K8w9cB9",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Risk:</strong> The warlord makes a grapple attempt (but not a grapple check in response to being grappled).</p><p><strong>Reward:</strong> When the warlord has the successfully grappled opponent pinned, the warlord gains a morale bonus on damage rolls when dealing damage as part of a grapple check equal to his warlord initiation modifier. This ability lasts until the opponent escapes the grapple.</p>"
+    },
+    "tag": "grapplerGambit",
+    "tags": [
+      "Gambit"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "c6Y1O9xHE1pS8xYN": {
+          "combat": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.zbg2zixqEm1KoFqR",
+              "level": "max(0, floor(@initiation / 2))"
+            }
+          ]
+        },
+        "Kd4ZJ8TjMfL6AthA": {
+          "recover": "max(2, @initiation)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.a9ALSZl5JShTTppi",
+              "level": "max(1, @initiation)"
+            }
+          ],
+          "note": "A maneuver initiated as part of the gambit cannot be recovered."
+        },
+        "TEzF4DtEADGwQl81": {
+          "recover": 1,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.hS0fAr2KDC1n09Uk"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

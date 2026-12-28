@@ -1,0 +1,42 @@
+{
+  "_id": "664801cKQivueavb",
+  "_key": "!items!664801cKQivueavb",
+  "name": "Storm Shape",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "cNNfTZeOYQuUcnsP",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "minute",
+      "value": "1",
+      "end": "initiative"
+    },
+    "changes": {
+      "BIfwa8Gj": {
+        "_id": "BIfwa8Gj",
+        "formula": "max(@movement.land.total, @movement.fly.total)",
+        "target": "flySpeed",
+        "type": "untyped",
+        "operator": "set",
+        "priority": -1
+      }
+    },
+    "contextNotes": {
+      "vKLWzJm5EBV3YO9t": {
+        "target": "effect",
+        "text": "Height 10 to [[20 + 10 * max(0, floor((@item.level - 2) / 2))]] ft. Affects creatures up to size Small, one step more at 4th, 6th and 8th level."
+      }
+    },
+    "tag": "stormShapeBuff",
+    "description": {
+      "value": "<p>Whirlwind (or vortex under water).</p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

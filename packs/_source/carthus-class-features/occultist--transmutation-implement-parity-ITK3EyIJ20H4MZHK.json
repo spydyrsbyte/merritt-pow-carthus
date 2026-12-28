@@ -1,0 +1,84 @@
+{
+  "_id": "ITK3EyIJ20H4MZHK",
+  "_key": "!items!ITK3EyIJ20H4MZHK",
+  "name": "Parity",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6085000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "dTUD8CMf7RH9WWux": {
+        "_id": "dTUD8CMf7RH9WWux",
+        "name": "Parity",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "K5bZfm8Z": {
+        "_id": "K5bZfm8Z",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>While casting a transmutation spell that provides you an enhancement bonus to a single mental or physical attribute, you can expend 1 point of mental focus as an immediate action to divide the bonus the spell provides, granting half to the original attribute affected by the spell and half to a corresponding attribute. Strength corresponds with Intelligence, Dexterity corresponds with Wisdom, and Constitution corresponds with Charisma. You can also use this ability to divide an ability score bonus granted by a magic item, but you must immediately expend 1 point of mental focus each day when you allocate mental focus to your implements to maintain the parity, or else the bonus immediately reverts to normal.</p>"
+    },
+    "tag": "transmutationImplementParity",
+    "tags": [
+      "Focus Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "dTUD8CMf7RH9WWux": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.6LTE3Z9OqYE0WUyF"
+        ],
+        "not": []
+      }
+    }
+  }
+}

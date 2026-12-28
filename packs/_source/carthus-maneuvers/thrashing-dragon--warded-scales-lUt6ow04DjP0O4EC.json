@@ -1,0 +1,121 @@
+{
+  "_id": "lUt6ow04DjP0O4EC",
+  "_key": "!items!lUt6ow04DjP0O4EC",
+  "name": "Warded Scales",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "4BV7xvwmF6uHdckQ",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "thrashing-dragon",
+    "level": 3,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Thrashing Dragon (Counter)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> personal</p>\n<p><strong>Target</strong> Personal</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>You can initiate this maneuver in response to being targeted by a spell that can be resisted with spell resistance. You gain spell resistance until the start of your next turn equal to 11 + your initiator level.</p><p>At Initiator Level 12, this improves to 16 + your Initiator Level.</p>",
+      "summary": "Gain spell resistance"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "eE5p0a2qlhUiC9rK": {
+        "_id": "eE5p0a2qlhUiC9rK",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "Personal"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "RF8uMQWw": {
+        "name": "Warded Scales, until the start of your turn",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Warded Scales",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "changes": {
+              "yLldVTec": {
+                "_id": "yLldVTec",
+                "formula": "11+@initiator+5*gte(@initiator, 12)",
+                "target": "spellResist",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "yw7jmpkl"
+    },
+    "merritt-pow": {}
+  }
+}

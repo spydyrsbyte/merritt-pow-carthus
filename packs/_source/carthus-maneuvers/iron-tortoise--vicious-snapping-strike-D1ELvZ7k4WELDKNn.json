@@ -1,0 +1,109 @@
+{
+  "_id": "D1ELvZ7k4WELDKNn",
+  "_key": "!items!D1ELvZ7k4WELDKNn",
+  "name": "Vicious Snapping Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "w7fz5y40mfcFhs2F",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "iron-tortoise",
+    "level": 5,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Iron Tortoise (Strike)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Prerequisites</strong> 2 Iron Tortoise Maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<hr>\n<p>A skilled disciple of the Iron Tortoise knows the secrets to slowing his opponents down to match his heavily armored speed. By landing a powerful, mobility-reducing blow, the martial disciple keeps his enemy close. Make a melee attack, and if successful, the strike inflicts an additional 5d8 points of damage which improves by 1d8 at 12th level and every 2 levels after. In addition the target suffers a -2 to attack rolls and ac and halves their movement speed until the start of your next turn. these penalties increase by -1 at 15th and 20th level.</p>",
+      "summary": "Melee attack inflicts additional damage, halves opponent’s movement speed for their turn."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((5 + max(0, 1 + floor((@initiator.level - 12) / 2))))d8",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "P0dH3xuL": {
+        "name": "Weakened, half speed",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Weakened, half speed",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "changes": {
+              "s1LxLpAR": {
+                "_id": "s1LxLpAR",
+                "formula": "-2-gte(@initiator, 15)-gte(@initiator, 20)",
+                "target": "attack",
+                "type": "untyped"
+              },
+              "dVdIGOtA": {
+                "_id": "dVdIGOtA",
+                "formula": "-2-gte(@initiator, 15)-gte(@initiator, 20)",
+                "target": "ac",
+                "type": "untyped"
+              },
+              "2BvB667w": {
+                "_id": "2BvB667w",
+                "formula": "-floor(@attributes.speed.land.base/2)",
+                "target": "landSpeed",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvj9azx03ka03hcur7bp9xj"
+    },
+    "merritt-pow": {}
+  }
+}

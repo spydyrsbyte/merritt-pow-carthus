@@ -1,0 +1,79 @@
+{
+  "_id": "MLzEU0X2uxKf3eR4",
+  "_key": "!items!MLzEU0X2uxKf3eR4",
+  "name": "Rebirth",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sGKPJwJyVlhybuAE",
+  "sort": 6036000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "hi1MDYaxi5EGAwH9": {
+        "_id": "hi1MDYaxi5EGAwH9",
+        "name": "Initiate from the Discard Pile",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "OHLqYJRr": {
+        "_id": "OHLqYJRr",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>This maneuver is a free action to initiate. When you initiate it you may initiate any maneuver in your discard pile (you still have to pay the action cost). You must be 5th level to add this card to your deck</p>"
+    },
+    "tag": "cardRebirth",
+    "tags": [
+      "Professional Gambler",
+      "Special Card"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "hi1MDYaxi5EGAwH9": {
+          "recover": 1
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 5,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

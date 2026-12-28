@@ -1,0 +1,95 @@
+{
+  "_id": "gd0AIPweA0E0b7Hx",
+  "_key": "!items!gd0AIPweA0E0b7Hx",
+  "name": "Mesmeric Mirror",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AWWWuHSaaTrW4SAq",
+  "sort": 6016000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "ylf3u4OxumDJbMh7": {
+        "target": "attack",
+        "text": "Mesmeric Mirror: The mesmerist can trigger this trick when the subject is attacked or becomes the target of a spell that requires an attack roll."
+      }
+    },
+    "actions": {
+      "t9A1eSDqDW9AfdhJ": {
+        "_id": "t9A1eSDqDW9AfdhJ",
+        "name": "Implant",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "1O43NrmZVyfT4Gl1": {
+        "_id": "1O43NrmZVyfT4Gl1",
+        "name": "Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the subject of the trick"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "TYwUa2Ra": {
+        "_id": "TYwUa2Ra",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>An illusory image appears near the subject to throw off attackers. The mesmerist can trigger this trick when the subject is attacked or becomes the target of a spell that requires an attack roll. One duplicate of the subject appears, and the attacker must determine randomly which it hits (as mirror image). For every 5 class levels the mesmerist possesses, one additional image appears, to a maximum of five images at 20th level. Each image lasts for 1 minute per mesmerist level or until destroyed. This is an illusion (figment) effect.</p>"
+    },
+    "tag": "mesmeristTricksMesmericMirror",
+    "tags": [
+      "Mesmerist Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "t9A1eSDqDW9AfdhJ": {
+          "spend": {
+            "tag": "mesmeristTricks",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

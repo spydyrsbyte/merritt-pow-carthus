@@ -1,0 +1,82 @@
+{
+  "_id": "cjAJobnHwcs6gOYt",
+  "_key": "!items!cjAJobnHwcs6gOYt",
+  "name": "Increased Defense (minor)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6075000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "faWoEJ9sPRPGbBkL": {
+        "target": "allSavingThrows",
+        "text": "Increased Defense: +[[1 + gte(@class.unlevel, 10) + gte(@class.unlevel, 20)]] sacred bonus"
+      }
+    },
+    "actions": {
+      "JzzZa3sSuJ7EdSP9": {
+        "_id": "JzzZa3sSuJ7EdSP9",
+        "name": "Increased Defense",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "bXBdJs3V": {
+        "_id": "bXBdJs3V",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 1st level, you can gain a +1 sacred bonus on saving throws and a +1 sacred bonus to AC for 1 minute. The bonus increases to +2 at 10th level and +3 at 20th level.</p>"
+    },
+    "tag": "protectionIncreasedDefenseMinor",
+    "tags": [
+      "Protection"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "JzzZa3sSuJ7EdSP9": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

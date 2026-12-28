@@ -1,0 +1,104 @@
+{
+  "_id": "teM0O2CC4s3aMgxh",
+  "_key": "!items!teM0O2CC4s3aMgxh",
+  "name": "Censor",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1iC2BP5wVruJLMw5",
+  "sort": 6020000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Black Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "hkQmpeifLeh5oFGO": {
+        "_id": "hkQmpeifLeh5oFGO",
+        "name": "Strike Mute",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "target of Smite Chaos"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + @class.unlevel + @abilities.cha.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "3aBMhQ2R": {
+        "_id": "3aBMhQ2R",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "gte(@class.unlevel, 3) + gte(@class.unlevel, 6) + gte(@class.unlevel, 9)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When the Black Knight uses smite chaos on a creature, he can strike the creature mute for 1d4 rounds unless it makes a successful Will save. A mute creature cannot speak, nor can it cast spells that have verbal components or use language-dependant effects.</p>"
+    },
+    "tag": "censor",
+    "tags": [
+      "Black Knight Discipline",
+      "Discipline of your order",
+      "Discipline of all orders"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "hkQmpeifLeh5oFGO": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.e7UvA5iNTfQPhVek",
+              "level": "@classLevel",
+              "duration": "1d4"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.hlA7WOo8KCZeUiyE"
+        ],
+        "not": []
+      }
+    }
+  }
+}

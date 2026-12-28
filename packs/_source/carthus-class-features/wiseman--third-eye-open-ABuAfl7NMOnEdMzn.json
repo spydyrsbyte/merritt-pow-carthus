@@ -1,0 +1,92 @@
+{
+  "_id": "ABuAfl7NMOnEdMzn",
+  "_key": "!items!ABuAfl7NMOnEdMzn",
+  "name": "Third Eye Open",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "FxP2fDxYxzGPGKga",
+  "sort": 607000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Beginning at 6th level, the Wiseman gains Spell Resistance equal to 12 + his Wiseman level. At 10th level, when his Spell Resistance successfully defeats a spell that targets only him, the Wiseman can spend a number of Ki Points equal to the spell's level to reflect it back on its caster, as <em>Spell Turning</em>.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Wiseman"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "UunvLFQR": {
+        "_id": "UunvLFQR",
+        "formula": "max(12 + @class.unlevel, @attributes.sr.total)",
+        "target": "spellResist",
+        "type": "untyped",
+        "operator": "set",
+        "priority": -1
+      }
+    },
+    "actions": {
+      "NWDfeO4qClJDBp48": {
+        "_id": "NWDfeO4qClJDBp48",
+        "name": "Reflect a Spell",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "the caster of a spell that targeted you alone and failed against your spell resistance"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "TAoiIzZ0": {
+        "_id": "TAoiIzZ0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "thirdEyeOpen"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cm0hj2ufu001803hbttalb38v"
+    },
+    "merritt-pow": {
+      "use": {
+        "NWDfeO4qClJDBp48": {
+          "level": 10,
+          "amount": {
+            "min": 1,
+            "max": "9",
+            "label": "level of the spell"
+          },
+          "spend": {
+            "tag": "kiPool",
+            "cost": "@amount"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "_id": "2eUNQD6Gba4zMr1Z",
+  "_key": "!items!2eUNQD6Gba4zMr1Z",
+  "name": "Resiliency",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XSCYQY9cQOBjkIzo",
+  "sort": 6021000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "XygwXbelFN2tJ6kt": {
+        "_id": "XygwXbelFN2tJ6kt",
+        "name": "Pronounce Judgment",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "hHzqw7IjPSbp1T86": {
+        "_id": "hHzqw7IjPSbp1T86",
+        "name": "Change or Add",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "h4UZiriHbgCL9mpl": {
+        "_id": "h4UZiriHbgCL9mpl",
+        "name": "End",
+        "sort": 200000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Qk3DBD9b": {
+        "_id": "Qk3DBD9b",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>This judgment makes the inquisitor resistant to harm, granting DR 1/magic. This DR increases by 1 for every five levels she possesses. At 10th level, this DR changes from magic to an alignment (chaotic, evil, good, or lawful) that is opposite the inquisitor’s. If she is neutral, the inquisitor does not receive this increase.</p>"
+    },
+    "tag": "resiliency"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "XygwXbelFN2tJ6kt": {
+          "spend": {
+            "tag": "judgment",
+            "cost": 1
+          },
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 8) + gte(@classLevel, 16)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.1uCtm4zaC4TPy1wP",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "hHzqw7IjPSbp1T86": {
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 8) + gte(@classLevel, 16)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.1uCtm4zaC4TPy1wP",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "h4UZiriHbgCL9mpl": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.1uCtm4zaC4TPy1wP"
+          ]
+        }
+      }
+    }
+  }
+}

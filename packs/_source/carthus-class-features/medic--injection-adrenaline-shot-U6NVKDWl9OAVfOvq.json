@@ -1,0 +1,57 @@
+{
+  "_id": "U6NVKDWl9OAVfOvq",
+  "_key": "!items!U6NVKDWl9OAVfOvq",
+  "name": "Injection: Adrenaline Shot",
+  "type": "consumable",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sYzrDcL8wWTSrZqb",
+  "sort": 4039000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "pharmaceutical",
+    "quantity": 1,
+    "identified": true,
+    "description": {
+      "value": "<p>The recipient gains the effects of haste. Prepared from 10th level, a full attack also has an extra attack at -5; from 15th level, another at -10.</p><p>Lasts 1 minute, then leaves the recipient fatigued for twice as long. A recipient who is already fatigued becomes exhausted.</p>"
+    },
+    "uses": {
+      "per": "single"
+    },
+    "actions": {
+      "NO1lAXEQPnF4fvo8": {
+        "_id": "NO1lAXEQPnF4fvo8",
+        "name": "Inject",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature, or yourself"
+        }
+      }
+    },
+    "scriptCalls": {
+      "fuKq5gFc": {
+        "_id": "fuKq5gFc",
+        "name": "Inject",
+        "value": "const { applyAid, distanceBetween } = game.modules.get(\"merritt-pow\").api;\nconst stop = (key, data = {}) => {\n  ui.notifications.warn(`MERRITT_POW.Medic.${key}`, { format: data });\n  shared.reject = true;\n};\nconst { buff, aftermath, strength = 1, prepared } = item.getFlag(\"merritt-pow\", \"injection\");\nif (Number.isFinite(prepared) && game.time.worldTime - prepared >= 24 * 60 * 60) return stop(\"Inert\", { name: item.name });\nconst [target, ...others] = game.user.targets;\nif (others.length) return stop(\"OneAlly\");\nconst recipient = target?.actor ?? actor;\nif (recipient !== actor) {\n  if (!token) return stop(\"NoToken\");\n  const range = pf1.utils.convertDistance(5)[0];\n  if (distanceBetween(token, target) > range) return stop(\"OutOfRange\", { name: target.name, range });\n}\nconst duration = 10;\nconst tired = recipient.statuses.has(\"fatigued\") || recipient.statuses.has(\"exhausted\");\nconst buffs = [{ buff, level: strength, duration, unique: true }];\nif (tired) buffs.push({ buff: aftermath, duration: 2 * duration, conditions: [\"exhausted\"], unique: true });\nif (!await applyAid({ source: item, target: recipient, aid: { buffs } })) shared.reject = true;",
+        "category": "use"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "injection": {
+        "buff": "Compendium.merritt-pow-carthus.carthus-class-features.Item.uBWZfF842WbppBB6",
+        "aftermath": "Compendium.merritt-pow-carthus.carthus-class-features.Item.GptVstjvCB4sgrtE",
+        "strength": 1
+      }
+    }
+  }
+}

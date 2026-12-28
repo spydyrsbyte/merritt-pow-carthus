@@ -1,0 +1,47 @@
+{
+  "_id": "SSMIn3B2mosxTEq1",
+  "_key": "!items!SSMIn3B2mosxTEq1",
+  "name": "Backstab",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "HuuuaDeVxsaMBf34",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "turnStart"
+    },
+    "tag": "backstabBuff",
+    "description": {
+      "value": "<p>Sneak attack as a rogue.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "sneak": {
+          "label": "Sneak Attack (Backstab)",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "dice": {
+            "count": "ceil(@item.level / 2)",
+            "size": "6"
+          },
+          "damageTypes": [
+            "precision"
+          ]
+        }
+      }
+    }
+  }
+}

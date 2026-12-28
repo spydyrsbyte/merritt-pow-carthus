@@ -1,0 +1,103 @@
+{
+  "_id": "ph2Og63WQSc6f8Cf",
+  "_key": "!items!ph2Og63WQSc6f8Cf",
+  "name": "Pushing Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6059000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "f0BgSHXMRXqBjLrR": {
+        "target": "damage",
+        "text": "Pushing Infusion: Attempt a bull rush combat maneuver check against each target damaged by your infused blast, using your Constitution modifier instead of your Strength modifier to determine your bonus."
+      }
+    },
+    "actions": {
+      "OEiJBy58dxJEF8p9": {
+        "_id": "OEiJBy58dxJEF8p9",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "qgJA5tbi": {
+        "_id": "qgJA5tbi",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Element(s) aether, air, earth, machine, sound, viscera, void, water, or wood; Type substance infusion; Level 1; Burn 1</p><p>Associated Blasts acid rain, air, autumn, bioelectric, bioluminescent, blizzard, bone, charged water, charnel, chilled bone, chlorophyll, crystal, crystalline, earth, flensing, forge, fossilized, gore, gravity, great oak, junk, magma, metal, meteor, mud, nano, petrolic, quicksilver, radio, ravaging nature, rust, sandstorm, sonic boom, spring, steam, summer, telekinetic, tundra, venus, verdant, vibration, void, warped bone, water, winter, wood</p><p>Saving Throw none</p><p>The momentum of your kinetic blast knocks foes back. Attempt a bull rush combat maneuver check against each target damaged by your infused blast, using your Constitution modifier instead of your Strength modifier to determine your bonus. This infusion can push a foe back by a maximum of 5 feet. You can increase the burn cost of this infusion to increase the maximum distance pushed by 5 feet per additional point of burn accepted. You can’t use this infusion with a form infusion such as cloud that causes your kinetic blast to lack a clear direction to push.</p>"
+    },
+    "tag": "infusionPushingInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "OEiJBy58dxJEF8p9": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.gexaLLYXNboyG6fD",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Ea1EyJTPZ6U4dc9q",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.9X9q7rSigakvfmxt",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ICX83ovP7v4SG0HH",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3ZlEC46nM5VHbIyT"
+        ],
+        "not": []
+      }
+    }
+  }
+}

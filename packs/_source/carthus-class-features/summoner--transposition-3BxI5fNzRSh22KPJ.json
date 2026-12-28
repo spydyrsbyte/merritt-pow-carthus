@@ -1,0 +1,73 @@
+{
+  "_id": "3BxI5fNzRSh22KPJ",
+  "_key": "!items!3BxI5fNzRSh22KPJ",
+  "name": "Transposition",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "M3zcov4ci59tY5iy",
+  "sort": 810000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 8th level, a summoner can use his maker’s call ability to swap locations with his eidolon. If the eidolon occupies more squares than the summoner, the summoner can appear in any square occupied by the eidolon. The eidolon must occupy the square that was occupied by the summoner if able, or as close as possible if it is not able.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Summoner"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "cSqvoEDVEAQbwQfg": {
+        "_id": "cSqvoEDVEAQbwQfg",
+        "name": "Swap Places with the Eidolon",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "3szGvA0N": {
+        "_id": "3szGvA0N",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "transposition"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8koeus0dv73j6i0wluyxb5"
+    },
+    "merritt-pow": {
+      "use": {
+        "cSqvoEDVEAQbwQfg": {
+          "spend": {
+            "tag": "makersCall",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "_id": "5WgLWRBE1vvrhWMM",
+  "_key": "!items!5WgLWRBE1vvrhWMM",
+  "name": "Battle Companion (major)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6073000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Z5qWIAGyhMROJCIB": {
+        "_id": "Z5qWIAGyhMROJCIB",
+        "name": "Battle Companion",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "4Hsguziw": {
+        "_id": "4Hsguziw",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 10th level, you can summon a battle companion. This ability functions as summon nature’s ally IV, with a duration of 1 minute. This ability can summon only one animal, regardless of the list used, and the creature’s type changes to plant instead of animal. For every 2 levels beyond 10th, the level of the summon nature’s ally spell increases by 1, to a maximum of summon nature’s ally IX at 20th level.</p>"
+    },
+    "tag": "plantBattleCompanionMajor",
+    "tags": [
+      "Plant"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Z5qWIAGyhMROJCIB": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

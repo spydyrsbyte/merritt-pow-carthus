@@ -1,0 +1,86 @@
+{
+  "_id": "PhclrSK6boEGTW2F",
+  "_key": "!items!PhclrSK6boEGTW2F",
+  "name": "Sacrifice",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "3rbNjMxBA5E3wo1u",
+  "sort": 6010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Scar Seeker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "pH6OdGsetuVJDuI8": {
+        "_id": "pH6OdGsetuVJDuI8",
+        "name": "Share the Damage of an Ally",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one ally"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "B2rYbRQs": {
+        "_id": "B2rYbRQs",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>As an immediate action, the scar seeker can share the damage taken by one ally he can see within 30 feet. This functions as per shield other, but lasts only until the end of his next turn or until his ally moves farther than 30 feet from the scar seeker. The scar seeker must be 3rd level to select this scar.</p>"
+    },
+    "tag": "enduringScarsSacrifice",
+    "tags": [
+      "Enduring Scars"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "pH6OdGsetuVJDuI8": {
+          "spend": {
+            "tag": "enduringScar",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 3,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "_id": "xETNErai9BF9xbdW",
+  "_key": "!items!xETNErai9BF9xbdW",
+  "name": "Major Form (Stag)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6112000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Wvn3YdICGDBoId1Q": {
+        "_id": "Wvn3YdICGDBoId1Q",
+        "name": "Take the Major Form",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "fnn8JbuK": {
+        "_id": "fnn8JbuK",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Your shape changes to that of a Large stag, but its space changes to 10 feet. While in this form, you gain a base speed of 50 feet, low-light vision, scent (30 feet), a gore attack (1d6 damage), and two hoove attacks (1d4 damage). At 8th level, you gain a +4 racial bonus on Acrobatic checks when jumping. At 15th level, you gain the Awesome Blow and Improved Natural Attack feats (Bestiary 314, 315) for gore attacks, and you can use Awesome Blow against a creature of your size or smaller.</p>"
+    },
+    "tag": "stagMajorFormStag",
+    "tags": [
+      "Stag"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Wvn3YdICGDBoId1Q": {
+          "level": 4,
+          "spend": {
+            "tag": "wildShape",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

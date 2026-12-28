@@ -1,0 +1,95 @@
+{
+  "_id": "B2Des4AVERN5k5Mz",
+  "_key": "!items!B2Des4AVERN5k5Mz",
+  "name": "Spectral Smoke",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AWWWuHSaaTrW4SAq",
+  "sort": 6026000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "2JCzCzebDNHr8pEW": {
+        "target": "attack",
+        "text": "Spectral Smoke: A cloud of smoke pops up around the subject, foiling attacks."
+      }
+    },
+    "actions": {
+      "wD0K5lH09hFetJuH": {
+        "_id": "wD0K5lH09hFetJuH",
+        "name": "Implant",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "dlp510HeVKewh4pH": {
+        "_id": "dlp510HeVKewh4pH",
+        "name": "Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the subject of the trick"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "rci2rGbQ": {
+        "_id": "rci2rGbQ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>A cloud of smoke pops up around the subject, foiling attacks. The mesmerist can trigger this trick when the subject is targeted by an attack or by a spell that requires an attack roll. A smoke cloud appears in the subject’s square and in a 10-foot radius around it. This cloud lasts for 1 round per mesmerist level. The cloud functions as fog cloud, but is an illusion (figment) effect that can’t be dispersed by wind and can be used underwater. A creature that interacts with the cloud can attempt a saving throw to disbelieve the effect. The radius of the cloud increases by 5 feet for every 5 caster levels the mesmerist possesses, to a maximum of 30 feet at 20th level.</p>"
+    },
+    "tag": "mesmeristTricksSpectralSmoke",
+    "tags": [
+      "Mesmerist Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "wD0K5lH09hFetJuH": {
+          "spend": {
+            "tag": "mesmeristTricks",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

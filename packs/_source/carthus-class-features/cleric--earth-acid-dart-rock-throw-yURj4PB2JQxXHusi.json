@@ -1,0 +1,77 @@
+{
+  "_id": "yURj4PB2JQxXHusi",
+  "_key": "!items!yURj4PB2JQxXHusi",
+  "name": "Acid Dart/Rock Throw",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "OU4A8PbNoFGfWxMA",
+  "sort": 6441000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Cleric"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "rzTH7K9iMfvN21GA": {
+        "_id": "rzTH7K9iMfvN21GA",
+        "name": "Acid Dart/Rock Throw",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "rsak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6 + max(1, floor(@class.unlevel / 2))",
+              "types": [
+                "acid",
+                "bludgeoning"
+              ]
+            }
+          ]
+        },
+        "touch": true,
+        "ability": {
+          "attack": "dex",
+          "critMult": 2
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @abilities.wis.mod)"
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>As a standard action, you can unleash an acid dart or throw a powerful rock targeting any foe within 30 feet as a ranged touch attack. This acid dart deals 1d6 points of acid damage + 1 point for every two cleric levels you possess, while a rock throw deals bludgeoning damage. You can use this ability a number of times per day equal to 3 + your Wisdom modifier.</p>"
+    },
+    "tag": "earthAcidDartRockThrow",
+    "tags": [
+      "Earth"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

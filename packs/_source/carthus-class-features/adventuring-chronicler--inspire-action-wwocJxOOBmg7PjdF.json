@@ -1,0 +1,99 @@
+{
+  "_id": "wwocJxOOBmg7PjdF",
+  "_key": "!items!wwocJxOOBmg7PjdF",
+  "name": "Inspire Action",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0lBz5cgJFj65DBlL",
+  "sort": 609000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a special use of bardic performance, a 6th-level Pathfinder chronicler can exhort any one ally within hearing to a sudden surge of action, allowing her ally to immediately take an extra move action. This does not count against the ally's number of actions on his own turn.</p><p>At 9th level, she can enable an ally to immediately take a swift/immediate action instead.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Adventuring Chronicler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "YaYiTpUTvWoZlpNI": {
+        "_id": "YaYiTpUTvWoZlpNI",
+        "name": "Extra Move Action",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "one ally within hearing"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "edSFs3bjAE76LB1H": {
+        "_id": "edSFs3bjAE76LB1H",
+        "name": "Extra Swift Action",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "one ally within hearing"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "UtiZbF0k": {
+        "_id": "UtiZbF0k",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "inspireAction"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5olz2o0dlp3j6inayntlcm"
+    },
+    "merritt-pow": {
+      "use": {
+        "YaYiTpUTvWoZlpNI": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          }
+        },
+        "edSFs3bjAE76LB1H": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "level": 9
+        }
+      }
+    }
+  }
+}

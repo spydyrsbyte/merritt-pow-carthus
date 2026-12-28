@@ -1,0 +1,94 @@
+{
+  "_id": "aaajFPSVST9O1Dz5",
+  "_key": "!items!aaajFPSVST9O1Dz5",
+  "name": "Gather Power",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0fpw5HE2m5xKVqGy",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>If she has both hands free (or all of her prehensile appendages free, for unusual kineticists), a kineticist can gather energy or elemental matter as a move action. Gathering power creates an extremely loud, visible display in a 20-foot radius centered on the kineticist, as the energy or matter swirls around her. Gathering power in this way allows the kineticist to reduce the total burn cost of a blast wild talent she uses in the same round by 1 point. The kineticist can instead gather power for 1 full round in order to reduce the total burn cost of a blast wild talent used on her next turn by 2 points (to a minimum of 0 points). If she does so, she can also gather power as a move action during her next turn to reduce the burn cost by a total of 3 points. If the kineticist takes damage during or after gathering power and before using the kinetic blast that releases it, she must succeed at a concentration check (DC = 10 + damage taken + effective spell level of her kinetic blast) or lose the energy in a wild surge that forces her to accept a number of points of burn equal to the number of points by which her gathered power would have reduced the burn cost. This ability can never reduce the burn cost of a wild talent below 0 points.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Y6tTv7HNAc3tZCCD": {
+        "_id": "Y6tTv7HNAc3tZCCD",
+        "name": "Gather Power (move)",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "Db3zvEY8AlchXcmQ": {
+        "_id": "Db3zvEY8AlchXcmQ",
+        "name": "Gather Power (full round)",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "LW6klxz0": {
+        "_id": "LW6klxz0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "gatherPower"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clitfel1i000203gcpbmm9kq5"
+    },
+    "merritt-pow": {
+      "use": {
+        "Y6tTv7HNAc3tZCCD": {
+          "note": "The burn cost of the next blast this turn is [[1 + gte(@classLevel, 11)]] lower."
+        },
+        "Db3zvEY8AlchXcmQ": {
+          "note": "The burn cost of the next blast before the end of the next turn is [[2 + gte(@classLevel, 11)]] lower."
+        }
+      }
+    }
+  }
+}

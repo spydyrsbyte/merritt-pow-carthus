@@ -1,0 +1,77 @@
+{
+  "_id": "1u8HYCcH3oWhFDcE",
+  "_key": "!items!1u8HYCcH3oWhFDcE",
+  "name": "Shroud of the City",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6501000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>You can melt into the streets and alleys. You can cast veil once per day, but can affect only yourself and one willing ally per oracle level within 30 feet. You can make the targets appear only as typical members of a settlement with which you are familiar, and can’t match the appearance of specific creatures. At 7th level and 15th level, you can use this ability one additional time per day.</p>"
+    },
+    "actions": {
+      "pnmvqpvtnjm4zm31": {
+        "_id": "pnmvqpvtnjm4zm31",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "hour",
+          "value": "@class.level"
+        },
+        "name": null,
+        "range": {
+          "units": "close"
+        },
+        "sort": 0,
+        "target": {
+          "value": "self and one willing ally per level"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "1 + if(gt(@class.unlevel, 6), 1) + if(gte(@class.unlevel, 15), 1)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "streetsMysteryShroudOfTheCity",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.kbSuUYHYaxHyat27"
+        ],
+        "not": []
+      }
+    }
+  }
+}

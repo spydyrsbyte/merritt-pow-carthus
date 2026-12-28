@@ -1,0 +1,117 @@
+{
+  "_id": "XNMnEV4JBjVAFvk8",
+  "_key": "!items!XNMnEV4JBjVAFvk8",
+  "name": "Counter Step",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "4tRy5goo6gg8Ra3B",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "broken-blade",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Broken Blade (Counter)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>With a twist of his body or a nimble hop, the disciple of the Broken Blade avoids a blow with a practiced step. </p><p>When you are targeted by an attack (before the attack is rolled) you may initiate this counter to take a 5ft step as a free action and gain 20% miss chance against the triggering attack. This counter can be used against touch attacks.</p><p>At Initiator Level 8, this improves to a 33% miss chance, and at Initiator Level 16 to a 50% miss chance instead.</p>",
+      "summary": "5ft step away from an attack to gain a miss chance"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "5sLLS6uEHF7A8rLS": {
+        "_id": "5sLLS6uEHF7A8rLS",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "HdgyMjjf": {
+        "name": "Counter Step, this turn",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Counter Step",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "contextNotes": {
+              "ON5ZvEh8": {
+                "target": "ac",
+                "text": "[[20+13*gte(@initiator,8)+17*gte(@initiator,16)]]% miss chance against the triggering attack"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnubkgod01kn03hcexok9tvq"
+    },
+    "merritt-pow": {}
+  }
+}

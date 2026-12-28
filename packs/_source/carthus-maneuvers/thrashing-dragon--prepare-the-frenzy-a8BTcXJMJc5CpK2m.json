@@ -1,0 +1,104 @@
+{
+  "_id": "a8BTcXJMJc5CpK2m",
+  "_key": "!items!a8BTcXJMJc5CpK2m",
+  "name": "Prepare the Frenzy",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "4BV7xvwmF6uHdckQ",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "thrashing-dragon",
+    "level": 3,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Thrashing Dragon (Rush)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Make an attack with your off-hand weapon at a -5 penalty. If it hits, it deals damage as normal and you gain 1 dragon frenzy stack. For every dragon frenzy stack, whenever you make a full-attack action with two weapons, those attacks deal an additional 1d4 damage. For every 3 stacks, they all gain a +1 bonus to attack. All dragon frenzy stacks are lost at the start or end of combat.</p>",
+      "summary": "Make an attack with your off-hand weapon at a -5 penalty. If it hits, it deals damage as normal and you gain 1 dragon frenzy stack. For every dragon frenzy stack, whenever you make a full-attack action with two weapons, those attacks deal an additional 1d4 damage. For every 3 stacks, they all gain a +1 bonus to attack. All dragon frenzy stacks are lost at the start or end of combat."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "-5",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "pQqz7lZy": {
+        "name": "Dragon frenzy",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Dragon frenzy",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "combat"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "PHEJ1fq7": {
+                  "label": "Dragon frenzy stacks (full attack with two weapons)",
+                  "amount": "10",
+                  "dice": {
+                    "count": "(@amount)",
+                    "size": "4"
+                  },
+                  "attack": "floor(@amount/3)",
+                  "types": [
+                    "mwak"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "jl4y22q6"
+    },
+    "merritt-pow": {}
+  }
+}

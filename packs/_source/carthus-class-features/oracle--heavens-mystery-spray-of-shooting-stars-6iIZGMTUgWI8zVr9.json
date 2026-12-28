@@ -1,0 +1,101 @@
+{
+  "_id": "6iIZGMTUgWI8zVr9",
+  "_key": "!items!6iIZGMTUgWI8zVr9",
+  "name": "Spray of Shooting Stars",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6234000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, you can unleash a ball of energy that explodes in a 5-foot-radius burst dealing 1d4 points of fire damage per level. A successful Reflex save halves this damage. This attack has a range of 60 feet. You can fire one explosive ball per day, plus one additional ball per day at 5th level and for every 5 levels thereafter. You can fire more than one ball at a time, but creatures caught inside more than one simultaneous explosions only take damage once.</p>"
+    },
+    "actions": {
+      "aucwjo6yk2a0tcz8": {
+        "_id": "aucwjo6yk2a0tcz8",
+        "actionType": "save",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "expansion": "burst",
+          "origin": {
+            "center": true
+          },
+          "size": "5",
+          "type": "circle"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(@class.unlevel)d4",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Reflex half",
+          "type": "ref"
+        },
+        "sort": 0,
+        "target": {
+          "value": "5-ft. burst"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "1 + floor(@class.unlevel / 5)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "heavensMysterySprayOfShootingStars",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.5Ttj6Fz4RUS4GeC6"
+        ],
+        "not": []
+      }
+    }
+  }
+}

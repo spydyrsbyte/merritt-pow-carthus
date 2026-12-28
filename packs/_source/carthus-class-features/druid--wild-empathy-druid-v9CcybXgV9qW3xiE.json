@@ -1,0 +1,71 @@
+{
+  "_id": "v9CcybXgV9qW3xiE",
+  "_key": "!items!v9CcybXgV9qW3xiE",
+  "name": "Wild Empathy (Druid)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "LZzPf7S0UXGfIboX",
+  "sort": 108000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A druid can improve the attitude of an animal. This ability functions just like a Diplomacy check made to improve the attitude of a person (see Using Skills). The druid rolls 1d20 and adds her druid level and her Charisma modifier to determine the wild empathy check result. The typical domestic animal has a starting attitude of indifferent, while wild animals are usually unfriendly.</p><p>To use wild empathy, the druid and the animal must be within 30 feet of one another under normal conditions. Generally, influencing an animal in this way takes 1 minute but, as with influencing people, it might take more or less time.</p><p>A druid can also use this ability to influence a magical beast with an Intelligence score of 1 or 2, but she takes a -4 penalty on the check.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Druid"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "moCGy3LfTVnhO8AL": {
+        "_id": "moCGy3LfTVnhO8AL",
+        "name": "Wild Empathy",
+        "sort": 0,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one animal"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "5PbpE8y1": {
+        "_id": "5PbpE8y1",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "wildEmpathy"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8khvle0dcc3j6igvwb15vl"
+    },
+    "merritt-pow": {
+      "use": {
+        "moCGy3LfTVnhO8AL": {
+          "note": "Wild empathy check: [[1d20 + @classLevel + @abilities.cha.mod]]"
+        }
+      }
+    }
+  }
+}

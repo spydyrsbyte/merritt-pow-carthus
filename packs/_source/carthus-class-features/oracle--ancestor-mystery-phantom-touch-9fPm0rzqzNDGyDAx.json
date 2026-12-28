@@ -1,0 +1,84 @@
+{
+  "_id": "9fPm0rzqzNDGyDAx",
+  "_key": "!items!9fPm0rzqzNDGyDAx",
+  "name": "Phantom Touch",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6065000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, you can perform a melee touch attack that causes a living creature to become shaken. This ability lasts for a number of rounds equal to 1/2 your oracle level (minimum 1 round). You can use this ability a number of times per day equal to 3 + your Charisma modifier.</p>"
+    },
+    "actions": {
+      "7fvofw7ctvqqfxid": {
+        "_id": "7fvofw7ctvqqfxid",
+        "ability": {
+          "attack": "str",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "actionType": "mwak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "max(1, floor(@class.unlevel / 2))"
+        },
+        "name": null,
+        "range": {
+          "units": "touch"
+        },
+        "sort": 0,
+        "target": {
+          "value": "creature touched"
+        },
+        "touch": true,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "3 + @abilities.cha.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "ancestorMysteryPhantomTouch",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Yy5qsEvZARHBTiDp"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "_id": "t21CDQaToSnfkeWp",
+  "_key": "!items!t21CDQaToSnfkeWp",
+  "name": "Steel Fortitude",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "YDn0a1BPHkQrU4wz",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "steel-blade",
+    "level": 3,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Steel Blade (Counter)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>You may initiate this counter before you roll a saving throw. You gain a +3 competence bonus to all saving throws against the original spell or effect. This bonus increases by +1 at 12th and 18th level.</p>",
+      "summary": "Gain a bonus against a saving throw."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "OmdrmbMIKr2tnZE3": {
+        "_id": "OmdrmbMIKr2tnZE3",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": ""
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "8aDufNXv": {
+        "name": "Steel Fortitude, this turn",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Steel Fortitude",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "nCBKjQ9G": {
+                "_id": "nCBKjQ9G",
+                "formula": "3+gte(@initiator, 12)+gte(@initiator, 18)",
+                "target": "allSavingThrows",
+                "type": "competence"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "bnf1c6s9"
+    },
+    "merritt-pow": {}
+  }
+}

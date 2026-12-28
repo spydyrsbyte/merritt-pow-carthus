@@ -1,0 +1,121 @@
+{
+  "_id": "AdFgazLg6MA8kjME",
+  "_key": "!items!AdFgazLg6MA8kjME",
+  "name": "Piercing Thunder Hammer",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "9OVpFK4FxehgP3tG",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "piercing-thunder",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Piercing Thunder (Strike)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One Piercing Thunder maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>As a seasoned spearman, you know how to leverage your strength properly. By drawing up your strength, you deliver a crushing strike that can bring even the most stable enemies to their knees. Make a melee attack with an additional 10ft of reach. The attack deals an additional 4d6 damage which increases by 2d6 at 9th level and every 3 levels after. The If your attack hits the target must make a reflex save or be knocked prone.</p><p>At 10th level and every 5 levels after your reach increases by a further 5ft.</p><p>At Initiator Level 15 the bonus damage from this strike increases to +15d6 damage, +1d6 per Initiator Level beyond 15 and if the target fails their Reflex save they are staggered for 1 round as well.</p>",
+      "summary": "You make a powerful downward blow that deals extra damage and may knock your target prone."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((4 + 2 * max(0, 1 + floor((@initiator.level - 9) / 3)))*(1-gte(@initiator.level, 15))+@initiator.level*gte(@initiator.level, 15))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "ref",
+        "dc": "",
+        "description": "negates prone"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "j39dPxIC": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Piercing Thunder Hammer)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "v2sNOCj2": {
+        "name": "Staggered, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Staggered (Piercing Thunder Hammer)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "staggered"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "g2wpPG6o": {
+        "text": "Reach +[[10+5*max(0,1+floor((@initiator.level-10)/5))]] ft.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvmc6sc04b003hc50i8vegb"
+    },
+    "merritt-pow": {}
+  }
+}

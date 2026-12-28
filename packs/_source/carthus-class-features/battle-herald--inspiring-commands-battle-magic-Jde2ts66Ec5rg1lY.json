@@ -1,0 +1,85 @@
+{
+  "_id": "Jde2ts66Ec5rg1lY",
+  "_key": "!items!Jde2ts66Ec5rg1lY",
+  "name": "Battle Magic",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "C3ojQE539TmdGt6Y",
+  "sort": 6017000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Battle Herald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "R06SR9CtjUOfHZwD": {
+        "_id": "R06SR9CtjUOfHZwD",
+        "name": "Issue the Command",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "one ally"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "0lwCdh9U": {
+        "_id": "0lwCdh9U",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>One ally gains a bonus on caster level checks and concentration checks equal to the battle herald's command bonus.</p>"
+    },
+    "tag": "inspiringCommandsBattleMagic",
+    "tags": [
+      "Inspiring Commands"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "R06SR9CtjUOfHZwD": {
+          "spend": {
+            "tag": "inspiringCommand",
+            "cost": 1
+          },
+          "to": "target",
+          "feet": 60,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.X3EMslJ4OcBv1LbB",
+              "level": "1 + floor((@classLevel - 1) / 3)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

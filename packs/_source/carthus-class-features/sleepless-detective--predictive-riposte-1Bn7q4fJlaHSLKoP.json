@@ -1,0 +1,103 @@
+{
+  "_id": "1Bn7q4fJlaHSLKoP",
+  "_key": "!items!1Bn7q4fJlaHSLKoP",
+  "name": "Predictive Riposte",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "E14VGKZ089faFA0H",
+  "sort": 809000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 8th level, a Sleepless detective’s insight into human nature allows her to predict and counter her opponents’ attacks. As a standard action, she can designate an opponent within 30 feet as the target of her predictive riposte, gaining a +4 insight bonus to AC against that opponent’s attacks. Once per round, after a melee attack from the designated target misses her, the detective can spend an immediate action to make a single melee attack against that opponent as long as it is within her threatened area. This counts as her attack of opportunity for this round. If the detective’s attack hits, she may add her sneak attack bonus on her damage roll. The bonuses from this ability last until the end of combat, or until the detective designates a new target of her predictive riposte.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Sleepless Detective"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "YBMFGnv4aIZGpFHN": {
+        "target": "ac",
+        "text": "+4 insight against attacks of the designated opponent"
+      }
+    },
+    "actions": {
+      "c6Z1CIEX3aY0TQn2": {
+        "_id": "c6Z1CIEX3aY0TQn2",
+        "name": "Designate an Opponent",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one opponent"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "6JVEsIbbutG86MPu": {
+        "_id": "6JVEsIbbutG86MPu",
+        "name": "Riposte",
+        "sort": 100000,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "the designated opponent after its melee attack missed you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "QsPce7sI": {
+        "_id": "QsPce7sI",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "predictiveRiposte"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5nh8g006m63j6iqlrp1lwg"
+    },
+    "merritt-pow": {
+      "use": {
+        "c6Z1CIEX3aY0TQn2": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6WCMtZoxRa487HdJ",
+              "unique": true
+            }
+          ]
+        },
+        "6JVEsIbbutG86MPu": {
+          "note": "Counts as your attack of opportunity this round; a hit deals sneak attack damage."
+        }
+      }
+    }
+  }
+}

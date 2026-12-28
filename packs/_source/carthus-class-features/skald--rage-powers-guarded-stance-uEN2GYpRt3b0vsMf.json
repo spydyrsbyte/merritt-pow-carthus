@@ -1,0 +1,104 @@
+{
+  "_id": "uEN2GYpRt3b0vsMf",
+  "_key": "!items!uEN2GYpRt3b0vsMf",
+  "name": "Guarded Stance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fYWWWnNwlAdF74Zo",
+  "sort": 6015000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "hl4VDXy0CkGKjZn5": {
+        "_id": "hl4VDXy0CkGKjZn5",
+        "name": "Enter the Stance",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "aEIuKsj9LMFPErGl": {
+        "_id": "aEIuKsj9LMFPErGl",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "hYU1CUBH": {
+        "_id": "hYU1CUBH",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The barbarian can take on a more defensive posture. This grants her a +1 dodge bonus to her Armor Class for the duration of her current rage. This bonus increases by 1 for every 4 levels the barbarian has. This is a stance rage power.</p>"
+    },
+    "tag": "ragePowersGuardedStance",
+    "tags": [
+      "Rage Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "hl4VDXy0CkGKjZn5": {
+          "needs": {
+            "tag": "inspiredRage",
+            "name": "Inspired Rage"
+          },
+          "group": {
+            "name": "rageStance"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.5RCcUglRgmcyXG6p",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "aEIuKsj9LMFPErGl": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.5RCcUglRgmcyXG6p"
+          ]
+        }
+      }
+    }
+  }
+}

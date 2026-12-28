@@ -1,0 +1,73 @@
+{
+  "_id": "uL3caiifF9WJFDYm",
+  "_key": "!items!uL3caiifF9WJFDYm",
+  "name": "Spell Shaping",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "FxP2fDxYxzGPGKga",
+  "sort": 506000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A Wiseman of 5th level or higher gains the ability to cast a spell that would normally require a ranged touch attack as though it required a melee touch attack instead. If the spell allows for more than one attack (such as a <em>Scorching Ray</em> spell), he may only make one attack with it, and additional ranged attacks are wasted. The activation of this ability requires the spending of a Ki point as a free action. This ability can be used in conjunction with the Flurry of Arcana ability; doing so requires two total Ki points to be spent at the same time.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Wiseman"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "jEptLYVRdSUYcxQU": {
+        "_id": "jEptLYVRdSUYcxQU",
+        "name": "Shape a Ranged Touch Spell into a Melee Touch",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "0JLWPPlj": {
+        "_id": "0JLWPPlj",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "spellShaping"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cm0hj2ufu001803hbttalb38v"
+    },
+    "merritt-pow": {
+      "use": {
+        "jEptLYVRdSUYcxQU": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

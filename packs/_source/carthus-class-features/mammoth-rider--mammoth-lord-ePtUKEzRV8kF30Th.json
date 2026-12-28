@@ -1,0 +1,86 @@
+{
+  "_id": "ePtUKEzRV8kF30Th",
+  "_key": "!items!ePtUKEzRV8kF30Th",
+  "name": "Mammoth Lord",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "r8MkGYovwZmC32S4",
+  "sort": 1014000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 10th level, a mammoth rider becomes immune to the dazed, fatigued, shaken, sickened, staggered, and stunned conditions. If she succeeds at a Fortitude or Will save against an attack that has a reduced effect on a successful save, she instead avoids the effect entirely. If a mammoth rider and her steed both hit an opponent on the same turn, the foe must succeed at a Fortitude save (DC = 10 + half the steed’s Hit Dice + the steed’s Strength modifier) or be stunned for 1 round. Whether or not the target succeeds, it is immune to this ability for 24 hours thereafter.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Mammoth Rider"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "SqpZOCDNUOt8f7I2": {
+        "target": "fort",
+        "text": "Immune to dazed, fatigued, shaken, sickened, staggered and stunned. No effect at all on a successful Fortitude or Will save."
+      }
+    },
+    "actions": {
+      "KmjcnHKDQatBFYqT": {
+        "_id": "KmjcnHKDQatBFYqT",
+        "name": "Stun Together with the Steed",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "an opponent both of you hit this turn"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "1EAVMTu8": {
+        "_id": "1EAVMTu8",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "mammothLord"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5nxuom0a8o3j6i5y0ochhp"
+    },
+    "merritt-pow": {
+      "use": {
+        "KmjcnHKDQatBFYqT": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.MF0cmNF73LJqOzZJ",
+              "level": "@classLevel"
+            }
+          ],
+          "note": "Fortitude DC 10 + half of the steed's Hit Dice + its Strength modifier. The target is immune for 24 hours after the save."
+        }
+      }
+    }
+  }
+}

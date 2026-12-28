@@ -1,0 +1,96 @@
+{
+  "_id": "mbvq48ZBshZaJDWa",
+  "_key": "!items!mbvq48ZBshZaJDWa",
+  "name": "Erupt",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6536000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a swift action, you cause flaming shards of rock to erupt from your body. These shards deal 1d6 points of damage per 2 oracle levels (minimum 1d6) to all creatures in a 10-foot-radius burst (Reflex half ). Half of this damage is fire damage and the other half is piercing damage. The shards create difficult terrain for 1 round. You can use this ability once per day, plus one additional time per day at 5th level and every 5 levels thereafter.</p>"
+    },
+    "actions": {
+      "lncj43mc4pau8rku": {
+        "_id": "lncj43mc4pau8rku",
+        "actionType": "spellsave",
+        "activation": {
+          "type": "swift",
+          "unchained": {
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "color": "#000000",
+          "size": "10",
+          "type": "circle"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, floor(@class.unlevel / 2)))d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "personal"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Reflex half",
+          "type": "ref"
+        },
+        "sort": 0,
+        "target": {
+          "value": "10-ft. radius burst"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "1 + floor(@class.unlevel / 5)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "volcanoMysteryErupt",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ImD3ckcF5ukCyFM4"
+        ],
+        "not": []
+      }
+    }
+  }
+}

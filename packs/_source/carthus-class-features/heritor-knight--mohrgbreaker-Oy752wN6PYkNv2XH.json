@@ -1,0 +1,83 @@
+{
+  "_id": "Oy752wN6PYkNv2XH",
+  "_key": "!items!Oy752wN6PYkNv2XH",
+  "name": "Mohrgbreaker",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "bbqiBGOtTISzqvdB",
+  "sort": 505000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, as a standard action, a heritor knight can make a melee attack with a longsword against an undead creature. Resolve the attack normally, but the creature must succeed at a Will saving throw (DC = 10 + the heritor knight’s level + her Charisma modifier) or lose all special attacks associated with its natural weapons or touch attacks for a number of rounds equal to the heritor knight’s Charisma modifier.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Heritor Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "1vpX4yG7D52Co7kP": {
+        "_id": "1vpX4yG7D52Co7kP",
+        "name": "Strike an Undead",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one undead creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + @class.unlevel + @abilities.cha.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "zz0yncNy": {
+        "_id": "zz0yncNy",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "mohrgbreaker"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "wv7wpe9f"
+    },
+    "merritt-pow": {
+      "use": {
+        "1vpX4yG7D52Co7kP": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.IGn5nBuAbVBeO0Bc",
+              "level": "@classLevel",
+              "duration": "max(1, @abilities.cha.mod)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

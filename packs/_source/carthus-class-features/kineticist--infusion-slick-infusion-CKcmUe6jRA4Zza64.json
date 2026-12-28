@@ -1,0 +1,98 @@
+{
+  "_id": "CKcmUe6jRA4Zza64",
+  "_key": "!items!CKcmUe6jRA4Zza64",
+  "name": "Slick Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6115000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "kpKClxqmFBctL2AJ": {
+        "_id": "kpKClxqmFBctL2AJ",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.dex.mod",
+          "description": "Reflex negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "UcJF0Olq": {
+        "_id": "UcJF0Olq",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> water; <strong>Type</strong> substance infusion; <strong>Level</strong> 2; <strong>Burn</strong> 2<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.4OTxw4aL6P2HR9Dl]{slick}<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.oUfXiYRD49xjMyS4]{blizzard}, @UUID[Compendium.pf1.class-abilities.Item.9k4kcdwciP2fuw0A]{charged water}, @UUID[Compendium.pf1.class-abilities.Item.nCYMi6znklN57vCz]{cold}, @UUID[Compendium.pf1.class-abilities.Item.RgvLW5oLts22HjSv]{ice}, @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water}<br><strong>Saving Throw</strong> Reflex negates</p><hr><p>Your blast leaves behind slippery water or ice in its area for as long as the blast is in that area and for 1 round thereafter, making the area difficult terrain and increasing the DC of Acrobatics checks attempted in the area by 5. You can use this infusion only if you also use a form infusion that has an area of effect.</p>"
+    },
+    "tag": "infusionSlickInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "kpKClxqmFBctL2AJ": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "2",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

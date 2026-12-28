@@ -1,0 +1,65 @@
+{
+  "_id": "ZOLMxyRuh2MzY09o",
+  "_key": "!items!ZOLMxyRuh2MzY09o",
+  "name": "Gift of Life",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "OU4A8PbNoFGfWxMA",
+  "sort": 6027000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Cleric"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 8th level, you can touch a creature that has died within the past minute to grant it a few moments of life. The dead creature returns to life for a number of rounds equal to your cleric level. Creatures returned to life in this way have a number of hit points equal to half your cleric level, and continue to be affected by any still-active spells, conditions, or afflictions present at the time of their death. At the end of this time, the creature dies again. The creature is free to act as it sees fit during this time. You are granted no control over it. You can use this power once per day at 8th level, plus one additional time per day for every four levels beyond 8th.</p>"
+    },
+    "actions": {
+      "nofc9w3dnmovu3rd": {
+        "_id": "nofc9w3dnmovu3rd",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "@class.level"
+        },
+        "name": null,
+        "range": {
+          "units": "touch"
+        },
+        "sort": 0,
+        "target": {
+          "value": "recently dead creature"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "floor((@class.unlevel - 4) / 4)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "resurrectionSubdomainGiftOfLife",
+    "tags": [
+      "Resurrection Subdomain"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

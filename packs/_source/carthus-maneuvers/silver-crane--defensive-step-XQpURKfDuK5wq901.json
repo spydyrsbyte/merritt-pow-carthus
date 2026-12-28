@@ -1,0 +1,121 @@
+{
+  "_id": "XQpURKfDuK5wq901",
+  "_key": "!items!XQpURKfDuK5wq901",
+  "name": "Defensive Step",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "RRMUr5RTzpArVc2n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "silver-crane",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [
+      "Good"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Silver Crane (Counter) [Good]</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<hr>\n<p>Inspired by the awareness of the celestial realm, the discipline trusts in his heavenly sense of the battle around him to see where the next attack is coming and move away from danger. </p><p>ake a Perception check against a DC equal to the creature’s attack roll. If you succeed, you may make a free 5-foot step and you gain +2 AC, +1 per 5 Initiator Levels and + 1 per 5 you beat the attack roll against the triggering attack.</p><p>For every 4 Initiator levels beyond 4, you may move an additional 5 feet when making that 5-foot step.</p>",
+      "summary": "Make Perception check opposing opponent’s attack roll, if successful make a free 5-ft step to evade the attack."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "HmzUSd69A4tXa7mQ": {
+        "_id": "HmzUSd69A4tXa7mQ",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "perception",
+      "bonus": ""
+    },
+    "effects": {
+      "5c5a1fzD": {
+        "name": "Armor class on a success (+1 per 5 above)",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Armor class on a success (+1 per 5 above)",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "YvGg9R6w": {
+                "_id": "YvGg9R6w",
+                "formula": "2+floor(@initiator/5)",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6nllds00qo03hcwbg799eu"
+    },
+    "merritt-pow": {}
+  }
+}

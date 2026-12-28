@@ -1,0 +1,114 @@
+{
+  "_id": "VLvO2aWwTgXYX8KE",
+  "_key": "!items!VLvO2aWwTgXYX8KE",
+  "name": "Impaler's Grip",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "9OVpFK4FxehgP3tG",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "piercing-thunder",
+    "level": 6,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Piercing Thunder (Strike)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> melee attack</p>\n<p><strong>Target</strong> One  creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Make a melee attack. if it hits it inflicts 3 stacks of Wounded which increases by 1 stack at 14th level and every 2 levels after. Additionally the target must make a fortitude save or become grappled and entangled for as long as you are grappling them.  If they failed their Fortitude saving throw, you’re considered to have initiated a successful grapple attempt and as long as you’re wielding  the triggering discipline weapon you can maintain it without any penalties for lack of free hands and add its enhancement bonus to your CMB checks to maintain this grapple.</p>",
+      "summary": "Make a strike to grapple a foe and wound them."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "fort",
+        "dc": "",
+        "description": "negates"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "OqdTKr6D": {
+        "name": "Wounded",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Wounded",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Wounded: [[(3 + max(0, 1 + floor((@initiator - 14) / 2)))]] stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "59aReCBq": {
+        "name": "Grappled and entangled",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Grappled and entangled",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "grappled",
+              "entangled"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "yw7bochl"
+    },
+    "merritt-pow": {}
+  }
+}

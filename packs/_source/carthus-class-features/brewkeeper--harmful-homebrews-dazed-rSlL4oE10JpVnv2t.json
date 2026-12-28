@@ -1,0 +1,106 @@
+{
+  "_id": "rSlL4oE10JpVnv2t",
+  "_key": "!items!rSlL4oE10JpVnv2t",
+  "name": "Dazed",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "K89gvaC0taHtcAEJ",
+  "sort": 6015000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Brewkeeper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "lyrOZcctanQgTt3S": {
+        "_id": "lyrOZcctanQgTt3S",
+        "name": "Add Dazed",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "creature you hit"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@cl / 2) + max(@abilities.int.mod, @abilities.wis.mod, @abilities.cha.mod)",
+          "description": "sickened for 1 round instead"
+        }
+      }
+    },
+    "scriptCalls": {
+      "iOssiY3f": {
+        "_id": "iOssiY3f",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The target is dazed for 1 round.</p>"
+    },
+    "tag": "harmfulHomebrewsDazed",
+    "tags": [
+      "Harmful Homebrews"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "lyrOZcctanQgTt3S": {
+          "spend": {
+            "tag": "brewReservoir",
+            "cost": 1
+          },
+          "to": "target",
+          "choose": [
+            {
+              "name": "Dazed",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.jX6MTAT23qr1WXVA"
+                }
+              ]
+            },
+            {
+              "name": "Successful save: sickened",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.5kdPZJlPlVcJBS59"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

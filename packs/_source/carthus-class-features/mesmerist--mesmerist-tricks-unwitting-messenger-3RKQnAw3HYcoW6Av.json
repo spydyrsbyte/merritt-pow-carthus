@@ -1,0 +1,89 @@
+{
+  "_id": "3RKQnAw3HYcoW6Av",
+  "_key": "!items!3RKQnAw3HYcoW6Av",
+  "name": "Unwitting Messenger",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AWWWuHSaaTrW4SAq",
+  "sort": 6029000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "snO3cYlr1CAtRm6f": {
+        "_id": "snO3cYlr1CAtRm6f",
+        "name": "Implant",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "tQp2q6x9ekISjxwN": {
+        "_id": "tQp2q6x9ekISjxwN",
+        "name": "Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the subject of the trick"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "FpzGFlfy": {
+        "_id": "FpzGFlfy",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The mesmerist describes a recipient to the subject while implanting this trick, then recites a verbal message no longer than five words per mesmerist level. The subject of unwitting messenger has no memory of the message or the target recipient. When the subject encounters the specified recipient, she repeats the message verbatim, but does not recall speaking the message or its contents. The message remains buried in the subject’s subconscious for 24 hours, after which time it disappears if not delivered. The subject of unwitting messenger can be fooled by mundane disguises or illusions, causing her to deliver the message to the wrong recipient.</p>"
+    },
+    "tag": "mesmeristTricksUnwittingMessenger",
+    "tags": [
+      "Mesmerist Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "snO3cYlr1CAtRm6f": {
+          "spend": {
+            "tag": "mesmeristTricks",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "_id": "jJ714pZKcoA5fPl4",
+  "_key": "!items!jJ714pZKcoA5fPl4",
+  "name": "Painful Pigments",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "yFFsKY53XAQQhjsv",
+  "sort": 905000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Beginning at 9th level, painting a creature deals damage as though the paintbrush were a dagger sized for the Pain Painter, adding any modifiers the Pain Paintermay have to damage. Attacks made with a paintbrush in this manner are still touch attacks. No precision damage may apply, but the Pain Painter can now critical hit creatures. Paint Bombs now deal damage as alchemist bombs (DC is Charisma-based), and alchemist levels stack with Pain Painter levels to determine damage (but not uses per day or DCs).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pain Painter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "y2P4fvZDlisus2bY": {
+        "_id": "y2P4fvZDlisus2bY",
+        "name": "Painful Stroke",
+        "sort": 0,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "sizeRoll(1, 4, @size)",
+              "types": [
+                "piercing"
+              ]
+            }
+          ]
+        },
+        "ability": {
+          "attack": "str",
+          "damage": "str",
+          "critMult": 2,
+          "critRange": 20
+        }
+      }
+    },
+    "tag": "painfulPigments"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "t24m5lxw"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "vou1Ygi9PRzzbsUm",
+  "_key": "!items!vou1Ygi9PRzzbsUm",
+  "name": "Grasping Chains",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "LO6fR2FYWUqX0LZL",
+  "sort": 6110000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bloodrager"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, chains cover your body and extend from your arms, grasping at the air around you and granting you a +4 bonus on Climb skill checks. At 9th level, this bonus increases to +8 and you gain a Climb speed equal to 1/2 your base speed.</p>"
+    },
+    "changes": {
+      "8c5qur3o": {
+        "_id": "8c5qur3o",
+        "formula": "(4 + if(gte(@class.unlevel, 9), 4)) * @dFlags.bloodrage.raging",
+        "target": "skill.climb",
+        "type": "untyped"
+      },
+      "ow8gnugm": {
+        "_id": "ow8gnugm",
+        "formula": "(if(gte(@class.unlevel, 9), floor(@movement.land.base / 2))) * @dFlags.bloodrage.raging",
+        "target": "climbSpeed",
+        "type": "base"
+      }
+    },
+    "tag": "kytonBloodlineGraspingChains",
+    "tags": [
+      "Kyton Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

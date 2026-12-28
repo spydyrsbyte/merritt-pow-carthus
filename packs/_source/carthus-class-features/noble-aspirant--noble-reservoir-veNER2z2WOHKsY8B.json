@@ -1,0 +1,157 @@
+{
+  "_id": "veNER2z2WOHKsY8B",
+  "_key": "!items!veNER2z2WOHKsY8B",
+  "name": "Noble Reservoir",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "WK430lNms6ONUiMp",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A noble aspirant has an innate pool of magical energy that she can draw upon to cast and empower her spell-like abilities. The noble aspirant’s reservoir has a number of points equal to 3 + half her prestige class level. This reservoir refreshes once per day when the noble aspirant regains her daily uses of her racial spell-like abilities. As a swift action, a noble aspirant can regain a single use of a spell-like ability that she has cast by expending a number of points from her noble reservoir equal to the spell-like ability’s level (minimum 1). She can only use her noble reservoir to regain spell-like abilities that she has gained from a racial trait or a feat that lists “drow” as a prerequisite.</p><p><strong>Noble Talent</strong>: Starting at 2nd level and every two levels thereafter, a noble aspirant gains one of the following noble talents.</p><ul><li><strong>Drow Exemplar</strong>: A noble aspirant who selects this talent gains one of the following racial traits: ambitious schemer, ancestral grudge, blasphemous covenant, stalker, or seducer. If she selects a racial trait that she already possesses, the noble aspirant gains the racial trait that the selected trait replaces instead. For instance, if she selects the seducer trait and she already possesses it, the noble aspirant gains drow immunities instead. This talent can be selected multiple times. Each time it is selected, choose a different racial trait. </li><li><strong>Drow Feat</strong>: A noble aspirant who selects this talent gains a bonus feat. She must choose her bonus feat from among the following: Improved Umbral Scion, Shadow Caster, Shadow Shroud, Skill Focus (either of her aspirant’s skills), Spider Climber, Spider Step, Spider Summoner, Seeping Darkness, Sniper’s Lantern, Surface Scout, Umbral Scion. The noble aspirant must meet all of her chosen feat’s prerequisites, if any. This talent can be selected multiple times. </li><li><strong>Expanded Reservoir</strong> (Su): A noble aspirant who selects this talent adds two points to her noble reservoir. She can select this talent multiple times. Its effects stack, granting the noble aspirant an increase to her noble reservoir each time she takes this talent. </li><li><strong>Feat Reservoir</strong> (Su): A noble aspirant who selects this talent can spend 3 points from her noble reservoir as a move action to regain a single use of a feat she possesses. She cannot use this talent to regain uses of any spell-like abilities that her feats grant her. </li><li><strong>Improved Weapon Familiarity</strong> (Ex): A noble aspirant who selects this talent gains Weapon Focus with one weapon from the light blades or crossbow fighter weapon group of her choice. In addition, a noble aspirant’s level stacks with any fighter levels she possesses for the purpose of meeting the prerequisites for feats that specifically select the chosen weapon, such as Weapon Specialization. This talent can be selected multiple times. Each time it is selected, choose a different weapon. </li><li><strong>Infuse Racial Magic</strong> (Su): A noble aspirant who selects this talent gains the ability to enhance her racial spell-like abilities. Select one of the following metamagic feats: Disruptive Spell, Enlarge Spell, Extend Spell, Piercing Spellum, Quicken Spell, or Widen Spell. As a swift action, a noble aspirant can apply the benefits of the selected metamagic feat to one of her racial spell-like abilities (including one that she has gained from a feat that lists “drow” as a prerequisite) as she casts it by expending a number of points from her noble reservoir equal to double the metamagic feat’s level increase (+2 for Disruptive Spell, +8 for Quicken Spell, and so on). This use of her noble reservoir ignores the usual restrictions against applying the benefits of metamagic feats to spell-like abilities. This talent can be selected multiple times. Each time it is chosen, select a different metamagic feat to which it applies. </li><li><strong>Poison Lore</strong> (Ex): A noble aspirant who selects this talent can spend 1 minute physically examining a poison in order to attempt a Knowledge (nature) check to identify any natural poison or a Knowledge (arcana) check to identify any magical poison (DC equals the poison’s saving throw DC). Once the poison has been identified, she can spend 1 minute and attempt a Craft (alchemy) check (DC equals the poison’s saving throw DC) to neutralize 1 dose of the poison. Success renders the dose harmless. The drow aspirant has no chance of accidentally poisoning herself when examining or attempting to neutralize a poison. The noble aspirant must possess the poison use ability to select this talent. </li><li><strong>Poisoner’s Discovery</strong> (Su): A noble aspirant can select one of the following alchemist discoveries in place of a noble talent: concentrate poison, poison conversion, or sticky poison. She must be of a high enough level to qualify for that discovery, using her noble aspirant level as her alchemist level to determine if she qualifies. The noble aspirant must possess the poison use ability in order to select this talent. </li><li><strong>Swift Poisoning</strong> (Ex): A noble aspirant who selects this talent can apply a dose of poison to a weapon as a swift action. The noble aspirant must possess the poison use ability to select this talent.</li></ul><p><strong>Noble Heritage</strong>: At 3rd level, a noble aspirant’s powers grow stronger. She gains Improved Drow Nobility as a bonus feat. If she already possesses Improved Drow Nobility, she gains a noble talent instead.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Noble Aspirant"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "2DknC1iEepWoPtWx": {
+        "_id": "2DknC1iEepWoPtWx",
+        "name": "Regain a Spell-Like Ability",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "XtHWU8l9": {
+        "_id": "XtHWU8l9",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "3 + floor(@class.unlevel / 2) + 2 * @resources.expandedReservoir.value"
+    },
+    "tag": "nobleReservoir"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cm0954t9f080x3j6icy07gcf6"
+    },
+    "merritt-pow": {
+      "use": {
+        "2DknC1iEepWoPtWx": {
+          "amount": {
+            "min": 1,
+            "max": "@resources.nobleReservoir.value",
+            "label": "level of the spell-like ability (at least 1)"
+          },
+          "spend": {
+            "tag": "nobleReservoir",
+            "cost": "@amount"
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "picks": [
+        {
+          "id": "D32EWKdEYO45sEQd",
+          "level": 2,
+          "name": "Noble Reservoir",
+          "filters": {
+            "tag": [
+              "Noble Reservoir"
+            ],
+            "class": [
+              "Noble Aspirant"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "3I7GEbzrV8BZrXOG",
+          "level": 4,
+          "name": "Noble Reservoir",
+          "filters": {
+            "tag": [
+              "Noble Reservoir"
+            ],
+            "class": [
+              "Noble Aspirant"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "WAlYVJ2oCUXvGNA5",
+          "level": 6,
+          "name": "Noble Reservoir",
+          "filters": {
+            "tag": [
+              "Noble Reservoir"
+            ],
+            "class": [
+              "Noble Aspirant"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "JPPTLPM6u4tsi6wp",
+          "level": 8,
+          "name": "Noble Reservoir",
+          "filters": {
+            "tag": [
+              "Noble Reservoir"
+            ],
+            "class": [
+              "Noble Aspirant"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "kcOtNgsiCtdhgHCE",
+          "level": 10,
+          "name": "Noble Reservoir",
+          "filters": {
+            "tag": [
+              "Noble Reservoir"
+            ],
+            "class": [
+              "Noble Aspirant"
+            ],
+            "pack": []
+          }
+        }
+      ]
+    }
+  }
+}

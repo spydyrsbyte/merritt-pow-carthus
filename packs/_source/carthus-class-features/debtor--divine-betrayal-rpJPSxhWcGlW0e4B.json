@@ -1,0 +1,69 @@
+{
+  "_id": "rpJPSxhWcGlW0e4B",
+  "_key": "!items!rpJPSxhWcGlW0e4B",
+  "name": "Divine Betrayal",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fWA7BjX1bdzkQwuX",
+  "sort": 202000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A Debtor can spend a move action loudly and proudly swearing off the God they are currently Obedient to and simultaneously pledging themselves to a different deity. Doing so renews their Obedience with the second God, placing them firmly into the second God’s service for the remainder of the day. Doing so also offends the original God, causing the Debtor to accrue a single Debt with that God, which goes away the next time the Debtor performs that God’s Obedience. Additionally, if the Debtor does not perform the second God’s Obedience the following morning, he accrues a Debt with that God as well. </p><p>If you have any of a gods Domain Spells prepared when you betray them, swap all prepared domain spells to the new gods domain spells of the same level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "HHDiDjTNxtkHkB9Y": {
+        "_id": "HHDiDjTNxtkHkB9Y",
+        "name": "Change Gods",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "E1peuHz5": {
+        "_id": "E1peuHz5",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "divineBetrayal"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "pafnhy4w"
+    },
+    "merritt-pow": {
+      "use": {
+        "HHDiDjTNxtkHkB9Y": {
+          "note": "One debt with the god you leave."
+        }
+      }
+    }
+  }
+}

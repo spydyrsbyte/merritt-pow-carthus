@@ -1,0 +1,78 @@
+{
+  "_id": "XHlw0DxmmmgZ5pzF",
+  "_key": "!items!XHlw0DxmmmgZ5pzF",
+  "name": "Martial Throw",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YVUh9d7vtTMVN3H7",
+  "sort": 203000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Starting at 2nd level, you can initiate a strike from the Primal Fury discipline with a thrown weapon. The strike must be one that has a target of one creature. A strike that targets multiple creatures or objects cannot be used with martial throw.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Bloodstorm Blade"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "hX95cvzPWJZ0yCav": {
+        "_id": "hX95cvzPWJZ0yCav",
+        "name": "Initiate a Primal Fury Strike with a Thrown Weapon",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "KbHDTt0s": {
+        "_id": "KbHDTt0s",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "martialThrow"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "qsu3otqw"
+    },
+    "merritt-pow": {
+      "use": {
+        "hX95cvzPWJZ0yCav": {
+          "initiate": {
+            "types": [
+              "strike"
+            ],
+            "disciplines": [
+              "primal-fury"
+            ],
+            "count": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "Al09PKgq2yQ6Nzur",
+  "_key": "!items!Al09PKgq2yQ6Nzur",
+  "name": "Inspire Courage",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1gIEbf1Xc4vmPHCX",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "changes": {
+      "M9QnAxTh": {
+        "_id": "M9QnAxTh",
+        "formula": "1 + gte(@item.level, 5) + gte(@item.level, 11) + gte(@item.level, 17)",
+        "target": "attack",
+        "type": "competence"
+      },
+      "Es4unVPZ": {
+        "_id": "Es4unVPZ",
+        "formula": "1 + gte(@item.level, 5) + gte(@item.level, 11) + gte(@item.level, 17)",
+        "target": "wdamage",
+        "type": "competence"
+      }
+    },
+    "contextNotes": {
+      "IA6nEPAWDRdRD72w": {
+        "target": "will",
+        "text": "+[[1 + gte(@item.level, 5) + gte(@item.level, 11) + gte(@item.level, 17)]] morale against charm and fear"
+      }
+    },
+    "tag": "commandCourageBuff",
+    "description": {
+      "value": "<p>Morale bonus on saves against charm and fear, competence bonus on attack and weapon damage rolls.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "group": "inspiringCommand"
+    }
+  }
+}

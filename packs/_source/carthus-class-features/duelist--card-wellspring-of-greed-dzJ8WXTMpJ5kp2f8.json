@@ -1,0 +1,70 @@
+{
+  "_id": "dzJ8WXTMpJ5kp2f8",
+  "_key": "!items!dzJ8WXTMpJ5kp2f8",
+  "name": "Wellspring of Greed",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sGKPJwJyVlhybuAE",
+  "sort": 6012000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "tQREZKTU7hbvPXr6": {
+        "_id": "tQREZKTU7hbvPXr6",
+        "name": "Boost",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "YBgcJbbV": {
+        "_id": "YBgcJbbV",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When you initiate this boost, draw 2 cards.</p>"
+    },
+    "tag": "cardWellspringOfGreed",
+    "tags": [
+      "Professional Gambler",
+      "Special Card"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "tQREZKTU7hbvPXr6": {
+          "draw": "2"
+        }
+      }
+    }
+  }
+}

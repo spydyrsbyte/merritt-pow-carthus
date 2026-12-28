@@ -1,0 +1,84 @@
+{
+  "_id": "costuGmI3u47HZ56",
+  "_key": "!items!costuGmI3u47HZ56",
+  "name": "The Legend of the Worglord",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6085000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "qYVBMBysEmbWKIrO": {
+        "_id": "qYVBMBysEmbWKIrO",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "see text"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Fortitude (see text)"
+        }
+      }
+    },
+    "scriptCalls": {
+      "zLsIdzFn": {
+        "_id": "zLsIdzFn",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>The Legend of the Worglord (Oratory, Sing)</strong></p><p>You perform a song that invigorates an ally with superhuman power.</p><p>Prerequisite: Perform (Oratory) 16 ranks or Perform (Sing) 16 ranks.</p><p>Cost: Feat or 6th-level bard spell known.</p><p>Effect: You chant an ancient epic that invigorates one ally within 30 feet with superhuman power. You cannot choose to gain the benefits of this masterpiece yourself. While you perform, your target gains a +4 enhancement bonus to Strength, Dexterity, and Constitution, a +4 natural armor bonus to AC, a +5 competence bonus on Fortitude saves, and a +2 morale bonus on Will saves. Additionally, your ally's base attack bonus equals its character level (which may give it multiple attacks). However, the ally loses its spellcasting ability, if any, including its ability to use spell activation or spell completion magic items, just as if the spells were no longer on its class list. Additionally, the ally takes a –2 penalty to its Armor Class and cannot use any Charisma-, Dexterity-, or Intelligence-based skills (except Acrobatics, Fly, Intimidate, and Ride) or any ability that requires patience or concentration. After the performance ends, the ally becomes fatigued for a number of rounds equal to twice the number of rounds you spent performing this masterpiece. This ability is a mind-affecting emotion effect.</p><p>Use: 1 round of bardic performance per round.</p><p>Action: 1 full round.</p>"
+    },
+    "tag": "masterpieceTheLegendOfTheWorglord",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "qYVBMBysEmbWKIrO": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "note": "Action: 1 full round."
+        }
+      }
+    }
+  }
+}

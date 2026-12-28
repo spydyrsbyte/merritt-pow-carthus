@@ -1,0 +1,80 @@
+{
+  "_id": "jssct6w6ojKDnkNv",
+  "_key": "!items!jssct6w6ojKDnkNv",
+  "name": "Rondeau of Heavenly Order",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6045000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "NPAzhsMvhTVc2tNS": {
+        "_id": "NPAzhsMvhTVc2tNS",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "see text"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Will (see text)"
+        }
+      }
+    },
+    "scriptCalls": {
+      "czijih2O": {
+        "_id": "czijih2O",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Rondeau of Heavenly Order (Sing)</strong></p><p>Your carefully structured song imposes rigid order on your listeners.</p><p>Prerequisite: Perform (sing) 4 ranks.</p><p>Cost: Feat or 2nd-level bard spell known.</p><p>Effect: This song follows a set repetition of verses and refrains with a pattern of syllables that remains constant from line to line. As you sing, listeners find their actions bound by your song’s relentless order. One enemy per bard level within listening range must make a successful Will save or find its movements hampered. A creature that fails its save can move only in a straight line each turn. The creature can choose which direction it wishes to move each turn, but it can move only along a straight line in that direction, and cannot move around corners or otherwise deviate from this line until its next turn. This effect lasts as long as you maintain the performance. Although this song has words, it is not language-dependent.</p><p>Use: 1 bardic performance round per round.</p><p>Action: 1 round.</p>"
+    },
+    "tag": "masterpieceRondeauOfHeavenlyOrder",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "NPAzhsMvhTVc2tNS": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "note": "Action: 1 round."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "_id": "1RvJDM5TnvVOfG6b",
+  "_key": "!items!1RvJDM5TnvVOfG6b",
+  "name": "Domain Specialization (Charm)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kmkVWiqcTOm4Umcp",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Divine Scion Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "E8Gqudx1": {
+        "_id": "E8Gqudx1",
+        "formula": "4",
+        "target": "skill.diplomacy",
+        "type": "sacred"
+      }
+    },
+    "actions": {
+      "ja9quYwFAWuvyEuK": {
+        "_id": "ja9quYwFAWuvyEuK",
+        "name": "Beguiling Gift",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "mG6F7sBt": {
+        "_id": "mG6F7sBt",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "3"
+    },
+    "tag": "domainSpecializationCharm",
+    "description": {
+      "value": "<p>beguiling gift 3/day; +4 on Diplomacy checks</p>"
+    },
+    "tags": [
+      "Domain Specialization"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ja9quYwFAWuvyEuK": {
+          "note": "Caster level [[@attributes.hd.total]]."
+        }
+      }
+    }
+  }
+}

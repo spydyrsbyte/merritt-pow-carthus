@@ -1,0 +1,100 @@
+{
+  "_id": "1WBm0Nvx8XScVRym",
+  "_key": "!items!1WBm0Nvx8XScVRym",
+  "name": "Dispelling Skip",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7n8w61kJJVzslokp",
+  "sort": 6011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skipper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "2MXIQdFT4CGqboVM": {
+        "_id": "2MXIQdFT4CGqboVM",
+        "name": "Dispelling Strike",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "weapon"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d20 + @class.unlevel",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "Y5NvFDgk": {
+        "_id": "Y5NvFDgk",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, @abilities.wis.mod)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>With this skipping skill, a skipper is capable of channeling her inertial strike damage into disruptive anti-psionic energy. As a standard action, a skipper can expend her psionic focus to make an attack after skipping. If it hits, it deals weapon damage as normal, and the target is affected with a targeted dispel psionics power as a psi-like ability, with a manifester level equal to her class level. The skipper cannot apply any additional inertial strike’s damage to her attack. The skipper can use this ability a number of times per day equal to her Wisdom modifier. The skipper must be 10th level to select this skipping skill.</p>"
+    },
+    "tag": "skillDispellingSkip",
+    "tags": [
+      "Skipping Skills"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "2MXIQdFT4CGqboVM": {
+          "ends": "psionicFocus",
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "note": "The roll is the dispel check. No inertial strike damage on this attack."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

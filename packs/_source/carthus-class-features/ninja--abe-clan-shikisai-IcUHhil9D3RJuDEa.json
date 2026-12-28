@@ -1,0 +1,73 @@
+{
+  "_id": "IcUHhil9D3RJuDEa",
+  "_key": "!items!IcUHhil9D3RJuDEa",
+  "name": "Shikisai",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6332000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "en59HscwFXpcVxEK": {
+        "_id": "en59HscwFXpcVxEK",
+        "name": "Shikisai",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "f9zCn88g": {
+        "_id": "f9zCn88g",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>By spending a point of Ki as a swift action, an Abe ninja consecrates her weapon, treating her sneak attacks as though it shares one axis of her alignment for the purpose of overcoming damage reduction for a number of rounds up to her class level. If the Abe ninja's alignment is True Neutral, she gains no benefit from this ki power.</p>"
+    },
+    "tag": "abeClanShikisai",
+    "tags": [
+      "Abe Clan"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "en59HscwFXpcVxEK": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "_id": "ZqcSEQw6HfEW2AU7",
+  "_key": "!items!ZqcSEQw6HfEW2AU7",
+  "name": "Improved Triage",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sYzrDcL8wWTSrZqb",
+  "sort": 711000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 7th level, the medic improves the speed of applying her triage ability from a standard action to a move action. She can also apply triage to multiple allies as a standard action instead of a full round action, however they may only move their standard movement speed when doing so. In addition, the medic can apply the effect of two medical practices of her choice to any use of her Triage ability, she may apply the effect of a third medical practice at 12th level and a fourth at 17th level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Medic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "dNUqD9vcu8Gnfd8M": {
+        "_id": "dNUqD9vcu8Gnfd8M",
+        "name": "Improved Triage",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "target": {
+          "value": "one adjacent living ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "XRCWLEeI31bcVNxl": {
+        "_id": "XRCWLEeI31bcVNxl",
+        "name": "Improved Triage, Several Allies",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "target": {
+          "value": "every living ally she is adjacent to during her movement, up to her speed"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "td5vsUxY": {
+        "_id": "td5vsUxY",
+        "name": "Triage",
+        "value": "const triage = actor.items.find((other) => other.type === \"feat\" && other.isActive && other.getFlag(\"merritt-pow\", \"triage\"));\nconst script = triage?.scriptCalls.find((entry) => entry.category === \"use\");\nif (!script) {\n  ui.notifications.warn(\"MERRITT_POW.Medic.TriageMissing\", { localize: true });\n  shared.reject = true;\n  return;\n}\nconst run = { item: triage, actor, action, request: item.getFlag(\"merritt-pow\", \"requests\")[action.id], templateData: shared.templateData };\nawait script.execute(run);\nif (run.reject) shared.reject = true;",
+        "category": "use"
+      }
+    },
+    "tag": "improvedTriage"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "k042bm8u"
+    },
+    "merritt-pow": {
+      "requests": {
+        "dNUqD9vcu8Gnfd8M": {
+          "cost": 1
+        },
+        "XRCWLEeI31bcVNxl": {
+          "costEach": 1,
+          "several": true
+        }
+      }
+    }
+  }
+}

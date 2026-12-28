@@ -1,0 +1,131 @@
+{
+  "_id": "JCmCTS0JSgvqccoF",
+  "_key": "!items!JCmCTS0JSgvqccoF",
+  "name": "Altered Penumbra",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "zk0nVYARtBRTjuU6",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "veiled-moon",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Veiled Moon (Counter)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One Veiled Moon maneuver</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Position is relative to the Veiled Moon disciple’s thinking, and his position in the universe is mutable. Using these principles, the disciple may circumvent reality to remove himself from harms way when necessary. The initiator makes a Stealth check opposing the attacker’s Perception check. If you succeed you gain evasion and a +1 bonus to AC and reflex saves for every 2 initiator levels you possess, against that attack. Afterwards you may teleport 10ft +5ft for every 5 initiator levels you possess and leave a minor image in your place to be hit. Gain +1 image per 5 you beat the target’s Perception.</p><p>This ability may be used to defend against spells and effects that directly target the initiator with an attack roll (such as ranged touch effects) or for those that allow for a Reflex save. </p>",
+      "summary": "Make an opposed Stealth check opposing your attackers Perception check after their attack roll, if you are successful, teleport to any spot within 10-ft. away and leave a minor image to be hit in your place."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "l2GNKjxD8an6zN01": {
+        "_id": "l2GNKjxD8an6zN01",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "stealth",
+      "bonus": ""
+    },
+    "effects": {
+      "XlE2xQxG": {
+        "name": "Success",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Success",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "gP9I0jgQ": {
+                "_id": "gP9I0jgQ",
+                "formula": "floor(@initiator / 2)",
+                "target": "ac",
+                "type": "untyped"
+              },
+              "yhMlHkHw": {
+                "_id": "yhMlHkHw",
+                "formula": "floor(@initiator / 2)",
+                "target": "ref",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "NoUoAZkh": {
+        "text": "Evasion against that attack, teleport [[10+5*floor(@initiator.level/5)]] ft., one minor image, +1 per 5 above.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6rcyk901lh03hc0wgdvg88"
+    },
+    "merritt-pow": {}
+  }
+}

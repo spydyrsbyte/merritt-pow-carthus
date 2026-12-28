@@ -1,0 +1,56 @@
+{
+  "_id": "pE9DAFmaljh6PMS3",
+  "_key": "!items!pE9DAFmaljh6PMS3",
+  "name": "Armored Angel",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "9R6jjM98Pb67VkC4",
+  "sort": 303000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, a sanguine angel gains the armor training class feature, treating her class level as her fighter level while wearing Gray Maiden plate. If the sanguine angel has levels in another class that grants the armor training class feature, the levels stack to determine its benefits, but only when she is wearing Gray Maiden plate.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Sanguine Angel"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "v6LxS4gh": {
+        "_id": "v6LxS4gh",
+        "formula": "-max(0, floor((@class.unlevel + @classes.fighter.level + 1) / 4) - floor((@classes.fighter.level + 1) / 4)) * gte(@armor.type, 3)",
+        "target": "acpA",
+        "type": "untyped"
+      },
+      "Ba42bQVt": {
+        "_id": "Ba42bQVt",
+        "formula": "max(0, floor((@class.unlevel + @classes.fighter.level + 1) / 4) - floor((@classes.fighter.level + 1) / 4)) * gte(@armor.type, 3)",
+        "target": "mDexA",
+        "type": "untyped"
+      }
+    },
+    "contextNotes": {
+      "XlBnh5SAbHQEZQWi": {
+        "target": "ac",
+        "text": "Armor training of a fighter of level [[@class.unlevel + @classes.fighter.level]] in Gray Maiden plate."
+      }
+    },
+    "tag": "armoredAngel"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ki14i0l5y3j6ilm3j6z5x"
+    }
+  }
+}

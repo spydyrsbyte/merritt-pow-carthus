@@ -1,0 +1,66 @@
+{
+  "_id": "VEvK0dIuxgfb2iW9",
+  "_key": "!items!VEvK0dIuxgfb2iW9",
+  "name": "Contagion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "z97canfh0qXFCi4V",
+  "sort": 201000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>Beginning at 2nd level, the touch of a cancer mage can cast <a href=\"https://www.aonprd.com/SpellDisplay.aspx?ItemName=contagion\" target=\"_blank\" rel=\"nofollow noopener\">contagion</a> as a spell like ability once per day per class level. The DC for the target's saving throw is 13 + the cancer mage's Wisdom modifier.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Cancer Mage"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "VhAex9wLNeDLaCod": {
+        "_id": "VhAex9wLNeDLaCod",
+        "name": "Contagion",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one living creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "13 + @abilities.wis.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "@class.unlevel"
+    },
+    "tag": "contagion"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clxi4hajc026x3j6iqvx3t5cv"
+    }
+  }
+}

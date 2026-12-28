@@ -1,0 +1,76 @@
+{
+  "_id": "NeAs3CoWM1Rp8jKF",
+  "_key": "!items!NeAs3CoWM1Rp8jKF",
+  "name": "Bond of Master and Servant",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xUFOYfugGknmm7b9",
+  "sort": 204000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p> At 2nd level, the Rajah can forge a link between themselves and another willing creature, creating a bond between servant and master. Doing so is a 1-minute ritual, in which the other creature must be within reach of the rajah for the entire duration. This bond marks the creature as the rajah's servant until the rajah chooses to bond another creature, or the rajah chooses to end the bond as a free action (which can be done at any range). The rajah's bonded servant gains the ability to cast <em><a href=\"https://www.aonprd.com/SpellDisplay.aspx?ItemName=prestidigitation\" target=\"_blank\" rel=\"nofollow noopener\">prestidigitation</a></em> as an at-will spell-like ability, the rajah and their servant can sense the status and relative location of each other as per the <em><a href=\"https://www.aonprd.com/SpellDisplay.aspx?ItemName=status\" target=\"_blank\" rel=\"nofollow noopener\">status</a></em> spell, and they share an empathic link out to a distance of a number of miles equal to the rajah's class level. The rajah and servant can communicate empathically to each other through this link, but cannot directly speak to each other or share their senses through it. Because of the link's limited nature, only general emotions can be shared. By spending 1 full minute meditating, the servant can teleport to a space adjacent to the rajah if the servant is within 1 mile of the rajah.</p><p>If the rajah would gain a heraldry that would grant their unseen servants abilities or spell-like abilities, the rajah instead grants those abilities to their servant.</p><p><em>This optionally replaces the rajah's house of servants class feature.</em></p>"
+    },
+    "associations": {
+      "classes": [
+        "Rajah"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "j5WxCdT61vXrFDBp": {
+        "_id": "j5WxCdT61vXrFDBp",
+        "name": "Forge the Bond",
+        "sort": 0,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "OHMd32Yw": {
+        "_id": "OHMd32Yw",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "bondOfMasterAndServant"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ubabug7h"
+    },
+    "merritt-pow": {
+      "use": {
+        "j5WxCdT61vXrFDBp": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.T0FRB00qUT7JGTH5",
+              "unique": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

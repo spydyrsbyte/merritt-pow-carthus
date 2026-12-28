@@ -1,0 +1,74 @@
+{
+  "_id": "G0EVl1b5VEleBbRn",
+  "_key": "!items!G0EVl1b5VEleBbRn",
+  "name": "Primal Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "primal-fury",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Strike)</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Make a melee attack that deals 1 additional damage plus 1 damage for every 2 initiator levels you possess.</p><p>If you are attacking with a two handed weapon it is instead increased by 1 damage for every initiator level you possess.</p><p>After initiating this strike you may immediately re-prepare it.</p>",
+      "summary": "Attack that deals extra damage"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "1+floor(@initiator.level / 2)",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "kg2iboyp"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "RmaEs8vD": {
+          "any": true,
+          "label": "Wielded in two hands",
+          "damage": "@initiator-floor(@initiator / 2)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "_id": "o9VoDw4uF3tKCMuC",
+  "_key": "!items!o9VoDw4uF3tKCMuC",
+  "name": "Thorn Flesh",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EmhExrN5fVC6lq5a",
+  "sort": 6240000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "djmTXo6nGYPYFiOh": {
+        "_id": "djmTXo6nGYPYFiOh",
+        "name": "Use",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "VL0YR4vF": {
+        "_id": "VL0YR4vF",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> wood; <strong>Type</strong> utility (Sp); <strong>Level</strong> 3; <strong>Burn</strong> 1<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.L8QClna6UjXK82DS]{flesh of wood}</p><hr><p>You cover your body in barbed thorns that injure foes who strike you. This functions as the @UUID[Compendium.pf1.class-abilities.Item.lLt8B9vVLlItSaa1]{jagged flesh} wild talent.</p>"
+    },
+    "tag": "utilityThornFlesh",
+    "tags": [
+      "Utility Wild Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "djmTXo6nGYPYFiOh": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3ZlEC46nM5VHbIyT"
+        ],
+        "not": []
+      }
+    }
+  }
+}

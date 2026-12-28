@@ -1,0 +1,75 @@
+{
+  "_id": "KBFg7ZaUcDW5uJU6",
+  "_key": "!items!KBFg7ZaUcDW5uJU6",
+  "name": "Greater Raw Magic",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kC4DKKCTdD3EqkS0",
+  "sort": 1808000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 18th level, once per day a dweomerlak can channel a greater form of raw magic into a spell-like effect. This is treated as a 9th-level spell with verbal and somatic components and a casting time of 1 round. Manipulating this raw magic lets you create nearly any type of effect. For example, greater raw magic can do any of the following things.</p><ul><li>Duplicate any spell of 8th level or lower, provided the spell belongs to a class you have selected a blessing, bloodline, domain, hex inquisition, or school from using the magic art class feature (or from the druid spell list, if you have selected the wild shape magic art).</li></ul><ul><li>Duplicate any other spell of 6th level or lower</li></ul><ul><li>Undo the harmful effects of many spells, such as <em>geas/quest</em> (greater raw magic is treated as a <em>wish</em> for this purpose).</li></ul><ul><li>Grant a creature a +1 inherent bonus to an ability score, or increase the inherent bonus of +4 or less by 1. Inherent bonuses are instantaneous, so they cannot be dispelled. An inherent bonus may not exceed +5 for a single ability score, and inherent bonuses to a particular ability score from other sources do not stack. When used in this way, greater raw magic requires a material component of a diamond worth 35,000 sp.</li></ul><ul><li>Remove injuries and afflictions. A single use of greater raw magic can aid one creature per caster level, and all subjects are cured of the same kind of affliction. For example, you could heal all the damage you and your companions have taken, or remove all poison effects from everyone in the party, but not do both with the same use of greater raw magic.</li></ul><ul><li>Revive the dead. Greater raw magic can bring a dead creature back to life as if using a <em>resurrection</em> spell. Greater raw can revive a dead creature whose body has been destroyed, but the task takes two uses: one to recreate the body and another to infuse the body with life again. When used in this way, greater raw magic requires a material component of a diamond worth 35,000 sp. Greater raw magic cannot prevent a character who was brought back to life from gaining a permanent negative level.</li></ul><ul><li>Transport travelers. Greater raw magic can lift one creature per caster level from anywhere on any plane and place those creatures anywhere else on any plane regardless of local conditions. An unwilling target gets a Will save to negate the effect, and spell resistance (if any) applies. When used in this way, greater raw magic requires a material component of a diamond worth 35,000 sp.</li></ul><p>A duplicated spell allows saving throws and spell resistance as normal, but the save DC is for a 9th-level spell. When raw magic duplicates a spell with a material component, you must provide that component and an additional 2,000 sp diamond material component.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "wiq4wy92kDhOv69L": {
+        "_id": "wiq4wy92kDhOv69L",
+        "name": "Duplicate a Spell",
+        "sort": 0,
+        "activation": {
+          "type": "round"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "IrRKtuSY": {
+        "_id": "IrRKtuSY",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "greaterRawMagic"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "n94z14vq"
+    },
+    "merritt-pow": {
+      "use": {
+        "wiq4wy92kDhOv69L": {
+          "note": "Save DC 19 + [[@abilities.int.mod]]"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "_id": "ZMjwEUE2zNllkMLR",
+  "_key": "!items!ZMjwEUE2zNllkMLR",
+  "name": "Starburn",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "eQcBQzV5rqbFjpny",
+  "sort": 6095000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shaman"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, the shaman causes one creature within 30 feet to burn like a star. The creature takes 1d6 points of fire damage for every 2 levels the shaman possesses and emits bright light for 1 round. A successful Fortitude saving throw halves the damage and negates the emission of bright light. The shaman can use this hex a number of times per day equal to her Charisma modifier (minimum 1), but must wait 1d4 rounds between uses.</p>"
+    },
+    "actions": {
+      "agUn5OgEkNRg3QGi": {
+        "_id": "agUn5OgEkNRg3QGi",
+        "actionType": "save",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(floor(@class.unlevel / 2))d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "round",
+          "value": "1"
+        },
+        "name": null,
+        "notes": {
+          "effect": [
+            "Target creature emits bright light for 1 round, fortitude negates."
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.wis.mod",
+          "description": "Fortitude half and see note",
+          "type": "fort"
+        },
+        "sort": 0,
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "max(1, @abilities.cha.mod)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "heavensSpiritStarburn",
+    "tags": [
+      "Spirit",
+      "Wandering Hex",
+      "Hex (Shaman)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.CHwya9TbRQSrwqYv"
+        ],
+        "not": []
+      }
+    }
+  }
+}

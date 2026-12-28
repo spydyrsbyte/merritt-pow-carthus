@@ -1,0 +1,82 @@
+{
+  "_id": "fkQDWX5lTZDBQcKi",
+  "_key": "!items!fkQDWX5lTZDBQcKi",
+  "name": "Maneuvers (Swashbuckler)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "2uhcqtdkTCwvCH1H",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A swashbuckler begins her career with knowledge of six martial maneuvers. The disciplines available to her are Steel Blade, Broken Blade, Leaden Hyena, Mithral Current, Scarlet Throne, Tempest Gale, and Thrashing Dragon. The swashbuckler initiation modifier is charisma. See Path of War for how maneuvers work.</p><p>For a swashbuckler to recover expended maneuvers, he must perform one of two types of actions: a gambit action in which he gambles on his performance in battle (see Gambit below), or he may spend a standard action to recover a single readied maneuver of his choosing.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "eNrCyUKE5KgxJQyr": {
+        "_id": "eNrCyUKE5KgxJQyr",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "W2EnC6MN": {
+        "_id": "W2EnC6MN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "tag": "maneuvers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kookr0dvs3j6ilgmfhcny"
+    },
+    "merritt-pow": {
+      "use": {
+        "eNrCyUKE5KgxJQyr": {
+          "recover": 1,
+          "recoverOnly": true
+        }
+      },
+      "disciplines": {
+        "list": [
+          "steel-blade",
+          "broken-blade",
+          "leaden-hyena",
+          "mithral-current",
+          "scarlet-throne",
+          "tempest-gale",
+          "thrashing-dragon"
+        ]
+      }
+    }
+  }
+}

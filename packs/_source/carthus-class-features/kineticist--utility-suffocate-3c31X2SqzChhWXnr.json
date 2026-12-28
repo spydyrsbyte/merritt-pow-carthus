@@ -1,0 +1,135 @@
+{
+  "_id": "3c31X2SqzChhWXnr",
+  "_key": "!items!3c31X2SqzChhWXnr",
+  "name": "Suffocate",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EmhExrN5fVC6lq5a",
+  "sort": 6239000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "description": {
+      "value": "<p><strong>Element</strong> aether, air, void, water; <strong>Type</strong> utility (Sp); <strong>Level</strong> 6; <strong>Burn</strong> 0<br><strong>Saving Throw</strong> Fortitude partial; <strong>SR</strong> yes</p><hr><p>You use aether to choke a creature within 120 feet, air to create an area of unbreathable air around it, or water to fill its throat with water. If your target needs to breathe, it must hold its breath for as long as you concentrate. On each of its turns, it can attempt a Fortitude save in order to speak, but it can breathe only if your concentration breaks, you leave the 120-foot range, or you break line of effect.</p><p>You can accept 1 point of burn when activating this wild talent in order to expel the air from your target’s lungs. If you do so and the target fails its first Fortitude save, it becomes disabled and is reduced to 0 hit points, and on its second failed Fortitude save, it falls unconscious and is reduced to –1 hit points.</p>"
+    },
+    "actions": {
+      "KDLxxPB8jHQbEuxU": {
+        "_id": "KDLxxPB8jHQbEuxU",
+        "actionType": "spellsave",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "name": "Saving Throw",
+        "range": {
+          "units": "ft",
+          "value": "120"
+        },
+        "save": {
+          "dc": "10[Base] + 6[Level] + @abilities.con.mod[Con]",
+          "description": "Fortitude partial",
+          "type": "fort"
+        },
+        "sort": 200000,
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "dll7loznajksjkp9": {
+        "_id": "dll7loznajksjkp9",
+        "actionType": "spellsave",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "name": "Initial Use",
+        "notes": {
+          "effect": [
+            "SR: [[/r 1d20[Base] + @class.level[Caster Level] + @abilities.con.mod[Casting Modifier]]]"
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "120"
+        },
+        "save": {
+          "dc": "10[Base] + 6[Level] + @abilities.con.mod[Con]",
+          "description": "Fortitude partial",
+          "type": "fort"
+        },
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "gtJdwn976vOQet31": {
+        "_id": "gtJdwn976vOQet31",
+        "actionType": "spellsave",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "name": "Initial Use (Expel air)",
+        "notes": {
+          "effect": [
+            "SR: [[/r 1d20[Base] + @class.level[Caster Level] + @abilities.con.mod[Casting Modifier]]]"
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "120"
+        },
+        "save": {
+          "dc": "10[Base] + 6[Level] + @abilities.con.mod[Con]",
+          "description": "Fortitude partial",
+          "type": "fort"
+        },
+        "sort": 100000,
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "tag": "utilitySuffocate",
+    "tags": [
+      "Utility Wild Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.gexaLLYXNboyG6fD",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Ea1EyJTPZ6U4dc9q",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ICX83ovP7v4SG0HH",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

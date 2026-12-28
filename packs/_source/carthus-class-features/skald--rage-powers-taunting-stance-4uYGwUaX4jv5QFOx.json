@@ -1,0 +1,113 @@
+{
+  "_id": "4uYGwUaX4jv5QFOx",
+  "_key": "!items!4uYGwUaX4jv5QFOx",
+  "name": "Taunting Stance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fYWWWnNwlAdF74Zo",
+  "sort": 6027000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "zQdOCVtwPdCXS46u": {
+        "_id": "zQdOCVtwPdCXS46u",
+        "name": "Enter the Stance",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "fy6WZghto1efx4vy": {
+        "_id": "fy6WZghto1efx4vy",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "4IIIZzvR": {
+        "_id": "4IIIZzvR",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The barbarian can leave herself open to attacks while preparing devastating counterattacks. Enemies gain a +4 bonus on attack and damage rolls against the barbarian while she’s in this stance, but every attack against the barbarian provokes an attack of opportunity from her, which is resolved prior to each provoking attack. This is a stance rage power. A barbarian must be at least 12th level to select this rage power.</p>"
+    },
+    "tag": "ragePowersTauntingStance",
+    "tags": [
+      "Rage Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "zQdOCVtwPdCXS46u": {
+          "needs": {
+            "tag": "inspiredRage",
+            "name": "Inspired Rage"
+          },
+          "group": {
+            "name": "rageStance"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.1nOvnPSXqNGCt8ZW",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "fy6WZghto1efx4vy": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.1nOvnPSXqNGCt8ZW"
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

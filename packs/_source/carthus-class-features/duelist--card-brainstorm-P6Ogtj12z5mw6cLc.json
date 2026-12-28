@@ -1,0 +1,71 @@
+{
+  "_id": "P6Ogtj12z5mw6cLc",
+  "_key": "!items!P6Ogtj12z5mw6cLc",
+  "name": "Brainstorm",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sGKPJwJyVlhybuAE",
+  "sort": 6014000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "9kpEw3RTCgLHQIy2": {
+        "_id": "9kpEw3RTCgLHQIy2",
+        "name": "Boost",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "kyQt4qUA": {
+        "_id": "kyQt4qUA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When you initiate this boost, draw 3 cards then discard two of them.</p>"
+    },
+    "tag": "cardBrainstorm",
+    "tags": [
+      "Professional Gambler",
+      "Special Card"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "9kpEw3RTCgLHQIy2": {
+          "draw": "3",
+          "note": "Discard two of the drawn cards."
+        }
+      }
+    }
+  }
+}

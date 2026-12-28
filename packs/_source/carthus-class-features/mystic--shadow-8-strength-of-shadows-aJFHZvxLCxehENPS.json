@@ -1,0 +1,72 @@
+{
+  "_id": "aJFHZvxLCxehENPS",
+  "_key": "!items!aJFHZvxLCxehENPS",
+  "name": "Strength of Shadows",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5186000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 8th level, you gain cold resistance 10. Your melee attacks deal additional cold damage equal to the critical multiplier of the weapon you use. At 13th level, your cold resistance increases to 20. At 18th level, you become immune to cold damage.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "contextNotes": {
+      "oxNwOufTMNw4MpN5": {
+        "target": "fort",
+        "text": "Immune to cold damage from 18th level."
+      }
+    },
+    "eres": [
+      {
+        "formula": "ifelse(gte(@class.unlevel, 13), 20, 10)",
+        "types": [
+          "cold"
+        ]
+      }
+    ],
+    "scriptCalls": {
+      "VbUSMwzo": {
+        "_id": "VbUSMwzo",
+        "name": "Cold damage",
+        "value": "if (![\"mwak\", \"msak\"].includes(actionUse.action.actionType) || rollData.critCount > 0) return;\nparts.push({ base: `${actionUse.action.ability?.critMult || 2}[${item.name}]`, extra: [], damageType: [\"cold\"], type: \"normal\" });",
+        "category": "merritt-qol-damage"
+      }
+    },
+    "tags": [
+      "8th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.VyFkNABLWsXYCEIm"
+        ],
+        "not": []
+      }
+    }
+  }
+}

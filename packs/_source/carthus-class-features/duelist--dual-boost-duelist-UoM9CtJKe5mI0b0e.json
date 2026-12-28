@@ -1,0 +1,79 @@
+{
+  "_id": "UoM9CtJKe5mI0b0e",
+  "_key": "!items!UoM9CtJKe5mI0b0e",
+  "name": "Dual Boost (Duelist)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "noNI8Ht0IhBkH9sg",
+  "sort": 610000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>The duelist is knowledgeable in the ways of making the best of any situation through pluck and verve. At 6th level once per day, the duelist may initiate two boosts as part of the same swift action. He may use this an additional time per day at 12th level and three times per day at 18th level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "eutH2apMv2PT4svz": {
+        "_id": "eutH2apMv2PT4svz",
+        "name": "Initiate Two Boosts",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "rGvNwVa6": {
+        "_id": "rGvNwVa6",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + gte(@class.unlevel, 12) + gte(@class.unlevel, 18)"
+    },
+    "tag": "dualBoost"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ql573f6h"
+    },
+    "merritt-pow": {
+      "use": {
+        "eutH2apMv2PT4svz": {
+          "initiate": {
+            "types": [
+              "boost"
+            ],
+            "count": 2
+          }
+        }
+      }
+    }
+  }
+}

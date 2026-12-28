@@ -1,0 +1,92 @@
+{
+  "_id": "blMtmiSYavfzHqs6",
+  "_key": "!items!blMtmiSYavfzHqs6",
+  "name": "Darkness Infusion, Greater",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6104000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "bIXEbtdWQUp5cN7K": {
+        "_id": "bIXEbtdWQUp5cN7K",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "HJBQTfAj": {
+        "_id": "HJBQTfAj",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> void; <strong>Type</strong> substance infusion; <strong>Level</strong> 6; <strong>Burn</strong> 4<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.9ZSTMl1lNjv4mZlD]{darkness infusion}<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.N5UmVtEo0EuKmWSp]{gravity}, @UUID[Compendium.pf1.class-abilities.Item.5nsEctu8uFhluFt9]{negative}, @UUID[Compendium.pf1.class-abilities.Item.4rTbkpI9ZRgKrNrP]{void}<br><strong>Saving Throw</strong> none</p><hr><p>Your blast creates supernatural darkness, as per the darkness infusion, except it acts as @UUID[Compendium.pf1.spells.Item.jdsvncnna6oy189a]{deeper darkness} and counts as a 6th-level @UUID[Compendium.pf1.spells.Item.tsndfcfijmgxs37p]{darkness} spell.</p>"
+    },
+    "tag": "infusionDarknessInfusionGreater",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "bIXEbtdWQUp5cN7K": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "4",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ICX83ovP7v4SG0HH"
+        ],
+        "not": []
+      }
+    }
+  }
+}

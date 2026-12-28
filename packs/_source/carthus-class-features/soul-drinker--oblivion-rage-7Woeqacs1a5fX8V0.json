@@ -1,0 +1,83 @@
+{
+  "_id": "7Woeqacs1a5fX8V0",
+  "_key": "!items!7Woeqacs1a5fX8V0",
+  "name": "Oblivion (Rage)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ru11rdOXga4uBqCg",
+  "sort": 6015000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Soul Drinker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "8XHrC7XdoiXeOusB": {
+        "_id": "8XHrC7XdoiXeOusB",
+        "name": "Rage",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "fMDEu3Dy": {
+        "_id": "fMDEu3Dy",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "oblivionRage",
+    "description": {
+      "value": "<p>Rage at will as a spell-like ability for 1 soul point.</p>"
+    },
+    "tags": [
+      "Oblivion"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "8XHrC7XdoiXeOusB": {
+          "spend": {
+            "tag": "soulPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.NPZxLfF4RHTE5zSH"
+        ],
+        "not": []
+      }
+    }
+  }
+}

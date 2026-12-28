@@ -1,0 +1,102 @@
+{
+  "_id": "5AKDaTCfh7EBZhrb",
+  "_key": "!items!5AKDaTCfh7EBZhrb",
+  "name": "Demonic Form",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BkER6rqkDqO3vHhC",
+  "sort": 1005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 10th level, a demoniac can undergo a temporary transformation into a unique demon as a standard action. Her type changes to outsider with the chaotic, demon, evil, and native subtypes. She gains damage reduction 10/good and cold iron, resistance to acid 10, cold 10, and fire 10, and telepathy to a range of 100 feet. When she first gains this ability, she chooses to gain one additional physical transformation from the following when she transforms: wings (fly speed of 40 feet with good maneuverability), gills (ability to breathe water and a swim speed of 30 feet), or a single natural attack (bite, claw, gore, slam, or tail sting; damage dealt as appropriate for the demoniac’s size). Once this additional physical transformation is chosen, it can never be changed. The newly created demon’s natural weapons and any weapon it wields are treated as chaotic and evil for the purpose of bypassing damage reduction. The demoniac can remain in this form for a number of minutes per day equal to her character level; this duration does not need to be consecutive, but it must be used in 1-minute increments. Returning to her normal form is a free action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Demoniac"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "rpJuDDmqy2Uyo9wi": {
+        "_id": "rpJuDDmqy2Uyo9wi",
+        "name": "Take the Form for a Minute",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "UixmoSL0": {
+        "_id": "UixmoSL0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "@attributes.hd.total"
+    },
+    "tag": "demonicForm"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5f9xao0wan3j6ial7lgdvp"
+    },
+    "merritt-pow": {
+      "use": {
+        "rpJuDDmqy2Uyo9wi": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.sgYRuMbxlDrW3d6t",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "picks": [
+        {
+          "id": "1xiOy8TfQdzpNzyS",
+          "level": 10,
+          "name": "Transformation",
+          "filters": {
+            "tag": [
+              "Demonic Form"
+            ],
+            "class": [
+              "Demoniac"
+            ],
+            "pack": []
+          }
+        }
+      ]
+    }
+  }
+}

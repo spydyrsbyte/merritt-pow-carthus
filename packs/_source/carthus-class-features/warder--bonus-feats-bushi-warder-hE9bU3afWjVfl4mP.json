@@ -1,0 +1,43 @@
+{
+  "_id": "hE9bU3afWjVfl4mP",
+  "_key": "!items!hE9bU3afWjVfl4mP",
+  "name": "Bonus Feats (Bushi Warder)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RMdhPo9kiwK3MC9O",
+  "sort": 305000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 3rd level and every 5th level thereafter, a warder receives a bonus combat or teamwork feat. She must meet all prerequisites for these feats.</p><p><strong>Bushi Warder:</strong> not gained at level 3, 8.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Warder"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "S3vqIoGL": {
+        "_id": "S3vqIoGL",
+        "formula": "max(0, max(0, floor((@class.unlevel + 2) / 5)) - gte(@class.unlevel, 3) - gte(@class.unlevel, 8))",
+        "target": "bonusFeats",
+        "type": "untyped"
+      }
+    },
+    "tag": "bonusFeats"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cly126k6a0dfu3j6hrb84tdzs"
+    }
+  }
+}

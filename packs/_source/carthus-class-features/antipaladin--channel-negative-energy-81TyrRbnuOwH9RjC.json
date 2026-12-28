@@ -1,0 +1,133 @@
+{
+  "_id": "81TyrRbnuOwH9RjC",
+  "_key": "!items!81TyrRbnuOwH9RjC",
+  "name": "Channel Negative Energy",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "exOsA9KXleoPbSdz",
+  "sort": 410000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When an antipaladin reaches 4th level, he gains the supernatural ability to channel negative energy like a <u><a href=\"https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric\" target=\"_blank\" rel=\"nofollow noopener\">cleric</a></u>. Using this ability consumes two uses of his touch of corruption or selfish healing ability. An antipaladin uses his level as his effective cleric level when channeling negative energy. This is a Charisma-based ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Antipaladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "EzOjCwJsgsncrj5l": {
+        "_id": "EzOjCwJsgsncrj5l",
+        "name": "Harm the Living",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2))d6",
+              "types": [
+                "negative"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "30"
+        }
+      },
+      "Ag7iF8WmliCsE5h0": {
+        "_id": "Ag7iF8WmliCsE5h0",
+        "name": "Heal Undead",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "heal",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2))d6",
+              "types": [
+                "negative"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "30"
+        }
+      }
+    },
+    "scriptCalls": {
+      "jbzrqprO": {
+        "_id": "jbzrqprO",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "channelNegativeEnergy"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kgw3m0da53j6i5qjx9929"
+    },
+    "merritt-pow": {
+      "use": {
+        "EzOjCwJsgsncrj5l": {
+          "spend": {
+            "tag": "touchOfCorruption",
+            "cost": 2
+          }
+        },
+        "Ag7iF8WmliCsE5h0": {
+          "spend": {
+            "tag": "touchOfCorruption",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

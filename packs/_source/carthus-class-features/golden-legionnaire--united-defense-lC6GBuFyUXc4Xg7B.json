@@ -1,0 +1,86 @@
+{
+  "_id": "lC6GBuFyUXc4Xg7B",
+  "_key": "!items!lC6GBuFyUXc4Xg7B",
+  "name": "United Defense",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "bFPwxhTQIkflhXfW",
+  "sort": 203000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 2nd level, a Golden Legionnaire can select one ally as a swift action. While he is adjacent to this ally, the Golden Legionnaire takes a –1 penalty to his Armor Class and the selected ally receives a +2 dodge bonus to his Armor Class for 1 round. At 6th level and again at 10th level, the Golden Legionnaire’s AC takes an additional –1 penalty and the dodge bonus increases by an additional 2.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Golden Legionnaire"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ZbD2X9tmHu3OmJAh": {
+        "_id": "ZbD2X9tmHu3OmJAh",
+        "name": "Defend an Ally",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one adjacent ally"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "zyFm1OuC": {
+        "_id": "zyFm1OuC",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "unitedDefense"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5okvqs0dit3j6iboywb408"
+    },
+    "merritt-pow": {
+      "use": {
+        "ZbD2X9tmHu3OmJAh": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.3SGv4INV8iWtyJek",
+              "level": "@classLevel"
+            }
+          ],
+          "selfBuffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.rhZSY8s0sGF4fhE8",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

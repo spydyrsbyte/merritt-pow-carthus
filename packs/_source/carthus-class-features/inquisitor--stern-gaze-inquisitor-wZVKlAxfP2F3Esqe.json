@@ -1,0 +1,50 @@
+{
+  "_id": "wZVKlAxfP2F3Esqe",
+  "_key": "!items!wZVKlAxfP2F3Esqe",
+  "name": "Stern Gaze (Inquisitor)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DPaCvMbAmAgPBRgi",
+  "sort": 105000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Inquisitors are skilled at sensing deception and intimidating their foes. An inquisitor receives a morale bonus on all Intimidate and Sense Motive checks equal to 1/2 her inquisitor level (minimum +1).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "701I7nwn": {
+        "_id": "701I7nwn",
+        "formula": "max(1, floor(@class.unlevel / 2))",
+        "target": "skill.intimidate",
+        "type": "morale"
+      },
+      "mciWNSkF": {
+        "_id": "mciWNSkF",
+        "formula": "max(1, floor(@class.unlevel / 2))",
+        "target": "skill.senseMotive",
+        "type": "morale"
+      }
+    },
+    "tag": "sternGaze"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kjww80djs3j6iy63tdcqj"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "_id": "2aGc7EeQCiLBMzbT",
+  "_key": "!items!2aGc7EeQCiLBMzbT",
+  "name": "Lepidstadt Shifter",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6049000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "CM62NYhO": {
+        "_id": "CM62NYhO",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The arcanist can expend 1 point from her arcane reservoir to cast a spell while under the effects of a polymorph spell. This ability works like Natural Spell, except the arcanist uses the ability to cast while under the effects of a spell instead of wild shape.</p>"
+    },
+    "actions": {
+      "sghnoj6zbpx1fsad": {
+        "_id": "sghnoj6zbpx1fsad",
+        "activation": {
+          "type": "free",
+          "unchained": {
+            "type": "free"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "arcanistExploitsLepidstadtShifter",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "sghnoj6zbpx1fsad": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

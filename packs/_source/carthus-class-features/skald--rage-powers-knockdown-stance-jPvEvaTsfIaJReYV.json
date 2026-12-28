@@ -1,0 +1,104 @@
+{
+  "_id": "jPvEvaTsfIaJReYV",
+  "_key": "!items!jPvEvaTsfIaJReYV",
+  "name": "Knockdown Stance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fYWWWnNwlAdF74Zo",
+  "sort": 6017000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "fviC349pyIh7JlRA": {
+        "_id": "fviC349pyIh7JlRA",
+        "name": "Enter the Stance",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "33f5rEF96f0FFfCL": {
+        "_id": "33f5rEF96f0FFfCL",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "KvkLLvvf": {
+        "_id": "KvkLLvvf",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The barbarian can focus on toppling her foes. Once per round, she can make a trip attack against one target in place of a melee attack. If she succeeds, the target is knocked prone. This trip attempt doesn’t provoke an attack of opportunity. This is a stance rage power.</p>"
+    },
+    "tag": "ragePowersKnockdownStance",
+    "tags": [
+      "Rage Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "fviC349pyIh7JlRA": {
+          "needs": {
+            "tag": "inspiredRage",
+            "name": "Inspired Rage"
+          },
+          "group": {
+            "name": "rageStance"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.RbVY8XAuB5FFjnNe",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "33f5rEF96f0FFfCL": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.RbVY8XAuB5FFjnNe"
+          ]
+        }
+      }
+    }
+  }
+}

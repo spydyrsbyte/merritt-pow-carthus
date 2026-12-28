@@ -1,0 +1,84 @@
+{
+  "_id": "ONvC5FErJakduzkj",
+  "_key": "!items!ONvC5FErJakduzkj",
+  "name": "Metamagic Knowledge",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6089000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "K47vEkMIGGgh4VUC": {
+        "_id": "K47vEkMIGGgh4VUC",
+        "name": "Metamagic Knowledge",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "viSiJzqk": {
+        "_id": "viSiJzqk",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, you can expend 3 points of mental focus and choose a single metamagic feat you qualify for but do not know. You gain that metamagic feat until the next time you refresh your mental focus.</p>"
+    },
+    "tag": "magesParaphernaliaMetamagicKnowledge",
+    "tags": [
+      "Focus Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "K47vEkMIGGgh4VUC": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 3
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.J6WEe1NshEgeGmEc"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "_id": "gCGLoLDJpCKDRKPc",
+  "_key": "!items!gCGLoLDJpCKDRKPc",
+  "name": "Maneuvers (Vigilante)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "leBNIOlYCFx9eE4m",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A vigilante begins her career with knowledge of six martial maneuvers. The disciplines available to her are Iron Blade, Broken Blade, Eternal Guardian, Tempest Gale, and Mithral Current. A stalker vigilante gains Veiled Moon while an avenger vigilante gains Primal Fury. The vigilante's initiation modifier is charisma. See Path of War for how maneuvers work.</p><p>In order to recover maneuvers, he may recover his vigilante initiation modifier in expended maneuvers (min of 2) as a full round action to withdraw. When recovering his maneuvers in this way, he may move up to his base speed and adds a +4 insight bonus to his Armor Class as he defends his form. The square you start out in is not considered threatened by any opponent you can see, and therefore visible enemies do not get attacks of opportunity against you when you move from that square. Alternately, the vigilante may adjust his approach, reassessing his targets and recovering a single maneuver as a standard action.</p><p>Any vigilante archetype that gains spellcasting loses this ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Vigilante"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "zc98jB5da6PFkoAf": {
+        "_id": "zc98jB5da6PFkoAf",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "BrAjxfLbD6CIkWfb": {
+        "_id": "BrAjxfLbD6CIkWfb",
+        "name": "Recover Maneuvers (withdraw)",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "sH9f7FsP": {
+        "_id": "sH9f7FsP",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "tag": "maneuvers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8koxf40dwc3j6i000u68kr"
+    },
+    "merritt-pow": {
+      "use": {
+        "zc98jB5da6PFkoAf": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "BrAjxfLbD6CIkWfb": {
+          "recover": "max(2, @initiation)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.xSmmHtIGurTb0F1F"
+            }
+          ],
+          "note": "You may move up to your base speed. The square you start in is not threatened by opponents you can see."
+        }
+      },
+      "disciplines": {
+        "list": [
+          "broken-blade",
+          "eternal-guardian",
+          "tempest-gale",
+          "mithral-current"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "_id": "iEXh3ZADy71Tv2wO",
+  "_key": "!items!iEXh3ZADy71Tv2wO",
+  "name": "Saga of Jarah",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6083000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Y3BPXaFMNu3hkAuU": {
+        "_id": "Y3BPXaFMNu3hkAuU",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "see text"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Will (see text)"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ZBAGMeXs": {
+        "_id": "ZBAGMeXs",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Saga of Jarah (Oratory, Sing)</strong></p><p>Your captivating verse causes others to view you favorably for a time.</p><p>Prerequisite: Perform (Oratory) 13 ranks or Perform (Sing) 13 ranks.</p><p>Cost: Feat or 5th-level bard spell known.</p><p>Effect: You recite a number of lines that resonate so profoundly with your audience that their attitude towards you improves. Upon completing the performance, all humanoids within 30 feet of you regard you as their trusted friend and ally, as charm person, for 1 round per bard level you possess. A successful Will save negates the effect (DC equals 10 + 1/2 your bard level + your Charisma modifier). This masterpiece is language-dependent.</p><p>Use: 10 rounds of bardic performance.</p><p>Action: 10 full rounds.</p>"
+    },
+    "tag": "masterpieceSagaOfJarah",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Y3BPXaFMNu3hkAuU": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 10
+          },
+          "note": "Action: 10 full rounds."
+        }
+      }
+    }
+  }
+}

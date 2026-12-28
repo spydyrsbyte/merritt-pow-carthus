@@ -1,0 +1,82 @@
+{
+  "_id": "0Oof838FPVGB1FaX",
+  "_key": "!items!0Oof838FPVGB1FaX",
+  "name": "Domain Specialization (Sun)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kmkVWiqcTOm4Umcp",
+  "sort": 6033000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Divine Scion Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "AF04Vd4V": {
+        "_id": "AF04Vd4V",
+        "formula": "4",
+        "target": "skill.perception",
+        "type": "sacred"
+      }
+    },
+    "actions": {
+      "PAaQ4OoTAJt4WVfU": {
+        "_id": "PAaQ4OoTAJt4WVfU",
+        "name": "Daylight",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "l8O4O9Mi": {
+        "_id": "l8O4O9Mi",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "domainSpecializationSun",
+    "description": {
+      "value": "<p>daylight 1/day; +4 on Perception checks</p>"
+    },
+    "tags": [
+      "Domain Specialization"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "PAaQ4OoTAJt4WVfU": {
+          "note": "Caster level [[@attributes.hd.total]]."
+        }
+      }
+    }
+  }
+}

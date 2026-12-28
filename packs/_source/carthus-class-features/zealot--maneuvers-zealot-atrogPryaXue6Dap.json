@@ -1,0 +1,115 @@
+{
+  "_id": "atrogPryaXue6Dap",
+  "_key": "!items!atrogPryaXue6Dap",
+  "name": "Maneuvers (Zealot)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "SJEiE1vEtzyHeJ0Y",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A zealot begins his career with knowledge of five martial maneuvers. The disciplines available to him are Iron Blade, Eternal Guardian, Golden Lion, Piercing Thunder, Sleeping Goddess, and Solar Wind. A zealot’s initiation modifier is Charisma. See Path of War for how maneuvers work.</p><p>In order for the zealot to recover maneuvers, he must activate his zeal class feature by using the Aid Another action on an ally other than themself. Using the Aid Another action in this way is always a full round action, and when he does so, he recovers a number of expended maneuvers equal to his zealot initiation modifier (minimum 1), regardless of whether or not the Aid Another attempt was successful. Maneuvers initiated during the zealot’s current turn cannot be recovered in this way. Using the Aid Another action as any other action (such as with the Bodyguard feat or the battlesense power) does not allow the zealot to recover maneuvers. Alternately, the zealot may focus inwards, meditating and recovering their initiator modifier in maneuvers (min 1) as a standard action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Zealot"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "TaekBGrONMrZ4z9Y": {
+        "_id": "TaekBGrONMrZ4z9Y",
+        "name": "Aid Another (recover maneuvers)",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "Jtkm4FEJW1cqGrmx": {
+        "_id": "Jtkm4FEJW1cqGrmx",
+        "name": "Focus Inwards",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "4osk0bI4": {
+        "_id": "4osk0bI4",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "tag": "maneuvers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cly13ujhd0w3d3j6hmo4bebap"
+    },
+    "merritt-pow": {
+      "use": {
+        "TaekBGrONMrZ4z9Y": {
+          "to": "bearers",
+          "tag": "collectiveMember",
+          "selfToo": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.53nXJXiVvKO291mE",
+              "level": "1 + floor(@classLevel / 5)",
+              "duration": "1"
+            }
+          ],
+          "recover": "max(1, @initiation)",
+          "note": "Aid an ally other than yourself."
+        },
+        "Jtkm4FEJW1cqGrmx": {
+          "recover": "max(1, @initiation)",
+          "recoverOnly": true
+        }
+      },
+      "disciplines": {
+        "list": [
+          "eternal-guardian",
+          "golden-lion",
+          "piercing-thunder",
+          "sleeping-goddess",
+          "solar-wind"
+        ]
+      }
+    }
+  }
+}

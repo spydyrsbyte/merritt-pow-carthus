@@ -1,0 +1,76 @@
+{
+  "_id": "GbKeCGBRR6zN0KZm",
+  "_key": "!items!GbKeCGBRR6zN0KZm",
+  "name": "Wind Blast",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RVTsOlg9YCljrhWU",
+  "sort": 6435000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, you can unleash a blast of air in a 30-foot line. Make a combat maneuver check against each creature in the line, using your caster level as your base attack bonus and your Wisdom modifier in place of your Strength modifier. Treat the results as a bull rush attempt. You can use this ability a number of times per day equal to 3 + your Wisdom modifier.</p>"
+    },
+    "actions": {
+      "e9myfq5dyjktwu7v": {
+        "_id": "e9myfq5dyjktwu7v",
+        "ability": {
+          "attack": "wis",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "actionType": "rcman",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "size": "30",
+          "type": "line"
+        },
+        "attackName": "Bull Rush",
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "sort": 0,
+        "target": {
+          "value": "Each creature in line"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "3 + @abilities.wis.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "windSubdomainWindBlast",
+    "tags": [
+      "Wind Subdomain"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

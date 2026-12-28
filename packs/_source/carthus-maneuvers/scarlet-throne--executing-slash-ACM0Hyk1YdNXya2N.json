@@ -1,0 +1,94 @@
+{
+  "_id": "ACM0Hyk1YdNXya2N",
+  "_key": "!items!ACM0Hyk1YdNXya2N",
+  "name": "Executing Slash",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "LAI6FJUwoPt7CChb",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "scarlet-throne",
+    "level": 5,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Scarlet Throne (Strike)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>‘A dead foe is a foe that can trouble you no more,’ is an old adage of the Scarlet Throne disciple. An injured foe is easy prey, but is still a foe nonetheless. By utilizing this swift executioner’s strike, the Scarlet Throne disciple removes a potential threat and obstacle from his path. The disciple makes an attack against a foe which if successful deals additional damage determined by the state of the enemy’s hit points. If the target is Grazed, they take an additional 5d6 damage. If they’re at Wounded or Critical, this damage is doubled or tripled respectively. This damage increases by +1d6 for every 2 Initiator Levels above 10 (before being multiplied by lower health thresholds).</p>",
+      "summary": "Strike that deals more damage to injured foes"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6md9uc00el03hckl205lto"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "74TpJ7OK": {
+          "any": true,
+          "label": "Target grazed",
+          "dice": {
+            "count": "(5+max(0,floor((@initiator-10)/2)))",
+            "size": "6"
+          },
+          "checked": true
+        },
+        "CaoN4QZl": {
+          "any": true,
+          "label": "Target wounded",
+          "dice": {
+            "count": "(2*(5+max(0,floor((@initiator-10)/2))))",
+            "size": "6"
+          }
+        },
+        "NCcCD2oN": {
+          "any": true,
+          "label": "Target critical",
+          "dice": {
+            "count": "(3*(5+max(0,floor((@initiator-10)/2))))",
+            "size": "6"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "_id": "kDNbBSmSQUj2Plb1",
+  "_key": "!items!kDNbBSmSQUj2Plb1",
+  "name": "Reaching Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "9OVpFK4FxehgP3tG",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "piercing-thunder",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Piercing Thunder (Strike)</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> 1 Round</p>\n<hr>\n<p>Make a melee attack with an additional 5ft of reach. The attack deals an additional 1d6 damage which increases by 1d6 for every 5 initiator levels you possess.</p><p>At 10th and 20th level the reach of this strike increases by an extra 5ft.</p><p>After initiating this strike you may immediately re-prepare it.</p>",
+      "summary": "Attack with extra reach"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(1+floor(@initiator.level/5))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "xNqydh0K": {
+        "text": "Reach +[[5+5*gte(@initiator.level,10)+5*gte(@initiator.level,20)]] ft.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "hq0nsgig"
+    },
+    "merritt-pow": {}
+  }
+}

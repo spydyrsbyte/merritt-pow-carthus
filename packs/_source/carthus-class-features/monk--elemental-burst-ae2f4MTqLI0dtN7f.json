@@ -1,0 +1,102 @@
+{
+  "_id": "ae2f4MTqLI0dtN7f",
+  "_key": "!items!ae2f4MTqLI0dtN7f",
+  "name": "Elemental Burst",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "B3C2AVZG8gTGiTc9",
+  "sort": 6011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "4KFnNi5b": {
+        "_id": "4KFnNi5b",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A monk with this ability can spend 4 ki points to unleash a gout of energy in a 30-foot cone. Creatures within the cone take 20d6 points of damage of the same type as the monk’s elemental fury ki power. A Reflex save (DC = 10 + 1/2 the monk’s level + his Wisdom modifier) halves the damage. A monk must be at least 18th level and must possess the elemental fury ki power before selecting this ki power.</p>"
+    },
+    "actions": {
+      "gp8ngig3lqnldhkd": {
+        "_id": "gp8ngig3lqnldhkd",
+        "actionType": "save",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "20d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.wis.mod",
+          "description": "Reflex half",
+          "type": "ref"
+        },
+        "sort": 0,
+        "target": {
+          "value": "30-ft. cone"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "elementalBurst",
+    "tags": [
+      "Ki Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "gp8ngig3lqnldhkd": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 4
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 18,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

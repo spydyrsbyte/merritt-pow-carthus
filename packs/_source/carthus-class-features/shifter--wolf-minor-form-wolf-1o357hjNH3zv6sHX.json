@@ -1,0 +1,104 @@
+{
+  "_id": "1o357hjNH3zv6sHX",
+  "_key": "!items!1o357hjNH3zv6sHX",
+  "name": "Minor Form (Wolf)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6119000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "HsFImA7frAm3B9Gm": {
+        "_id": "HsFImA7frAm3B9Gm",
+        "name": "Take the Minor Form",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "225orCgD00glpORk": {
+        "_id": "225orCgD00glpORk",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ZCCHNL5Q": {
+        "_id": "ZCCHNL5Q",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You gain the scent ability with a range of 10 feet, or, if you have the scent ability, the range increases by 10 feet. The range of this scent or the increase to your scent increases to 20 feet at 8th level and 30 feet at 15th level. The range doubles if the opponent is upwind and is halved if the opponent is downwind.</p>"
+    },
+    "tag": "wolfMinorFormWolf",
+    "tags": [
+      "Wolf"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "HsFImA7frAm3B9Gm": {
+          "spend": {
+            "tag": "shifterAspect",
+            "cost": 1
+          },
+          "group": {
+            "name": "minorForm",
+            "max": "1 + gte(@classLevel, 9) + gte(@classLevel, 14)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.j4JHV6a3nA1wvSSv",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "225orCgD00glpORk": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.j4JHV6a3nA1wvSSv"
+          ]
+        }
+      }
+    }
+  }
+}

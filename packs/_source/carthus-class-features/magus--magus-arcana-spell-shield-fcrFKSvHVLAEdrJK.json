@@ -1,0 +1,73 @@
+{
+  "_id": "fcrFKSvHVLAEdrJK",
+  "_key": "!items!fcrFKSvHVLAEdrJK",
+  "name": "Spell Shield",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BP1SE6X7otbSXooU",
+  "sort": 6056000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Magus"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "mPNJwgE6hUOBgpAh": {
+        "_id": "mPNJwgE6hUOBgpAh",
+        "name": "Spell Shield",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "j4a0nSP4": {
+        "_id": "j4a0nSP4",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>(Ultimate Magic pg. 12): The magus can expend a point from his arcane pool as an immediate action to grant himself a shield bonus to AC equal to his Intelligence bonus until the end of his next turn.</p>"
+    },
+    "tag": "magusArcanaSpellShield",
+    "tags": [
+      "Magus Arcana"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "mPNJwgE6hUOBgpAh": {
+          "spend": {
+            "tag": "arcanePool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

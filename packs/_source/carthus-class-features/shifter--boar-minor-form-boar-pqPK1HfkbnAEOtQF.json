@@ -1,0 +1,104 @@
+{
+  "_id": "pqPK1HfkbnAEOtQF",
+  "_key": "!items!pqPK1HfkbnAEOtQF",
+  "name": "Minor Form (Boar)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "boHrk3A3RxK2hVtt": {
+        "_id": "boHrk3A3RxK2hVtt",
+        "name": "Take the Minor Form",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "DzfwfQLiqriL5R5X": {
+        "_id": "DzfwfQLiqriL5R5X",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "U2BN6QYa": {
+        "_id": "U2BN6QYa",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You gain Diehard as a bonus feat. At 8th level, you add your Hit Dice to your Constitution when determining the negative number of hit points at which you die.</p>"
+    },
+    "tag": "boarMinorFormBoar",
+    "tags": [
+      "Boar"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "boHrk3A3RxK2hVtt": {
+          "spend": {
+            "tag": "shifterAspect",
+            "cost": 1
+          },
+          "group": {
+            "name": "minorForm",
+            "max": "1 + gte(@classLevel, 9) + gte(@classLevel, 14)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.mE18NQx2p6gx7ujf",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "DzfwfQLiqriL5R5X": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.mE18NQx2p6gx7ujf"
+          ]
+        }
+      }
+    }
+  }
+}

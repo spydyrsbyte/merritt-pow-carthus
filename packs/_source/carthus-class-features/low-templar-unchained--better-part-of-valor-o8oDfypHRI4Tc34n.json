@@ -1,0 +1,74 @@
+{
+  "_id": "o8oDfypHRI4Tc34n",
+  "_key": "!items!o8oDfypHRI4Tc34n",
+  "name": "Better part of valor",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ntt2GWFFlY6nHUAl",
+  "sort": 304000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, a Low Templar can use the withdrawn action as a standard action, although if he does so, he can only move at his speed (not double his speed).Once per turn when a Low Templar uses withdrawn action, he gains a temporary hp equal to 1d8 + twice his Low Templar level, which disappears after 1 minute. This temporary hp does not stack with itself.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Low Templar Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "4aCEYWODoGbQgn92": {
+        "_id": "4aCEYWODoGbQgn92",
+        "name": "Withdraw",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "qzdBI94R": {
+        "_id": "qzdBI94R",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "betterPartOfValor"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5oljr70dkm3j6ibixg99pm"
+    },
+    "merritt-pow": {
+      "use": {
+        "4aCEYWODoGbQgn92": {
+          "temporary": {
+            "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.WGD8jUo42yDuPIwJ",
+            "amount": "1d8 + 2 * @classLevel"
+          },
+          "note": "Movement: your speed, not double. The temporary hit points come once a turn."
+        }
+      }
+    }
+  }
+}

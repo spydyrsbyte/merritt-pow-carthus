@@ -1,0 +1,106 @@
+{
+  "_id": "zCRtgTnM76Sd79KM",
+  "_key": "!items!zCRtgTnM76Sd79KM",
+  "name": "Greater Shield Ally",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "M3zcov4ci59tY5iy",
+  "sort": 1213000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 12th level, whenever an ally is within reach of the summoner’s eidolon, the ally gains a +2 shield bonus to its Armor Class and a +2 circumstance bonus on its saving throws. If this ally is the summoner, these bonuses increase to +4. This bonus does not apply if the eidolon is grappled, helpless, paralyzed, stunned, or unconscious.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Summoner"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "uwuNZAVXDUsdQHVu": {
+        "_id": "uwuNZAVXDUsdQHVu",
+        "name": "You within the Reach of the Eidolon",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "0L5ud0agCuEOoI2j": {
+        "_id": "0L5ud0agCuEOoI2j",
+        "name": "Allies within the Reach of the Eidolon",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "allies in reach"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "vscful55": {
+        "_id": "vscful55",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "greaterShieldAlly"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8koeus0dv73j6i0wluyxb5"
+    },
+    "merritt-pow": {
+      "use": {
+        "uwuNZAVXDUsdQHVu": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.INq8o4c8Mz8nsIGO"
+            }
+          ]
+        },
+        "0L5ud0agCuEOoI2j": {
+          "to": "targets",
+          "max": 99,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.OiOr4CDG6g5Ipe1n"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "_id": "jG5sl3B5meEOWUew",
+  "_key": "!items!jG5sl3B5meEOWUew",
+  "name": "Minor Form (Wolverine)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6123000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "C0fFi2R9TUDOUJ0h": {
+        "_id": "C0fFi2R9TUDOUJ0h",
+        "name": "Take the Minor Form",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "7lLAleazR0T6GwNH": {
+        "_id": "7lLAleazR0T6GwNH",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "eAkgn2By": {
+        "_id": "eAkgn2By",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You gain 1 additional hit point per Hit Die you have, and treat your Constitution score as 4 points higher than it is for the purpose of determining when you die at negative hit points. At 8th level, you gain Diehard as a bonus feat. At 15th level, you treat your Constitution as being 8 points higher for the purpose of determining when you die at negative hit points.</p>"
+    },
+    "tag": "wolverineMinorFormWolverine",
+    "tags": [
+      "Wolverine"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "C0fFi2R9TUDOUJ0h": {
+          "spend": {
+            "tag": "shifterAspect",
+            "cost": 1
+          },
+          "group": {
+            "name": "minorForm",
+            "max": "1 + gte(@classLevel, 9) + gte(@classLevel, 14)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.CpO2xhDtRIJv3FOI",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "7lLAleazR0T6GwNH": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.CpO2xhDtRIJv3FOI"
+          ]
+        }
+      }
+    }
+  }
+}

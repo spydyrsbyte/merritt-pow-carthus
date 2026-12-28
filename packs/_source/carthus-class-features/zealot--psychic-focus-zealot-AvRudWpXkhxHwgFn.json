@@ -1,0 +1,102 @@
+{
+  "_id": "AvRudWpXkhxHwgFn",
+  "_key": "!items!AvRudWpXkhxHwgFn",
+  "name": "Psychic Focus (Zealot)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "SJEiE1vEtzyHeJ0Y",
+  "sort": 105000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 1st level you gain the ability to enter a state of mental-zen, at the start of each day you become psychically focused. If you lose focus you may regain it by meditating as a full round action that provokes attacks of opportunity. You may expend your focus to gain a +5 bonus on any single concentration check.  Once you are focused you remain focused until you expend your focus, you become unconsious, or you go to sleep (or enter a meditative trance in cases such as Elves)</p>"
+    },
+    "associations": {
+      "classes": [
+        "Zealot"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "o0TiPoXHMzKt7jUG": {
+        "_id": "o0TiPoXHMzKt7jUG",
+        "name": "Gain Focus",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "35G4o6thsUmf85sB": {
+        "_id": "35G4o6thsUmf85sB",
+        "name": "Expend Focus (concentration)",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "SOudb5Rr": {
+        "_id": "SOudb5Rr",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "focus"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cly13ujhd0w3d3j6hmo4bebap"
+    },
+    "merritt-pow": {
+      "use": {
+        "o0TiPoXHMzKt7jUG": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pBzPKyA7tznFrzFG"
+            }
+          ]
+        },
+        "35G4o6thsUmf85sB": {
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "ends": "psionicFocus",
+          "note": "+5 bonus on one concentration check."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "_id": "yK86kUvWpUDAn1w4",
+  "_key": "!items!yK86kUvWpUDAn1w4",
+  "name": "Cornered Frenzy Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "primal-fury",
+    "level": 5,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Strike)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Prerequisites</strong> Two Primal Fury maneuvers</p>\n<p><strong>Initiation Action</strong> 1 full round action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> 3 creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>As an animal cornered lashes out at all comers, so does the Primal Fury disciple when he finds himself surrounded. By using his intuition and striking where he feels a foe to be, he uses his instincts as a powerful weapon. The initiator makes one attack with each manufactured weapon hes wielding (including both ends of a double weapon and armor spikes) at his full base attack bonus. You may make each of these attacks against up to 3 creatures within your reach.  Upon a each successful attack, the initiator inflicts an additional 2d6 points of damage. This damage bonus increases by +1d6 for every 5 Initiator Levels beyond 10.</p><p>When you initiate this strike you are Off-Guard until the start of your next turn.</p>",
+      "summary": "Make a melee attack with all wielded weapons against up to 3 threatened foes and inflicts additional damage. You are Off-Guard after initiating."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(2+max(0,floor((@initiator.level-10)/5)))d6",
+      "damageTypes": [],
+      "activation": "full",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "ua0lZaCo": {
+        "name": "Off-Guard",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Off-Guard",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "description": {
+              "value": "<p>Off-Guard.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvmtsow04jf03hcgn0jqro3"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "3gU9MPTn": {
+          "any": true,
+          "label": "Further attacks (one per target and weapon)",
+          "amount": "12",
+          "attacks": "@amount"
+        }
+      }
+    }
+  }
+}

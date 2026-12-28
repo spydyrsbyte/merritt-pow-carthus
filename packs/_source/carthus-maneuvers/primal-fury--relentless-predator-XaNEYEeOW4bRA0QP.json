@@ -1,0 +1,148 @@
+{
+  "_id": "XaNEYEeOW4bRA0QP",
+  "_key": "!items!XaNEYEeOW4bRA0QP",
+  "name": "Relentless Predator",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-daggers-paired-orange.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "stance",
+    "discipline": "primal-fury",
+    "level": 5,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Stance)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Prerequisites</strong> You must have moved at least 10 feet this turn before entering this stance.</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Stance</p>\n<hr>\n<p><em>The predator does not idle. The beast within surges forward, tailing blood, breath, and motion. Every step fans the fire, and every strike fans it higher still.</em></p><ul><li><strong>Effect (Level 5):</strong> While in this stance:<ul><li>If you move at least 5 feet during your turn, you gain a +1 competence bonus on melee damage rolls until the start of your next turn.</li><li>You may spend a swift action to move up to 10 feet. This movement provokes attacks of opportunity, counts as normal movement (preventing a 5-foot step), and subtracts from your total movement for the round.</li></ul></li><li><strong>Level 10:</strong> Damage bonus increases to +2. Additionally, any creature you hit with a melee attack this turn takes a –2 penalty on attack rolls against you until the start of your next turn.</li><li><strong>Level 15:</strong> Damage bonus increases to +3. Once per round, if a creature makes an attack of opportunity against you, you may make a melee attack of opportunity against that creature in response.</li><li><strong>Level 20:</strong> Damage bonus increases to +4. Once per turn, if you hit a creature after moving at least 5 feet, you may make a free 5-foot step that does not count against your movement for the round.</li></ul><hr>",
+      "summary": ""
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "xAxFRW02o9dM2jZZ": {
+        "_id": "xAxFRW02o9dM2jZZ",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "spec"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "gBdhF75U": {
+        "name": "Moved at least 5 ft.",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Moved at least 5 ft.",
+          "img": "icons/skills/melee/maneuver-daggers-paired-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "changes": {
+              "HQFWxuUp": {
+                "_id": "HQFWxuUp",
+                "formula": "1+gte(@initiator, 10)+gte(@initiator, 15)+gte(@initiator, 20)",
+                "target": "mdamage",
+                "type": "competence"
+              }
+            }
+          },
+          "flags": {}
+        }
+      },
+      "6CoONokB": {
+        "name": "Struck by the predator (level 10)",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Struck by the predator (level 10)",
+          "img": "icons/skills/melee/maneuver-daggers-paired-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "contextNotes": {
+              "ShktLLhd": {
+                "target": "attack",
+                "text": "-2 against the initiator"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": null
+    },
+    "merritt-pow": {}
+  }
+}

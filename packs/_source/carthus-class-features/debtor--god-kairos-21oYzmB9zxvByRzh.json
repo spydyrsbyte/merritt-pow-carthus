@@ -1,0 +1,101 @@
+{
+  "_id": "21oYzmB9zxvByRzh",
+  "_key": "!items!21oYzmB9zxvByRzh",
+  "name": "Kairos",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6019000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "bHpNnc3t8Kk1qBDS": {
+        "_id": "bHpNnc3t8Kk1qBDS",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "mf7xCuEh6toDaf1Q": {
+        "_id": "mf7xCuEh6toDaf1Q",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ttr4rpFQ": {
+        "_id": "ttr4rpFQ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtKairos",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Time</p><p>1st–expeditious retreat 2nd–gentle repose 3rd-slow 4th-flash forward 5th–permanency 6th–contingency 7th-disintigrate 8th- temporal stasis 9th–time stop</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "bHpNnc3t8Kk1qBDS": {
+          "refill": {
+            "tag": "debtKairos",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

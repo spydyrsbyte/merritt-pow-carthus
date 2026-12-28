@@ -1,0 +1,67 @@
+{
+  "_id": "4qD2kin9WCJkqLpX",
+  "_key": "!items!4qD2kin9WCJkqLpX",
+  "name": "Collective",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "SJEiE1vEtzyHeJ0Y",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "perm"
+    },
+    "tag": "collective",
+    "description": {
+      "value": "<p>Member of a zealot's collective.</p>"
+    },
+    "actions": {
+      "rrjGrsGAcmac8acq": {
+        "_id": "rrjGrsGAcmac8acq",
+        "name": "Join the Collective",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "unlimited"
+        },
+        "target": {
+          "value": "willing creatures"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "gs0rB8pd": {
+        "_id": "gs0rB8pd",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "rrjGrsGAcmac8acq": {
+          "to": "targets",
+          "max": 99,
+          "limit": "max(@initiation, max(1, floor(@classLevel / 2))) + 1 + floor(@classLevel / 5)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.4qD2kin9WCJkqLpX"
+            }
+          ],
+          "note": "Range [[ifelse(gte(@class.unlevel, 15), 0, 100 + 10 * @class.unlevel)]] feet (0: unlimited on the same plane)."
+        }
+      }
+    }
+  }
+}

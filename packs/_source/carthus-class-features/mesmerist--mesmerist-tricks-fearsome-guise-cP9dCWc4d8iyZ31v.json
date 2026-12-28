@@ -1,0 +1,95 @@
+{
+  "_id": "cP9dCWc4d8iyZ31v",
+  "_key": "!items!cP9dCWc4d8iyZ31v",
+  "name": "Fearsome Guise",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AWWWuHSaaTrW4SAq",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "XRJVLXfW0R1EKn9L": {
+        "target": "attack",
+        "text": "Fearsome Guise: The mesmerist can trigger this trick when the subject attacks a creature."
+      }
+    },
+    "actions": {
+      "wi6dBCGJ7Yeu9M2O": {
+        "_id": "wi6dBCGJ7Yeu9M2O",
+        "name": "Implant",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "4F11XaMWma3Xjte8": {
+        "_id": "4F11XaMWma3Xjte8",
+        "name": "Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the subject of the trick"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "yaaTCHxM": {
+        "_id": "yaaTCHxM",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>A veil of illusion makes the subject appear to be someone else and then transform into a hideous monster at an opportune time. While this trick is implanted, the subject’s appearance is altered, as disguise self. The mesmerist can trigger this trick when the subject attacks a creature. The illusory appearance briefly makes the subject appear monstrous, then ends. The mesmerist attempts an Intimidate check to demoralize the target of the triggering attack. The restrictions on attempts to demoralize a target (the target being within 30 feet and able to see and hear the creature attempting the Intimidate check) apply to the subject of the trick. This is an illusion (glamer) effect.</p>"
+    },
+    "tag": "mesmeristTricksFearsomeGuise",
+    "tags": [
+      "Mesmerist Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "wi6dBCGJ7Yeu9M2O": {
+          "spend": {
+            "tag": "mesmeristTricks",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

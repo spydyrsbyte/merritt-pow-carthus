@@ -1,0 +1,101 @@
+{
+  "_id": "Ij5zG0XIqUZItAv4",
+  "_key": "!items!Ij5zG0XIqUZItAv4",
+  "name": "Triage",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "1KF8wAmocmf0dSLM": {
+        "_id": "1KF8wAmocmf0dSLM",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "KBnqMSWYkIyejTzv": {
+        "_id": "KBnqMSWYkIyejTzv",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "mCdbcGDZ": {
+        "_id": "mCdbcGDZ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtTriage",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Healing</p><p>1st—cure light wounds, 2nd—cure moderate wounds, 3rd—cure serious wounds, 4th—cure critical wounds, 5th—breath of life, 6th—heal, 7th—regenerate, 8th—mass cure critical wounds, 9th—mass heal.</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "1KF8wAmocmf0dSLM": {
+          "refill": {
+            "tag": "debtTriage",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

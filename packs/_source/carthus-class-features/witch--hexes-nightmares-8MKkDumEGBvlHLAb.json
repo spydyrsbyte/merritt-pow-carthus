@@ -1,0 +1,77 @@
+{
+  "_id": "8MKkDumEGBvlHLAb",
+  "_key": "!items!8MKkDumEGBvlHLAb",
+  "name": "Nightmares",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "R9gj512tt4EGtdWK",
+  "sort": 6103000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Witch"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Calling upon fell powers, a witch can place a hex on a creature within 60 feet that causes its sleep to be tormented by terrible nightmares. This functions as the spell nightmare each time the affected creature attempts to rest. A Will save negates this effect. If the save is failed, the target must make a new save each night or be unable to rest.</p>"
+    },
+    "actions": {
+      "6nkg2cikp8y4szvd": {
+        "_id": "6nkg2cikp8y4szvd",
+        "actionType": "save",
+        "activation": {
+          "cost": 10,
+          "type": "minute",
+          "unchained": {
+            "cost": 10,
+            "type": "minute"
+          }
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Will negates",
+          "type": "will"
+        },
+        "sort": 0,
+        "target": {
+          "value": "one living creature"
+        },
+        "uses": {}
+      }
+    },
+    "tag": "hexesNightmares",
+    "tags": [
+      "Hexes"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "_id": "q58RUBrQYH3FrFfG",
+  "_key": "!items!q58RUBrQYH3FrFfG",
+  "name": "Protection",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RVTsOlg9YCljrhWU",
+  "sort": 6454000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "XbiE2gMOHadlL3XV": {
+        "_id": "XbiE2gMOHadlL3XV",
+        "name": "Pronounce Judgment",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "tkYYYq5tKqauNlnX": {
+        "_id": "tkYYYq5tKqauNlnX",
+        "name": "Change or Add",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "55GPBcprEGOcvfb8": {
+        "_id": "55GPBcprEGOcvfb8",
+        "name": "End",
+        "sort": 200000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "IeKuQId6": {
+        "_id": "IeKuQId6",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Granted Powers:</strong> Your faith is your greatest source of protection, and you can use that faith to defend others.</p><p><strong>Domain Spells:</strong> 1st—sanctuary, 2nd—shield other, 3rd—protection from energy, 4th—spell immunity, 5th—spell resistance, 6th—antimagic field, 7th—repulsion, 8th—mind blank, 9th—prismatic sphere.</p>"
+    },
+    "tag": "groupProtection",
+    "tags": [
+      "Domain or Inquisition"
+    ],
+    "links": {
+      "supplements": [
+        {
+          "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6PC70sYikNHK0bv7",
+          "level": 1,
+          "name": "Resistant Touch"
+        },
+        {
+          "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.FvN8C0AehweiixlY",
+          "level": 1,
+          "name": "Protective Grace"
+        },
+        {
+          "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.CeGhbLNV4jeHRcex",
+          "level": 8,
+          "name": "Aura of Protection"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "XbiE2gMOHadlL3XV": {
+          "spend": {
+            "tag": "judgment",
+            "cost": 1
+          },
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 8) + gte(@classLevel, 16)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.2GeFh4t0ifXEJIWI",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "tkYYYq5tKqauNlnX": {
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 8) + gte(@classLevel, 16)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.2GeFh4t0ifXEJIWI",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "55GPBcprEGOcvfb8": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.2GeFh4t0ifXEJIWI"
+          ]
+        }
+      }
+    }
+  }
+}

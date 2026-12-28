@@ -1,0 +1,50 @@
+{
+  "_id": "adOuniFoqXUJSUpJ",
+  "_key": "!items!adOuniFoqXUJSUpJ",
+  "name": "Slaver Slayer",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZJHDACycrMPonZOn",
+  "sort": 303000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, a Gray Corsair gains a +2 bonus on weapon attack and damage rolls against targets he knows to be slavers or to own slaves. This bonus increases to +4 at 6th level and +6 at 9th level. A Gray Corsair automatically confirms critical hits against such targets.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Gray Corsair"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "slaverSlayer"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5gdxd30z4q3j6iqicnlxps"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "slaver": {
+          "label": "Slaver Slayer: slaver or slave owner",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "attack": "2 + 2 * gte(@classLevel, 6) + 2 * gte(@classLevel, 9)",
+          "damage": "2 + 2 * gte(@classLevel, 6) + 2 * gte(@classLevel, 9)",
+          "note": "critical hits are confirmed automatically"
+        }
+      }
+    }
+  }
+}

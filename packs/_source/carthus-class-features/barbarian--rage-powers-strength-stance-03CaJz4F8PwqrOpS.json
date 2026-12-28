@@ -1,0 +1,104 @@
+{
+  "_id": "03CaJz4F8PwqrOpS",
+  "_key": "!items!03CaJz4F8PwqrOpS",
+  "name": "Strength Stance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "wqED5moVvDEcdOdO",
+  "sort": 6022000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Barbarian"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "SBKVeOgBqSZ8mY4s": {
+        "_id": "SBKVeOgBqSZ8mY4s",
+        "name": "Enter the Stance",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "AD3xUFFB1kbIDsAH": {
+        "_id": "AD3xUFFB1kbIDsAH",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "40HwRjMj": {
+        "_id": "40HwRjMj",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The barbarian can summon mighty strength. She gains a +1 competence bonus on combat maneuvers and to her CMD. These bonuses increase by 1 for every 4 levels the barbarian has. In addition, she gains a +8 competence bonus on Strength checks to lift, push, bend, or break objects (this does not apply to combat maneuvers). This is a stance rage power.</p>"
+    },
+    "tag": "ragePowersStrengthStance",
+    "tags": [
+      "Rage Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "SBKVeOgBqSZ8mY4s": {
+          "needs": {
+            "tag": "rage",
+            "name": "Rage"
+          },
+          "group": {
+            "name": "rageStance"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.ljbuK6yUIDt2veSQ",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "AD3xUFFB1kbIDsAH": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.ljbuK6yUIDt2veSQ"
+          ]
+        }
+      }
+    }
+  }
+}

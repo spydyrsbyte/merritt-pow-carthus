@@ -1,0 +1,158 @@
+{
+  "_id": "zD1FnxGhhPVxIB9C",
+  "_key": "!items!zD1FnxGhhPVxIB9C",
+  "name": "Woedrinker",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "yA29ROidH7wBuhzr",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "cursed-razor",
+    "level": 7,
+    "prerequisite": 3,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Cursed Razor (Rush)</p>\n<p><strong>Level</strong> 7</p>\n<p><strong>Prerequisites</strong> Three cursed razor maneuvers</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> Self</p>\n<p><strong>Duration</strong> 1 minute</p>\n<hr>\n<p>Like an avatar of woe, you prosper as others fail. When you initiate this maneuver, you gain concealment (20% miss chance) and a +2 luck bonus on attack and damage rolls for one minute. These bonuses improve by +1 for each cursed opponent within medium range when you initiate this boost, up to a maximum bonus of +10. Additionally, you gain temporary HP equal to your initiator level for each cursed target within medium range to a maximum of 50. These temporary hit points last for 1 minute. </p>",
+      "summary": "Gain concealment, a bonus to hit and damage, and temp hp for every cursed creature near you."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "zoA2YPhSNPiiBAY7": {
+        "_id": "zoA2YPhSNPiiBAY7",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "Self"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "jDV7ZhWL": {
+        "name": "Woedrinker, 1 minute",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Woedrinker",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "minute",
+              "value": "1",
+              "end": "initiative"
+            },
+            "changes": {
+              "dYEXRiMm": {
+                "_id": "dYEXRiMm",
+                "formula": "2",
+                "target": "attack",
+                "type": "luck"
+              },
+              "8QOc5Qbe": {
+                "_id": "8QOc5Qbe",
+                "formula": "2",
+                "target": "damage",
+                "type": "luck"
+              }
+            },
+            "contextNotes": {
+              "t2zYsNB5": {
+                "target": "ac",
+                "text": "20% miss chance"
+              }
+            }
+          },
+          "flags": {}
+        }
+      },
+      "ZmtUFmvd": {
+        "name": "Per cursed opponent",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Per cursed opponent",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "minute",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Bonuses +1 per cursed opponent (maximum +10) and [[@initiator]] temporary hit points each (maximum 50).</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvau45002mv03hcjxf0nxuq"
+    },
+    "merritt-pow": {}
+  }
+}

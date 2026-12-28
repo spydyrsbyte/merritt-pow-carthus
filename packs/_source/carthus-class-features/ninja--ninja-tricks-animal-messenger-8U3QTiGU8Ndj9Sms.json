@@ -1,0 +1,77 @@
+{
+  "_id": "8U3QTiGU8Ndj9Sms",
+  "_key": "!items!8U3QTiGU8Ndj9Sms",
+  "name": "Animal Messenger",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ROENyimHfoRnVkvl",
+  "sort": 6066000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "KAhECL1Z6fpM1wcd": {
+        "_id": "KAhECL1Z6fpM1wcd",
+        "name": "Animal Messenger",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "K4xO6pMB": {
+        "_id": "K4xO6pMB",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>Once per day with an additional use at every 4 class levels, a Sarutobi ninja can spend a Ki point to cast Animal Messenger as a spell-like ability, using her ninja level as her effective caster level.</p>"
+    },
+    "tag": "ninjaTricksAnimalMessenger",
+    "tags": [
+      "Ninja Tricks",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "KAhECL1Z6fpM1wcd": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "_id": "XUk7FICUOsZT81Fe",
+  "_key": "!items!XUk7FICUOsZT81Fe",
+  "name": "Chosen Ally",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "mCg4EcAnknyrUORL",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 1st level, when entering a rage, an Ulfen Guard can choose an ally to protect as a free action. The Ulfen Guard must make this choice when beginning her rage and cannot change her designated ally while raging. Whenever the Ulfen Guard is adjacent to her chosen ally, she can choose to take a –1 penalty to her AC to grant her ally a +1 dodge bonus to AC and Reflex saves. This bonus increases by 1 at 5th and 10th level.</p><p><strong>Guard Dedications</strong>: At 1st level, and at every 2 levels thereafter, an Ulfen Guard chooses a guard dedication from the list below. An Ulfen Guard cannot choose a guard dedication more than once unless the dedication specifies otherwise.</p><ul><li><em>Alert Guardian (Ex)</em>: An Ulfen Guard with this dedication can enter a rage as an immediate action, and can do so even when flat-footed or during a surprise round in which she cannot otherwise act.</li><li><em>Clothed in Civilization (Ex)</em>: The Ulfen Guard gains proficiency in heavy armor. At 5th level, if the Ulfen Guard has the barbarian fast movement ability, she can use her fast movement ability while wearing heavy armor. This does not negate the penalties to movement imposed by the armor itself.</li><li><em>Curiosity (Ex)</em>: The Ulfen Guard’s peculiar nature makes her an object of intrigue. Civilized people are fascinated by the “tamed” barbarian, while more barbaric cultures are fascinated by her choice to turn her back on her heritage. The Ulfen Guard gains a bonus equal to her class level on Diplomacy checks.</li><li><em>Deflect Arrows (Ex)</em>: The Ulfen Guard gains Deflect Arrows as a bonus feat. If she is adjacent to her chosen ally, she can use this ability to deflect an arrow targeting her chosen ally. The Ulfen Guard does not need to meet the prerequisites for this bonus feat.</li><li><em>Formal Training (Ex)</em>: When selecting this dedication, the Ulfen Guard gains a bonus feat. She must select this feat from the list of fighter bonus feats. Additionally, the Ulfen Guard adds her level to any levels of fighter she has for the purpose of meeting the prerequisites for feats (if she has no fighter levels, treat her Ulfen guard levels as fighter levels). The Ulfen Guard must be at least 3rd level to select this dedication.</li><li><em>Greater Rage (Ex)</em>: The Ulfen Guard gains greater rage; this works as the barbarian ability of the same name. The Ulfen Guard must be at least 7th level to select this dedication.</li><li><em>Rage Power (Ex)</em>: The Ulfen Guard can select a barbarian rage power for which she qualifies, adding her Ulfen Guard level to her barbarian level to determine access. This guard dedication can be chosen up to three times.</li><li><em>Teamwork (Ex)</em>: Each time she begins her rage, the Ulfen Guard can select a teamwork feat (<em>Advanced Players Guide </em>150) that her chosen ally possesses; this must be a teamwork feat for which the Ulfen Guard otherwise qualifies. For the duration of her rage, the Ulfen Guard gains the benefits of that feat. This guard dedication can be chosen multiple times; each additional time allows the Ulfen Guard to select an additional teamwork feat at the start of her rage, thus granting her the use of more than one teamwork feat simultaneously.</li><li><em>Uncanny Dodge (Ex)</em>: The Ulfen Guard gains uncanny dodge, as the barbarian class feature of the same name. If the guard already has uncanny dodge from another source (or a previous instance of this dedication), she instead gains improved uncanny dodge. If she already has improved uncanny dodge, taking this dedication grants the effects of improved uncanny dodge to her chosen ally as long as the guard is adjacent to the ally. Use the guard’s class level plus her barbarian levels to determine the minimum rogue level required to flank either character. This guard dedication can be chosen up to three times.</li></ul>"
+    },
+    "associations": {
+      "classes": [
+        "Ulfen Guard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "8iyheb42HRkQ2B1y": {
+        "_id": "8iyheb42HRkQ2B1y",
+        "name": "Choose an Ally",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "BxOfwcrix83ccsow": {
+        "_id": "BxOfwcrix83ccsow",
+        "name": "Protect the Adjacent Ally",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "the adjacent chosen ally"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "x5DNJBOx": {
+        "_id": "x5DNJBOx",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "chosenAlly"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5nuual09vi3j6intxspytg"
+    },
+    "merritt-pow": {
+      "use": {
+        "8iyheb42HRkQ2B1y": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Mkp71Rnc0CeVVA4a",
+              "unique": true
+            }
+          ],
+          "note": "When the rage begins."
+        },
+        "BxOfwcrix83ccsow": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.umB4O6AhfWGEHZVl",
+              "level": "@classLevel"
+            }
+          ],
+          "selfBuffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.tHBbXgEJ0JIk5NGO"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

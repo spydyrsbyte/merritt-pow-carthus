@@ -1,0 +1,104 @@
+{
+  "_id": "1L2PDTQ2MjLnJUdI",
+  "_key": "!items!1L2PDTQ2MjLnJUdI",
+  "name": "Cursed Sanction",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AWWWuHSaaTrW4SAq",
+  "sort": 6035000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "pl3eSzGWAZNuD5mZ": {
+        "target": "attack",
+        "text": "Cursed Sanction: A ward curses an enemy who attacks the subject."
+      }
+    },
+    "actions": {
+      "XPRg68ilE9GUSeGu": {
+        "_id": "XPRg68ilE9GUSeGu",
+        "name": "Implant",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "gSt5IW63YjyIJpCk": {
+        "_id": "gSt5IW63YjyIJpCk",
+        "name": "Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the subject of the trick"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "s45Uismu": {
+        "_id": "s45Uismu",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>A ward curses an enemy who attacks the subject. While this trick is implanted, a visible, circular symbol appears on the subject’s forehead. The mesmerist can trigger this trick when the subject is attacked or becomes the target of a spell that requires an attack roll. The attacker takes a –4 penalty on attack rolls, saves, ability checks, and skill checks for 1 minute per mesmerist level (Will negates). This penalty applies to the triggering attack roll. This is a curse effect.</p>"
+    },
+    "tag": "mesmeristTricksCursedSanction",
+    "tags": [
+      "Mesmerist Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "XPRg68ilE9GUSeGu": {
+          "spend": {
+            "tag": "mesmeristTricks",
+            "cost": 2
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

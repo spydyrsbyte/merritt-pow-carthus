@@ -1,0 +1,95 @@
+{
+  "_id": "qpgwVOqTeNObyOiz",
+  "_key": "!items!qpgwVOqTeNObyOiz",
+  "name": "Crafting Competence",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "oK2g3FNmZFFCz79m",
+  "sort": 6029000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Blacksmith"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "8zHH4mX7Vh6tMNj8": {
+        "_id": "8zHH4mX7Vh6tMNj8",
+        "name": "Choose",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "qbJOEwmO": {
+        "_id": "qbJOEwmO",
+        "name": "Choose",
+        "value": "if (action.name !== \"Choose\") return;\nshared.reject = true;\ngame.modules.get(\"merritt-pow\").api.openChoices(item);",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The blacksmith chooses one Craft skill. He gains a competence bonus to that Craft skill equal to his blacksmith level. He may select this talent multiple times, each time choosing a new Craft skill.</p>"
+    },
+    "tag": "insightCraftingCompetence",
+    "tags": [
+      "Smithing Insights"
+    ],
+    "changes": {
+      "IIA4Zkxs": {
+        "_id": "IIA4Zkxs",
+        "formula": "@class.unlevel",
+        "target": "",
+        "type": "competence"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "classChoices": {
+        "fields": [
+          {
+            "key": "skill",
+            "kind": "skill",
+            "label": "Craft skill",
+            "grouping": "craft",
+            "change": "IIA4Zkxs"
+          }
+        ]
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": true,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

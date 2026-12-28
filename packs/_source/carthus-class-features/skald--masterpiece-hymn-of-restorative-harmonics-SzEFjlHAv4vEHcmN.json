@@ -1,0 +1,78 @@
+{
+  "_id": "SzEFjlHAv4vEHcmN",
+  "_key": "!items!SzEFjlHAv4vEHcmN",
+  "name": "Hymn of Restorative Harmonics",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6222000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "rXucB2JRwYcWJEgY": {
+        "_id": "rXucB2JRwYcWJEgY",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "jV5yXAdE": {
+        "_id": "jV5yXAdE",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Hymn of Restorative Harmonics (Sing, Wind)</strong></p><p>You perform a song of such beauty that it touches the soul of any who hear it, allowing them to recover from any adverse conditions.</p><p>Prerequisite: Perform (sing) or Perform (wind) 6 ranks.</p><p>Cost: Feat or 3rd-level bard spell known.</p><p>Effect: At the end of the round on which you complete this song, all allies within 30 feet who observed your performance gain a new saving throw to end the ongoing effects of certain debilitating conditions. An ally who is exhausted, fatigued, nauseated, sickened, staggered, or stunned as the result of a previously failed saving throw can attempt a new saving throw to immediately end one of the above effects. Characters under multiple effects must choose which effect they wish to attempt to end prematurely. Effects that did not grant a save to resist (such as the stun effect of power word stun) can’t be ended by this masterpiece.</p><p>In addition, anyone who observed this performance gains the effects of delay poison at a caster level equal to your bard level.</p><p>Use: 3 bardic performance rounds.</p><p>Action: 1 full round.</p>"
+    },
+    "tag": "masterpieceHymnOfRestorativeHarmonics",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "rXucB2JRwYcWJEgY": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 3
+          },
+          "note": "Action: 1 full round."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "_id": "u9cbVfKEafVoay9Q",
+  "_key": "!items!u9cbVfKEafVoay9Q",
+  "name": "Claws of the Beast",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7EwbB2kHdLmjqYkg",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>You gain Double Slice as a bonus feat, even if you do not meet the prerequisite.  In addition, you can grow two claws that deal 1d4 damage as a swift action. The claws can be retracted as a free action</p>"
+    },
+    "associations": {
+      "classes": [
+        "Bloodclaw Master"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "QDsBhsSdjf24SzOr": {
+        "_id": "QDsBhsSdjf24SzOr",
+        "name": "Grow or Retract the Claws",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "s4vu6awJkI9SFAEy": {
+        "_id": "s4vu6awJkI9SFAEy",
+        "name": "Claw",
+        "sort": 100000,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "mwak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "sizeRoll(1, 4 + 2 * @dFlags.tigerShifting.on, @size)",
+              "types": [
+                "slashing"
+              ]
+            }
+          ]
+        },
+        "ability": {
+          "attack": "str",
+          "damage": "str",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "naturalAttack": {
+          "primary": true
+        }
+      }
+    },
+    "tag": "clawsOfTheBeast"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "m8wqs8jo"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "synergy": {
+          "label": "Tiger Claw Synergy",
+          "own": true,
+          "always": true,
+          "types": [
+            "mwak"
+          ],
+          "attack": "gte(@classLevel, 4)"
+        }
+      }
+    }
+  }
+}

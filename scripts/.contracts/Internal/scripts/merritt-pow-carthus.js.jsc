@@ -1,0 +1,56 @@
+{
+  ".schemaVersion": 1,
+  ".name": "merritt-pow-carthus",
+  ".type": "module",
+  ".description": "Entry point of Merritt POW Carthus. Registers the Rush maneuver type through merritt-pow's maneuver type hook and replaces pf1's languages with the Carthus languages at init.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/merritt-pow-carthus.js",
+  ".sourceHash": "51d32cb2d6b799a125b60a690e9a3d473c937f9fa3aaccd54b53d2076749015d",
+  ".imports": [
+    {
+      ".from": "./Casting/main.mjs",
+      ".names": [
+        {
+          "local": "registerUrPriestCasting",
+          "imported": "registerUrPriestCasting"
+        }
+      ]
+    },
+    {
+      ".from": "./Languages/main.mjs",
+      ".names": [
+        {
+          "local": "replaceLanguages",
+          "imported": "replaceLanguages"
+        }
+      ]
+    }
+  ],
+  ".effects": [
+    "Registers a one-time merritt-pow.registerManeuverKinds hook that registers the rush type with the label MERRITT_POW_CARTHUS.Maneuver.Kinds.rush.",
+    "Registers a one-time init hook that runs replaceLanguages."
+  ],
+  ".relatedSources": [
+    "module.json",
+    "lang/en.json"
+  ],
+  "MODULE_ID": {
+    ".name": "MODULE_ID",
+    ".type": "constant",
+    ".description": "The module's ID.",
+    ".valueType": "string",
+    ".initialExpression": "\"merritt-pow-carthus\"",
+    ".line": 4,
+    ".access": "internal"
+  },
+  "RUSH_KIND": {
+    ".name": "RUSH_KIND",
+    ".type": "constant",
+    ".description": "ID of the Rush maneuver type.",
+    ".valueType": "string",
+    ".initialExpression": "\"rush\"",
+    ".line": 5,
+    ".access": "internal"
+  }
+}

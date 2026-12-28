@@ -1,0 +1,109 @@
+{
+  "_id": "1Oz3LMpBxpZRtTv9",
+  "_key": "!items!1Oz3LMpBxpZRtTv9",
+  "name": "Hypercognitive Focus",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Xfjk0iaD91M5Ey61",
+  "sort": 605000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 6th level, an awakened blade's mind is able to anticipate his needs and subconsciously works to further his effectiveness. Whenever the character recovers one or more maneuvers, he may regain psionic focus as a free action as part of his maneuver recovery. He may only do this one time in a given round. Alternately, the character may expend his psionic focus when casting a psychic spell and recover an expended maneuver.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Awakened Blade"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "M2Y8w8EtR2sUEXqx": {
+        "_id": "M2Y8w8EtR2sUEXqx",
+        "name": "Regain Focus on Recovery",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0",
+          "self": {
+            "value": 1,
+            "maxFormula": "1",
+            "per": "round"
+          }
+        }
+      },
+      "SvldTDMkd40PIIqO": {
+        "_id": "SvldTDMkd40PIIqO",
+        "name": "Recover a Maneuver",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "r98UWWvN": {
+        "_id": "r98UWWvN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "hypercognitiveFocus",
+    "showInCombat": true
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "q9lccc8u"
+    },
+    "merritt-pow": {
+      "use": {
+        "M2Y8w8EtR2sUEXqx": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.OJRrz7AV46wmlNos"
+            }
+          ]
+        },
+        "SvldTDMkd40PIIqO": {
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "ends": "psionicFocus",
+          "recover": 1,
+          "recoverOnly": true
+        }
+      }
+    }
+  }
+}

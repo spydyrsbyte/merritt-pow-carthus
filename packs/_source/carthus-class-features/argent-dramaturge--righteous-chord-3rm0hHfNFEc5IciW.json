@@ -1,0 +1,78 @@
+{
+  "_id": "3rm0hHfNFEc5IciW",
+  "_key": "!items!3rm0hHfNFEc5IciW",
+  "name": "Righteous Chord",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ukq9DiuXD442xYjW",
+  "sort": 6010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Argent Dramaturge"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "B9JJsma3zNGUBLny": {
+        "_id": "B9JJsma3zNGUBLny",
+        "name": "Banish",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "one evil outsider"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "16 + @abilities.cha.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "iqTHVd19": {
+        "_id": "iqTHVd19",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 9th level, as a standard action that costs 2 rounds of argent or bardic performance, the argent dramaturge can affect a single evil outsider within 60 feet as per the spell banishment, treating her character level as her caster level. As a free action, the argent dramaturge can attempt a Perform check with a DC equal to 10 + the HD of the targeted outsider. If successful, she is treated as having presented the targeted outsider with one object or substance the target fears or hates for the purpose of determining the effects of the banishment spell. Activating this argent performance does not end a currently active argent or bardic performance.</p>"
+    },
+    "tag": "righteousChord"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "B9JJsma3zNGUBLny": {
+          "level": 9,
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

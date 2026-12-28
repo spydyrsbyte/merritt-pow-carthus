@@ -1,0 +1,169 @@
+{
+  "_id": "H6C9Vjvxu9vlJXp1",
+  "_key": "!items!H6C9Vjvxu9vlJXp1",
+  "name": "Mutate",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "SEkmorScXseLGYfa",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 1st level, as a result of repeated exposure to her mutagens, the master chymist can now assume a mutagenic form twice per day without imbibing her mutagen. In this form, she gains all the bonuses and penalties of her mutagen and adds together her alchemist and master chymist levels together to determine her effective alchemist level for the duration of this form. Using a mutagen also forces the chymist into this form. Taking a mutagen or using the mutate ability again while in her mutagenic form works normally (with the new mutagen's modifiers replacing the current modifiers, and the longer duration taking precedent). The chymist remains in her mutagenic form until its duration expires, her magic is interrupted (as with an <em>antimagic field</em>), or she expends another use of her mutate ability.</p><p>A chymist may be forced to take her mutagenic form against her will by stress or damage. Anytime the character is in her normal form and has daily uses of the mutate ability available, she may be forced to switch after suffering a critical hit or failing a Fortitude save. In these situations the chymist must make a DC 25 Will save; if she fails, on her next turn she uses a standard action to change to her mutagenic form (which counts as a use of the mutate ability).</p><p>At 5th level, the master chymist can assume her mutagenic form three times per day; this increases to four times per day at 8th level and five times per day at 10th level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Master Chymist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "PA1Zj3JKDzzgSq3D": {
+        "target": "will",
+        "text": "DC 25 against the forced change after a critical hit or a failed Fortitude save"
+      }
+    },
+    "actions": {
+      "xbzTDbZwh7bPcOGq": {
+        "_id": "xbzTDbZwh7bPcOGq",
+        "name": "Assume the Mutagenic Form",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "pDGf4BpyX0dK1cUM": {
+        "_id": "pDGf4BpyX0dK1cUM",
+        "name": "Take the Form by Drinking a Mutagen",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "LnatMBOV": {
+        "_id": "LnatMBOV",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 2,
+      "maxFormula": "2 + gte(@class.unlevel, 5) + gte(@class.unlevel, 8) + gte(@class.unlevel, 10)"
+    },
+    "tag": "mutate"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5jx7mo0hm83j6izeebdv5p"
+    },
+    "merritt-pow": {
+      "use": {
+        "xbzTDbZwh7bPcOGq": {
+          "group": {
+            "name": "mutagen"
+          },
+          "choose": [
+            {
+              "name": "Strength",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.GJ2GpykeSbo1JIF9",
+                  "level": "(@classLevel + @classes.alchemist.level)",
+                  "duration": "10 * (@classLevel + @classes.alchemist.level) * (1 + min(1, @dFlags.extendedMutagen.on))"
+                }
+              ]
+            },
+            {
+              "name": "Dexterity",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.sYsFS2zauGQ0Vhku",
+                  "level": "(@classLevel + @classes.alchemist.level)",
+                  "duration": "10 * (@classLevel + @classes.alchemist.level) * (1 + min(1, @dFlags.extendedMutagen.on))"
+                }
+              ]
+            },
+            {
+              "name": "Constitution",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.m9lJpGZ6F8GJLeRT",
+                  "level": "(@classLevel + @classes.alchemist.level)",
+                  "duration": "10 * (@classLevel + @classes.alchemist.level) * (1 + min(1, @dFlags.extendedMutagen.on))"
+                }
+              ]
+            }
+          ]
+        },
+        "pDGf4BpyX0dK1cUM": {
+          "group": {
+            "name": "mutagen"
+          },
+          "choose": [
+            {
+              "name": "Strength",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.GJ2GpykeSbo1JIF9",
+                  "level": "(@classLevel + @classes.alchemist.level)",
+                  "duration": "10 * (@classLevel + @classes.alchemist.level) * (1 + min(1, @dFlags.extendedMutagen.on))"
+                }
+              ]
+            },
+            {
+              "name": "Dexterity",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.sYsFS2zauGQ0Vhku",
+                  "level": "(@classLevel + @classes.alchemist.level)",
+                  "duration": "10 * (@classLevel + @classes.alchemist.level) * (1 + min(1, @dFlags.extendedMutagen.on))"
+                }
+              ]
+            },
+            {
+              "name": "Constitution",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.m9lJpGZ6F8GJLeRT",
+                  "level": "(@classLevel + @classes.alchemist.level)",
+                  "duration": "10 * (@classLevel + @classes.alchemist.level) * (1 + min(1, @dFlags.extendedMutagen.on))"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

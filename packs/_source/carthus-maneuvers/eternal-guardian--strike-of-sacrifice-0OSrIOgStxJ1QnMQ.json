@@ -1,0 +1,127 @@
+{
+  "_id": "0OSrIOgStxJ1QnMQ",
+  "_key": "!items!0OSrIOgStxJ1QnMQ",
+  "name": "Strike of Sacrifice",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "OchKN6Lutrno5wTM",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "eternal-guardian",
+    "level": 6,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Eternal Guardian (Strike)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> Two Eternal Guardian maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee or ranged attack and 30 feet (see text)</p>\n<p><strong>Target</strong> One creature (see text)</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>You seal a portion of your life force around your allies, protecting them from harm at the cost of your own vulnerability. Make an attack. If it hits, it deals weapon damage as normal plus an additional 6d6 points of damage, and you may lower your AC by up to 1/2 your initiator level and grant all allies within 30 feet an equal bonus to their ACs. Both the reduction of your AC and the bonus to your allies’ ACs lasts for a number of rounds equal to your initiator level.</p>",
+      "summary": ""
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "6d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "oIvNRkUE": {
+        "name": "Lowered armor class",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Lowered armor class",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiator",
+              "end": "initiative"
+            },
+            "changes": {
+              "QT5lGeZp": {
+                "_id": "QT5lGeZp",
+                "formula": "-floor(@initiator / 2)",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      },
+      "m9l3TDE8": {
+        "name": "Raised armor class",
+        "to": "allies",
+        "feet": "30",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Raised armor class",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiator",
+              "end": "initiative"
+            },
+            "changes": {
+              "ubGPUS7I": {
+                "_id": "ubGPUS7I",
+                "formula": "floor(@initiator / 2)",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvd5j0x033103hcbomm9srm"
+    },
+    "merritt-pow": {}
+  }
+}

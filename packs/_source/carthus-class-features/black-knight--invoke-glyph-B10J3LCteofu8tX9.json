@@ -1,0 +1,94 @@
+{
+  "_id": "B10J3LCteofu8tX9",
+  "_key": "!items!B10J3LCteofu8tX9",
+  "name": "Invoke Glyph",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1iC2BP5wVruJLMw5",
+  "sort": 6056000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Black Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "nD3ADdB3ghJJ6BYo": {
+        "target": "allSavingThrows",
+        "text": "+4 against glyph of warding and symbol spells"
+      }
+    },
+    "actions": {
+      "puBV3Q1NvGBDXbfB": {
+        "_id": "puBV3Q1NvGBDXbfB",
+        "name": "Glyph of Warding",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "NVxaPRKy": {
+        "_id": "NVxaPRKy",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "gte(@class.unlevel, 3) + gte(@class.unlevel, 6) + gte(@class.unlevel, 9)"
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>The Black Knight can use glyph of warding as a spell-like ability. While this ability does not require an expensive material component, a single Black Knight can maintain only one glyph of warding at a time; if he uses this spell-like ability a second time, the previously created glyph of warding vanishes. In addition, the Black Knight gains a +4 bonus on saving throws against glyph of warding or symbol spells.</p>"
+    },
+    "tag": "invokeGlyph",
+    "tags": [
+      "Black Knight Discipline",
+      "Discipline of your order",
+      "Discipline of all orders"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "puBV3Q1NvGBDXbfB": {
+          "note": "Caster level [[@attributes.hd.total]]."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.vMcmprAFjdgTVwST"
+        ],
+        "not": []
+      }
+    }
+  }
+}

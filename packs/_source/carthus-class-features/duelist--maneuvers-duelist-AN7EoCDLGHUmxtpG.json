@@ -1,0 +1,108 @@
+{
+  "_id": "AN7EoCDLGHUmxtpG",
+  "_key": "!items!AN7EoCDLGHUmxtpG",
+  "name": "Maneuvers (Duelist)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "noNI8Ht0IhBkH9sg",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A duelist begins his career with knowledge of eight martial maneuvers. The disciplines available to her are Steel Blade, Solar Wind, Tempest Gale, and two other disciplines that he meets the requirements of.</p><p> A duelist's initiation modifier is Charisma. See Path of War for how maneuvers work.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "OI7QnJP1MKbpjKSc": {
+        "_id": "OI7QnJP1MKbpjKSc",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "b6lF4zVrWF8RSWY0": {
+        "_id": "b6lF4zVrWF8RSWY0",
+        "name": "Choose",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        }
+      }
+    },
+    "scriptCalls": {
+      "stjmrIlo": {
+        "_id": "stjmrIlo",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      },
+      "PX6NRtTF": {
+        "_id": "PX6NRtTF",
+        "name": "Choose",
+        "value": "if (action.name !== \"Choose\") return;\nshared.reject = true;\ngame.modules.get(\"merritt-pow\").api.openChoices(item);",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "tag": "maneuvers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ql573f6h"
+    },
+    "merritt-pow": {
+      "use": {
+        "OI7QnJP1MKbpjKSc": {
+          "recover": 1,
+          "recoverOnly": true
+        }
+      },
+      "disciplines": {
+        "list": [
+          "steel-blade",
+          "solar-wind",
+          "tempest-gale"
+        ],
+        "choice": [
+          {
+            "count": 2,
+            "options": [],
+            "alignment": ""
+          }
+        ]
+      }
+    }
+  }
+}

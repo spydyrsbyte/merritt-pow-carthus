@@ -1,0 +1,87 @@
+{
+  "_id": "eTpmbC16yob8CF32",
+  "_key": "!items!eTpmbC16yob8CF32",
+  "name": "Grant Freedom",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZJHDACycrMPonZOn",
+  "sort": 906000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 9th level, a Gray Corsair gains the effects of <em>freedom of movement</em> as a constant spell-like ability (his effective caster level equals his class level). As a swift action, he can transfer this effect to a creature by touch, but in this case the effect persists for only 1 minute per effective caster level. When he does so, he regains the benefits of this ability 24 hours later.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Gray Corsair"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "d3KqBa0Gkc6RE2PS": {
+        "target": "effect",
+        "text": "Freedom of movement, unless it was given away in the last 24 hours."
+      }
+    },
+    "actions": {
+      "7lvHw8mgXHyx5yTQ": {
+        "_id": "7lvHw8mgXHyx5yTQ",
+        "name": "Give It to a Creature",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "MjPRRz2c": {
+        "_id": "MjPRRz2c",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "grantFreedom"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5gdxd30z4q3j6iqicnlxps"
+    },
+    "merritt-pow": {
+      "use": {
+        "7lvHw8mgXHyx5yTQ": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.eleRKAhPOnIgRCFj",
+              "level": "@classLevel",
+              "duration": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "_id": "CtMifrtttAB0Kekr",
+  "_key": "!items!CtMifrtttAB0Kekr",
+  "name": "Wild Nights",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6492000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "weMgjQKRIZbbIBcS": {
+        "_id": "weMgjQKRIZbbIBcS",
+        "name": "Wild Nights",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "max(1, @abilities.cha.mod)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "cVGWyvO0": {
+        "_id": "cVGWyvO0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + floor(@class.unlevel / 5)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, you call upon the ecstatic revelries of the urban gods to affect you and your allies. You gain a +1 dodge bonus to AC, a +1 morale bonus to attack rolls and damage rolls with melee weapons, and a +4 morale bonus to Constitution. The bonuses to AC, attack rolls, and damage rolls increase by +1 for every 5 oracle levels you possess. Allies within 60 ft. of you who can hear or see you may spend a move action to gain the same bonuses to AC, attack, and damage rolls. At 7th level, allies need only spend a swift action to gain these bonuses. The bonuses last for a number of rounds equal to your Charisma modifier. You may use this ability once per day at 1st level and one additional time per day for every 5 oracle levels you possess. This is a mind-affecting poison effect.</p>"
+    },
+    "tag": "streetsMysteryWildNights",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "weMgjQKRIZbbIBcS": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6RD6LCwu2K4S6okX",
+              "duration": "max(1, @abilities.cha.mod)"
+            }
+          ],
+          "to": "allies",
+          "feet": 60
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.kbSuUYHYaxHyat27"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "_id": "CqUhbDLnMRC1tOUq",
+  "_key": "!items!CqUhbDLnMRC1tOUq",
+  "name": "Justice",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XSCYQY9cQOBjkIzo",
+  "sort": 6017000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "zJoDIbFoVjNlFBm7": {
+        "_id": "zJoDIbFoVjNlFBm7",
+        "name": "Pronounce Judgment",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "wdhSXLkififJZcmK": {
+        "_id": "wdhSXLkififJZcmK",
+        "name": "Change or Add",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "vIQPiYYHzMZPImd0": {
+        "_id": "vIQPiYYHzMZPImd0",
+        "name": "End",
+        "sort": 200000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "JTc52IgN": {
+        "_id": "JTc52IgN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>This judgment spurs the inquisitor to seek justice, granting a +1 sacred bonus on all attack rolls. This bonus increases by +1 for every five inquisitor levels she possesses. At 10th level, this bonus is doubled on all attack rolls made to confirm critical hits.</p>"
+    },
+    "tag": "justice"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "zJoDIbFoVjNlFBm7": {
+          "spend": {
+            "tag": "judgment",
+            "cost": 1
+          },
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 8) + gte(@classLevel, 16)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.McCnd1xe65TO4ADV",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "wdhSXLkififJZcmK": {
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 8) + gte(@classLevel, 16)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.McCnd1xe65TO4ADV",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "vIQPiYYHzMZPImd0": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.McCnd1xe65TO4ADV"
+          ]
+        }
+      }
+    }
+  }
+}

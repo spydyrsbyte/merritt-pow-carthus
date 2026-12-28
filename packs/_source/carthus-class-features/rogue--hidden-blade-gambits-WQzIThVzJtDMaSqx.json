@@ -1,0 +1,187 @@
+{
+  "_id": "WQzIThVzJtDMaSqx",
+  "_key": "!items!WQzIThVzJtDMaSqx",
+  "name": "Gambits",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "jVtMO0Qgqd49vfj0",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Rogue"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "9VjHY8XEu69X2qgX": {
+        "_id": "9VjHY8XEu69X2qgX",
+        "name": "Gambits",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "uqqf414P": {
+        "_id": "uqqf414P",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "gambits",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A hidden blade is a cunning warrior who seizes opportunities as they present themselves to put his enemies in untenable positions. At 1st level, a hidden blade selects two gambits from the gambits available to Warlord. At 4th level and every four levels thereafter, a hidden blade selects an additional gambit to learn. Any gambit that would normally use the hidden blade's Charisma modifier to determine its effects instead uses her hidden blade initiation modifier. These gambits allow the hidden blade to recover maneuvers. Due to their reliance on the stresses of combat to bring out the best of the hidden blade, gambits cannot be used outside combat.</p><p>A gambit has two aspects: a risk and a reward. A gambit's risk describes an action the hidden blade must take in order to play the gambit. The hidden blade begin a gambit as a swift action, then performs the gambit's risk action. She may add her hidden blade initiation modifier as a luck bonus on any d20 rolls made while performing this action (such as the Acrobatics check of an acrobatic gambit, or the attack roll of a brave gambit). The hidden blade only gets this bonus if she used a swift action to begin the gambit; if taking the actions normally, she gains no additional benefits. If the hidden blade initiates a maneuver as part of a gambit, she cannot recover that maneuver when the gambit is completed (even if it's her only expended maneuver).</p><p>If the hidden blade succeeds at her gambit's risk, she recovers a number of expended maneuvers equal to her hidden blade initiation modifier (minimum 2) and gains the reward listed in the gambit's description. Allies who would gain a benefit from the gambit's reward must be within 60 feet of the hidden blade and able to see her perform the gambit's risk.</p><p>If the hidden blade fails her gambit (such as missing the charge attack of a brave gambit, or failing the saving throw of an unbreakable gambit), she suffers the gambit's rake, recovering only a single expended maneuver and taking a –2 penalty on all d20 rolls for one round.</p><table><tr><th>Gambit</th><th>Risk</th><th>Reward</th></tr><tr><td>Battering Ram Gambit</td><td>The warlord attempts an overrun combat maneuver against an opponent.</td><td>Other allies adjacent to the overruned opponent may make an attack of opportunity against that creature.</td></tr><tr><td>Chessmaster’s Gambit</td><td>The warlord attempts a reposition combat maneuver against an opponent.</td><td>The warlord is able to move the opponent into an undesirable position, and that opponent takes a penalty to their AC equal to the warlord’s initiation modifier until the start of the warlord’s next turn.</td></tr><tr><td>Dastardly Gambit</td><td>The warlord makes a dirty trick attempt.</td><td>The warlord and each of his allies gain a morale bonus equal to the warlord’s initiation modifier on the damage roll of the next attack they make before the start of the warlord’s next turn.</td></tr><tr><td>Deadeye Gambit</td><td>The warlord attempts a called shot.</td><td>The warlord and each of his allies gain temporary hit points equal to his warlord initiation modifier. These temporary hit points last until the end of the encounter or until used.</td></tr><tr><td>Duelist’s Gambit</td><td>The warlord makes a disarm attempt.</td><td>The warlord can make an attack of opportunity against the disarmed opponent. If he hits, he gain a morale bonus on the damage roll equal to his warlord initiation modifier.</td></tr><tr><td>Gatecrasher Gambit</td><td>The warlord makes a bull rush attempt.</td><td>The opponent is so rattled by the warlord’s deft bull rush, that he suffers a penalty equal to his warlord initiation modifier for one round on all d20 rolls.</td></tr><tr><td>Grappler Gambit</td><td>The warlord makes a grapple attempt (but not a grapple check in response to being grappled).</td><td>When the warlord has the successfully grappled opponent pinned, the warlord gains a morale bonus on damage rolls when dealing damage as part of a grapple check equal to his warlord initiation modifier. This ability lasts until the opponent escapes the grapple.</td></tr><tr><td>Oxen’s Gambit</td><td>The warlord attempts a drag combat maneuver against an opponent.</td><td>The warlord boldly grabs his target and drags them around while inspiring his allies to action; for every 5 feet the warlord drags the opponent, his allies (other than himself) may move 5 feet without provoking attacks of opportunity as a free action, even if it isn’t their turns.</td></tr><tr><td>Rascal’s Gambit</td><td>The warlord makes a feint attempt.</td><td>The creature the warlord successfully feinted at becomes flat-footed until the start of its next turn.</td></tr><tr><td>Ravager’s Gambit</td><td>The warlord makes a sunder attempt.</td><td>The warlord’s sundering attack ignores a number of points of the targeted object’s hardness equal to his warlord initiation modifier.</td></tr><tr><td>Smashing Gambit</td><td>The warlord attempts a Strength check to break something.</td><td>The warlord gains a bonus on his next attack roll equal to his Charisma modifier (minimum 1).</td></tr><tr><td>Sweeping Gambit</td><td>The warlord makes a trip attempt.</td><td>The warlord can make an attack of opportunity against the tripped opponent. If he hits, he gain a morale bonus on the damage roll equal to his warlord initiation modifier.</td></tr><tr><td>Thieving Gambit</td><td>The warlord attempts a steal combat maneuver against an opponent.</td><td>By successfully stealing an opponent’s item, the warlord infuriates them to the point of heedless anger. That opponent takes a penalty to their AC equal to the warlord’s initiation modifier, but gains a +2 bonus on damage rolls against the warlord. Both the penalty and bonus last until the start of the warlord’s next turn.</td></tr><tr><td>Unbreakable Gambit</td><td>The warlord makes a Fortitude or Will save against a non-harmless extraordinary ability, maneuver, power, spell, spell-like or supernatural ability ability. Unlike other gambits, unbreakable gambit can be activated as an immediate action.</td><td>The warlord regains a number of hit points equal to three times his warlord initiation modifier.</td></tr><tr><td>Victory Gambit</td><td>Unlike other gambits, the warlord must activate this gambit at the start of his turn, before taking other actions. When he does so, he chooses an opponent. If he reduces that opponent to 0 or fewer hit points this turn, the gambit is a success. Otherwise, it is a failure. This gambit does not add the warlord’s initiation modifier as a luck bonus on any d20 rolls.</td><td>The warlord and each of his allies gain a morale bonus on their next attack roll during this encounter equal to the warlord’s initiation modifier.</td></tr></table>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "9VjHY8XEu69X2qgX": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.yysgWAnhbyoQushm",
+              "values": {
+                "cha": "@abilities.cha.mod"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "picks": [
+        {
+          "id": "QRsi68JH3srlFxE9",
+          "level": 1,
+          "name": "Gambit",
+          "filters": {
+            "tag": [
+              "Gambit"
+            ],
+            "class": [
+              "Warlord"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "lBsnW9GgqPnWrHBW",
+          "level": 1,
+          "name": "Gambit",
+          "filters": {
+            "tag": [
+              "Gambit"
+            ],
+            "class": [
+              "Warlord"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "m5JfAciRLVjqHU0h",
+          "level": 4,
+          "name": "Gambit",
+          "filters": {
+            "tag": [
+              "Gambit"
+            ],
+            "class": [
+              "Warlord"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "q9TmHyU1Q6ktOjcF",
+          "level": 8,
+          "name": "Gambit",
+          "filters": {
+            "tag": [
+              "Gambit"
+            ],
+            "class": [
+              "Warlord"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "AnF8UW801u9hqsPf",
+          "level": 12,
+          "name": "Gambit",
+          "filters": {
+            "tag": [
+              "Gambit"
+            ],
+            "class": [
+              "Warlord"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "TvVdDR4VlRrlvLtJ",
+          "level": 16,
+          "name": "Gambit",
+          "filters": {
+            "tag": [
+              "Gambit"
+            ],
+            "class": [
+              "Warlord"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "K0ASvAsCAuGpPaKY",
+          "level": 20,
+          "name": "Gambit",
+          "filters": {
+            "tag": [
+              "Gambit"
+            ],
+            "class": [
+              "Warlord"
+            ],
+            "pack": []
+          }
+        }
+      ]
+    }
+  }
+}

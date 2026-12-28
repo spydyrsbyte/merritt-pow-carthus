@@ -1,0 +1,75 @@
+{
+  "_id": "5eBbsyGtiVDMj2bB",
+  "_key": "!items!5eBbsyGtiVDMj2bB",
+  "name": "Phase Arrow",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "o2WSXTD31PHcxB6Z",
+  "sort": 603000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 6th level, an arcane archer can launch an arrow once per day at a target known to him within range, and the arrow travels to the target in a straight path, passing through any nonmagical barrier or wall in its way. (Any magical barrier stops the arrow.) This ability negates cover, concealment, armor, and shield modifiers, but otherwise the attack is rolled normally. Using this ability is a standard action (and shooting the arrow is part of the action). An arcane archer can use this ability once per day at 6th level, and one additional time per day for every two levels beyond 6th, to a maximum of three times per day at 10th level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Arcane Archer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "OtKyGDG7hiPBx6uv": {
+        "_id": "OtKyGDG7hiPBx6uv",
+        "name": "Phase Arrow",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one target known to you within range"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "G3xP4GZl": {
+        "_id": "G3xP4GZl",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1 + floor((@class.unlevel - 6) / 2)"
+    },
+    "tag": "phaseArrow"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5m4xxk005j3j6iwidmwpbi"
+    },
+    "merritt-pow": {
+      "use": {
+        "OtKyGDG7hiPBx6uv": {
+          "note": "Attack roll as normal, no cover, concealment, armor or shield bonus."
+        }
+      }
+    }
+  }
+}

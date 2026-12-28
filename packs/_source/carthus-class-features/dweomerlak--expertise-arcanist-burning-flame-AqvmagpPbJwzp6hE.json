@@ -1,0 +1,112 @@
+{
+  "_id": "AqvmagpPbJwzp6hE",
+  "_key": "!items!AqvmagpPbJwzp6hE",
+  "name": "Burning Flame",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6027000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "kZatGGdt": {
+        "_id": "kZatGGdt",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Whenever the arcanist uses the flame arc exploit, she can expend 2 points from her arcane reservoir instead of one. If she does, each target catches on fire if it fails its saving throw. Until the fire is extinguished, the target takes 3d6 points of fire damage at the start of each of its turns. The target can attempt a Reflex saving throw as a full-round action to extinguish the flames. Applying at least 1 gallon of water to the target automatically extinguishes the flames.</p><p>The arcanist must have the @UUID[Compendium.pf1.class-abilities.gxiVBtQ9S1naEMJq]{flame arc} exploit to select this exploit.</p>"
+    },
+    "actions": {
+      "n606k5ocednkxul4": {
+        "_id": "n606k5ocednkxul4",
+        "actionType": "spellsave",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "area": "30-foot line",
+        "areaTemplate": {
+          "color": "#cf7826",
+          "size": "30",
+          "type": "line"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2))d6 + @abilities.cha.mod",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Reflex half and negates catching fire",
+          "type": "ref"
+        },
+        "sort": 0,
+        "target": {
+          "value": "Creatures in the area"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "arcanistExploitsBurningFlame",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "n606k5ocednkxul4": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 2
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 11,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

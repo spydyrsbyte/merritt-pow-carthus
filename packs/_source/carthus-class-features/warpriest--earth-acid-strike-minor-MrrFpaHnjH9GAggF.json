@@ -1,0 +1,87 @@
+{
+  "_id": "MrrFpaHnjH9GAggF",
+  "_key": "!items!MrrFpaHnjH9GAggF",
+  "name": "Acid Strike (minor)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6033000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Rnpw1QKC3DAcYhr4": {
+        "_id": "Rnpw1QKC3DAcYhr4",
+        "name": "Acid Strike",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d4",
+              "types": [
+                "acid"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "g4wgRJOD": {
+        "_id": "g4wgRJOD",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 1st level, you can touch one weapon and enhance it with acidic potency. For 1 minute, this weapon emits acrid fumes that deal an additional 1d4 points of acid damage with each strike. This additional damage doesn’t stack with the additional damage from the corrosive weapon special ability.</p>"
+    },
+    "tag": "earthAcidStrikeMinor",
+    "tags": [
+      "Earth"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Rnpw1QKC3DAcYhr4": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "_id": "DjyxounFXYpfsdTT",
+  "_key": "!items!DjyxounFXYpfsdTT",
+  "name": "Vigilance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ClxP597ApuCXeAC6",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Black Thorn Signifier Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "byle3dpM2ECqa5BQ": {
+        "_id": "byle3dpM2ECqa5BQ",
+        "name": "See through Barriers",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "5"
+        },
+        "target": {
+          "value": "one creature, object or 5-foot square"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "CU0xVc14": {
+        "_id": "CU0xVc14",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The Black Thorn signifer can see through up to 5 feet of stone, wood, or similar barriers as if they didn’t exist. This effect cannot penetrate metal of any kind.</p>"
+    },
+    "tag": "assiduousGazeVigilance",
+    "tags": [
+      "Assiduous Gaze"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "byle3dpM2ECqa5BQ": {
+          "spend": {
+            "tag": "assiduousGaze",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

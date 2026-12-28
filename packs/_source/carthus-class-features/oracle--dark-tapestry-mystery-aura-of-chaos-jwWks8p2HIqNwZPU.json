@@ -1,0 +1,80 @@
+{
+  "_id": "jwWks8p2HIqNwZPU",
+  "_key": "!items!jwWks8p2HIqNwZPU",
+  "name": "Aura of Chaos",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6151000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "DtBChkSGn4FTb4Mr": {
+        "_id": "DtBChkSGn4FTb4Mr",
+        "name": "Aura of Chaos",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, @class.unlevel)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You can surround yourself with a field of wild energies. These energies manifest as a 15-foot aura of chaos for a number of rounds per day equal to your oracle level. All creatures within this aura other than you must declare one type of action at the start of their turn (attack, cast a spell, move, use an item, or activate a special ability) and make a Will save (10 + half your oracle level + your Charisma modifier). Creatures that fail the Will save must take an action other than their declared action. If they succeed, they must take the declared action. Creatures cannot select actions that they cannot perform. You must be at least 7th level to select this revelation.</p>"
+    },
+    "tag": "darkTapestryMysteryAuraOfChaos",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 7,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.i7mvwN1ckRrrDS51"
+        ],
+        "not": []
+      }
+    }
+  }
+}

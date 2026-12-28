@@ -1,0 +1,65 @@
+{
+  "_id": "9x2D30gXJ19vEIgC",
+  "_key": "!items!9x2D30gXJ19vEIgC",
+  "name": "Divine Challenge",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RVTsOlg9YCljrhWU",
+  "sort": 6218000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a swift action, you can challenge a visible foe within 30 feet, gaining a +1 sacred bonus to your AC against that creature’s attacks and a bonus equal to 1/2 your cleric level on Bluff skill checks to feint against it. These bonuses last for a number of rounds equal to 1/2 your cleric level. You can use this ability a number of times per day equal to 3 + your Wisdom modifier.</p>"
+    },
+    "actions": {
+      "2vhralheuiozmr8c": {
+        "_id": "2vhralheuiozmr8c",
+        "activation": {
+          "type": "swift",
+          "unchained": {
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "floor(@class.unlevel / 2)"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "sort": 0,
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "3 + @abilities.wis.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "duelsSubdomainDivineChallenge",
+    "tags": [
+      "Duels Subdomain"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

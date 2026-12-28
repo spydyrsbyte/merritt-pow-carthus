@@ -1,0 +1,73 @@
+{
+  "_id": "Pz80Je9c32ExLdWJ",
+  "_key": "!items!Pz80Je9c32ExLdWJ",
+  "name": "Swift Step",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6360000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "7wbeClZJt1SQWM8O": {
+        "_id": "7wbeClZJt1SQWM8O",
+        "name": "Swift Step",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "0snLqVwG": {
+        "_id": "0snLqVwG",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>By spending two points of Ki as a swift action, an Iga ninja can make one additional move action during her turn. This move action can only be used to move.</p>"
+    },
+    "tag": "igaClanSwiftStep",
+    "tags": [
+      "Iga Clan"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "7wbeClZJt1SQWM8O": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

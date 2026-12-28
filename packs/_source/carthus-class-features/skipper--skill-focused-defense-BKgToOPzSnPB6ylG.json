@@ -1,0 +1,90 @@
+{
+  "_id": "BKgToOPzSnPB6ylG",
+  "_key": "!items!BKgToOPzSnPB6ylG",
+  "name": "Focused Defense",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7n8w61kJJVzslokp",
+  "sort": 6014000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skipper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "p5cPVylEyOECO6Rq": {
+        "_id": "p5cPVylEyOECO6Rq",
+        "name": "Fight Defensively with Focus",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "tsuWnL7a": {
+        "_id": "tsuWnL7a",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When fighting defensively or using combat expertise or the total defense action, the skipper adds her Wisdom modifier as a dodge bonus to her AC so long as she maintains psionic focus. The skipper must be at least 4th level to select this skipping skill.</p>"
+    },
+    "tag": "skillFocusedDefense",
+    "tags": [
+      "Skipping Skills"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "p5cPVylEyOECO6Rq": {
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.cW30Rr5odp2YdKPb"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

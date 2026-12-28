@@ -1,0 +1,66 @@
+{
+  "_id": "LPakL8svPjeCNQ7P",
+  "_key": "!items!LPakL8svPjeCNQ7P",
+  "name": "Protective Ward",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ir2x86KzOY7FDTTf",
+  "sort": 6030000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Wizard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, you can create a 10-foot-radius field of protective magic centered on you that lasts for a number of rounds equal to your Intelligence modifier. All allies in this area (including you) receive a +1 deflection bonus to their AC. This bonus increases by +1 for every five wizard levels you possess. You can use this ability a number of times per day equal to 3 + your Intelligence modifier.</p>"
+    },
+    "actions": {
+      "400za3sy54uivilo": {
+        "_id": "400za3sy54uivilo",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "size": "10",
+          "type": "circle"
+        },
+        "duration": {
+          "units": "round",
+          "value": "@abilities.int.mod"
+        },
+        "name": null,
+        "range": {
+          "units": "personal"
+        },
+        "sort": 0,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "3 + @abilities.int.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "abjurationSchoolProtectiveWard",
+    "tags": [
+      "Abjuration School"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

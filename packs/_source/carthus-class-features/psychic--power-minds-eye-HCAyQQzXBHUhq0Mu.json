@@ -1,0 +1,70 @@
+{
+  "_id": "HCAyQQzXBHUhq0Mu",
+  "_key": "!items!HCAyQQzXBHUhq0Mu",
+  "name": "Mind's Eye",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "dWFAG9Wx6A57Y7t7",
+  "sort": 6072000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Psychic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "Els104Wa": {
+        "_id": "Els104Wa",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Some psychics train their visual and psychic senses, binding them together into a unified focus to better guide their ranged spells and place them with uncanny precision. While casting a spell that requires a ranged attack roll, the psychic can spend 2 points from her phrenic pool and gain a +4 insight bonus on the attack roll.</p>\n<p>The psychic can spend 1 additional point to ignore penalties from cover (but not total cover).</p>"
+    },
+    "actions": {
+      "qftxukwuaemqnlly": {
+        "_id": "qftxukwuaemqnlly",
+        "activation": {
+          "type": "free",
+          "unchained": {
+            "type": "free"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "powerMindsEye",
+    "tags": [
+      "Discipline Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "qftxukwuaemqnlly": {
+          "spend": {
+            "tag": "phrenicPool",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

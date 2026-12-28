@@ -1,0 +1,84 @@
+{
+  "_id": "uxjAb3IpREeh9xPu",
+  "_key": "!items!uxjAb3IpREeh9xPu",
+  "name": "Shielding",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "5cI1jBFqfB49S74M",
+  "sort": 6047000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Adventuring Field Agent"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "0TVxOkm2yKLRfNPV": {
+        "_id": "0TVxOkm2yKLRfNPV",
+        "name": "Shield Yourself",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Hc2tfU0x": {
+        "_id": "Hc2tfU0x",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "description": {
+      "value": "<p>Once per day, the Pathfinder field agent can activate herwayfinderto gain a +2 deflection bonus to AC for a number of minutes equal to her Pathfinder field agent level. This bonus increases by 1 for every 5 class levels the Pathfinder field agent possesses.</p>"
+    },
+    "tag": "wayfinderUpgradeShielding",
+    "tags": [
+      "Wayfinder Upgrade"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "0TVxOkm2yKLRfNPV": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.P9uZ2F12967DTKKH",
+              "level": "@classLevel",
+              "duration": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

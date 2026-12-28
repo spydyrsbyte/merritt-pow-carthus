@@ -1,0 +1,137 @@
+{
+  "_id": "yt1fTDoFvt3ncahH",
+  "_key": "!items!yt1fTDoFvt3ncahH",
+  "name": "Shadows out of Light",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6065000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "tmI4A2Sr": {
+        "_id": "tmI4A2Sr",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The arcanist can spend 1 point from his arcane reservoir to pull fiendish essence from the Outer Rifts into his own shadow. Malformed and nearly amorphous, the shadow-things swarm across his body, turning his eyes completely black and distorting his physical form. These shadows persist for 1 round per 2 arcanist levels (minimum of 1 round) and grant the arcanist a +2 deflection bonus to his Armor Class. The shadows are threatening, and as long as they persist the arcanist is considered armed for the purpose of flanking or threatening an attack of opportunity. Whenever a creature provokes an attack of opportunity from the arcanist, he may make the attack of opportunity with his shadow, striking as a touch attack that deals a number of points of cold damage equal to 1d6 + the arcanist's Charisma modifier plus 1 point of Strength damage. A successful Fortitude saving throw negates the Strength damage. This ability does not itself increase the number of attacks of opportunity the arcanist can make in a round, but feats likeCombat Reflexesdo allow him to make multiple attacks of opportunity with his shadow. The shadows cannot be compelled to make normal attacks—they lash out in this way only as a reaction to being provoked.</p>"
+    },
+    "actions": {
+      "ZsG9UNoSXRGZ2hDx": {
+        "_id": "ZsG9UNoSXRGZ2hDx",
+        "ability": {
+          "attack": "str",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "actionType": "mwak",
+        "activation": {
+          "type": "attack",
+          "unchained": {
+            "type": "attack"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6 + @abilities.cha.mod",
+              "types": [
+                "cold"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": "Attack of Opportunity",
+        "notes": {
+          "effect": [
+            "+[[1]] Strength damage"
+          ]
+        },
+        "range": {
+          "units": "touch"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel /2) + @abilities.cha.mod",
+          "description": "Fortitude negates strength damage",
+          "type": "fort"
+        },
+        "sort": 100000,
+        "target": {
+          "value": "one creature"
+        },
+        "touch": true,
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "f9lqv32qw748pl9h": {
+        "_id": "f9lqv32qw748pl9h",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "max(floor(@class.level/2), 1)"
+        },
+        "name": null,
+        "range": {
+          "units": "personal"
+        },
+        "sort": 0,
+        "target": {
+          "value": "self"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "arcanistExploitsShadowsOutOfLight",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ZsG9UNoSXRGZ2hDx": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          }
+        },
+        "f9lqv32qw748pl9h": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

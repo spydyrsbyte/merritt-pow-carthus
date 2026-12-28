@@ -1,0 +1,93 @@
+{
+  "_id": "8GiWY141Cm0wJvMC",
+  "_key": "!items!8GiWY141Cm0wJvMC",
+  "name": "Mental Discord",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6038000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "ARpenwUo": {
+        "_id": "ARpenwUo",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>As a standard action, you can expend 1 point of mental focus to disrupt the mind of one living creature within 30 feet. The creature can attempt a Will saving throw to negate the effect. If it fails the save, the creature can’t concentrate on any spell effects and must succeed at a concentration check to cast any spell (DC = 15 + double the spell level). The affected creature takes a –4 penalty on this check if the spell includes a thought component. The creature takes a –2 penalty on all Will saving throws while under this effect. This effect lasts for 1 round per occultist level you possess.</p>"
+    },
+    "actions": {
+      "jow0rilzb4h1sxym": {
+        "_id": "jow0rilzb4h1sxym",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "@class.level"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "sort": 0,
+        "target": {
+          "value": "one living creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "enchantmentImplementMentalDiscord",
+    "tags": [
+      "Focus Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "jow0rilzb4h1sxym": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.MrBknflg6JDInx8E"
+        ],
+        "not": []
+      }
+    }
+  }
+}

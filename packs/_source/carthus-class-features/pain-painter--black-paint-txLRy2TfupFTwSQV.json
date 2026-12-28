@@ -1,0 +1,153 @@
+{
+  "_id": "txLRy2TfupFTwSQV",
+  "_key": "!items!txLRy2TfupFTwSQV",
+  "name": "Black Paint",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "yFFsKY53XAQQhjsv",
+  "sort": 210000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>The target is Blinded or Deafened for 1 round. Successive attacks add 1 round to the duration. This has no effect on creatures which do not rely on sight or sound to perceive. This is a Poison effect.</p><p>At 4th level, you gain access to blue paint:</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pain Painter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "BdDri8lIXfCfcwPy": {
+        "_id": "BdDri8lIXfCfcwPy",
+        "name": "Blind the Target",
+        "sort": 0,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak"
+      },
+      "7BLPfztPEb0k4toD": {
+        "_id": "7BLPfztPEb0k4toD",
+        "name": "Blind the Target: Another Layer",
+        "sort": 100000,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak"
+      },
+      "BGxI96GgmE5dgEhE": {
+        "_id": "BGxI96GgmE5dgEhE",
+        "name": "Deafen the Target",
+        "sort": 200000,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak"
+      },
+      "Ac5z2tRmWDTsTJwP": {
+        "_id": "Ac5z2tRmWDTsTJwP",
+        "name": "Deafen the Target: Another Layer",
+        "sort": 300000,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak"
+      }
+    },
+    "scriptCalls": {
+      "1FueBLsR": {
+        "_id": "1FueBLsR",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "blackPaint"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "t24m5lxw"
+    },
+    "merritt-pow": {
+      "use": {
+        "BdDri8lIXfCfcwPy": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.7hotxiZTLXpwIqCQ",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "7BLPfztPEb0k4toD": {
+          "to": "target",
+          "extend": {
+            "tag": "paintBlackBlindtheTarget",
+            "rounds": 1
+          }
+        },
+        "BGxI96GgmE5dgEhE": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.cmYleJvcCZD1JONP",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "Ac5z2tRmWDTsTJwP": {
+          "to": "target",
+          "extend": {
+            "tag": "paintBlackDeafentheTarget",
+            "rounds": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "_id": "Kq90DtxQgOFfh3Or",
+  "_key": "!items!Kq90DtxQgOFfh3Or",
+  "name": "Black Blood Resistance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5078000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 8th level, you gain resistance 5 to cold and a +2 bonus on saving throws against ability drain, death effects, disease, energy drain, paralysis, and poison. At 16th level, this resistance increases to 10 and the saving throw bonus increases to +4.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "contextNotes": {
+      "1fz7woou9ueFy0Tk": {
+        "target": "allSavingThrows",
+        "text": "+[[ifelse(gte(@class.unlevel, 16), 4, 2)]] against ability drain, death effects, disease, energy drain, paralysis and poison."
+      }
+    },
+    "eres": [
+      {
+        "formula": "ifelse(gte(@class.unlevel, 16), 10, 5)",
+        "types": [
+          "cold"
+        ]
+      }
+    ],
+    "tags": [
+      "8th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.GFrxBb3dM5jxn89n"
+        ],
+        "not": []
+      }
+    }
+  }
+}

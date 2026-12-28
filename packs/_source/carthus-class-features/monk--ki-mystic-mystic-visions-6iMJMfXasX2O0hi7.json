@@ -1,0 +1,73 @@
+{
+  "_id": "6iMJMfXasX2O0hi7",
+  "_key": "!items!6iMJMfXasX2O0hi7",
+  "name": "Mystic Visions",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "o7FT3ZZX45DaaXxF",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "hpIfMoQmk0ao4Cja": {
+        "_id": "hpIfMoQmk0ao4Cja",
+        "name": "Mystic Visions",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "PJ4ZdgJH": {
+        "_id": "PJ4ZdgJH",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "mysticVisions",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 12th level, a ki mystic may receive mystic visions when he rests. These visions can come as a dream, an epiphany, or even as the voice of an old friend whispering in the monk’s mind. The effect is similar to a divination spell with a caster level equal to the monk’s level. The divination has no casting time; it is just part of the normal dreams or visions that occur every night. Using this ability costs 2 ki points that are removed from the next day’s total.</p><p><em>This ability replaces the ki power gained at 12th level.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "hpIfMoQmk0ao4Cja": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

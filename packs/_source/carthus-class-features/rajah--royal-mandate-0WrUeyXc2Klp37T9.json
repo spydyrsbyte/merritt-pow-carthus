@@ -1,0 +1,105 @@
+{
+  "_id": "0WrUeyXc2Klp37T9",
+  "_key": "!items!0WrUeyXc2Klp37T9",
+  "name": "Royal Mandate",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xUFOYfugGknmm7b9",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The rajah is a true ruler and guide among mortals, and can spur them on to achieve greatness with mere words. As a standard action, the rajah can issue a command to another one of their allies within Close range (25 feet plus 5 feet per two rajah levels) that can see or hear the rajah. When they do so, the rajah chooses one of the following orders to issue, and the affected ally may obey the command as a free action (even outside of their turn). This command is either visual in nature, audible, or both (chosen by the rajah). </p><ul><li><strong><em>Attack</em></strong><em>:</em> The commanded ally makes an attack with a melee or ranged weapon at their highest attack bonus. If they make a ranged weapon attack, it provokes attacks of opportunity as normal.</li><li><strong><em>Bolster</em></strong><em>:</em> The commanded ally gains a +1 morale bonus to saving throws until the beginning of the rajah's next turn. This bonus to saves increases by an additional +1 at 6th, 12th, and 18th level. Additionally, if the ally is suffering from an effect that was caused by a failed saving throw, the ally may immediately make a new save against that ability. If they succeed, they end the effect as if they had initially passed the saving throw. If the effect is an ongoing effect that allows for multiple saving throws over time to negate it, such as a poison or disease, a successful save is instead treated as one successful save towards removing that condition. Failing this additional save does not cause them to suffer any effects of the effect. A single instance of condition affecting the ally can only be affected by this ability once, even if the ally fails their additional saving throw. If the ally is suffering from multiple conditions that could be affected by this ability, they choose only a single one of them to make a save against.</li><li><strong><em>Fortify</em></strong><em>:</em> The commanded ally gains a morale bonus to AC equal to the rajah's Charisma modifier (minimum +0), and temporary hit points equal to the rajah's Charisma modifier + the rajah's class level until the beginning of the rajah's next turn. This bonus to AC increases by +1 at 6th, 12th, and 18th level.</li><li><strong><em>Move</em></strong><em>:</em> The commanded ally moves up to their speed, provoking attacks of opportunity for this movement as normal.</li></ul>"
+    },
+    "associations": {
+      "classes": [
+        "Rajah"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "F3FIOtxPxYOrUYhB": {
+        "_id": "F3FIOtxPxYOrUYhB",
+        "name": "Royal Mandate",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "oCD3Qnpz": {
+        "_id": "oCD3Qnpz",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "royalMandate"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ubabug7h"
+    },
+    "merritt-pow": {
+      "use": {
+        "F3FIOtxPxYOrUYhB": {
+          "to": "target",
+          "feet": "25 + 5 * floor(@classLevel / 2)",
+          "choose": [
+            {
+              "name": "Attack",
+              "note": "the ally makes one attack at the highest attack bonus"
+            },
+            {
+              "name": "Bolster",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.rAmSTyMdEnFP8Hp3"
+                }
+              ],
+              "note": "a new save against an effect caused by a failed save"
+            },
+            {
+              "name": "Fortify",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.2UPQ2koR1zkCQrHh",
+                  "values": {
+                    "bonus": "max(0, @initiation) + floor(@classLevel / 6)"
+                  }
+                }
+              ],
+              "temporary": {
+                "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.WjFMA7VrJBmaqAmX",
+                "amount": "max(0, @initiation) + @classLevel"
+              }
+            },
+            {
+              "name": "Move",
+              "note": "the ally moves up to its speed"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

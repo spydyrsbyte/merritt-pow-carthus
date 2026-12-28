@@ -1,0 +1,80 @@
+{
+  "_id": "fAhriC9DAVcvy6pY",
+  "_key": "!items!fAhriC9DAVcvy6pY",
+  "name": "Touch of the Grave",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "eQcBQzV5rqbFjpny",
+  "sort": 6042000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shaman"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, the shaman can make a melee touch attack infused with negative energy that deals 1d4 points of damage + 1 point of damage for every 2 shaman levels she possesses. She can instead touch an undead creature to heal it of the same amount of damage. A shaman can use this ability a number of times per day equal to 3 + her Charisma modif ier. At 11th level, any weapon that the shaman wields is treated as an unholy weapon.</p>"
+    },
+    "actions": {
+      "kz3kwgdpi1817po4": {
+        "_id": "kz3kwgdpi1817po4",
+        "ability": {
+          "critMult": 2,
+          "critRange": 20
+        },
+        "actionType": "msak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d4 + floor(@class.unlevel / 2)",
+              "types": [
+                "negative"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "touch"
+        },
+        "sort": 0,
+        "target": {
+          "value": "creature touched"
+        },
+        "touch": true,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "3 + @abilities.cha.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "bonesSpiritTouchOfTheGrave",
+    "tags": [
+      "Bones Spirit"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

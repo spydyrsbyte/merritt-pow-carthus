@@ -1,0 +1,86 @@
+{
+  "_id": "8fdR35zTNykFZiuK",
+  "_key": "!items!8fdR35zTNykFZiuK",
+  "name": "Defensive Strike",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7n8w61kJJVzslokp",
+  "sort": 6010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skipper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "BSExYwZFkpa4kPfD": {
+        "_id": "BSExYwZFkpa4kPfD",
+        "name": "Dodged an Attack: Charge the Inertial Strike",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "6ZK2G4Ax": {
+        "_id": "6ZK2G4Ax",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>If a skipper successfully uses her defensive skip ability to dodge an attack, she may use her inertial strike ability with her next attack, regardless of if she skipped or not that turn. The skipper must have the defensive skip skill and be 4th level to select this skipping skill.</p>"
+    },
+    "tag": "skillDefensiveStrike",
+    "tags": [
+      "Skipping Skills"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "BSExYwZFkpa4kPfD": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.iA8SZ6zt9c5iHPBT"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

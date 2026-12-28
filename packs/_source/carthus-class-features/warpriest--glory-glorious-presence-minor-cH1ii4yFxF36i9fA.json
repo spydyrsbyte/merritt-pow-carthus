@@ -1,0 +1,82 @@
+{
+  "_id": "cH1ii4yFxF36i9fA",
+  "_key": "!items!cH1ii4yFxF36i9fA",
+  "name": "Glorious Presence (minor)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6042000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "yGGHGZf1dm41O3PM": {
+        "target": "attack",
+        "text": "Glorious Presence: This functions as sanctuary, except if the ally attacks an opponent, this effect ends with respect to only that opponent."
+      }
+    },
+    "actions": {
+      "ghl6UXiFDc7a69oy": {
+        "_id": "ghl6UXiFDc7a69oy",
+        "name": "Glorious Presence",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "KTiJW9jl": {
+        "_id": "KTiJW9jl",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 1st level, you can touch an ally and grant it a glorious blessing. For 1 minute, the ally becomes mesmerizing to her foes. This functions as sanctuary, except if the ally attacks an opponent, this effect ends with respect to only that opponent. This is a mind-affecting effect.</p>"
+    },
+    "tag": "gloryGloriousPresenceMinor",
+    "tags": [
+      "Glory"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ghl6UXiFDc7a69oy": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

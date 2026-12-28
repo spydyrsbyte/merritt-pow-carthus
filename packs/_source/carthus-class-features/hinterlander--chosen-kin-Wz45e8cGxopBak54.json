@@ -1,0 +1,78 @@
+{
+  "_id": "Wz45e8cGxopBak54",
+  "_key": "!items!Wz45e8cGxopBak54",
+  "name": "Chosen Kin",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ywX57zJHP4bxaQg7",
+  "sort": 405000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, as a standard action, a hinterlander can designate a number of allies up to 3 + his Wisdom modifier to be his chosen kin. Allies so designated gain half the hinterlander’s favored terrain (hinterland) bonus and half of the bonuses granted by defended hearth (see below). Members of his chosen kin must remain within 30 feet of the hinterlander in order to gain these benefits. At 7th level, this range increases to 60 feet.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Hinterlander"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Gjb1RGOdDWLHasLq": {
+        "_id": "Gjb1RGOdDWLHasLq",
+        "name": "Choose Your Kin",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "up to [[max(1, 3 + @abilities.wis.mod)]] allies"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "EgyPubjF": {
+        "_id": "EgyPubjF",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "chosenKin"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo528xhf002803hcsijjwe53"
+    },
+    "merritt-pow": {
+      "use": {
+        "Gjb1RGOdDWLHasLq": {
+          "to": "targets",
+          "max": "max(1, 3 + @abilities.wis.mod)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.xWCzrGIaJvyaU86m",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

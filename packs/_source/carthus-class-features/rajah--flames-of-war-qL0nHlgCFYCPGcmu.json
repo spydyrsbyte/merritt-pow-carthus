@@ -1,0 +1,79 @@
+{
+  "_id": "qL0nHlgCFYCPGcmu",
+  "_key": "!items!qL0nHlgCFYCPGcmu",
+  "name": "Flames of War",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xUFOYfugGknmm7b9",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Rajah"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "GffKj6pXlnlxnsZW": {
+        "_id": "GffKj6pXlnlxnsZW",
+        "name": "Gain Temporary Hit Points",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "you or your vassal"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "s1qT1UnN": {
+        "_id": "s1qT1UnN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "tag": "flamesOfWar",
+    "description": {
+      "value": "<p>If Fan the Flames hits, the rajah, or the ally the attack was made through, gains temporary hit points equal to the damage dealt until the start of the rajah's next turn.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "GffKj6pXlnlxnsZW": {
+          "to": "target",
+          "selfToo": true,
+          "amount": {
+            "max": "120",
+            "label": "damage"
+          },
+          "temporary": {
+            "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.3hSyBUQHTj0CxpYD",
+            "amount": "@amount"
+          }
+        }
+      }
+    }
+  }
+}

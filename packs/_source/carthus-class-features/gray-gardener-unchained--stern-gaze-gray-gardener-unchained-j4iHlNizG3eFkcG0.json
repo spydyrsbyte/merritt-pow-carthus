@@ -1,0 +1,50 @@
+{
+  "_id": "j4iHlNizG3eFkcG0",
+  "_key": "!items!j4iHlNizG3eFkcG0",
+  "name": "Stern Gaze (Gray Gardener Unchained)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "9GOPHrW8lMlUErsA",
+  "sort": 103000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Gray Gardener receives a morale bonus equal to 1/2 his class level on Intimidate and Sense Motive checks. A Gray Gardener’s class levels stack with levels in other classes that grant the stern gaze ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Gray Gardener Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "9kZ0BnFm": {
+        "_id": "9kZ0BnFm",
+        "formula": "max(1, floor(@class.unlevel / 2))",
+        "target": "skill.intimidate",
+        "type": "morale"
+      },
+      "HA1GgBDc": {
+        "_id": "HA1GgBDc",
+        "formula": "max(1, floor(@class.unlevel / 2))",
+        "target": "skill.senseMotive",
+        "type": "morale"
+      }
+    },
+    "tag": "sternGaze"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5okzhu0dj63j6i5c3aw6kv"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "_id": "Oo5QJDHSDALHcIDi",
+  "_key": "!items!Oo5QJDHSDALHcIDi",
+  "name": "Animal Magnetism",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "GuCnNdXkyJHZnElt",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Adventuring Field Agent"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "TT1Wp8yT2on1yEoE": {
+        "_id": "TT1Wp8yT2on1yEoE",
+        "name": "Wild Empathy",
+        "sort": 0,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one animal"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "tc5PaFnB": {
+        "_id": "tc5PaFnB",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>This ability functions as the druid’s wild empathy class ability, except the Pathfinder field agent’s effective druid level to determine her wild empathy bonus is equal to her Pathfinder field agent level. Levels in Pathfinder field agent stack with levels from other classes that grant wild empathy for the purpose of determining a Pathfinder field agent’s total wild empathy bonus.</p>"
+    },
+    "tag": "pathfinderTrainingAnimalMagnetism",
+    "tags": [
+      "Pathfinder Training"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "TT1Wp8yT2on1yEoE": {
+          "note": "Wild empathy check: [[1d20 + @classLevel + @abilities.cha.mod]]"
+        }
+      }
+    }
+  }
+}

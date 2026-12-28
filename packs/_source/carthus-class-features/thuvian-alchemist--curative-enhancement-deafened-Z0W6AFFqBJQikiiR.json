@@ -1,0 +1,84 @@
+{
+  "_id": "Z0W6AFFqBJQikiiR",
+  "_key": "!items!Z0W6AFFqBJQikiiR",
+  "name": "Curative Enhancement (Deafened)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "GdcfGLv2ejCBkuiN",
+  "sort": 6021000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Thuvian Alchemist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "lAUAY8KTQ60FsKkG": {
+        "_id": "lAUAY8KTQ60FsKkG",
+        "name": "Remove Deafened",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "the creature that drinks the solution"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "qd3E3Zhz": {
+        "_id": "qd3E3Zhz",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "curativeEnhancementDeafened",
+    "description": {
+      "value": "<p>Your healing solution can remove the condition deafened. The solution uses two extracts or spells and heals one step less.</p>"
+    },
+    "tags": [
+      "Curative Enhancement"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "lAUAY8KTQ60FsKkG": {
+          "to": "target",
+          "removeConditions": [
+            "deaf"
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 9,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

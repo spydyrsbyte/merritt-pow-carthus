@@ -1,0 +1,75 @@
+{
+  "_id": "sIT6EfGBHLyp2I4F",
+  "_key": "!items!sIT6EfGBHLyp2I4F",
+  "name": "Focused Scroll",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "lz1A7EmjZqMW3Hur",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Cyphermage"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "NIVnHgCkXKhaSeWF": {
+        "_id": "NIVnHgCkXKhaSeWF",
+        "name": "Focus",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "KwqL4Gg4": {
+        "_id": "KwqL4Gg4",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "max(1, floor(@class.unlevel / 3))"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a swift action, the Cyphermage can add a bonus equal to twice his Intelligence modifier on any caster level checks attempted when activating a scroll spell, including checks to overcome spell resistance. He can use this ability a number of times per day equal to one-third his Cyphermage level (minimum 1).</p>"
+    },
+    "tag": "cypherLoreFocusedScroll",
+    "tags": [
+      "Cypher Lore"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "NIVnHgCkXKhaSeWF": {
+          "note": "+[[2 * @abilities.int.mod]] on caster level checks for this scroll."
+        }
+      }
+    }
+  }
+}

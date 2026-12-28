@@ -1,0 +1,79 @@
+{
+  "_id": "xfphKtLrpr52q8ws",
+  "_key": "!items!xfphKtLrpr52q8ws",
+  "name": "Everbloom's Wrath (Chaos Hammer)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NbwJ4vc4tbSd1EjA",
+  "sort": 6017000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Rumor Warden"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "9oXlkQ9cvvT3fALc": {
+        "_id": "9oXlkQ9cvvT3fALc",
+        "name": "Chaos Hammer",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "medium"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + @class.unlevel + @abilities.int.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, min(5, floor(@class.unlevel / 2))))d8",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "20"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "description": {
+      "value": "<p>The rumor warden selects either chaos hammer or holy smite. She can use that spell once per day as a spell-like ability. If a rumor warden chooses this technique a second time, she gains the ability to cast the other spell once per day as well.</p>"
+    },
+    "tag": "everbloomsWrathChaosHammer",
+    "tags": [
+      "Everbloom's Wrath",
+      "Insurgent Technique"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

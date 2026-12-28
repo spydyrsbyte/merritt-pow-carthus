@@ -1,0 +1,72 @@
+{
+  "_id": "WiivIn4LNpGN7TuI",
+  "_key": "!items!WiivIn4LNpGN7TuI",
+  "name": "Coordinated Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "yRbb4lkqeQxmdxsw",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "golden-lion",
+    "level": 5,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Golden Lion (Strike)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack and 20ft</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instant</p>\n<p><strong>Saving Throw</strong> Reflex partial</p>\n<hr>\n<p>Make a melee attack that deals an additional 5d6 damage +1d6 damage at 12th level and every 2 levels after. If you hit, you may choose an ally within 20 feet, +5 feet per 5 Initiator Levels beyond 10, who is threatening the same target to let them make an attack action. That ally cannot spend any resources (such as spell slots, maneuvers or martial focus) to boost this attack.</p>",
+      "summary": "Deal extra damage and an ally can attack the target as well."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((5 + max(0, 1 + floor((@initiator.level - 12) / 2))))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "aSog4D0i": {
+        "text": "One ally within [[20+5*max(0,floor((@initiator.level-10)/5))]] ft. may make an attack action.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "teqz71ii"
+    },
+    "merritt-pow": {}
+  }
+}

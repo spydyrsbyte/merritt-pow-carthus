@@ -1,0 +1,66 @@
+{
+  "_id": "2sQhUK0jvHPutyC0",
+  "_key": "!items!2sQhUK0jvHPutyC0",
+  "name": "One-Two Punch",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "4tRy5goo6gg8Ra3B",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "broken-blade",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Broken Blade (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>With quick footwork and equally-quick fists, you deliver a pair of deadly blows. Make two unarmed strike attacks against the same target with a –2 penalty on your attack rolls. </p><p>For every 5 Initiator Levels, you reduce the penalty on these attacks by -1 and increase the damage of each attack by +1d4.</p>",
+      "summary": "Make two unarmed attacks at an enemy at -2 to hit."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "-max(0,2-floor(@initiator.level/5))",
+      "damage": "(floor(@initiator.level/5))d4",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "2",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ii2k4v8t"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "_id": "t3dq0aEfHyulXtLu",
+  "_key": "!items!t3dq0aEfHyulXtLu",
+  "name": "Stalker (Hidden Strike)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "G6KqIBRrFqyviuod",
+  "sort": 6136000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Vigilante"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A stalker gains an ability called hidden strike, which allows him to deal an extra 1d8 points of precision damage on melee attacks (or ranged attacks from within 30 feet) against foes who are unaware of his presence, who consider him an ally, or who are made flat-footed by startling appearance (see page 17). This extra damage increases by 1d8 at 3rd level and every 2 vigilante levels thereafter. A stalker vigilante can also deal hidden strike damage to a target that he is flanking or that is denied its Dexterity bonus to AC, but in these cases, the damage dice are reduced to d4s. A stalker can deal hidden strike damage against targets with concealment (but not total concealment).</p>"
+    },
+    "tag": "stalker",
+    "tags": [
+      "Specialization"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "hidden": {
+          "label": "Hidden Strike (unaware target, d8)",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "dice": {
+            "count": "ceil(@classLevel / 2)",
+            "size": "8"
+          },
+          "damageTypes": [
+            "precision"
+          ]
+        },
+        "flank": {
+          "label": "Hidden Strike (flanked or denied Dexterity, d4)",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "dice": {
+            "count": "ceil(@classLevel / 2)",
+            "size": "4"
+          },
+          "damageTypes": [
+            "precision"
+          ]
+        }
+      }
+    }
+  }
+}

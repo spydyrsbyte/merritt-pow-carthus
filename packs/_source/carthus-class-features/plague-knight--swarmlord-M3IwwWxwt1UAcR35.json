@@ -1,0 +1,87 @@
+{
+  "_id": "M3IwwWxwt1UAcR35",
+  "_key": "!items!M3IwwWxwt1UAcR35",
+  "name": "Swarmlord",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "OGrkoaoC4qqqPWL7",
+  "sort": 305000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>You become immune to the effects of swarms at 3rd level. If you have equal or more Hit Dice than a swarm, you can spend a move action while standing among it to direct its attacks and movements. Once per day as a full-round action, you can manifest a swarm of cockroaches with Hit Dice equal to your own, which follows your commands loyally until dispersed or dismissed. (If you would summon a swarm of cockroaches when you already have one summoned, the original disappears.)</p>"
+    },
+    "associations": {
+      "classes": [
+        "Plague Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "cJsrgZi70M0fJymp": {
+        "target": "effect",
+        "text": "Immune to the effects of swarms."
+      }
+    },
+    "actions": {
+      "PgZse8KdqZi3hxxe": {
+        "_id": "PgZse8KdqZi3hxxe",
+        "name": "Direct a Swarm",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "SlA1zDyUg4TafNfO": {
+        "_id": "SlA1zDyUg4TafNfO",
+        "name": "Manifest a Swarm of Cockroaches",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1 + gte(@class.unlevel, 10)"
+    },
+    "tag": "swarmlord"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "kyipaofb"
+    }
+  }
+}

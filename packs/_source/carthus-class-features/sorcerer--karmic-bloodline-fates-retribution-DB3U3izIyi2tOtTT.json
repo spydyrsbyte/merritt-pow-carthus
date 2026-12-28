@@ -1,0 +1,75 @@
+{
+  "_id": "DB3U3izIyi2tOtTT",
+  "_key": "!items!DB3U3izIyi2tOtTT",
+  "name": "Fate's Retribution",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vprAhKHrtJcVy11S",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Sorcerer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "sro7rCCM2zMRC87Y": {
+        "_id": "sro7rCCM2zMRC87Y",
+        "name": "Fate's Retribution",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "negates"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d4",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @abilities.cha.mod)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Starting at 1st level, when you are hit by a melee attack, as an immediate action, you can curse the creature that struck you. The target takes a –2 penalty on all attack and damage rolls for 1d4 rounds. A Will save (DC 10 + 1/2 your sorcerer level + your Charisma modifier) negates this effect. You can use this ability a number of times per day equal to 3 + your Charisma modifier. This bloodline power replaces touch of destiny.</p>"
+    },
+    "tag": "karmicBloodlineFatesRetribution",
+    "tags": [
+      "Karmic Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

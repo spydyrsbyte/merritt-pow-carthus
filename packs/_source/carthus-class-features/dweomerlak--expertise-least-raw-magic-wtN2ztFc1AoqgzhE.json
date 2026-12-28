@@ -1,0 +1,83 @@
+{
+  "_id": "wtN2ztFc1AoqgzhE",
+  "_key": "!items!wtN2ztFc1AoqgzhE",
+  "name": "Least Raw Magic",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "7dhhffjAKvPdnXkg": {
+        "_id": "7dhhffjAKvPdnXkg",
+        "name": "Duplicate a Spell",
+        "sort": 0,
+        "activation": {
+          "type": "round"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "dVdXBgJR": {
+        "_id": "dVdXBgJR",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>You can expend 8 points from your eldritch pool to channel the least form of raw magic into a spell-like effect. This is treated as a 4th-level spell with verbal and somatic components and a casting time of 1 round. Manipulating least raw magic lets you create a wide range of minor effects, doing either of the following things.</p><p>Duplicate any spell of 2nd level or lower, provided the spell belongs to a class you have selected a blessing, bloodline, domain, hex, inquisition, or school from using the magic art class feature (or from the druid spell list, if you have selected the wild shape magic art).</p><p>Duplicate any other spell of 0-level.</p><p>A duplicated spell allows saving throws and spell resistance as normal, but the save DC is for a 3rd-level spell. When lesser raw magic duplicates a spell with a material component, you must provide that component and an additional 250 sp diamond material component.</p><p>You must be at least 8th level to select this eldritch expertise.</p>"
+    },
+    "tag": "expertiseLeastRawMagic",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "7dhhffjAKvPdnXkg": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 8
+          },
+          "note": "Save DC 13 + [[@abilities.int.mod]]"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 8,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "_id": "qpWJU2WASTERhKKz",
+  "_key": "!items!qpWJU2WASTERhKKz",
+  "name": "Lunatic Rage",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "primal-fury",
+    "level": 6,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Boost)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> Two Primal Fury maneuvers</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> close range</p>\n<p><strong>Target</strong> self and one creature/level</p>\n<p><strong>Duration</strong> 3 rounds or 1 minute</p>\n<hr>\n<p><em>The light of the moon enhances emotions... love, fear, anger... it drives people into madness.</em></p><p>You channel the feral light of the moon, provoking furious anger from deep within. All targets are subject to the effects of a @UUID[Compendium.merritt-pow-carthus.carthus-classes.Item.PIewdwVyPEACP1vE]{Barbarian} rage except at the end of the rage they are not fatigued. If performed at night under the light of the moon (full or not), the duration extends to 1 minute.</p><p>This maneuver is a supernatural ability.</p>",
+      "summary": "Send yourself and allies into a rage."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "A6SszWBRImacI2rs": {
+        "_id": "A6SszWBRImacI2rs",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "self and one creature/level"
+        },
+        "duration": {
+          "units": "seeText"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "7YFnIoAn": {
+        "name": "Rage",
+        "to": "allies",
+        "feet": "25+5*floor(@initiator / 2)",
+        "auto": false,
+        "healing": "",
+        "temporary": "2*@attributes.hd.total",
+        "buff": {
+          "name": "Rage",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "3",
+              "end": "initiative"
+            },
+            "changes": {
+              "gKZgxl8l": {
+                "_id": "gKZgxl8l",
+                "formula": "2",
+                "target": "mattack",
+                "type": "untyped"
+              },
+              "yOCraNpT": {
+                "_id": "yOCraNpT",
+                "formula": "2",
+                "target": "mdamage",
+                "type": "untyped"
+              },
+              "bg90HqTL": {
+                "_id": "bg90HqTL",
+                "formula": "2",
+                "target": "twdamage",
+                "type": "untyped"
+              },
+              "RJuscIHx": {
+                "_id": "RJuscIHx",
+                "formula": "2",
+                "target": "fort",
+                "type": "untyped"
+              },
+              "PtaABBo4": {
+                "_id": "PtaABBo4",
+                "formula": "2",
+                "target": "will",
+                "type": "untyped"
+              },
+              "yUmFP5gR": {
+                "_id": "yUmFP5gR",
+                "formula": "-2",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      },
+      "CxbdzwLj": {
+        "name": "Rage under the moon",
+        "to": "allies",
+        "feet": "25+5*floor(@initiator / 2)",
+        "auto": false,
+        "healing": "",
+        "temporary": "2*@attributes.hd.total",
+        "buff": {
+          "name": "Rage under the moon",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "minute",
+              "value": "1",
+              "end": "initiative"
+            },
+            "changes": {
+              "FFUDdTGH": {
+                "_id": "FFUDdTGH",
+                "formula": "2",
+                "target": "mattack",
+                "type": "untyped"
+              },
+              "3uVRC8lW": {
+                "_id": "3uVRC8lW",
+                "formula": "2",
+                "target": "mdamage",
+                "type": "untyped"
+              },
+              "AlNuLkMp": {
+                "_id": "AlNuLkMp",
+                "formula": "2",
+                "target": "twdamage",
+                "type": "untyped"
+              },
+              "wryJp7rG": {
+                "_id": "wryJp7rG",
+                "formula": "2",
+                "target": "fort",
+                "type": "untyped"
+              },
+              "CRR8fIQi": {
+                "_id": "CRR8fIQi",
+                "formula": "2",
+                "target": "will",
+                "type": "untyped"
+              },
+              "xgDJGxvH": {
+                "_id": "xgDJGxvH",
+                "formula": "-2",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "a1gpaymi"
+    },
+    "merritt-pow": {}
+  }
+}

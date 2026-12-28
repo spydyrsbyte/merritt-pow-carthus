@@ -1,0 +1,66 @@
+{
+  "_id": "cLsuXQGi8Bv9FWRN",
+  "_key": "!items!cLsuXQGi8Bv9FWRN",
+  "name": "Armor-Piercing Thrust",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "9OVpFK4FxehgP3tG",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "piercing-thunder",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Piercing Thunder (Strike)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>You make a potent attack toward your foe, unleashing a heavy thrust that pierces through their defenses. Make a melee touch attack with a weapon you are wielding. If it hits, it deals +1d6 damage, which increases by +1d6 at 8th level.</p><p>At Initiator Level 12, it instead deals +4d6 damage, +1d6 per 3 Initiator Levels beyond 12 and during this strike your reach increases by 5 feet.</p>",
+      "summary": "Your attack is made against your opponent’s touch AC."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((1+gte(@initiator.level, 8))*(1-gte(@initiator.level, 12))+(4+floor((@initiator.level-12)/3))*gte(@initiator.level, 12))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": true,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvmbpyl049m03hc02dpuypt"
+    },
+    "merritt-pow": {}
+  }
+}

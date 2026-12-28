@@ -1,0 +1,70 @@
+{
+  "_id": "RGmNSf0cngFkGDHf",
+  "_key": "!items!RGmNSf0cngFkGDHf",
+  "name": "Adamantine Monk",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZLjCRkJVwGsLzvCg",
+  "sort": 6004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "B8S39Etul7JDA7Br": {
+        "_id": "B8S39Etul7JDA7Br",
+        "name": "Adamantine Monk",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "QSXTWmau": {
+        "_id": "QSXTWmau",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "adamantineMonk",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 9th level, a monk of the sacred mountain has muscles so strong and skin so resilient that he gains DR 1/—. This DR increases by 1 for every three levels thereafter. As a swift action, the monk can spend 1 ki point to double his DR until the beginning of his next turn.</p><p><em>This ability replaces improved evasion.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "B8S39Etul7JDA7Br": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

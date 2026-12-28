@@ -1,0 +1,94 @@
+{
+  "_id": "ofOADmnl8kzMGlvG",
+  "_key": "!items!ofOADmnl8kzMGlvG",
+  "name": "Solar Weapons",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "phNScYEWw0yVWkLP",
+  "sort": 6018000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dawnflower Anchorite"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "DkzD7zhctW3iPkz7": {
+        "_id": "DkzD7zhctW3iPkz7",
+        "name": "Set Weapons Aflame",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "[[1 + gte(@class.unlevel, 5) + gte(@class.unlevel, 10)]] wielders of affected weapons"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "vGzX9EPv": {
+        "_id": "vGzX9EPv",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>While using solar invocation, the Dawnflower anchorite can select one weapon (natural or manufactured) wielded by a creature affected by his solar invocation. That weapon gains the flaming weapon special ability for as long as the Dawnflower anchorite’s solar invocation persists. A Dawnflower anchorite can select this credence twice—the second time he does so, the credence grants the flaming burst special ability instead of flaming to the selected weapon. At 5th level, the Dawnflower anchorite can grant two weapons this ability; at 10th level, he can grant up to three weapons this ability.</p>"
+    },
+    "tag": "credencesSolarWeapons",
+    "tags": [
+      "Credences"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "DkzD7zhctW3iPkz7": {
+          "to": "targets",
+          "feet": 30,
+          "selfToo": true,
+          "max": "1 + gte(@classLevel, 5) + gte(@classLevel, 10)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.EPmpjLXnyBqFRVLO"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": [
+          1,
+          1
+        ],
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

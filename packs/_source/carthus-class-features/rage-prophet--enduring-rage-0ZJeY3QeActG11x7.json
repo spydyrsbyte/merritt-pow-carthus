@@ -1,0 +1,76 @@
+{
+  "_id": "0ZJeY3QeActG11x7",
+  "_key": "!items!0ZJeY3QeActG11x7",
+  "name": "Enduring Rage",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "PD4oto3MelQ12uEv",
+  "sort": 605000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 6th level, as a free action, a rage prophet can extend the duration of his rage by sacrificing a spell slot; this prolongs the duration of his rage for a number of rounds equal to the level of the spell slot used.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Rage Prophet"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "U7V23fTYBNPXRVwV": {
+        "_id": "U7V23fTYBNPXRVwV",
+        "name": "Sacrifice a Spell Slot",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "9lUoPauS": {
+        "_id": "9lUoPauS",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "enduringRage"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5hxp1201lj3j6ijxcgplvg"
+    },
+    "merritt-pow": {
+      "use": {
+        "U7V23fTYBNPXRVwV": {
+          "slot": {
+            "min": "1"
+          },
+          "refill": {
+            "tag": "rageRounds",
+            "amount": "@slot"
+          }
+        }
+      }
+    }
+  }
+}

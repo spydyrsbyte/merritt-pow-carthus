@@ -1,0 +1,81 @@
+{
+  "_id": "AF3ROO8FTyphyUaZ",
+  "_key": "!items!AF3ROO8FTyphyUaZ",
+  "name": "Acidic Ray",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vprAhKHrtJcVy11S",
+  "sort": 6139000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Sorcerer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>Starting at 1st level, you can fire an acidic ray as a standard action, targeting any foe within 30 feet as a ranged touch attack. The acidic ray deals 1d6 points of acid damage + 1 for every two sorcerer levels you possess. You can use this ability a number of times per day equal to 3 + your Charisma modifier.</p><p>Beginning at 6th level, while casting a spell with a range of touch or ranged touch, you may expend two uses of this ability and an immediate action, to deliver a casted spell through Acidic Ray. On successful hit, a target suffers from both Acidic Ray and a spell as if he was hit by it. On a miss, a charge is wasted. Acidic Ray may carry only one spell charge at the time.</p>"
+    },
+    "actions": {
+      "lgiagu5ni7fdgyoc": {
+        "_id": "lgiagu5ni7fdgyoc",
+        "ability": {
+          "critMult": 2,
+          "critRange": 20
+        },
+        "actionType": "rsak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6 + (floor(@class.unlevel / 2))",
+              "types": [
+                "acid"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "sort": 0,
+        "target": {
+          "value": "one creature"
+        },
+        "touch": true,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "3 + @abilities.cha.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "aberrantBloodlineAcidicRay",
+    "tags": [
+      "Aberrant Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

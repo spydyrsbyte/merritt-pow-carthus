@@ -1,0 +1,73 @@
+{
+  "_id": "NsyjWPYACBubPBdQ",
+  "_key": "!items!NsyjWPYACBubPBdQ",
+  "name": "Shift Blame",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "HH8YEctGO0djdlW1",
+  "sort": 304000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 3th level, when a Dawnflower Dissident provokes an attack of opportunity, he can attempt to deceive the creature making the attack of opportunity into believing the provoking action was performed by another creature as long as it is adjacent to the Dawnflower Dissident and also threatened by the attacker. Doing so requires a Bluff check opposed by the attacker’s Sense Motive check. The attacker gains a bonus equal to its base attack bonus on this Sense Motive check. If the Bluff check is successful, the attack of opportunity instead targets an adjacent creature chosen by the Dawnflower Dissident, and the attacker must reroll her attack roll to see whether she hits this new target.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Dawnflower Dissident Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "UME4nmuLAdmT1LsU": {
+        "_id": "UME4nmuLAdmT1LsU",
+        "name": "Blame an Adjacent Creature",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "SJAmKYFH": {
+        "_id": "SJAmKYFH",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "shiftBlame"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "aa70ejpp"
+    },
+    "merritt-pow": {
+      "use": {
+        "UME4nmuLAdmT1LsU": {
+          "note": "Bluff against Sense Motive; the attacker adds its base attack bonus."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "_id": "zkH01LYM73I1mdFL",
+  "_key": "!items!zkH01LYM73I1mdFL",
+  "name": "Situational Awareness",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Xfjk0iaD91M5Ey61",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 1st level, awakened blades open their minds to the myriad of potential futures that could lead to his victory in battle and to his continued defense. The awakened blade adds half his class level (rounded down, minimum of +1) to his initiative rolls as an insight bonus. He may also add this bonus to his AC as a dodge bonus or Reflex saves to avoid traps and their attacks. This bonus stacks with bonuses gained from the trap sense class feature. At 3rd level, the character gains the benefits of the uncanny dodge ability. At 9th level, the character gains the improved uncanny dodge ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Awakened Blade"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "763AyNZY": {
+        "_id": "763AyNZY",
+        "formula": "max(1, floor(@class.unlevel / 2))",
+        "target": "init",
+        "type": "insight"
+      }
+    },
+    "contextNotes": {
+      "v8cM47OXBwua98Ju": {
+        "target": "ac",
+        "text": "+[[max(1, floor(@class.unlevel / 2))]] dodge against traps."
+      },
+      "Ur2ZI7e1OrUcOzp9": {
+        "target": "ref",
+        "text": "+[[max(1, floor(@class.unlevel / 2))]] to avoid traps."
+      }
+    },
+    "tag": "situationalAwareness"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "q9lccc8u"
+    }
+  }
+}

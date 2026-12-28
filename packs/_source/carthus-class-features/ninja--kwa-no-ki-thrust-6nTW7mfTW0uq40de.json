@@ -1,0 +1,70 @@
+{
+  "_id": "6nTW7mfTW0uq40de",
+  "_key": "!items!6nTW7mfTW0uq40de",
+  "name": "Ki Thrust",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0JZxcnDNYd017FBg",
+  "sort": 6023000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Q8373HwbxVwgySHu": {
+        "_id": "Q8373HwbxVwgySHu",
+        "name": "Ki Thrust",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "iMTmKwVi": {
+        "_id": "iMTmKwVi",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "kiThrust",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 10th level, a kwa no’s skill with her psiblade expands, allowing her to learn two ki slash tricks or one ki thrust trick in place of a ninja trick or master trick. This is applied retroactively, meaning that if she already learned one ki slash then she gains additional one.</p><p>In addition, when attacking with her psiblade she can spend 2 points from her ki pool as a free action that can be taken out of her turn to gain two of the effects listed for her ki slash ability. She may select solid slash or stealthy slash twice; the damage stacks.</p><p><strong>Below is the list of ki thrusts:</strong> This modifies master tricks.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Q8373HwbxVwgySHu": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

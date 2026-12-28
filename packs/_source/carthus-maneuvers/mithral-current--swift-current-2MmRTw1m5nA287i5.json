@@ -1,0 +1,75 @@
+{
+  "_id": "2MmRTw1m5nA287i5",
+  "_key": "!items!2MmRTw1m5nA287i5",
+  "name": "Swift Current",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "dfBTfzAPdxUxdrFh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "mithral-current",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Mithral Current (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>One of the basic tenets of the Mithral Current is that all momentum can be turned into a powerful offensive tool. As an initiate of the discipline, you can use the momentum of drawing your blade from its sheath to increase a strike’s power. </p><p>Make a melee attack. If it hits, it deals weapon damage as normal plus an additional 1d10 points of damage. This damage improves by 1d10 at 4th level and every 4 levels after.</p><p>At Initiator Level 9 the bonus damage from this strike increases to 4d10, +1d10 per 3 Initiator Levels beyond 9</p><p><strong>Iaijutsu</strong>: The target is denied their dexterity bonus to AC as if they were flat-footed for the duration of this attack.</p>",
+      "summary": "Your melee attack bonus damage. If you drew your weapon as part of this strike, your target is considered flat-footed."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((1 + max(0, 1 + floor((@initiator.level - 4) / 4)))*(1-gte(@initiator.level, 9))+(4+floor((@initiator.level-9)/3))*gte(@initiator.level, 9))d10",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvlmeco040003hcnnzgodjo"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "bfmXTFyD": {
+          "any": true,
+          "label": "Iaijutsu",
+          "attack": "0",
+          "note": "flat-footed"
+        }
+      }
+    }
+  }
+}

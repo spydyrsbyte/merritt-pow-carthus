@@ -1,0 +1,60 @@
+{
+  "_id": "y3DD7cYcjkSjttNR",
+  "_key": "!items!y3DD7cYcjkSjttNR",
+  "name": "Argent performance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "PBBDeCLDVfKJaDww",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>An argent dramaturge can use argent performance to create magical effects, for the same rounds each day as her bardic performance. The performances are features of their own.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Argent Dramaturge"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "KuJFPmT7MejAnItd": {
+        "_id": "KuJFPmT7MejAnItd",
+        "name": "Maintain for Another Round",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 4 + @abilities.cha.mod + 2 * (@class.unlevel - 1))"
+    },
+    "tag": "bardicPerformance",
+    "showInCombat": true
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "fte9c288"
+    }
+  }
+}

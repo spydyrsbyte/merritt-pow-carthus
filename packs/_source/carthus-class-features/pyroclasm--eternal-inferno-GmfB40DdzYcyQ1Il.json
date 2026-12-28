@@ -1,0 +1,84 @@
+{
+  "_id": "GmfB40DdzYcyQ1Il",
+  "_key": "!items!GmfB40DdzYcyQ1Il",
+  "name": "Eternal Inferno",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "iCjagIXz0wPyxw5G",
+  "sort": 1008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 10<sup>th</sup> level, the Pyroclasm gains the Fire and Earth subtypes, and no longer needs to sleep, eat, or breathe. She is also immune to Fatigue and Exhaustion. She gains Fast Healing equal to twice the number of creatures within 60 feet that are currently on fire.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pyroclasm"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "sbvh39HgvS2dTPQ9": {
+        "target": "effect",
+        "text": "Fire and Earth subtypes. Immune to fatigue and exhaustion."
+      }
+    },
+    "actions": {
+      "Ys89MYGbJWM4RQ0s": {
+        "_id": "Ys89MYGbJWM4RQ0s",
+        "name": "Fast Healing",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "C2rKdI1h": {
+        "_id": "C2rKdI1h",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "eternalInferno"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "n4xonseg"
+    },
+    "merritt-pow": {
+      "use": {
+        "Ys89MYGbJWM4RQ0s": {
+          "amount": {
+            "min": 1,
+            "max": "20",
+            "label": "creatures on fire within 60 ft."
+          },
+          "healing": "2 * @amount"
+        }
+      }
+    }
+  }
+}

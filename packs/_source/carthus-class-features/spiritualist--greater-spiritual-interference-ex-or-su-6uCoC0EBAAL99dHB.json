@@ -1,0 +1,105 @@
+{
+  "_id": "6uCoC0EBAAL99dHB",
+  "_key": "!items!6uCoC0EBAAL99dHB",
+  "name": "Greater Spiritual Interference (Ex or Su)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "FR21Uwbo4RBFidyB",
+  "sort": 1215000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 12th level, whenever allies are within the phantom's reach, as long as the manifested phantom is in ectoplasmic form, each ally gains a +2 shield bonus to its Armor Class and a +2 circumstance bonus on its saving throws. For the spiritualist, these bonuses increase to +4. The spiritualist and allies within range don't gain this bonus if the manifested phantom is grappled, helpless, or unconscious. While the phantom is incorporeally manifested, allies within 30 feet of the phantom receive a +2 circumstance bonus on saving throws against mind-affecting effects. For the spiritualist, this bonus increases to +4. This bonus doesn't apply if the phantom is unconscious.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Spiritualist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "MKAIsOmoFhl2N6WW": {
+        "_id": "MKAIsOmoFhl2N6WW",
+        "name": "You near the Phantom",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "45uI9JFI3q6qDLLv": {
+        "_id": "45uI9JFI3q6qDLLv",
+        "name": "Allies near the Phantom",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "allies near the phantom"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "HoKnMqdY": {
+        "_id": "HoKnMqdY",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "greaterSpiritualInterference"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kn8oz0dtn3j6iidgtj591"
+    },
+    "merritt-pow": {
+      "use": {
+        "MKAIsOmoFhl2N6WW": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.gPLgSZJ4BKBq4HJZ"
+            }
+          ]
+        },
+        "45uI9JFI3q6qDLLv": {
+          "to": "targets",
+          "max": 99,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.DtMs0GWmX8QqA2Gp"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

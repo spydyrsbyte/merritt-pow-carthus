@@ -1,0 +1,236 @@
+{
+  "_id": "AMa8y3BPVtxIW3B5",
+  "_key": "!items!AMa8y3BPVtxIW3B5",
+  "name": "Variable Flux",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "vriO8eMaOg4CTgmd",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "elemental-flux",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Elemental Flux (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>Filling your weapon with the power of the elements, you lash out with barely-contained eldritch power. Make an attack. If it hits, it has an additional effect, based on your active element, which lasts for 1 round, +1 round for every 4 Initiator Levels and with effects depending on how much Animus you augment it with.</p><ul><li><strong>Air</strong>: You gain a +4 bonus to your attack if the target is made of metal or wearing a significant amount of metal (such as metal armor or metal shield). Additionally, the target is magnetized. taking a -2 penalty to AC and Reflex Saves, -1 per Animus you augment this strike with. A successful Reflex save reduces the duration to one round (or nullifies it if it would normally last one round).</li><li><strong>Earth</strong>: The target is Fatigued. The ability score penalties from Fatigued increase by two per Animus you augment this strike with. A successful Fortitude save reduces the duration to one round (or nullifies it if it would normally last one round).</li><li><strong>Fire</strong>: The target is set on fire, gaining one stack of Burning plus an addition stack for every point of animus you spend while initiating this manuever. A successful Reflex save reduces the duration to one round (or nullifies it if it would normally last one round).</li><li><strong>Water</strong>: The target is sickened. The penalties from sickened increase by one for each Animus you augment this strike with. A successful Fortitude save reduces the duration to one round (or nullifies it if it would normally last one round).</li></ul>",
+      "summary": "Your attack has an additional effect based on your active element."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "@animusCap",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "ny4HVwqx": {
+        "name": "Air: magnetized",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Air: magnetized",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1+floor(@initiator/4)",
+              "end": "initiative"
+            },
+            "changes": {
+              "7FIpp9tD": {
+                "_id": "7FIpp9tD",
+                "formula": "-2",
+                "target": "ac",
+                "type": "untyped"
+              },
+              "5e1BLj6L": {
+                "_id": "5e1BLj6L",
+                "formula": "-2",
+                "target": "ref",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      },
+      "pOgdNOy7": {
+        "name": "Fatigued, rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Fatigued (Variable Flux)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1+floor(@initiator/4)",
+              "end": "initiative"
+            },
+            "conditions": [
+              "fatigued"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "4cA1dJld": {
+        "name": "Burning",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Burning",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Burning: [[1]] stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "ALQMMOlU": {
+        "name": "Sickened, rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Sickened (Variable Flux)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1+floor(@initiator/4)",
+              "end": "initiative"
+            },
+            "conditions": [
+              "sickened"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "v8lsx517": {
+        "text": "Each point of animus increases the penalties or stacks by 1 (Earth: by 2).",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvblgzw02qm03hcj06gfb40"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "NBCIqtdY": {
+          "always": true,
+          "any": true,
+          "label": "Air",
+          "element": "air",
+          "save": {
+            "type": "ref",
+            "dc": "10+1+@initiation",
+            "description": "reduces the duration to 1 round"
+          },
+          "note": "+4 to hit against metal"
+        },
+        "ai1TCKBK": {
+          "always": true,
+          "any": true,
+          "label": "Earth",
+          "element": "earth",
+          "save": {
+            "type": "fort",
+            "dc": "10+1+@initiation",
+            "description": "reduces the duration to 1 round"
+          }
+        },
+        "i0Dhykll": {
+          "always": true,
+          "any": true,
+          "label": "Fire",
+          "element": "fire",
+          "save": {
+            "type": "ref",
+            "dc": "10+1+@initiation",
+            "description": "reduces the duration to 1 round"
+          }
+        },
+        "mjof1TkT": {
+          "always": true,
+          "any": true,
+          "label": "Water",
+          "element": "water",
+          "save": {
+            "type": "fort",
+            "dc": "10+1+@initiation",
+            "description": "reduces the duration to 1 round"
+          }
+        },
+        "ZMy0fQnZ": {
+          "any": true,
+          "label": "Air: target of metal",
+          "attack": "4",
+          "element": "air"
+        }
+      }
+    }
+  }
+}

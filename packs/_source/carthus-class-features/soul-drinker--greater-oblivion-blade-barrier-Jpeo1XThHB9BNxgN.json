@@ -1,0 +1,83 @@
+{
+  "_id": "Jpeo1XThHB9BNxgN",
+  "_key": "!items!Jpeo1XThHB9BNxgN",
+  "name": "Greater Oblivion (Blade Barrier)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "5U2zP96oSHciO9tA",
+  "sort": 6019000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Soul Drinker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "DYSxpMiLWZDYBrnX": {
+        "_id": "DYSxpMiLWZDYBrnX",
+        "name": "Blade Barrier",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "CsKDBcKP": {
+        "_id": "CsKDBcKP",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "greaterOblivionBladeBarrier",
+    "description": {
+      "value": "<p>Blade Barrier at will as a spell-like ability for 3 soul points.</p>"
+    },
+    "tags": [
+      "Greater Oblivion"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "DYSxpMiLWZDYBrnX": {
+          "spend": {
+            "tag": "soulPool",
+            "cost": 3
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.GTB4Vr1SrGKMGyHc"
+        ],
+        "not": []
+      }
+    }
+  }
+}

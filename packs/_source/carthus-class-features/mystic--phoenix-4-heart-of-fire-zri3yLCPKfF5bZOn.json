@@ -1,0 +1,64 @@
+{
+  "_id": "zri3yLCPKfF5bZOn",
+  "_key": "!items!zri3yLCPKfF5bZOn",
+  "name": "Heart of Fire",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5166000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 4th level, you gain fire resistance 5. Whenever you are subjected to a magical healing effect from a cure spell, you regain 1 additional hit point per die rolled. At 8th level, your fire resistance increases to 10, and you regain 2 additional hit points per die rolled when you are healed by a cure spell.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "contextNotes": {
+      "5fbABkoy6k3GWPyz": {
+        "target": "fort",
+        "text": "Cure spells heal [[ifelse(gte(@class.unlevel, 8), 2, 1)]] more hit points per die."
+      }
+    },
+    "eres": [
+      {
+        "formula": "ifelse(gte(@class.unlevel, 8), 10, 5)",
+        "types": [
+          "fire"
+        ]
+      }
+    ],
+    "tags": [
+      "4th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.0uyCdtG0LBA3cY3X"
+        ],
+        "not": []
+      }
+    }
+  }
+}

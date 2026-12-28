@@ -1,0 +1,83 @@
+{
+  "_id": "F7ZvpG0T0ewZv2DN",
+  "_key": "!items!F7ZvpG0T0ewZv2DN",
+  "name": "Martial Spellstrike",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "JwWCWIg5WBAPab9I",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Magus"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "bqd7gLKBRBYlj4Y0": {
+        "_id": "bqd7gLKBRBYlj4Y0",
+        "name": "Martial Spellstrike",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "0Gb4Xgh2": {
+        "_id": "0Gb4Xgh2",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "martialSpellstrike",
+    "description": {
+      "value": "<p>By expending two points from his arcane pool when using the spellstrike class feature (or some equivalent class feature), the sublime warmage may perform a martial strike in place of a normal attack roll when using spellstrike. The strike must take a standard action, and the spell is only applied to the first attack made with the maneuver.</p>"
+    },
+    "tags": [
+      "Magus Arcana"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "bqd7gLKBRBYlj4Y0": {
+          "spend": {
+            "tag": "arcanePool",
+            "cost": 2
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [
+          "Compendium.merritt-pow-carthus.carthus-archetypes.Item.GrqpEK4XUpt8TJCw"
+        ],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

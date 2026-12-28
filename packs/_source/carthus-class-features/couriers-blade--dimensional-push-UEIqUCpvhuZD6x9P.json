@@ -1,0 +1,77 @@
+{
+  "_id": "UEIqUCpvhuZD6x9P",
+  "_key": "!items!UEIqUCpvhuZD6x9P",
+  "name": "Dimensional Push",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "v9MrfCfBFfKPhCdt",
+  "sort": 404000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, Couriers Blade can use their <em>Mark of Passage or Greater Mark of Passage </em>to send others without going themselves. The number of people that can be moved in a single use is still limited by the <em>Mark of Passage </em>and <em>Dimension Door </em>spells and the Couriers Blade determines their destination. All people that are going to be moved must be willing and aware and either be touching the Couriers Blade or touching each other when the use is expended.</p><p>At 8th level, Couriers Blade can use their Dimensional Push class feature in an offensive manner. To do so, they must succeed in a melee touch attack against their target as a standard action, followed by activating their dragonmark spell-like ability as a swift action. The target gets a Will save to resist the effect (DC 12 + your Chr modifier for <em>Mark of Passage</em>, DC 14 + your Chr modifier for <em>Greater Mark of Passage</em>).  Spell Focus (conjuration) and similar effects can increase this abilities DC. If successful, the target is teleported to wherever the Couriers Blade desires, provided that the limits of the ability are applied. Spell resistance does apply to this use of your abilities.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Couriers Blade"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "skkGD3vt9FL6ynEI": {
+        "_id": "skkGD3vt9FL6ynEI",
+        "name": "Push an Enemy",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak",
+        "save": {
+          "type": "will",
+          "dc": "12 + @abilities.cha.mod",
+          "description": "negates (14 + Charisma with the Greater Mark)"
+        },
+        "touch": true
+      }
+    },
+    "scriptCalls": {
+      "9ltD3rYy": {
+        "_id": "9ltD3rYy",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "dimensionalPush"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cm0ipcadl002903hbj3gyuccy"
+    },
+    "merritt-pow": {
+      "use": {
+        "skkGD3vt9FL6ynEI": {
+          "level": 8
+        }
+      }
+    }
+  }
+}

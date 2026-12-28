@@ -1,0 +1,131 @@
+{
+  "_id": "Iz9Es8IcTMZynrIg",
+  "_key": "!items!Iz9Es8IcTMZynrIg",
+  "name": "Maneuvers (Brawler)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "WeAQpkEmQFS44gzb",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A brawler begins her career with knowledge of six martial maneuvers. The disciplines available to her are Iron Blade, Broken Blade and three other Martial Disciplines of his choice. The brawler's initiation modifier is wisdom. See Path of War for how maneuvers work.</p><p>In order for the barbarian to recover maneuvers, he must adapt to the flow of combat by spending a standard action to activate martial flexibility. When doing so they gain the normal benefits of martial flexibility and recover their initiation modifier (minimum 2) expended maneuvers. Alternately, the brawler may take a brief moment of rest and recover a single maneuver as a standard action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Brawler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "xlhQoTPdmREzotAi": {
+        "_id": "xlhQoTPdmREzotAi",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "V1NUH9lJv8Q4YExF": {
+        "_id": "V1NUH9lJv8Q4YExF",
+        "name": "Recover with Martial Flexibility",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "F1nxolq9y9kEH0fF": {
+        "_id": "F1nxolq9y9kEH0fF",
+        "name": "Choose",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        }
+      }
+    },
+    "scriptCalls": {
+      "CeUHCF4X": {
+        "_id": "CeUHCF4X",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      },
+      "nK51JdRL": {
+        "_id": "nK51JdRL",
+        "name": "Choose",
+        "value": "if (action.name !== \"Choose\") return;\nshared.reject = true;\ngame.modules.get(\"merritt-pow\").api.openChoices(item);",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "tag": "maneuvers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8khccs0db33j6igi8sga3o"
+    },
+    "merritt-pow": {
+      "use": {
+        "xlhQoTPdmREzotAi": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "V1NUH9lJv8Q4YExF": {
+          "spend": {
+            "tag": "martialFlexibility",
+            "cost": 1
+          },
+          "recover": "max(2, @initiation)",
+          "note": "You also gain the normal benefits of Martial Flexibility."
+        }
+      },
+      "disciplines": {
+        "list": [
+          "broken-blade"
+        ],
+        "choice": [
+          {
+            "count": 3,
+            "options": [],
+            "alignment": ""
+          }
+        ]
+      }
+    }
+  }
+}

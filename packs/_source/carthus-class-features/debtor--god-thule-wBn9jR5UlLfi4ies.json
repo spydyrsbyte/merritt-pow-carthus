@@ -1,0 +1,101 @@
+{
+  "_id": "wBn9jR5UlLfi4ies",
+  "_key": "!items!wBn9jR5UlLfi4ies",
+  "name": "Thule",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6021000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "8G65TZ1la1Bj0Qim": {
+        "_id": "8G65TZ1la1Bj0Qim",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "MmeeMMei6Jnmd3tr": {
+        "_id": "MmeeMMei6Jnmd3tr",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "3lztnKPq": {
+        "_id": "3lztnKPq",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtThule",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Death</p><p>1st—cause fear, 2nd—death knell, 3rd—animate dead, 4th—death ward, 5th—slay living, 6th—create undead, 7th—destruction, 8th—create greater undead, 9th—wail of the banshee.</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "8G65TZ1la1Bj0Qim": {
+          "refill": {
+            "tag": "debtThule",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

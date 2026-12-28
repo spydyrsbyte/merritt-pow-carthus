@@ -1,0 +1,79 @@
+{
+  "_id": "ieAQz0Nvmr3g4OQR",
+  "_key": "!items!ieAQz0Nvmr3g4OQR",
+  "name": "Giant’s Master",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "lz1A7EmjZqMW3Hur",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Cyphermage"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "hn44Xymusp1TB9KY": {
+        "_id": "hn44Xymusp1TB9KY",
+        "name": "Dominate a Giant",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "IDheqizh": {
+        "_id": "IDheqizh",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The Cyphermage has unraveled several of Thassilon’s methods of commanding and controlling giants. As a swift action whenever he uses a mind-affecting spell or effect on a humanoid with the giant subtype, he increases the DCs of spells he casts by 2. The Cyphermage must be at least 6th level to select this lore.</p>"
+    },
+    "tag": "cypherLoreGiantsMaster",
+    "tags": [
+      "Cypher Lore"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "hn44Xymusp1TB9KY": {
+          "note": "+2 to the DC of the mind-affecting spell against a giant."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

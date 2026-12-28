@@ -1,0 +1,86 @@
+{
+  "_id": "EOdNZTAbHlITm9QR",
+  "_key": "!items!EOdNZTAbHlITm9QR",
+  "name": "Psychic Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "IY8lKXXqGNltzc7H",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "sleeping-goddess",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Sleeping Goddess (Strike)</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack or ranged attack</p>\n<p><strong>Target</strong> Target creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>The initiator makes an attack. As long as they are psychic focused this attack deals an additional 1d8 New Damage Types which increases by 1d8 for every 6 initiator levels you possess.</p><p><strong>Augment</strong>: If you expend your psychic focus during this attack it instead deals +2d8 damage which increases by 1d8 for every 4 initiator levels you possess</p><p>After initiating this strike you may immediately re-prepare it.</p>",
+      "summary": "Make an attack that deals more damage if you are psionically focused"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "wq5opgwo"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "AMWjzgAF": {
+          "any": true,
+          "label": "Psionic focus kept",
+          "dice": {
+            "count": "(1+floor(@initiator/6))",
+            "size": "8"
+          },
+          "checked": true
+        },
+        "cYgtdjlr": {
+          "any": true,
+          "label": "Psionic focus expended",
+          "dice": {
+            "count": "(2+floor(@initiator/4))",
+            "size": "8"
+          }
+        }
+      }
+    }
+  }
+}

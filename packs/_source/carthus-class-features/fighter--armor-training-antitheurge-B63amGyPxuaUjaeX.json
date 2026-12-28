@@ -1,0 +1,103 @@
+{
+  "_id": "B63amGyPxuaUjaeX",
+  "_key": "!items!B63amGyPxuaUjaeX",
+  "name": "Armor Training (Antitheurge)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "v6tufARQXDPlmys7",
+  "sort": 306000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Starting at 3rd level, a fighter learns to be more maneuverable while wearing armor. Whenever he is wearing armor, he reduces the armor check penalty by 1 (to a minimum of 0) and increases the maximum Dexterity bonus allowed by his armor by 1. Every four levels thereafter (7th, 11th, and 15th), these bonuses increase by +1 each time, to a maximum –4 reduction of the armor check penalty and a +4 increase of the maximum <u>Dexterity</u> bonus allowed.</p><p>In addition, a fighter can also move at his normal speed while wearing medium armor. At 7th level, a fighter can move at his normal speed while wearing heavy armor.</p><p><strong>Advanced Armor Training</strong>: Beginning at 7th level, instead of increasing the benefits provided by armor training (reducing his armor’s check penalty by 1 and increasing its maximum <u>Dexterity</u> bonus by 1), a fighter can choose an advanced armor training option (see Advanced Armor Training) . If the fighter does so, he still gains the ability to move at his normal speed while wearing medium armor at 3rd level, and while wearing heavy armor at 7th level. </p><p><strong>Antitheurge:</strong> not gained at level 3.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Fighter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "XvKVXaRn": {
+        "_id": "XvKVXaRn",
+        "formula": "min(4, floor((@class.unlevel + 1) / 4))",
+        "target": "mDexA",
+        "type": "untyped"
+      },
+      "4r6hGgXh": {
+        "_id": "4r6hGgXh",
+        "formula": "-min(4, floor((@class.unlevel + 1) / 4))",
+        "target": "acpA",
+        "type": "untyped"
+      }
+    },
+    "changeFlags": [
+      "mediumArmorFullSpeed"
+    ],
+    "tag": "armorTraining"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo3x4y0t000m03hc9aok9dta"
+    },
+    "merritt-pow": {},
+    "merritt-qol": {
+      "picks": [
+        {
+          "id": "ZALdyzaihIGN0FLy",
+          "level": 7,
+          "name": "Advanced Armor Training",
+          "filters": {
+            "tag": [
+              "Advanced Armor Training"
+            ],
+            "class": [
+              "Fighter"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "crGQvEYBgMrk9Dax",
+          "level": 11,
+          "name": "Advanced Armor Training",
+          "filters": {
+            "tag": [
+              "Advanced Armor Training"
+            ],
+            "class": [
+              "Fighter"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "me8O5fFSLZzAwonk",
+          "level": 15,
+          "name": "Advanced Armor Training",
+          "filters": {
+            "tag": [
+              "Advanced Armor Training"
+            ],
+            "class": [
+              "Fighter"
+            ],
+            "pack": []
+          },
+          "optional": true
+        }
+      ]
+    }
+  }
+}

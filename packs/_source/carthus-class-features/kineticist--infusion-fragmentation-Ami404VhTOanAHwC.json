@@ -1,0 +1,100 @@
+{
+  "_id": "Ami404VhTOanAHwC",
+  "_key": "!items!Ami404VhTOanAHwC",
+  "name": "Fragmentation",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6070000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "eZjGrxVbgEzATZ9j": {
+        "target": "rattack",
+        "text": "Fragmentation: Attempt a ranged attack roll against a target within 120 feet."
+      }
+    },
+    "actions": {
+      "waQXXQ9l7EWkcaYF": {
+        "_id": "waQXXQ9l7EWkcaYF",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "9m11OFYA": {
+        "_id": "9m11OFYA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Element(s) earth, viscera, or water; Type form infusion; Level 7; Burn 4</p><p>Prerequisite(s) extended range</p><p>Associated Blasts aurora, bioelectric, bone, charnel, chilled bone, crystal, earth, fossilized, gore, ice, metal, meteor, ravaging nature, shatterstorm, subzero, tundra, warped bone</p><p>Saving Throw none or Reflex half; see text</p><p>You throw a volatile sphere of solid matter that shatters into countless shards. Attempt a ranged attack roll against a target within 120 feet. If you hit, the target takes your kinetic blast damage with no saving throw. All other creatures and objects within a 20-foot burst take half the normal amount of damage and can attempt a Reflex save to reduce that damage by half again. If the attack misses its target, the blast has no effect. The saving throw DC is Dexterity-based.</p>"
+    },
+    "tag": "infusionFragmentation",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "waQXXQ9l7EWkcaYF": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "4",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 14,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.9X9q7rSigakvfmxt",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ovCoKcmTAbTRDs4p",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

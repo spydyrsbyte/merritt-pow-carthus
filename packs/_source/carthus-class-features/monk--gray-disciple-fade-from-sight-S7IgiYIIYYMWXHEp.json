@@ -1,0 +1,74 @@
+{
+  "_id": "S7IgiYIIYYMWXHEp",
+  "_key": "!items!S7IgiYIIYYMWXHEp",
+  "name": "Fade from Sight",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "R29Uxw9LGvT1xUhF",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "jR8nvPEvkyLL2Toj": {
+        "_id": "jR8nvPEvkyLL2Toj",
+        "name": "Fade from Sight",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "LtmROhRZ": {
+        "_id": "LtmROhRZ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "fadeFromSight",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 4th level, as a swift action, the gray disciple can become invisible (as the invisibility spell) for 1 round by spending 1 ki point.</p><p><em>This ability replaces still mind and the ki power gained at 4th level.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "jR8nvPEvkyLL2Toj": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

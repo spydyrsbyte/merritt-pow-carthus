@@ -1,0 +1,128 @@
+{
+  "_id": "zuP1Bd9emfNTFE9Z",
+  "_key": "!items!zuP1Bd9emfNTFE9Z",
+  "name": "Studied Combat",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "p4b9lyckyp2rHm4z",
+  "sort": 408000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>With a keen eye and calculating mind, an investigator can assess the mettle of his opponent to take advantage of gaps in talent and training. At 4th level, an investigator can use a move action to study a single enemy that he can see. Upon doing so, he adds 1/2 his investigator level as an insight bonus on melee attack rolls and as a bonus on damage rolls against the creature. This effect lasts for a number of rounds equal to his Intelligence modifier (minimum 1) or until he deals damage with a studied strike, whichever comes first. The bonus on damage rolls is precision damage, and is not multiplied on a critical hit.</p><p>An investigator can only have one target of studied combat at a time, and once a creature has become the target of an investigator’s studied combat, he cannot become the target of the same investigator’s studied combat again for 24 hours unless the investigator expends one use of inspiration when taking the move action to use this ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Investigator"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ENqKCTL4ixKeXdSJ": {
+        "_id": "ENqKCTL4ixKeXdSJ",
+        "name": "Study",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one enemy in sight"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "max(1, @abilities.int.mod)",
+          "units": "round"
+        }
+      },
+      "VjeuMh0W7e9Td3JD": {
+        "_id": "VjeuMh0W7e9Td3JD",
+        "name": "Study Again (inspiration)",
+        "sort": 100000,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "an enemy already studied today"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "max(1, @abilities.int.mod)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "blZhmV5C": {
+        "_id": "blZhmV5C",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "studiedCombat"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clwziw83v2aqa3j6irmuu98sk"
+    },
+    "merritt-pow": {
+      "use": {
+        "ENqKCTL4ixKeXdSJ": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.2zbukPehYBtQ7W7R",
+              "unique": true,
+              "duration": "max(1, @abilities.int.mod)"
+            }
+          ]
+        },
+        "VjeuMh0W7e9Td3JD": {
+          "spend": {
+            "tag": "inspiration",
+            "cost": 1
+          },
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.2zbukPehYBtQ7W7R",
+              "unique": true,
+              "duration": "max(1, @abilities.int.mod)"
+            }
+          ]
+        }
+      },
+      "attackOptions": {
+        "studied": {
+          "label": "Studied Combat",
+          "types": [
+            "mwak"
+          ],
+          "target": "studiedCombat",
+          "type": "insight",
+          "attack": "floor(@classLevel / 2)",
+          "damage": "floor(@classLevel / 2)"
+        }
+      }
+    }
+  }
+}

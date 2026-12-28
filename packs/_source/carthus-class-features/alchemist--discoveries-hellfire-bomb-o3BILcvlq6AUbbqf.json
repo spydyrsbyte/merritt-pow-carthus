@@ -1,0 +1,136 @@
+{
+  "_id": "o3BILcvlq6AUbbqf",
+  "_key": "!items!o3BILcvlq6AUbbqf",
+  "name": "Hellfire Bomb",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Swdek9ZSMSVbUdpt",
+  "sort": 6034000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Alchemist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "description": {
+      "value": "<p>This discovery is available to tiefling alchemists. When the alchemist creates a bomb, he can have it act as an explosive bomb, but deal half of its damage as fire damage and half as unholy damage that is not subject to fire resistance or immunity. An alchemist must be at least 9th level and have the explosive bomb discovery before selecting this discovery.</p>"
+    },
+    "actions": {
+      "PFbwIitTPIpjq6WC": {
+        "_id": "PFbwIitTPIpjq6WC",
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20,
+          "damage": "int",
+          "damageMult": 1
+        },
+        "actionType": "twak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "size": "10",
+          "type": "circle"
+        },
+        "damage": {
+          "nonCritParts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2) - 1)d6",
+              "types": [
+                "fire",
+                "Unholy"
+              ]
+            }
+          ],
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "fire",
+                "Unholy"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": "Throw",
+        "notes": {
+          "effect": [
+            "[[ceil(@class.unlevel / 2) + @abilities.int.mod]] Splash Damage"
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "20"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Reflex halves splash damage",
+          "type": "ref"
+        },
+        "sort": 0,
+        "splash": true,
+        "touch": true,
+        "uses": {}
+      },
+      "Y7ubgNfo39dLcPbQ": {
+        "_id": "Y7ubgNfo39dLcPbQ",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "fire",
+                "Unholy"
+              ]
+            }
+          ]
+        },
+        "img": "icons/magic/fire/flame-burning-creature-skeleton.webp",
+        "name": "Burning Damage",
+        "sort": 100000,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "discoveriesHellfireBomb",
+    "tags": [
+      "Discoveries"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 9,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

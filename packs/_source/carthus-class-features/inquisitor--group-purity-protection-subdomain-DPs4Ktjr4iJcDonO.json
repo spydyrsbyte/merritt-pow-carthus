@@ -1,0 +1,152 @@
+{
+  "_id": "DPs4Ktjr4iJcDonO",
+  "_key": "!items!DPs4Ktjr4iJcDonO",
+  "name": "Purity (Protection Subdomain)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RVTsOlg9YCljrhWU",
+  "sort": 6461000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ZjkeEzVsLHKLCOnQ": {
+        "_id": "ZjkeEzVsLHKLCOnQ",
+        "name": "Pronounce Judgment",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "2eDGnWEArd49mfLB": {
+        "_id": "2eDGnWEArd49mfLB",
+        "name": "Change or Add",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "ozUUfNHe14dfox6H": {
+        "_id": "ozUUfNHe14dfox6H",
+        "name": "End",
+        "sort": 200000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "PMhtsw2z": {
+        "_id": "PMhtsw2z",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Replacement Power:</strong> The following granted power replaces the aura of protection power of the Protection domain.</p><p><strong>Replacement Domain Spells:</strong> 1st—protection from chaos/evil/good/law, 3rd—remove blindness/deafness, 5th—atonement.</p>"
+    },
+    "tag": "groupPurityProtectionSubdomain",
+    "tags": [
+      "Domain or Inquisition"
+    ],
+    "links": {
+      "supplements": [
+        {
+          "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6PC70sYikNHK0bv7",
+          "level": 1,
+          "name": "Resistant Touch"
+        },
+        {
+          "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.FvN8C0AehweiixlY",
+          "level": 1,
+          "name": "Protective Grace"
+        },
+        {
+          "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.dVRnMcA2NFceYOUP",
+          "level": 8,
+          "name": "Purifying Touch"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ZjkeEzVsLHKLCOnQ": {
+          "spend": {
+            "tag": "judgment",
+            "cost": 1
+          },
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 8) + gte(@classLevel, 16)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Bl27fMm0O7QrG0w2",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "2eDGnWEArd49mfLB": {
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 8) + gte(@classLevel, 16)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Bl27fMm0O7QrG0w2",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "ozUUfNHe14dfox6H": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.Bl27fMm0O7QrG0w2"
+          ]
+        }
+      }
+    }
+  }
+}

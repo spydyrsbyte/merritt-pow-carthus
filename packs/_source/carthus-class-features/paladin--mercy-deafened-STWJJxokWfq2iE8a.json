@@ -1,0 +1,86 @@
+{
+  "_id": "STWJJxokWfq2iE8a",
+  "_key": "!items!STWJJxokWfq2iE8a",
+  "name": "Mercy: Deafened",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "nGNycFwKgQDKorBC",
+  "sort": 6040000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Paladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Yqi1xb3nryroPlkI": {
+        "_id": "Yqi1xb3nryroPlkI",
+        "name": "Apply to the Healed Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "creature healed"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "7bRHhoCZ": {
+        "_id": "7bRHhoCZ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The target is no longer deafened.</p>"
+    },
+    "tag": "mercyDeafened",
+    "tags": [
+      "Mercy"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Yqi1xb3nryroPlkI": {
+          "to": "target",
+          "selfToo": true,
+          "removeConditions": [
+            "deaf"
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

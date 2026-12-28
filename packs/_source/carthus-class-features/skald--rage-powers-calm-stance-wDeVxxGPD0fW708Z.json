@@ -1,0 +1,104 @@
+{
+  "_id": "wDeVxxGPD0fW708Z",
+  "_key": "!items!wDeVxxGPD0fW708Z",
+  "name": "Calm Stance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fYWWWnNwlAdF74Zo",
+  "sort": 6011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "k0up0PArKsy2OsLB": {
+        "_id": "k0up0PArKsy2OsLB",
+        "name": "Enter the Stance",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "N0nFjsyMXKyWquft": {
+        "_id": "N0nFjsyMXKyWquft",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Cfx0jR6B": {
+        "_id": "Cfx0jR6B",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The barbarian can enter a state of calm. While in this stance, the barbarian doesn’t gain any benefits from rage other than the temporary hit points, but she doesn’t take any of the penalties from rage (including the penalty to AC and the restriction on actions she can take). Rounds spent in a calm stance still count against her total number of rounds of rage per day. This is a stance rage power.</p>"
+    },
+    "tag": "ragePowersCalmStance",
+    "tags": [
+      "Rage Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "k0up0PArKsy2OsLB": {
+          "needs": {
+            "tag": "inspiredRage",
+            "name": "Inspired Rage"
+          },
+          "group": {
+            "name": "rageStance"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.W9AVHiyYGGzFI1ps",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "N0nFjsyMXKyWquft": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.W9AVHiyYGGzFI1ps"
+          ]
+        }
+      }
+    }
+  }
+}

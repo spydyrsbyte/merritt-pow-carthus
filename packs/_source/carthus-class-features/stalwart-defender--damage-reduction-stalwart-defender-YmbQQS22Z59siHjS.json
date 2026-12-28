@@ -1,0 +1,48 @@
+{
+  "_id": "YmbQQS22Z59siHjS",
+  "_key": "!items!YmbQQS22Z59siHjS",
+  "name": "Damage Reduction (Stalwart Defender)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "4rSuCK3AyTv8wXKT",
+  "sort": 504000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 5th level, a stalwart defender gains DR 1/—. At 7th level, this DR increases to 3/—, and at 10th level it increases to 5/—. Damage reduction from different sources does not stack; however, a stalwart defender of 5th or higher level that gains DR from armor (but not from any other source) increases his class-based DR by the value of the armor's DR. Thus a 7th-level stalwart defender wearing adamantine full plate (DR 3/—) has DR 6/—.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Stalwart Defender"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "iMRSDW0mz6Tbu73b": {
+        "target": "effect",
+        "text": "The DR of worn armor is added to this DR."
+      }
+    },
+    "dr": [
+      {
+        "formula": "1 + 2 * gte(@class.unlevel, 7) + 2 * gte(@class.unlevel, 10) + @resources.increasedDamageReduction.value * min(1, @dFlags.defensiveStanceBuff.on)",
+        "types": []
+      }
+    ],
+    "tag": "damageReduction"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "n127yyys"
+    }
+  }
+}

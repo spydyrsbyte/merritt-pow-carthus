@@ -1,0 +1,85 @@
+{
+  "_id": "SizRQkSADu5lrYvq",
+  "_key": "!items!SizRQkSADu5lrYvq",
+  "name": "True Seeing",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "tWX0LR1RvhBI6Fec",
+  "sort": 911000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 9th level, a Pathfinder delver can use<em>true seeing</em>once per day (CL = his class level).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Adventuring Delver"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "VjE0oGIHvnN1Iiyp": {
+        "_id": "VjE0oGIHvnN1Iiyp",
+        "name": "True Seeing",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "GDP6F8Kz": {
+        "_id": "GDP6F8Kz",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "trueSeeing"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5oohv60dv43j6ikch77f8k"
+    },
+    "merritt-pow": {
+      "use": {
+        "VjE0oGIHvnN1Iiyp": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.UpvAKlFzbMX9Apxb",
+              "level": "@classLevel",
+              "duration": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "_id": "C44c43BbGCe4APzt",
+  "_key": "!items!C44c43BbGCe4APzt",
+  "name": "Wings of Heaven",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5086000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 12th level, you can choose to sprout feathery wings and fly with a speed of 60 feet and good maneuverability. At 20th level, your fly speed increases to 80 feet.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "changes": {
+      "Y829kpxm": {
+        "_id": "Y829kpxm",
+        "formula": "ifelse(gte(@class.unlevel, 20), 80, 60)",
+        "target": "flySpeed",
+        "type": "base"
+      },
+      "RjPSPCnM": {
+        "_id": "RjPSPCnM",
+        "formula": "max(1, @movement.fly.maneuverability)",
+        "target": "flyManeuverability",
+        "type": "untyped",
+        "operator": "set",
+        "priority": -1
+      }
+    },
+    "tags": [
+      "12th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.DIAYD4dL8pKcYQYJ"
+        ],
+        "not": []
+      }
+    }
+  }
+}

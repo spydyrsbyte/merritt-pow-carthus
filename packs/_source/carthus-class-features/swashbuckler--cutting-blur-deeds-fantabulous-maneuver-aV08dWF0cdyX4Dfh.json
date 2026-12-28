@@ -1,0 +1,73 @@
+{
+  "_id": "aV08dWF0cdyX4Dfh",
+  "_key": "!items!aV08dWF0cdyX4Dfh",
+  "name": "Fantabulous Maneuver (Cutting Blur)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vXMKYGDKGdY5RCni",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "umJOBFYsM1xoyW61": {
+        "_id": "umJOBFYsM1xoyW61",
+        "name": "Fantabulous Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "yJg7ZrhT": {
+        "_id": "yJg7ZrhT",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "fantabulousManeuver",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Starting at 7th level, as part of performing a maneuver that requires a skill check, you may spend 1 grit or panache point to add half your level as a competence bonus to that skill check.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "umJOBFYsM1xoyW61": {
+          "spend": {
+            "tag": "panache",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

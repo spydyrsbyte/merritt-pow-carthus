@@ -1,0 +1,101 @@
+{
+  "_id": "9LTRGyJir0qENFCr",
+  "_key": "!items!9LTRGyJir0qENFCr",
+  "name": "Master of Mysteries",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5212000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 16th level, you can cast either maze or symbol of insanity once per day as a spell-like ability, with a caster level equal to your character level. You also gain spell resistance equal to 11 + your level.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "actions": {
+      "W9QbyfPxjr7YTrUy": {
+        "_id": "W9QbyfPxjr7YTrUy",
+        "sort": 0,
+        "name": "Maze",
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "you"
+        }
+      },
+      "p9GqydGi20zwLCUH": {
+        "_id": "p9GqydGi20zwLCUH",
+        "sort": 100000,
+        "name": "Symbol of Insanity",
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "18 + @abilities.cha.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "changes": {
+      "yQoebpD1": {
+        "_id": "yQoebpD1",
+        "formula": "max(11 + @class.unlevel, @attributes.sr.total)",
+        "target": "spellResist",
+        "type": "untyped",
+        "operator": "set",
+        "priority": -1
+      }
+    },
+    "tags": [
+      "16th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.i7vHLrTGnjJ6xTaO"
+        ],
+        "not": []
+      }
+    }
+  }
+}

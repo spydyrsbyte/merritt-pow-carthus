@@ -1,0 +1,92 @@
+{
+  "_id": "p22a82dTQNaqQA94",
+  "_key": "!items!p22a82dTQNaqQA94",
+  "name": "Maneuvers (Brutal Slayer)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "moClSX6Cmq7pAZsH",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stalker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "B0PMXqUpbzQtVh9u": {
+        "_id": "B0PMXqUpbzQtVh9u",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "3wjNQsekAFEFFbgr": {
+        "_id": "3wjNQsekAFEFFbgr",
+        "name": "Recover Maneuvers",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "KRU0fNCp": {
+        "_id": "KRU0fNCp",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "maneuvers",
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Maneuvers</strong></p><p>A brutal slayer loses access to the Thrashing Dragon discipline and adds Black Seraph and Primal Fury to his list of available disciplines. He gains Survival as a class skill, and otherwise learns, readies, and initiates maneuvers as a standard stalker.</p><p><em>This ability alters maneuvers.</em></p><p><strong>Maneuvers Readied</strong></p><p>Instead of recovering maneuvers like a standard stalker a brutal slayer uses his ki to reinforce his body as a full-round action. When he does so, he recovers a number of expended maneuvers equal to his brutal slayer initiation modifier (minimum 2) and gains temporary hit points equal to twice his initiator level and damage reduction/– equal to his brutal slayer initiation modifier (minimum 0). These temporary hit points and damage reduction last for one round, and stack with any other sources of temporary hit points or damage reduction he may have. In addition, the next strike he initiates this encounter deals additional bleed damage equal to his brutal stalker initiation modifier. The target continues to bleed until the bleeding is stopped via magical healing or a successful DC 15 Heal check. Alternately, the brutal slayer can take a moment to realign himself and recover a single maneuver as a standard action.</p><p><em>This ability alters maneuvers readied.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "B0PMXqUpbzQtVh9u": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "3wjNQsekAFEFFbgr": {
+          "recover": "max(2, @initiation)"
+        }
+      }
+    }
+  }
+}

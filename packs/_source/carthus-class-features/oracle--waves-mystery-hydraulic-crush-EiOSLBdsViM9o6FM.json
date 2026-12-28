@@ -1,0 +1,99 @@
+{
+  "_id": "EiOSLBdsViM9o6FM",
+  "_key": "!items!EiOSLBdsViM9o6FM",
+  "name": "Hydraulic Crush",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6552000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Vue2EIkPdAQiASOl": {
+        "_id": "Vue2EIkPdAQiASOl",
+        "name": "Hydraulic Crush",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "5"
+        },
+        "target": {
+          "value": "creatures in the area"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, floor(@class.unlevel / 2)))d6",
+              "types": [
+                "bludgeoning"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "5"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + floor((@class.unlevel - 7) / 6)"
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>You can strike an area with a pressurized blast of water in a 5-foot-radius 30 feet tall column with a range of 60 feet. Creatures in the area take 1d6 bludgeoning damage per two oracle levels and are knocked prone. When used underwater, the radius and height double, and the effect instead creates a powerful eddy that causes affected creatures to lose their Dexterity bonus to Armor Class for 1 round instead of knocking them prone. A successful Reflex save halves the damage and prevents the secondary effect. The save DC is equal to 10 + 1/2 your oracle level + your Charisma modifier. You must be at least 7th level to select this revelation. You can use this ability once per day, plus an additional time for every 6 levels beyond 7th.</p>"
+    },
+    "tag": "wavesMysteryHydraulicCrush",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 7,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.D3BXjwbXORWRLLdG"
+        ],
+        "not": []
+      }
+    }
+  }
+}

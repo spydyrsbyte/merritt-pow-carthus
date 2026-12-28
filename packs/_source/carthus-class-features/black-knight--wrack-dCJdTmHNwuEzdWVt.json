@@ -1,0 +1,101 @@
+{
+  "_id": "dCJdTmHNwuEzdWVt",
+  "_key": "!items!dCJdTmHNwuEzdWVt",
+  "name": "Wrack",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1iC2BP5wVruJLMw5",
+  "sort": 6072000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Black Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "6STsRA5v72WnCbx1": {
+        "_id": "6STsRA5v72WnCbx1",
+        "name": "Wracking Touch",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "msak",
+        "save": {
+          "type": "will",
+          "dc": "10 + @class.unlevel + @abilities.cha.mod",
+          "description": "negates staggered"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6 + @abilities.cha.mod",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "touch": true
+      }
+    },
+    "scriptCalls": {
+      "pMkOd9dq": {
+        "_id": "pMkOd9dq",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "gte(@class.unlevel, 3) + gte(@class.unlevel, 6) + gte(@class.unlevel, 9)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The Black Knight  may make a touch attack as a standard action to cause a creature to suffer incredible pain. The creature touched takes 1d6 points of damage + the Black Knight's Charisma modifier, and must make a Will save to avoid being staggered for 1d4 rounds.</p>"
+    },
+    "tag": "wrack",
+    "tags": [
+      "Black Knight Discipline",
+      "Discipline of any order",
+      "Discipline of all orders"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "6STsRA5v72WnCbx1": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.mZVLWduEoOKszVtz",
+              "level": "@classLevel",
+              "duration": "1d4"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

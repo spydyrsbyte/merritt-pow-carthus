@@ -1,0 +1,101 @@
+{
+  "_id": "ggDtm4XvWs3Gqrmt",
+  "_key": "!items!ggDtm4XvWs3Gqrmt",
+  "name": "The Maddened",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6024000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "lL4FoOEx4yaSGEnT": {
+        "_id": "lL4FoOEx4yaSGEnT",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "lHGhZTvGLwWNhal0": {
+        "_id": "lHGhZTvGLwWNhal0",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "mOHiZzQS": {
+        "_id": "mOHiZzQS",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtTheMaddened",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Madness</p><p>1st—lesser confusion, 2nd—touch of idiocy, 3rd—rage, 4th—confusion, 5th—nightmare, 6th—phantasmal killer, 7th—insanity, 8th—scintillating pattern, 9th—weird.</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "lL4FoOEx4yaSGEnT": {
+          "refill": {
+            "tag": "debtTheMaddened",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

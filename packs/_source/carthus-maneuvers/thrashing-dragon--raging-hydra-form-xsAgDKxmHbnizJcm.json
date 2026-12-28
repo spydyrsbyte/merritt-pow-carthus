@@ -1,0 +1,138 @@
+{
+  "_id": "xsAgDKxmHbnizJcm",
+  "_key": "!items!xsAgDKxmHbnizJcm",
+  "name": "Raging Hydra Form",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-daggers-paired-orange.webp",
+  "folder": "4BV7xvwmF6uHdckQ",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "stance",
+    "discipline": "thrashing-dragon",
+    "level": 5,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Thrashing Dragon (Stance)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Prerequisites</strong> Must be wielding two weapons</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Stance</p>\n<hr>\n<p><em>You abandon defense. Pain is inevitable. Your only response is more steel. The more you bleed, the faster your blades fly. You strike not despite the danger but because of it.</em></p><ul><li><strong>Effect (Level 5):</strong> You gain a +2 competence bonus on attack and damage rolls with melee weapons. Any creature you hit with a melee attack gains a +2 bonus on attack rolls against you until the start of your next turn.</li><li><strong>Level 10:</strong> Increase all bonuses from this stance by +1. The first time each round a creature benefiting from this stance's attack bonus hits you, it provokes an attack of opportunity from you.</li><li><strong>Level 15:</strong> Increase all bonuses from this stance by +1. The second time each round a creature benefiting from this stance's attack bonus hits you, it provokes another attack of opportunity from you. If you take this second attack, your attack provokes an attack of opportunity from the target.</li><li><strong>Level 20:</strong> Increase all bonuses from this stance by +1. At the start of your turn, you may designate a creature you can see. If you successfully hit that creature during your turn, until the start of your next turn all melee attacks they make provoke attacks of opportunity from you, and your attacks of opportunity against them.</li></ul><hr>",
+      "summary": ""
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "UOY01di4pP5ZN18L": {
+        "_id": "UOY01di4pP5ZN18L",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "spec"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "JQUQjMqG": {
+        "name": "Struck by Raging Hydra Form",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Struck by Raging Hydra Form",
+          "img": "icons/skills/melee/maneuver-daggers-paired-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "contextNotes": {
+              "CRnp3thU": {
+                "target": "attack",
+                "text": "+[[1+floor(@initiator/5)]] against the initiator"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    },
+    "changes": {
+      "WBQf4McJ": {
+        "_id": "WBQf4McJ",
+        "formula": "1+floor(@initiator.level/5)",
+        "target": "mattack",
+        "type": "competence"
+      },
+      "rLlghYim": {
+        "_id": "rLlghYim",
+        "formula": "1+floor(@initiator.level/5)",
+        "target": "mdamage",
+        "type": "competence"
+      }
+    },
+    "notes": {
+      "pG8KPhjn": {
+        "text": "Level 10: the first hit each round of a creature with this bonus provokes, level 15 also the second.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": null
+    },
+    "merritt-pow": {}
+  }
+}

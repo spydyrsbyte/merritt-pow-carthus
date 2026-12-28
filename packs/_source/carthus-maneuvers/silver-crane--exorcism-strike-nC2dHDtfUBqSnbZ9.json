@@ -1,0 +1,94 @@
+{
+  "_id": "nC2dHDtfUBqSnbZ9",
+  "_key": "!items!nC2dHDtfUBqSnbZ9",
+  "name": "Exorcism Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "RRMUr5RTzpArVc2n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "silver-crane",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [
+      "Good"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Silver Crane (Strike) [Good]</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One Silver Crane Maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<hr>\n<p>The foes of the celestial realms tremble in fear at the wrath of the Heavens themselves, and a disciple of the Silver Crane wields that righteous anger in battle. </p><p>Make a melee or ranged attack that deals an additional 3d6 sacred damage, which increases by 1d6 at 8th level and every 2 levels after. This attack deals full damage to incorporeal creatures (as if you had a ghost touch weapon) and can target a creature possessing a host (you must hit the host but they take no damage and only the possessing creature takes damage instead). Such a creature suffers double damage from this strike.</p><p>At Initiator Level 10, if you hit a creature possessing a host must make a Will save, and on a failure they are forced to exit the host and can’t possess any creature for a number of rounds equal to your initiator modifier. In addition if you hit an incorporeal creature they must make a will save or become corporeal for a number of rounds equal to your initiator modifier.</p>",
+      "summary": "Melee attack deals sacred damage and can hurt possessing or incorporeal creatures"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "level 10: possessing creature leaves its host, incorporeal creature becomes corporeal"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6nlqk600r403hcj90qlycx"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "oyq4egAU": {
+          "any": true,
+          "label": "Possessing or incorporeal target",
+          "dice": {
+            "count": "(2*(3 + max(0, 1 + floor((@initiator - 8) / 2))))",
+            "size": "6"
+          },
+          "damageTypes": [
+            "sacred"
+          ]
+        },
+        "Uef6mxH8": {
+          "any": true,
+          "label": "Any other target",
+          "dice": {
+            "count": "((3 + max(0, 1 + floor((@initiator - 8) / 2))))",
+            "size": "6"
+          },
+          "damageTypes": [
+            "sacred"
+          ],
+          "checked": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "_id": "xjfwxmxiJjsjzVRg",
+  "_key": "!items!xjfwxmxiJjsjzVRg",
+  "name": "Arcane Strike (axiomatic)",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "leBNIOlYCFx9eE4m",
+  "sort": 6016000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "changes": {
+      "opoFpA6s": {
+        "_id": "opoFpA6s",
+        "formula": "1 + min(4, floor(@item.level / 5))",
+        "target": "wdamage",
+        "type": "untyped"
+      }
+    },
+    "tag": "arcaneStrikeBuff",
+    "description": {
+      "value": "<p>Weapons deal more damage and count as magic.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "group": "arcaneStrike",
+      "attackOptions": {
+        "ability": {
+          "label": "Arcane Striker: axiomatic (chaotic target)",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "dice": {
+            "count": "2",
+            "size": "6"
+          },
+          "damageTypes": []
+        }
+      }
+    }
+  }
+}

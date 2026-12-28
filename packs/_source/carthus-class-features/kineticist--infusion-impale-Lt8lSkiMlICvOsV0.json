@@ -1,0 +1,101 @@
+{
+  "_id": "Lt8lSkiMlICvOsV0",
+  "_key": "!items!Lt8lSkiMlICvOsV0",
+  "name": "Impale",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6063000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "H1Cah08VcIq47cQI": {
+        "target": "attack",
+        "text": "Impale: Make a single attack roll against each creature or object in a 30-foot line, starting with the closest target."
+      }
+    },
+    "actions": {
+      "iKs9JfeV8T8bPZe2": {
+        "_id": "iKs9JfeV8T8bPZe2",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "MZ7F1ES1": {
+        "_id": "MZ7F1ES1",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Element(s) earth, viscera, water, or wood; Type form infusion; Level 3; Burn 2</p><p>Associated Blasts autumn, bone, chilled bone, chlorophyll, earth, fossilized, great oak, haunted,  ice, injecting, metal, ravaging nature, spring, subzero, summer, venus, verdant, warped bone, winter, wood</p><p>Saving Throw none</p><p>You extend a long, sharp spike of elemental matter along a line, impaling multiple foes. Make a single attack roll against each creature or object in a 30-foot line, starting with the closest target. If the result is a critical threat, roll to confirm against only the first target you hit. Calculate damage against each target you hit, starting from the closest. If your attack hits a target but fails to deal physical damage to that target, the spike fails to penetrate and the infused blast doesn’t continue. A blast with the impale infusion can penetrate solid barriers, but it must deal enough damage to destroy the barrier in order to continue through. This can only be used with blasts which deal piercing damage.</p>"
+    },
+    "tag": "infusionImpale",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "iKs9JfeV8T8bPZe2": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "2",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.9X9q7rSigakvfmxt",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ovCoKcmTAbTRDs4p",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3ZlEC46nM5VHbIyT"
+        ],
+        "not": []
+      }
+    }
+  }
+}

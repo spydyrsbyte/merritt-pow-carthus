@@ -1,0 +1,246 @@
+{
+  "_id": "ZNPysBEfLSSYs7yb",
+  "_key": "!items!ZNPysBEfLSSYs7yb",
+  "name": "Lance of Power",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "vriO8eMaOg4CTgmd",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "elemental-flux",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Elemental Flux (Strike)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One Elemental Flux maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> see text.</p>\n<p><strong>Area</strong> see text</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>With a swing of your blade, you release a rippling line of elemental energy. When you initiate this strike, you create a either a close range line or a 10ft cone that gains +5ft of range per 5 initiator levels. All creatures in the area take 1d6 points of damage of your active element’s associated energy type per initiator level. This strike also has one of the following effects, based on your active element:</p><ul><li><strong>Air </strong>The crack of thunder accompanying the lightning Squalled creatures for a number of rounds equal to your initiation modifier.</li><li><strong>Earth </strong>The acid spray also creates a greasy, oily slick, causing creatures who fail their Reflex saves to drop items they are holding as if affected by the <em>grease </em>spell.</li><li><strong>Fire </strong>The intensity of the flaming blast adds an additional +1 point of damage per die and dazzles each target for a number of rounds equal to your initiation modifier.</li><li><strong>Water </strong>The icy blast makes surfaces very slippery, and creatures who fail their Reflex saves slip on the ice and fall prone. The area is considered slippery ice for 1 round.</li></ul><p>Creatures caught in the line can make a Reflex save to take half damage and negate the added effect.</p><p><strong>Animus augmentation: </strong></p><ul><li>Shaped Lance (variable Animus): For each Animus you spend on this augment, you may increase the length of this line by up to 10 feet and may add a 90º bend at any point of the area or may increase the length of this cone by 5 feet.</li><li>Greater Lance (2 Animus): The area of this strike is increased to a Medium Range Line, a Close Range Cone or a Burst centered on yourself with a range of 10 feet + 5 feet per 5 Initiator Levels.</li></ul>",
+      "summary": "You create a line of energy that deals damage and has an extra effect based on you're active element."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "@animusCap",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "ZFx2lKiktDBC5VC0": {
+        "_id": "ZFx2lKiktDBC5VC0",
+        "name": "Line",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(@initiator.level)d6",
+              "types": [
+                "activeElement"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "line",
+          "size": "25+5*floor(@initiator.level / 2)",
+          "origin": {
+            "self": true
+          }
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "see text"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "ref",
+          "dc": "@initiator.dc",
+          "description": "half and negates the added effect"
+        }
+      },
+      "WmtbZ0NLrDwgYG7W": {
+        "_id": "WmtbZ0NLrDwgYG7W",
+        "name": "Cone",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(@initiator.level)d6",
+              "types": [
+                "activeElement"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "cone",
+          "size": "10+5*floor(@initiator.level/5)",
+          "origin": {
+            "self": true
+          }
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "see text"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "ref",
+          "dc": "@initiator.dc",
+          "description": "half and negates the added effect"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "AIWevtPT": {
+        "name": "Deafened, rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Deafened (Lance of Power)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "conditions": [
+              "deaf"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "qqvzHBUR": {
+        "name": "Dazzled, rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Dazzled (Lance of Power)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "conditions": [
+              "dazzled"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "BdNQsLDd": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Lance of Power)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvbmwsv02ry03hcvnchrmsv"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "fyB5QEKV": {
+          "always": true,
+          "any": true,
+          "label": "Fire",
+          "element": "fire",
+          "dice": {
+            "count": "",
+            "size": "",
+            "bonus": "@initiator"
+          },
+          "damageTypes": [
+            "fire"
+          ]
+        }
+      }
+    }
+  }
+}

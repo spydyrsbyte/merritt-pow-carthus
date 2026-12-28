@@ -1,0 +1,148 @@
+{
+  "_id": "U0RsxZ3CXWSBcdpN",
+  "_key": "!items!U0RsxZ3CXWSBcdpN",
+  "name": "Eldritch Fang",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "vriO8eMaOg4CTgmd",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "elemental-flux",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [
+      "force"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Elemental Flux (Boost) [force]</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>You fill your strike with eldritch energy that overwhelms the senses of your target. After initiating this boost, the next attack you make this round deals an additional 1d4 points of force damage for every 2 initiator levels you possess.</p><p><strong>Animus augmentation: </strong>You may spend one point of animus to increase the additional damage by +1 per d4 of damage.</p>",
+      "summary": "Your next attack this round deals extra force damage."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "wG71vLqH8wtKpo5M": {
+        "_id": "wG71vLqH8wtKpo5M",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "ogys2GHx": {
+        "name": "Eldritch Fang, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Eldritch Fang",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "T2vqQM0W": {
+                  "weaponOnly": true,
+                  "label": "Next attack",
+                  "dice": {
+                    "count": "(max(1,floor(@initiator / 2)))",
+                    "size": "4"
+                  },
+                  "damageTypes": [
+                    "force"
+                  ],
+                  "first": true,
+                  "once": true,
+                  "checked": true
+                },
+                "YIksCvLP": {
+                  "weaponOnly": true,
+                  "label": "One animus: +1 per die",
+                  "dice": {
+                    "count": "",
+                    "size": "",
+                    "bonus": "max(1,floor(@initiator / 2))"
+                  },
+                  "damageTypes": [
+                    "force"
+                  ],
+                  "first": true,
+                  "animus": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvbmjni02r703hcasic1ieb"
+    },
+    "merritt-pow": {}
+  }
+}

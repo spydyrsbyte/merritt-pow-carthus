@@ -1,0 +1,111 @@
+{
+  "_id": "WzXT8Rra9ioXG2EG",
+  "_key": "!items!WzXT8Rra9ioXG2EG",
+  "name": "Winter Blast",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "l3IWlGakNUpDs0P1",
+  "sort": 6035000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "o01eWkFjn8QUKP7h": {
+        "_id": "o01eWkFjn8QUKP7h",
+        "name": "Blast",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one target"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "rsak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(2 * ceil(@class.unlevel / 2))d6 + 2 * ceil(@class.unlevel / 2) + max(0, @abilities.con.mod) + 2 * min(@resources.burn.value, floor(@class.unlevel / 3))",
+              "types": [
+                "bludgeoning",
+                "piercing",
+                "slashing",
+                "cold"
+              ]
+            }
+          ]
+        },
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "attackBonus": "min(@resources.burn.value, floor(@class.unlevel / 3))"
+      }
+    },
+    "scriptCalls": {
+      "05OTuHxM": {
+        "_id": "05OTuHxM",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> water, wood; <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -; <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.YdA0tdcZts9G6yYX]{cold blast}, @UUID[Compendium.pf1.class-abilities.Item.EhVGGmeNtPvYXGbh]{wood blast}</p><p><strong>Blast Type</strong> physical; <strong>Damage</strong> half cold and half bludgeoning, piercing, or slashing</p><hr><p>You unleash a blast of frigid frost and jagged, bare branches at your target.</p>"
+    },
+    "tag": "blastWinterBlast",
+    "tags": [
+      "Composite Blasts"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "o01eWkFjn8QUKP7h": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "2",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3ZlEC46nM5VHbIyT"
+        ],
+        "not": []
+      }
+    }
+  }
+}

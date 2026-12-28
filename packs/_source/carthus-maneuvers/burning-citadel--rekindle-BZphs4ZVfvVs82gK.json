@@ -1,0 +1,120 @@
+{
+  "_id": "BZphs4ZVfvVs82gK",
+  "_key": "!items!BZphs4ZVfvVs82gK",
+  "name": "Rekindle",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "eE2dSfXy5UKTRk98",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "burning-citadel",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Burning Citadel (Rush)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Target</strong> One willing ally</p>\n<p><strong>Duration</strong> instantaneous, 3 rounds.</p>\n<hr>\n<p>As part of initiating this rush you may move up to your movement speed. At the end of your movement you may touch another one of your allies and remove all stacks of immolation and Burning from them. They heal 1 hit point for every stack removed. If this healing restores them to consciousness from below 0, they gain a +4 morale bonus to AC for 3 rounds.</p>",
+      "summary": "Remove all immolation from an ally and heal them equal to the stacks removed"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "wqJaC1QvXYUMc4NU": {
+        "_id": "wqJaC1QvXYUMc4NU",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "One willing ally"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "s1EHbe1h": {
+        "name": "Back from below 0",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Back from below 0",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "3",
+              "end": "initiative"
+            },
+            "changes": {
+              "E0gVPImU": {
+                "_id": "E0gVPImU",
+                "formula": "4",
+                "target": "ac",
+                "type": "morale"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "h2e3gq2p"
+    },
+    "merritt-pow": {}
+  }
+}

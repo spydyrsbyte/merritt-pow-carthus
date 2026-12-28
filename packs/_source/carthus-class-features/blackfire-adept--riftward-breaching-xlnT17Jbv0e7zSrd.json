@@ -1,0 +1,79 @@
+{
+  "_id": "xlnT17Jbv0e7zSrd",
+  "_key": "!items!xlnT17Jbv0e7zSrd",
+  "name": "Riftward Breaching",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fhclv8qDF8JPE8El",
+  "sort": 1007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 10th level, whenever one or more creatures appear via a conjuration effect (including calling, summoning, or teleportation effects) within 30 feet of a Blackfire Adept, she can as an immediate action unleash a blackfire eruption that targets all such creatures within 30 feet (but does not affect other creatures). Creatures that fail their saving throws are immediately transported to a random plane in the evil Outer Planes as though affected by a <em>planeshift </em>spell.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Blackfire Adept"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "6YaEtxwOTQCGiJe0": {
+        "_id": "6YaEtxwOTQCGiJe0",
+        "name": "Eruption against Arrivals",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "creatures that appeared by conjuration within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + @class.unlevel + @abilities.cha.mod",
+          "description": "negates plane shift; half damage"
+        }
+      }
+    },
+    "scriptCalls": {
+      "zXgNVW1x": {
+        "_id": "zXgNVW1x",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "riftwardBreaching"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls597vgq08113j6ifv8jc3wr"
+    },
+    "merritt-pow": {
+      "use": {
+        "6YaEtxwOTQCGiJe0": {
+          "slot": {
+            "min": "4"
+          }
+        }
+      }
+    }
+  }
+}

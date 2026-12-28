@@ -1,0 +1,92 @@
+{
+  "_id": "zkxBF6Yj9zqsA4F9",
+  "_key": "!items!zkxBF6Yj9zqsA4F9",
+  "name": "Share Pain",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "l1PWdSbm0UMY1BtU",
+  "sort": 6010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "YjIksDF81e6f0uz7": {
+        "_id": "YjIksDF81e6f0uz7",
+        "name": "Share Pain",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.wis.mod",
+          "description": "half"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "U5OIKJtU": {
+        "_id": "U5OIKJtU",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "sharePain",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Whenever the monk takes damage from a weapon, she can spend 1 ki point as an immediate action to cause the body of her attacker to suffer the pain of that blow. The attacking creature must succeed at a Fortitude saving throw (DC = 10 + 1/2 the monk’s level + the monk’s Wisdom modifier) or take damage equal to the amount the weapon blow inflicted on the monk and become staggered from the pain for 1 round as well. A successful saving throw halves the damage the attacker suffers from shared pain and negates the staggered effect.</p>"
+    },
+    "tags": [
+      "Mortification"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "YjIksDF81e6f0uz7": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

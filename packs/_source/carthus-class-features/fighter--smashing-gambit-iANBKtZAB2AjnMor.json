@@ -1,0 +1,134 @@
+{
+  "_id": "iANBKtZAB2AjnMor",
+  "_key": "!items!iANBKtZAB2AjnMor",
+  "name": "Smashing Gambit",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "I2wwlVtc2dNQ9Qht",
+  "sort": 6042000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Fighter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "hGlXFbWbIiPCkaks": {
+        "_id": "hGlXFbWbIiPCkaks",
+        "name": "Begin the Gambit",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "GMZpZMt88KgUB370": {
+        "_id": "GMZpZMt88KgUB370",
+        "name": "Success",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "BmVL0a5ZGUy9HuYG": {
+        "_id": "BmVL0a5ZGUy9HuYG",
+        "name": "Failure (Rake)",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "hz81UsE3": {
+        "_id": "hz81UsE3",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Risk:</strong> The fighter attempts a Strength check to break something.</p><p><strong>Reward:</strong> The fighter gains a bonus on his next attack roll equal to his int modifier (minimum 1).</p>"
+    },
+    "tag": "smashingGambit",
+    "tags": [
+      "Gambit"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "hGlXFbWbIiPCkaks": {
+          "combat": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.AcMY6BIHCDqAC5uA",
+              "level": "max(0, floor(@initiation / 2))"
+            }
+          ]
+        },
+        "GMZpZMt88KgUB370": {
+          "recover": "max(1, @initiation)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.IbmfG6OjKal35jG2",
+              "level": "max(1, @initiation)"
+            }
+          ],
+          "note": "A maneuver initiated as part of the gambit cannot be recovered."
+        },
+        "BmVL0a5ZGUy9HuYG": {
+          "recover": 1,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pzxK9SueTpZ2jwG9"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "_id": "YQucCp3YsfOzDIE9",
+  "_key": "!items!YQucCp3YsfOzDIE9",
+  "name": "Shadow Step Jutsu",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6357000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "YzgO4pl6DokS9C0G": {
+        "_id": "YzgO4pl6DokS9C0G",
+        "name": "Shadow Step Jutsu",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "AeznbhSM": {
+        "_id": "AeznbhSM",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>A Hattori ninja’s signature ninjutsu, allowing her to travel through the shadows to aid her escape or to ambush her foes. She can spend a Ki point to cast Shadow Step as a spell-like ability, using her ninja level as her effective caster level. The ninja must be at least 6th level to select this trick.</p>"
+    },
+    "tag": "hattoriClanShadowStepJutsu",
+    "tags": [
+      "Clan",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "YzgO4pl6DokS9C0G": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.5aX99z8yRDUidqct"
+        ],
+        "not": []
+      }
+    }
+  }
+}

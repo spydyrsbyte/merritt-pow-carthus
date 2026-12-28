@@ -1,0 +1,44 @@
+{
+  "_id": "2fO2FgbLeHu6vT10",
+  "_key": "!items!2fO2FgbLeHu6vT10",
+  "name": "Bane",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DPaCvMbAmAgPBRgi",
+  "sort": 6014000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "tag": "baneBuff",
+    "description": {
+      "value": "<p>The weapon is bane against one type of creature.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "bane": {
+          "label": "Bane: creature of the chosen type",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "attack": "2",
+          "type": "enh",
+          "dice": {
+            "count": "2 + 2 * gte(@item.level, 12)",
+            "size": "6"
+          }
+        }
+      }
+    }
+  }
+}

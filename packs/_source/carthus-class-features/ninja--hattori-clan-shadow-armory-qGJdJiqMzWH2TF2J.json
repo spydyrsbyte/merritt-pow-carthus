@@ -1,0 +1,89 @@
+{
+  "_id": "qGJdJiqMzWH2TF2J",
+  "_key": "!items!qGJdJiqMzWH2TF2J",
+  "name": "Shadow Armory",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6356000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "OQqtTlIcnyTFmy6j": {
+        "_id": "OQqtTlIcnyTFmy6j",
+        "name": "Shadow Armory",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "9Dvev3Zq": {
+        "_id": "9Dvev3Zq",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A Hattori ninja can spend a Ki point as a swift action to coalesce shadow-stuff into 50 sets of magical shurikens or a single one-handed light weapon. These weapons are only semi-corporeal and remain for 1 minute or until the ninja enters an area of bright light, causing these weapons to instantly dissipate.</p>"
+    },
+    "tag": "hattoriClanShadowArmory",
+    "tags": [
+      "Clan",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "OQqtTlIcnyTFmy6j": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.5aX99z8yRDUidqct"
+        ],
+        "not": []
+      }
+    }
+  }
+}

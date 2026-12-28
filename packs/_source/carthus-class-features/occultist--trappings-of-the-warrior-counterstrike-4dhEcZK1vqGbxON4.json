@@ -1,0 +1,90 @@
+{
+  "_id": "4dhEcZK1vqGbxON4",
+  "_key": "!items!4dhEcZK1vqGbxON4",
+  "name": "Counterstrike",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6108000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "87sK5OJ1NiN5aAGa": {
+        "target": "damage",
+        "text": "If the attack hits, you gain a bonus on the damage roll equal to 1/3 your occultist level (rounded down, minimum +1)."
+      }
+    },
+    "actions": {
+      "algb5FeWm0RCGy5n": {
+        "_id": "algb5FeWm0RCGy5n",
+        "name": "Counterstrike",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "9ktQXcTg": {
+        "_id": "9ktQXcTg",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>As an immediate action when you are damaged by a melee attack, you can expend 1 point of mental focus to immediately make a single attack at your highest base attack bonus against the creature that hit you, provided that you threaten that creature. If the attack hits, you gain a bonus on the damage roll equal to 1/3 your occultist level (rounded down, minimum +1). This attack counts as an attack of opportunity.</p>"
+    },
+    "tag": "trappingsOfTheWarriorCounterstrike",
+    "tags": [
+      "Focus Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "algb5FeWm0RCGy5n": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.WImPnGNneRPEB5BN"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "_id": "S9X4g6csgGuvmMfA",
+  "_key": "!items!S9X4g6csgGuvmMfA",
+  "name": "Maneuvers (Void Prophet)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BzuEqBIs3wXGfHgY",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Zealot"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "JuZZbz0ZvQrSCqsL": {
+        "_id": "JuZZbz0ZvQrSCqsL",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "6TocEXObCNXd3QyU": {
+        "_id": "6TocEXObCNXd3QyU",
+        "name": "Recover Maneuvers from the Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "IouHlpG43Mr4mRu5": {
+        "_id": "IouHlpG43Mr4mRu5",
+        "name": "Recover on an Unwilling Creature",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "vCABMw5i": {
+        "_id": "vCABMw5i",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "maneuvers",
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Maneuvers</strong></p><p>A void prophet loses access to the Golden Lion and Solar Wind disciplines and adds Cursed Razor and Riven Hourglass to her list of available disciplines. She gains Spellcraft as a class skill. She otherwise learns, readies, and initiates maneuvers as a standard zealot.</p><p><em>This ability alters maneuvers.</em></p><p><strong>Maneuvers Readied</strong></p><p>Instead of recovering maneuvers like a standard zealot, a void prophet recovers one expended maneuver whenever she adds an unwilling creature to her collective, and recovers expended maneuvers equal to her void prophet initiation modifier (minimum 2) whenever a member of her collective is reduced to 0 or fewer hit points. Alternately, the void prophet may focus inwards, meditating and recovering a single maneuver as a standard action.</p><p><em>This ability alters maneuvers readied.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "disciplines": {
+        "list": [
+          "eternal-guardian",
+          "piercing-thunder",
+          "sleeping-goddess",
+          "cursed-razor",
+          "riven-hourglass"
+        ]
+      },
+      "use": {
+        "JuZZbz0ZvQrSCqsL": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "6TocEXObCNXd3QyU": {
+          "recover": "max(2, @initiation)",
+          "note": "Instead of recovering maneuvers like a standard zealot, a void prophet recovers one expended maneuver whenever she adds an unwilling creature to her collective, and recovers expended maneuvers equal to her void prophet initiation modifier (minimum 2) whenever "
+        },
+        "IouHlpG43Mr4mRu5": {
+          "recover": 1,
+          "note": "When you add an unwilling creature to your collective."
+        }
+      }
+    }
+  }
+}

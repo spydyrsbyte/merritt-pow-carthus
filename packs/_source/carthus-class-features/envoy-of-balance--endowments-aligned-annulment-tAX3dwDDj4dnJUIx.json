@@ -1,0 +1,71 @@
+{
+  "_id": "tAX3dwDDj4dnJUIx",
+  "_key": "!items!tAX3dwDDj4dnJUIx",
+  "name": "Aligned Annulment",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "zLlaDupNFxfiIHn2",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Envoy of Balance"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "3hOF46Q3X7NQJyGa": {
+        "_id": "3hOF46Q3X7NQJyGa",
+        "name": "Annul a Spell",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "medium"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "XBNdYxFL": {
+        "_id": "XBNdYxFL",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>As a standard action, the envoy of balance can expend a spell with an alignment descriptor to automatically (without requiring a caster level check) dispel a spell with the opposite descriptor. The spell she expends must be of the same level or higher than the spell being dispelled. An envoy of balance must have the aligned counter endowment to choose this endowment.</p>"
+    },
+    "tag": "endowmentsAlignedAnnulment",
+    "tags": [
+      "Endowments"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "3hOF46Q3X7NQJyGa": {
+          "slot": {
+            "min": "1"
+          }
+        }
+      }
+    }
+  }
+}

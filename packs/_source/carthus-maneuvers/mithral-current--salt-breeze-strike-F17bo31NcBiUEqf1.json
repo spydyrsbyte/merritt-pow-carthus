@@ -1,0 +1,97 @@
+{
+  "_id": "F17bo31NcBiUEqf1",
+  "_key": "!items!F17bo31NcBiUEqf1",
+  "name": "Salt Breeze Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "dfBTfzAPdxUxdrFh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "mithral-current",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Mithral Current (Strike)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One Mithral Current maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Imitating the stinging winds of ocean storms, you strike with a debilitating slash and a spray of dust. Make a melee attack. If it hits, it deals weapon damage as normal plus an additional 2d10 points of damage. This damage improves by 1d10 at 9th initiator level and every 3 levels after</p><p><strong>Iaijutsu</strong>: If you hit, the target takes a -4 penalty on attack rolls until the start of your next turn. This penalty increases by -1 at 12th and 18th level.</p>",
+      "summary": "Your attack deals bonus damage. If you drew your weapon as part of this strike, your target takes a –4 penalty on attack rolls for one round."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((2 + max(0, 1 + floor((@initiator.level - 9) / 3))))d10",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "E0vpPQ3l": {
+        "name": "Iaijutsu: penalty on attacks",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Iaijutsu: penalty on attacks",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "changes": {
+              "fr7B9piE": {
+                "_id": "fr7B9piE",
+                "formula": "-4-gte(@initiator, 12)-gte(@initiator, 18)",
+                "target": "attack",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvlmycy041m03hcbl92wnq7"
+    },
+    "merritt-pow": {}
+  }
+}

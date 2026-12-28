@@ -1,0 +1,101 @@
+{
+  "_id": "hmamg3WoOeX9Wnc7",
+  "_key": "!items!hmamg3WoOeX9Wnc7",
+  "name": "Meteoric Collision",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "primal-fury",
+    "level": 6,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Strike)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> Two Primal Fury maneuvers</p>\n<p><strong>Initiation Action</strong> 1 full round action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>The disciple makes a charge at an opponent within the theater of war with the power and force of a falling meteor, striking hard and bowling his opponent over. The initiator makes a bull rush attempt as part of a charge with a +6 bonus. This bonus improves by 1 at 15th and 20th.</p><p>The distance you push the target is doubled and the target takes 1d8 damage for every 2 initaitor levels you possess. At Initiator Level 18 the distance is tripled instead</p>",
+      "summary": "Slam into a creature and send them flying"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "full",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "d74AazR2kPlGGZTP": {
+        "_id": "d74AazR2kPlGGZTP",
+        "name": "Initiate",
+        "activation": {
+          "type": "full",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 3
+          }
+        },
+        "actionType": "mcman",
+        "maneuverType": "bullRush",
+        "attackBonus": "6+gte(@initiator.level, 15)+gte(@initiator.level, 20)",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(floor(@initiator.level / 2))d8",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvmtzc804jx03hc9jlqkwrd"
+    },
+    "merritt-pow": {}
+  }
+}

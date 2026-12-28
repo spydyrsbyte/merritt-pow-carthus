@@ -1,0 +1,73 @@
+{
+  "_id": "ky8PM3tCO1bfmkGh",
+  "_key": "!items!ky8PM3tCO1bfmkGh",
+  "name": "Warp Touch",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vprAhKHrtJcVy11S",
+  "sort": 6040000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Sorcerer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "JA2IJOYjTaFXwaDe": {
+        "_id": "JA2IJOYjTaFXwaDe",
+        "name": "Warp Touch",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "negates"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @abilities.cha.mod)"
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>Starting at 1st level, you create brief, disorienting changes in a creature's physical form. This ability affects one creature within 30 feet, which is dazed for 1 round (Fortitude negates; DC 10 + 1/2 your sorcerer level + your Charisma modifier). You can use this ability a number of times per day equal to 3 + your Charisma modifier. This bloodline power replaces acidic ray.</p>"
+    },
+    "tag": "warpedBloodlineWarpTouch",
+    "tags": [
+      "Warped Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

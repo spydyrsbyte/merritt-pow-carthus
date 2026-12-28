@@ -1,0 +1,75 @@
+{
+  "_id": "whbMXbWRU8XWl1IL",
+  "_key": "!items!whbMXbWRU8XWl1IL",
+  "name": "Deity's Favored Weapon (Divine Scion Unchained)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Y5PExggBBPI1tfFa",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "class": "divineScionUnchained",
+    "tag": "deitysFavoredWeapon",
+    "description": {
+      "value": "<p>Proficiency with the deity's favored weapon.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Divine Scion Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "93vvEqMLCp3vBV5C": {
+        "_id": "93vvEqMLCp3vBV5C",
+        "name": "Choose",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        }
+      }
+    },
+    "scriptCalls": {
+      "V0ZXgKsE": {
+        "_id": "V0ZXgKsE",
+        "name": "Choose",
+        "value": "if (action.name !== \"Choose\") return;\nshared.reject = true;\ngame.modules.get(\"merritt-pow\").api.openChoices(item);",
+        "category": "use"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5aj7yq0cu23j6iqb2jnknx"
+    },
+    "merritt-pow": {
+      "classChoices": {
+        "fields": [
+          {
+            "key": "favoredWeapon",
+            "kind": "weapon",
+            "label": "Deity's favored weapon",
+            "proficient": true
+          }
+        ]
+      }
+    }
+  }
+}

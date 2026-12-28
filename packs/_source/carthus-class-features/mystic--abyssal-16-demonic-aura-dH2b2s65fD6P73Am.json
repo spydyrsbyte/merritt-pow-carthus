@@ -1,0 +1,80 @@
+{
+  "_id": "dH2b2s65fD6P73Am",
+  "_key": "!items!dH2b2s65fD6P73Am",
+  "name": "Demonic Aura",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5043000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 16th level, when entering a bloodrage you can choose to exude an aura of fire. The aura is a 5-foot burst centered on you, and deals 2d6 + your Constitution modifier points of fire damage to creatures that end their turns within it.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "actions": {
+      "Kf1hnGGyGTzQkcil": {
+        "_id": "Kf1hnGGyGTzQkcil",
+        "sort": 0,
+        "name": "Demonic Aura",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "creatures ending their turn within 5 feet"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "2d6 + @abilities.con.mod",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "tags": [
+      "16th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.HtBvbCFs5FBDLL8X"
+        ],
+        "not": []
+      }
+    }
+  }
+}

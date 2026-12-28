@@ -1,0 +1,96 @@
+{
+  "_id": "8AADQhxFWMEQDHaL",
+  "_key": "!items!8AADQhxFWMEQDHaL",
+  "name": "Martyr's Benediction",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6103000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Bxz3t2EPcENJpv49": {
+        "_id": "Bxz3t2EPcENJpv49",
+        "name": "Martyr's Benediction",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "heal",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d8 + @class.unlevel",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "59AWVq8F": {
+        "_id": "59AWVq8F",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>As an immediate action when you would be reduced to fewer than 0 hit points or killed (including by effects that kill without dealing damage, such as phantasmal killer and power word kill), you can expend 1 point of mental focus to restore a number of hit points equal to 1d8 + your occultist level all allies (other than you) within 30 feet. In addition, if any healed ally is under a fear effect, she can immediately attempt a new saving throw to end it.</p>"
+    },
+    "tag": "saintsHolyRegaliaMartyrsBenediction",
+    "tags": [
+      "Focus Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Bxz3t2EPcENJpv49": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.xa5BvIUmQBwqBGzM"
+        ],
+        "not": []
+      }
+    }
+  }
+}

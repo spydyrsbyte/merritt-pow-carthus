@@ -1,0 +1,80 @@
+{
+  "_id": "8iEwtanv2R7nR61s",
+  "_key": "!items!8iEwtanv2R7nR61s",
+  "name": "The Rheumy Refrain",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6262000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "hEg3Cs8Q0tKA5eXb": {
+        "_id": "hEg3Cs8Q0tKA5eXb",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "see text"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Will (see text)"
+        }
+      }
+    },
+    "scriptCalls": {
+      "80DQRmN2": {
+        "_id": "80DQRmN2",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>The Rheumy Refrain (Sing)</strong></p><p>Your strange melody of hacking gasps and pained wheezes draws upon the dark powers of Abaddon to fill a witness with debilitating and distracting phlegm.</p><p>Prerequisite: Perform (sing) 5 ranks.</p><p>Cost: Feat or 2nd-level bard spell known.</p><p>Effect: Your song emulates the sounds of a terrible illness, causing one creature you are aware of who can hear your song to develop a psychosomatic flu. If the target fails its Will save, whenever it attempts any action other than moving up to its base speed or making a single melee attack (but not both) in a single round, it must succeed at a concentration check (DC 10 + your Charisma modifier) to avoid wasting its action because of a fit of coughing and sneezing.</p><p>Use: 1 bardic performance round per round.</p><p>Action: 1 standard action.</p>"
+    },
+    "tag": "masterpieceTheRheumyRefrain",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "hEg3Cs8Q0tKA5eXb": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 1
+          },
+          "note": "Action: 1 standard action."
+        }
+      }
+    }
+  }
+}

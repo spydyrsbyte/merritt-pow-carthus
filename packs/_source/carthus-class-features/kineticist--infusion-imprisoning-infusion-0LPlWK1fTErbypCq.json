@@ -1,0 +1,107 @@
+{
+  "_id": "0LPlWK1fTErbypCq",
+  "_key": "!items!0LPlWK1fTErbypCq",
+  "name": "Imprisoning Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6071000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "1e8YFKFcUSy9F4Td": {
+        "target": "fort",
+        "text": "Imprisoning Infusion: Burn 4 Associated Blasts autumn, bone, crystal, earth, gore, great oak, ice, metal, mud, ravaging nature, shatterstorm, spring, subzero, summer, tundra, warped bone, winter, wood Saving Throw Fortitude negates Your blast is capable of entombing others alive."
+      }
+    },
+    "actions": {
+      "3Rg2O3MDQeXzV41B": {
+        "_id": "3Rg2O3MDQeXzV41B",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Fortitude negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "a3frSLIq": {
+        "_id": "a3frSLIq",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Element(s) earth, viscera, water, or wood;</p><p>Type substance infusion; Level 8; Burn 4</p><p>Associated Blasts autumn, bone, crystal, earth, gore, great oak, ice, metal, mud, ravaging nature, shatterstorm, spring, subzero, summer, tundra, warped bone, winter, wood</p><p>Saving Throw Fortitude negates</p><p>Your blast is capable of entombing others alive. Whenever an infused blast hits a foe and deals damage, that foe must succeed a Fortitude save or become encased in an elemental prison. This functions as the Ice Tomb witch hex, except the target takes the blast’s damage rather than ice tomb’s normal damage (including type of damage), and the tomb is composed of whatever matter the blast was composed of.</p>"
+    },
+    "tag": "infusionImprisoningInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "3Rg2O3MDQeXzV41B": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "4",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 16,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.9X9q7rSigakvfmxt",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ovCoKcmTAbTRDs4p",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3ZlEC46nM5VHbIyT"
+        ],
+        "not": []
+      }
+    }
+  }
+}

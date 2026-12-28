@@ -1,0 +1,66 @@
+{
+  "_id": "sD3zTQk3bpkqM2T1",
+  "_key": "!items!sD3zTQk3bpkqM2T1",
+  "name": "Queen’s Sword",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "B3bklUezKbz33evn",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Sanguine Angel"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "uses": {
+      "per": "charges",
+      "value": 1,
+      "maxFormula": "2"
+    },
+    "description": {
+      "value": "<p>The sanguine angel’s weapon training bonus with heavy blades increases by 1. The sanguine angel must have at least 4 levels in this prestige class and have the weapon training (heavy blades) class feature to select this discipline. The sanguine angel can select this discipline a second time when her class level is 8th level or higher.</p>"
+    },
+    "tag": "tyrantsDisciplineQueensSword",
+    "tags": [
+      "Tyrant's Discipline"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "sword": {
+          "label": "Queen's Sword: heavy blade",
+          "types": [
+            "mwak"
+          ],
+          "groups": [
+            "bladesHeavy"
+          ],
+          "always": true,
+          "quiet": true,
+          "attack": "@item.uses.value",
+          "damage": "@item.uses.value"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": true,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

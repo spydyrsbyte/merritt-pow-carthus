@@ -1,0 +1,81 @@
+{
+  "_id": "b0BUsRQksdokBgjW",
+  "_key": "!items!b0BUsRQksdokBgjW",
+  "name": "Red Paint",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "yFFsKY53XAQQhjsv",
+  "sort": 108000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>The target takes 1 point of Bleed damage. Successive attacks add an additional point of Bleed damage per strike. This has no effect on creatures without blood (such as constructs). This is a Poison effect.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pain Painter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "zPEZD1L7SgA0oDQJ": {
+        "_id": "zPEZD1L7SgA0oDQJ",
+        "name": "Paint the Target",
+        "sort": 0,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak"
+      }
+    },
+    "scriptCalls": {
+      "Xn7Y2ftm": {
+        "_id": "Xn7Y2ftm",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "redPaint"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "t24m5lxw"
+    },
+    "merritt-pow": {
+      "use": {
+        "zPEZD1L7SgA0oDQJ": {
+          "to": "target",
+          "amount": {
+            "min": 1,
+            "max": "20",
+            "label": "points of bleed (1 for each layer)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.FjVRnDklTNe0hJMU",
+              "level": "@amount"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

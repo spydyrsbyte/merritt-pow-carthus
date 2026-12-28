@@ -1,0 +1,140 @@
+{
+  "_id": "VuXSA8JhOTqmDzN4",
+  "_key": "!items!VuXSA8JhOTqmDzN4",
+  "name": "Curse of Impending Doom",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "OchKN6Lutrno5wTM",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "eternal-guardian",
+    "level": 7,
+    "prerequisite": 2,
+    "descriptors": [
+      "curse",
+      "fear"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Eternal Guardian (Strike) [curse, fear]</p>\n<p><strong>Level</strong> 7</p>\n<p><strong>Prerequisites</strong> Two Eternal Guardian maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>The disciple’s curse seeps into the foe’s subconscious, forcing it to believe failure is just around the corner. Make an attack. If it hits, it deals weapon damage as normal plus an additional 7d6 damage which is increased by +1d6 at 16th level and every 2 levels after, and the target must make a Will save. If they fail they are cursed for 24 hours and suffer a -2 penalty on attack rolls, saving throws, and skill checks for the duration. Whenever they fail such a roll they must make a Will save or be Panicked for one round, and the penalty from this strike resets to -2. The target may spend one hour meditating upon this curse to end it early.</p>",
+      "summary": "Your attack deals bonus damage, curses the target, and inflicts a growing penalty on attack rolls, saving throws, and skill checks."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "((7 + max(0, 1 + floor((@initiator.level - 16) / 2))))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "negates"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "2xRl3k9i": {
+        "name": "Cursed, -2 on d20 rolls",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Cursed, -2 on d20 rolls",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "hour",
+              "value": "24",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Cursed.</p>"
+            },
+            "changes": {
+              "NLLQHXAg": {
+                "_id": "NLLQHXAg",
+                "formula": "-2",
+                "target": "attack",
+                "type": "untyped"
+              },
+              "PH448kY4": {
+                "_id": "PH448kY4",
+                "formula": "-2",
+                "target": "allSavingThrows",
+                "type": "untyped"
+              },
+              "LJGjq3FW": {
+                "_id": "LJGjq3FW",
+                "formula": "-2",
+                "target": "skills",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      },
+      "6hgpET8M": {
+        "name": "Panicked, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Panicked (Curse of Impending Doom)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "panicked"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvd5rft033703hc1ne0nfjd"
+    },
+    "merritt-pow": {}
+  }
+}

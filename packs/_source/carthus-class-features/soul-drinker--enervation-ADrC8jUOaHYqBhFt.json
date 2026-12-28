@@ -1,0 +1,87 @@
+{
+  "_id": "ADrC8jUOaHYqBhFt",
+  "_key": "!items!ADrC8jUOaHYqBhFt",
+  "name": "Enervation",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "2gE9DTguHTpIe7dh",
+  "sort": 203000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 2nd level, a souldrinker can cast <em>enervation</em> twice per day as a spell-like ability (CL = her character level). At 5th level, she can use this ability four times per day, and at 8th level, she can use it six times per day.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Soul Drinker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ZMcIfhAmJsmgpadR": {
+        "_id": "ZMcIfhAmJsmgpadR",
+        "name": "Enervation",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "rsak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d4",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "touch": true
+      }
+    },
+    "scriptCalls": {
+      "sOosgEDp": {
+        "_id": "sOosgEDp",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "2 + 2 * gte(@class.unlevel, 5) + 2 * gte(@class.unlevel, 8)"
+    },
+    "tag": "enervation"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ik0hx04963j6ivug93615"
+    },
+    "merritt-pow": {
+      "use": {
+        "ZMcIfhAmJsmgpadR": {
+          "note": "The roll is the number of negative levels. Each creature that gains any gives 1 soul point."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "_id": "GWsniKH4ocYEFZpq",
+  "_key": "!items!GWsniKH4ocYEFZpq",
+  "name": "Surgical Stride",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sYzrDcL8wWTSrZqb",
+  "sort": 4019000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "tag": "surgicalStride",
+    "tags": [
+      "Medical Practice"
+    ],
+    "description": {
+      "value": "<p><strong>Prerequisites:</strong> Martial Healer medical practice, Triage class feature</p><p>When using Triage as a full-round action, the medic can spend an attack of opportunity to use any remaining movement to charge a nearby enemy creature. The medic must have enough remaining movement after healing her allies to perform this practice. After the charge, the medic is fatigued for 1 round.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Medic"
+      ]
+    },
+    "actions": {
+      "hpS4RdhKNwGihop0": {
+        "_id": "hpS4RdhKNwGihop0",
+        "name": "Surgical Stride",
+        "sort": 0,
+        "activation": {
+          "type": "aoo"
+        },
+        "target": {
+          "value": "one enemy she charges with her remaining movement"
+        }
+      }
+    },
+    "scriptCalls": {
+      "um3AGuyS": {
+        "_id": "um3AGuyS",
+        "name": "Fatigue",
+        "value": "const placed = await game.modules.get(\"merritt-pow\").api.applyAid({ source: item, target: actor, aid: { buffs: item.getFlag(\"merritt-pow\", \"requests\")[action.id].buffs } });\nif (!placed) shared.reject = true;",
+        "category": "use"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "expertise": "surgicalStride",
+      "requests": {
+        "hpS4RdhKNwGihop0": {
+          "buffs": [
+            {
+              "buff": "Compendium.merritt-pow-carthus.carthus-class-features.Item.3s7Zpxtbsakx8K2X",
+              "duration": 1,
+              "conditions": [
+                "fatigued"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.roNEdKbN6oo3a5xQ"
+        ],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

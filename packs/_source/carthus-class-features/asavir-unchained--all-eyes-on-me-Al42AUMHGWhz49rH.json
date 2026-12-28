@@ -1,0 +1,89 @@
+{
+  "_id": "Al42AUMHGWhz49rH",
+  "_key": "!items!Al42AUMHGWhz49rH",
+  "name": "All Eyes on Me",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Gw5PXVkPcHeFkc6K",
+  "sort": 411000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, three times per day as a swift action, an asavir can call out a challenge. Each opponent within 30 feet must succeed at a Will save (DC = 10 + the asavir’s character level + the asavir’s Charisma bonus) or be distracted by the display until the beginning of the asavir’s next turn. Any creature that fails is considered to be flat-footed and takes a –2 penalty to AC against attacks from the asavir’s allies. This is a mind-affecting, visual effect.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Asavir Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ebqJ87S5Q6UtdiSU": {
+        "_id": "ebqJ87S5Q6UtdiSU",
+        "name": "Call Out a Challenge",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "opponents within 30 ft."
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + @attributes.hd.total + @abilities.cha.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "IArGyN0I": {
+        "_id": "IArGyN0I",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "3"
+    },
+    "tag": "allEyesOnMe"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5op8d20dxd3j6i0t8m8xzf"
+    },
+    "merritt-pow": {
+      "use": {
+        "ebqJ87S5Q6UtdiSU": {
+          "to": "targets",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.VBt8xZo3XeHAT92B",
+              "level": "@classLevel"
+            }
+          ],
+          "max": 99
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "_id": "4tY5BXuTjdDvYzGX",
+  "_key": "!items!4tY5BXuTjdDvYzGX",
+  "name": "Roar",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "LO6fR2FYWUqX0LZL",
+  "sort": 6159000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bloodrager"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "cE6cVAO10to6dZgY": {
+        "_id": "cE6cVAO10to6dZgY",
+        "name": "Roar",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @abilities.cha.mod)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, the bloodrager learns the secrets of the sphinx’s roar. He can roar as a standard action a number of times per day equal to 3 + his Charisma modifier. Enemies within 60 feet of the bloodrager that can hear the roar must succeed at a Will save (DC = 10 + half the bloodrager’s character level + his Charisma modifier) or become frightened for 1d6 rounds. At 10th level, the bloodrager can instead cause the targets to be panicked or stunned (bloodrager’s choice) and deafened for the duration; at 16th level, the bloodrager can instead cause the targets to be paralyzed for 1 round. Whether or not the save is successful, a creature cannot be the target of the bloodrager’s roar again for 24 hours.</p>"
+    },
+    "tag": "sphinxBloodlineRoar",
+    "tags": [
+      "Sphinx Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

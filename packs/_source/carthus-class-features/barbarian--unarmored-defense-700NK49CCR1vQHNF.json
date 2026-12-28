@@ -1,0 +1,43 @@
+{
+  "_id": "700NK49CCR1vQHNF",
+  "_key": "!items!700NK49CCR1vQHNF",
+  "name": "Unarmored Defense",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "wRWgyQg1WXijGikZ",
+  "sort": 104000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>When wearing no armor and unencumbered, a barbarian adds 1 point of Constitution bonus (if any) per barbarian level to his AC. You can use a shield and still gain this benefit.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Barbarian"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "3awOXq4w": {
+        "_id": "3awOXq4w",
+        "formula": "min(max(0, @abilities.con.mod), @class.unlevel) * eq(@armor.type, 0) * lt(@attributes.encumbrance.level, 1)",
+        "target": "ac",
+        "type": "untyped"
+      }
+    },
+    "tag": "unarmoredDefense"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv7m1pcz0iss3j6gx0wt4w2w"
+    }
+  }
+}

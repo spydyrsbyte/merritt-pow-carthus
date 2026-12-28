@@ -1,0 +1,134 @@
+{
+  "_id": "mcAn2I4K4Zi7U8BZ",
+  "_key": "!items!mcAn2I4K4Zi7U8BZ",
+  "name": "Path of Dedication, Improved",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "dCq3ugSLTmj9AkIX",
+  "sort": 6014000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Zealot"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Q8OmH3EiAaRaGeUY": {
+        "_id": "Q8OmH3EiAaRaGeUY",
+        "name": "Path of Dedication (free)",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "unlimited"
+        },
+        "target": {
+          "value": "one member of your collective"
+        },
+        "uses": {
+          "cost": "0",
+          "self": {
+            "value": 1,
+            "maxFormula": "1",
+            "per": "round"
+          }
+        }
+      },
+      "QoeKiuVVaxGptdQM": {
+        "_id": "QoeKiuVVaxGptdQM",
+        "name": "Path of Dedication (all)",
+        "sort": 100000,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "your collective and you"
+        },
+        "uses": {
+          "cost": "0",
+          "self": {
+            "value": 1,
+            "maxFormula": "1",
+            "per": "round"
+          }
+        }
+      }
+    },
+    "scriptCalls": {
+      "EX3cXPrG": {
+        "_id": "EX3cXPrG",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Whenever the zealot initiates a boost or counter, the zealot can pay 3 power points to activate his Path of Dedication conviction as a free action, even if it isn’t his turn. This is not considered an augment and does not count against the maximum amount of power points the zealot can spend on the maneuver. In addition, he can expend his psionic focus when using the Path of Dedication conviction to grant its effects to all willing members of his collective, including himself. The zealot may still only use this ability once per round. A zealot must be at least 10th level and possess the Path of Dedication conviction before selecting this conviction.</p>"
+    },
+    "tag": "pathOfDedicationImproved",
+    "tags": [
+      "Conviction"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Q8OmH3EiAaRaGeUY": {
+          "to": "bearer",
+          "tag": "collectiveMember",
+          "tagName": "Collective",
+          "spend": {
+            "tag": "powerPoints",
+            "cost": 3
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.FomvbtCzelpGE8Nk"
+            }
+          ]
+        },
+        "QoeKiuVVaxGptdQM": {
+          "to": "bearers",
+          "tag": "collectiveMember",
+          "selfToo": true,
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "ends": "psionicFocus",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.FomvbtCzelpGE8Nk"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.o6fXQYV2fvkBfXn3"
+        ],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

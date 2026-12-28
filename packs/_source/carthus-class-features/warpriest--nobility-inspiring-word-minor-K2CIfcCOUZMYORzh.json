@@ -1,0 +1,91 @@
+{
+  "_id": "K2CIfcCOUZMYORzh",
+  "_key": "!items!K2CIfcCOUZMYORzh",
+  "name": "Inspiring Word (minor)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6069000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "vaPqdJU95BzAlykA": {
+        "target": "attack",
+        "text": "Inspiring Word: +2 morale bonus"
+      },
+      "JZUmmvdVB6I1FlLw": {
+        "target": "allSavingThrows",
+        "text": "Inspiring Word: +2 morale bonus"
+      },
+      "dKhB3fFNGmGfEweq": {
+        "target": "skills",
+        "text": "Inspiring Word: +2 morale bonus"
+      }
+    },
+    "actions": {
+      "Fl6BV3uoT5ls0znz": {
+        "_id": "Fl6BV3uoT5ls0znz",
+        "name": "Inspiring Word",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "cUWocISC": {
+        "_id": "cUWocISC",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 1st level, you can speak a few words to a creature within 30 feet that fill them with inspiration. You can grant that creature a +2 morale bonus on attack rolls, ability checks, skill checks, or saving throws (your choice). This effect lasts for 1 minute.</p>"
+    },
+    "tag": "nobilityInspiringWordMinor",
+    "tags": [
+      "Nobility"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Fl6BV3uoT5ls0znz": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "_id": "Bnu8wC33TZ9nO9aj",
+  "_key": "!items!Bnu8wC33TZ9nO9aj",
+  "name": "Planar Champion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "2BEdAV8UlcTcp6OT",
+  "sort": 502000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, an extraplanar creature that fails its save against a Riftwarden’s planar channel is banished to its home plane (as the banishment spell; no save). Extraplanar creatures with Hit Dice greater than twice the Riftwarden’s class level are unaffected by this ability, but still take damage from planar channel as normal. In addition, as a full-round action, the Riftwarden can expend two uses of her planar channel ability to forcibly recall a creature that used a teleportation or gate effect to exit an area within 30 feet of the Riftwarden since the end of the Riftwarden’s last turn. If the target fails its save, the teleportation effect is reversed and the creature returns to the point from which it teleported (or the nearest available space, if that space is now occupied by another creature), and subsequently damaged by the damage dice of the planar channel. This damage affects only that target, regardless of any other outsiders in the area of affect of the channel.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Rift Warden Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "i6dGnsnvZA0EJkUS": {
+        "target": "effect",
+        "text": "A creature that fails its save against the planar channel is banished, unless its Hit Dice exceed twice your class level."
+      }
+    },
+    "actions": {
+      "MGOs6DGJ6Ttloau3": {
+        "_id": "MGOs6DGJ6Ttloau3",
+        "name": "Recall a Creature",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "a creature that teleported away since the end of your last turn"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@attributes.hd.total / 2) + max(@abilities.int.mod, @abilities.wis.mod, @abilities.cha.mod)",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, ceil((max(@classes.wizard.level, @classes.sorcerer.level, @classes.arcanist.level, @classes.witch.level, @classes.magus.level, @classes.bard.level, @classes.summoner.level) + max(0, @class.unlevel - 1)) / 2)))d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "lfn1RsOA": {
+        "_id": "lfn1RsOA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "planarChampion"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "lzfan91w"
+    },
+    "merritt-pow": {
+      "use": {
+        "MGOs6DGJ6Ttloau3": {
+          "spend": {
+            "tag": "planarChannel",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

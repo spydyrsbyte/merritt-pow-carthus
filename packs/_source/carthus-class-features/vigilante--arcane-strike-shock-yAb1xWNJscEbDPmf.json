@@ -1,0 +1,56 @@
+{
+  "_id": "yAb1xWNJscEbDPmf",
+  "_key": "!items!yAb1xWNJscEbDPmf",
+  "name": "Arcane Strike (shock)",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "leBNIOlYCFx9eE4m",
+  "sort": 6013000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "changes": {
+      "HEBICCrI": {
+        "_id": "HEBICCrI",
+        "formula": "1 + min(4, floor(@item.level / 5))",
+        "target": "wdamage",
+        "type": "untyped"
+      }
+    },
+    "tag": "arcaneStrikeBuff",
+    "description": {
+      "value": "<p>Weapons deal more damage and count as magic.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "group": "arcaneStrike",
+      "attackOptions": {
+        "ability": {
+          "label": "Arcane Striker: shock",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "always": true,
+          "dice": {
+            "count": "1",
+            "size": "6"
+          },
+          "damageTypes": [
+            "electric"
+          ],
+          "quiet": true
+        }
+      }
+    }
+  }
+}

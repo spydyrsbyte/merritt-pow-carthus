@@ -1,0 +1,84 @@
+{
+  "_id": "6Sb1IRjOMvDHP4dy",
+  "_key": "!items!6Sb1IRjOMvDHP4dy",
+  "name": "Master of All Lands",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EFrCnTYhjCgLbtee",
+  "sort": 500000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, the Horizon Walker becomes familiar with and comfortable in all possible terrains. His terrain bonus in all favored terrains increases by +2, and he treats all other terrains as if they were favored terrains (+2 bonus). If a naturally occurring condition of temperature or weather requires a check or saving throw, he automatically succeeds. All allies within 60 feet of him gain a +2 bonus on these checks and saves; if the Horizon Walker is in a mastered terrain, this bonus increases to +4.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Horizon Walker Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "e7gDDZVodk7EHFoU": {
+        "target": "effect",
+        "text": "Bonus of every favored terrain +2; all other terrains count as favored terrains (+2)."
+      },
+      "9Iq8pCZLoFfuH6cA": {
+        "target": "allSavingThrows",
+        "text": "Automatic success against natural temperature and weather."
+      }
+    },
+    "actions": {
+      "ixObuYaLjo6MqDep": {
+        "_id": "ixObuYaLjo6MqDep",
+        "name": "Lead Allies through the Weather",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "allies within 60 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "8ADhewq7": {
+        "_id": "8ADhewq7",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "masterOfAllLands"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5h2tx311sa3j6ipqhvshu2"
+    },
+    "merritt-pow": {
+      "use": {
+        "ixObuYaLjo6MqDep": {
+          "note": "+2 on checks and saving throws against natural temperature and weather, +4 in a mastered terrain."
+        }
+      }
+    }
+  }
+}

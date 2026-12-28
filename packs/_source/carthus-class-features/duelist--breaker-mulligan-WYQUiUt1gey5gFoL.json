@@ -1,0 +1,74 @@
+{
+  "_id": "WYQUiUt1gey5gFoL",
+  "_key": "!items!WYQUiUt1gey5gFoL",
+  "name": "Mulligan",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "PfWiZktnib3Um8uX",
+  "sort": 6042000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "B1NQqasKegZOjNqt": {
+        "_id": "B1NQqasKegZOjNqt",
+        "name": "Start of Combat: New Hand",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "b2w3RMUK": {
+        "_id": "b2w3RMUK",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At the start of combat, you may shuffle your starting hand into your deck and draw that many cards.</p>"
+    },
+    "tag": "breakerMulligan",
+    "tags": [
+      "Razor Cards"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "B1NQqasKegZOjNqt": {
+          "expendHeld": true,
+          "draw": "@held",
+          "note": "The old hand goes into the deck."
+        }
+      }
+    }
+  }
+}

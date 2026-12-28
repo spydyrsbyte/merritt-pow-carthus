@@ -1,0 +1,143 @@
+{
+  "_id": "B4iWDWKwA1ZuOUPV",
+  "_key": "!items!B4iWDWKwA1ZuOUPV",
+  "name": "Hexes",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "a1mOSL0yKbRuWgKj",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "IcrfVtE5LwRyRKvY": {
+        "_id": "IcrfVtE5LwRyRKvY",
+        "name": "Hexes",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "VMfGu90C": {
+        "_id": "VMfGu90C",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "hexes",
+    "description": {
+      "value": "<p>At 4th level and every 4 levels thereafter, a witchknight chooses a Hexs, treating his witchknight level as a witch level. He may use this hex, but each time he must spend one point of fervor. After making a full-attack or charge action, a witchknight may use hex or blood hex as a swift action by spending two points of fervor. This counts as having a hex class feature.</p><p>Additionally, hexes that require touch attack may be delivered with his familiar weapon.</p><p><em>This ability replaces channel energy.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "IcrfVtE5LwRyRKvY": {
+          "spend": {
+            "tag": "fervor",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "picks": [
+        {
+          "id": "chTT6SwIN38QMdst",
+          "level": 4,
+          "name": "Hexe",
+          "filters": {
+            "tag": [
+              "Hexes"
+            ],
+            "class": [
+              "Witch"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "v4rTXzReCnW5BA3q",
+          "level": 8,
+          "name": "Hexe",
+          "filters": {
+            "tag": [
+              "Hexes"
+            ],
+            "class": [
+              "Witch"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "A8ZN9sTlta35cbc4",
+          "level": 12,
+          "name": "Hexe",
+          "filters": {
+            "tag": [
+              "Hexes"
+            ],
+            "class": [
+              "Witch"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "cAwNJxWPdKtrC1Tf",
+          "level": 16,
+          "name": "Hexe",
+          "filters": {
+            "tag": [
+              "Hexes"
+            ],
+            "class": [
+              "Witch"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "gGezTpAms6GRbkhh",
+          "level": 20,
+          "name": "Hexe",
+          "filters": {
+            "tag": [
+              "Hexes"
+            ],
+            "class": [
+              "Witch"
+            ],
+            "pack": []
+          }
+        }
+      ]
+    }
+  }
+}

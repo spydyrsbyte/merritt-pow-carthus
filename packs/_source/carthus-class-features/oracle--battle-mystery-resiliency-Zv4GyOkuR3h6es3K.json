@@ -1,0 +1,83 @@
+{
+  "_id": "Zv4GyOkuR3h6es3K",
+  "_key": "!items!Zv4GyOkuR3h6es3K",
+  "name": "Resiliency",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6118000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "WT8cA2SGgP8i3JgH": {
+        "_id": "WT8cA2SGgP8i3JgH",
+        "name": "Resiliency",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>You are not disabled and you do not gain the staggered condition if you are reduced to exactly 0 hit points. At 7th level, you gain Diehard as a bonus feat. At 11th level, you do not lose a hit point when you take a standard action while disabled. You do not need to meet the prerequisite to receive the Diehard feat.</p>"
+    },
+    "changes": {
+      "ByZu64WV": {
+        "_id": "ByZu64WV",
+        "formula": "if(gte(@class.unlevel, 7), 1)",
+        "target": "bonusFeats",
+        "type": "untyped"
+      }
+    },
+    "tag": "battleMysteryResiliency",
+    "tags": [
+      "Revelations"
+    ],
+    "links": {
+      "supplements": [
+        {
+          "uuid": "Compendium.pf1.feats.Item.O0e0UCim27GPKFuW",
+          "level": 7,
+          "name": "Diehard"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Bj9V2CM9to9kNEVE"
+        ],
+        "not": []
+      }
+    }
+  }
+}

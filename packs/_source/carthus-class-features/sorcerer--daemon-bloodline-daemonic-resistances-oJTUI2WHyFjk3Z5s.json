@@ -1,0 +1,49 @@
+{
+  "_id": "oJTUI2WHyFjk3Z5s",
+  "_key": "!items!oJTUI2WHyFjk3Z5s",
+  "name": "Daemonic Resistances",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vprAhKHrtJcVy11S",
+  "sort": 6168000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Sorcerer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, you gain resist acid 5 and a +2 bonus on saving throws made against poison and death effects. At 9th level, your resistance to acid increases to 10 and your bonus on saving throws against poison and death effects increases to +4.</p>"
+    },
+    "contextNotes": {
+      "DhZXepdjJ0R6hdXD": {
+        "target": "allSavingThrows",
+        "text": "+[[2 + if(gte(@class.unlevel, 9), 2)]] against poison and death effects."
+      }
+    },
+    "eres": [
+      {
+        "formula": "5 * (gte(@class.unlevel, 3) + gte(@class.unlevel, 9))",
+        "types": [
+          "acid"
+        ]
+      }
+    ],
+    "tag": "daemonBloodlineDaemonicResistances",
+    "tags": [
+      "Daemon Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

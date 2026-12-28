@@ -1,0 +1,98 @@
+{
+  "_id": "SsD52bBGPULXiq7x",
+  "_key": "!items!SsD52bBGPULXiq7x",
+  "name": "Healing Touch",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kkborf9zFvGnzBb2",
+  "sort": 204000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 2nd level, a sacred sentinel can heal wounds (her own or those of others) by her touch. Each day, she can use this ability a number of times equal to 1 + her sacred sentinel level. If she has established her strategic protection, she can use this ability on a selected ally within range of the aura without having to successfully touch the ally. This ability restores 3d8 + her charisma modifier hit points, increasing to 5d8 at 4th level. Healing touch qualifies as the lay on hands ability for the purpose of prerequisites requiring lay on hands, and abilities that work with lay on hands (such as mercies).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Sacred Sentinel Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ghkEyH2oPAWMhSb1": {
+        "_id": "ghkEyH2oPAWMhSb1",
+        "name": "Heal Yourself or a Touched Creature",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one living creature"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "ATPhX7YhJRVFuVlg": {
+        "_id": "ATPhX7YhJRVFuVlg",
+        "name": "Heal an Ally in the Aura",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "a selected ally in the aura"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "RqJIPOrJ": {
+        "_id": "RqJIPOrJ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + @class.unlevel"
+    },
+    "tag": "healingTouch"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5lia4v0p3v3j6iiqagj636"
+    },
+    "merritt-pow": {
+      "use": {
+        "ghkEyH2oPAWMhSb1": {
+          "to": "target",
+          "healing": "(3 + 2 * gte(@classLevel, 4))d8 + @abilities.cha.mod"
+        },
+        "ATPhX7YhJRVFuVlg": {
+          "to": "target",
+          "healing": "(3 + 2 * gte(@classLevel, 4))d8 + @abilities.cha.mod"
+        }
+      }
+    }
+  }
+}

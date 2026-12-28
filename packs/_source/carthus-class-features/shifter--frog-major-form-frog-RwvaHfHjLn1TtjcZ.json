@@ -1,0 +1,77 @@
+{
+  "_id": "RwvaHfHjLn1TtjcZ",
+  "_key": "!items!RwvaHfHjLn1TtjcZ",
+  "name": "Major Form (Frog)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6047000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "rx0lu88XGhmsE06w": {
+        "_id": "rx0lu88XGhmsE06w",
+        "name": "Take the Major Form",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "akuLzXTJ": {
+        "_id": "akuLzXTJ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Your shape changes to that of a Large frog (as per the giant frog but with a space of 10 feet; Bestiary 135). While in this form, you gain a base speed of 30 feet, a swim speed of 30 feet, lowlight vision, scent (30 feet), a bite attack (1d6 damage) with the grab ability, and the ability to treat all jumps as if you had a running start. At 8th level, you gain a tongue attack (see below). At 15th level, your swim speed increases to 60 feet. In addition, the reach of your tongue attack increases to 30 feet, and your tongue attack deals bludgeoning damage equal to the damage dealt by your shifter claws.</p>"
+    },
+    "tag": "frogMajorFormFrog",
+    "tags": [
+      "Frog"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "rx0lu88XGhmsE06w": {
+          "level": 4,
+          "spend": {
+            "tag": "wildShape",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

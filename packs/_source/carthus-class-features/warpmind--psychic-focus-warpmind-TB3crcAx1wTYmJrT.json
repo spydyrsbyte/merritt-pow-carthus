@@ -1,0 +1,104 @@
+{
+  "_id": "TB3crcAx1wTYmJrT",
+  "_key": "!items!TB3crcAx1wTYmJrT",
+  "name": "Psychic Focus (Warpmind)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "TN1ewlSozXfCXIQg",
+  "sort": 103000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 1st level you gain the ability to enter a state of mental-zen, at the start of each day you become psychically focused. If you lose focus you may regain it by meditating as a full round action that provokes attacks of opportunity. You may expend your focus to gain a +5 bonus on any single concentration check.  Once you are focused you remain focused until you expend your focus, you become unconsious, or you go to sleep (or enter a meditative trance in cases such as Elves)</p><hr>"
+    },
+    "associations": {
+      "classes": [
+        "Warpmind"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "8SzDWiJoZpUOMQDR": {
+        "_id": "8SzDWiJoZpUOMQDR",
+        "name": "Gain Focus",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "gT1axzm6CEx2qFVg": {
+        "_id": "gT1axzm6CEx2qFVg",
+        "name": "Expend for +5 Concentration",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "1UFpmtkq": {
+        "_id": "1UFpmtkq",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "psychicFocus"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "awene6m3"
+    },
+    "merritt-pow": {
+      "use": {
+        "8SzDWiJoZpUOMQDR": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.ku4axnvP90BC0L5D"
+            }
+          ]
+        },
+        "gT1axzm6CEx2qFVg": {
+          "ends": "psionicFocus",
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          }
+        }
+      }
+    }
+  }
+}

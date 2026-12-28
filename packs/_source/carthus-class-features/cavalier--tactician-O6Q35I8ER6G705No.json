@@ -1,0 +1,110 @@
+{
+  "_id": "O6Q35I8ER6G705No",
+  "_key": "!items!O6Q35I8ER6G705No",
+  "name": "Tactician",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "znxuXO5MGmcNBeRI",
+  "sort": 104000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 1st level, a cavalier receives a <u><a href=\"https://www.aonprd.com/Feats.aspx?Category=Teamwork\" target=\"_blank\" rel=\"nofollow noopener\">teamwork feat</a></u> as a bonus feat. He must meet the prerequisites for this feat. As a standard action, the cavalier can grant this feat to all allies within 30 feet who can see and hear him. Allies retain the use of this bonus feat for 3 rounds plus 1 round for every two levels the cavalier possesses. Allies do not need to meet the prerequisites of these bonus feats. The cavalier can use this ability once per day at 1st level, plus one additional time per day at 5th level and for every 5 levels thereafter.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Cavalier"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "ehqFaekH": {
+        "_id": "ehqFaekH",
+        "formula": "1 + gte(@class.unlevel, 9) + gte(@class.unlevel, 17)",
+        "target": "bonusFeats",
+        "type": "untyped"
+      }
+    },
+    "actions": {
+      "Jp7M9OTHZ0pCV3t7": {
+        "_id": "Jp7M9OTHZ0pCV3t7",
+        "name": "Share the Teamwork Feat",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "3 + floor(@class.unlevel / 2)",
+          "units": "round"
+        }
+      },
+      "agcBegVG77KMIp62": {
+        "_id": "agcBegVG77KMIp62",
+        "name": "Share the Teamwork Feat (swift, 9th level)",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "3 + floor(@class.unlevel / 2)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "IDxVAAvU": {
+        "_id": "IDxVAAvU",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + floor(@class.unlevel / 5)"
+    },
+    "tag": "tactician"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8khnmz0dbn3j6ihtv9zf5r"
+    },
+    "merritt-pow": {
+      "use": {
+        "agcBegVG77KMIp62": {
+          "level": 9
+        }
+      }
+    }
+  }
+}

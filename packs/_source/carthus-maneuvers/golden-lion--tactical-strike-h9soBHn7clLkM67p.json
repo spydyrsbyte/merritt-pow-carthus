@@ -1,0 +1,72 @@
+{
+  "_id": "h9soBHn7clLkM67p",
+  "_key": "!items!h9soBHn7clLkM67p",
+  "name": "Tactical Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "yRbb4lkqeQxmdxsw",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "golden-lion",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Golden Lion (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack; 10-ft.</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>Any commander knows that in battle, footwork is key. By utilizing this theory, the Golden Lion disciple helps his comrades to understand this. Make an attack that deals an additional 1d6 damage for every 4 initiator levels and you may choose an ally within 10ft +5ft per 5 initiator levels, to immediately move 10ft without provoking attacks of opportunity. </p><p>At Initiator Level 10, this damage increases to +5d6, +1d6 per 2 Initiator levels and your ally may move up to their movement speed without provoking attacks of opportunity or make another move action instead.</p>",
+      "summary": "Make an attack, grant nearby ally the ability to move up to 10 ft."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(floor(@initiator.level/4)*(1-gte(@initiator.level, 10))+(5+floor((@initiator.level-10)/2))*gte(@initiator.level, 10))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "Jql4OnHI": {
+        "text": "One ally within [[10+5*floor(@initiator.level/5)]] ft. may move 10 ft. without provoking.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvifpqn03a103hcn0azjvar"
+    },
+    "merritt-pow": {}
+  }
+}

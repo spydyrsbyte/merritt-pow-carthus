@@ -1,0 +1,246 @@
+{
+  "_id": "femSSNHSYTkdEvGh",
+  "_key": "!items!femSSNHSYTkdEvGh",
+  "name": "Energy Ray",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6043000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "S6jcjLv8": {
+        "_id": "S6jcjLv8",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>As a standard action that provokes attacks of opportunity, you can expend 1 point of mental focus to unleash a ray of pure energy as a ranged touch attack. This ray has a range of 30 feet. The ray deals an amount of energy damage equal to 1d6 points + 1d6 points for every 2 occultist levels you possess beyond 1st (2d6 at 3rd level, 3d6 at 5th, and so on, to a maximum of 10d6 at 19th level). When you unleash an energy ray, you must decide what type of damage it deals (acid, cold, electricity, or fire).</p>"
+    },
+    "actions": {
+      "3lLgm3PpTQuAEDQO": {
+        "_id": "3lLgm3PpTQuAEDQO",
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "actionType": "rsak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(min(10, ceil(@class.unlevel / 2)))d6",
+              "types": [
+                "electric"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "img": "icons/magic/lightning/bolt-beam-strike-blue.webp",
+        "name": "Electricity Ray",
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "sort": 200000,
+        "target": {
+          "value": "one creature"
+        },
+        "touch": true,
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "PykVxNTNBYkuJl2R": {
+        "_id": "PykVxNTNBYkuJl2R",
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "actionType": "rsak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(min(10, ceil(@class.unlevel / 2)))d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "img": "icons/magic/fire/beam-jet-stream-embers.webp",
+        "name": "Fire Ray",
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "sort": 300000,
+        "target": {
+          "value": "one creature"
+        },
+        "touch": true,
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "m6qj03exbzh7k6zk": {
+        "_id": "m6qj03exbzh7k6zk",
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "actionType": "rsak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(min(10, ceil(@class.unlevel / 2)))d6",
+              "types": [
+                "acid"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "img": "icons/magic/acid/projectile-smoke-glowing.webp",
+        "name": "Acid Ray",
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "sort": 0,
+        "target": {
+          "value": "one creature"
+        },
+        "touch": true,
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "tcrKQX5WPEoE7UkZ": {
+        "_id": "tcrKQX5WPEoE7UkZ",
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "actionType": "rsak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(min(10, ceil(@class.unlevel / 2)))d6",
+              "types": [
+                "cold"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "img": "icons/magic/water/projectile-icecicle-glowing.webp",
+        "name": "Cold Ray",
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "sort": 100000,
+        "target": {
+          "value": "one creature"
+        },
+        "touch": true,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "evocationImplementEnergyRay",
+    "tags": [
+      "Evocation Implement"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "3lLgm3PpTQuAEDQO": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 1
+          }
+        },
+        "PykVxNTNBYkuJl2R": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 1
+          }
+        },
+        "m6qj03exbzh7k6zk": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 1
+          }
+        },
+        "tcrKQX5WPEoE7UkZ": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

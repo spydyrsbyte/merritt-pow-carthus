@@ -1,0 +1,70 @@
+{
+  "_id": "FqzCzYbUI6pe7SjI",
+  "_key": "!items!FqzCzYbUI6pe7SjI",
+  "name": "Soul of Stone",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "2RL33b6etHlSqH5L",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "t2bjbwCcmL6deVgC": {
+        "_id": "t2bjbwCcmL6deVgC",
+        "name": "Soul of Stone",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ZTz74EAp": {
+        "_id": "ZTz74EAp",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "soulOfStone",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 12th level, as a swift action, a student of stone can spend 1 ki point to gain tremorsense 15 feet until his next turn. At 16th level, the range of this tremorsense increases to 30 feet.</p><p><em>This ability replaces the ki power gained at 12th level.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "t2bjbwCcmL6deVgC": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

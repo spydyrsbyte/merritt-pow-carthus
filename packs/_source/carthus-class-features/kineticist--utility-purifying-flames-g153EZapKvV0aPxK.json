@@ -1,0 +1,95 @@
+{
+  "_id": "g153EZapKvV0aPxK",
+  "_key": "!items!g153EZapKvV0aPxK",
+  "name": "Purifying Flames",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EmhExrN5fVC6lq5a",
+  "sort": 6217000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "MK3orwZ0Ccbz1p16": {
+        "target": "cl",
+        "text": "Purifying Flames: You must attempt a caster level check (1d20 + your kineticist level) against the DC of each poison affecting the target."
+      }
+    },
+    "actions": {
+      "R6WcYemLirLVXAfi": {
+        "_id": "R6WcYemLirLVXAfi",
+        "name": "Use",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "pXSueLFM": {
+        "_id": "pXSueLFM",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> fire; <strong>Type</strong> utility (Sp); <strong>Level</strong> 4; <strong>Burn</strong> 1</p><hr><p>You use fire to burn poison from within a creature’s veins. You must attempt a caster level check (1d20 + your kineticist level) against the DC of each poison affecting the target. Success means that the poison is neutralized, as @UUID[Compendium.pf1.spells.6l904edkt8jv9jor]{Neutralize Poison}.</p><p>When you attempt to neutralize poison in this way, you can choose to deal a number of points of fire damage to the poisoned creature equal to the amount of damage you normally take from accepting burn in order to reduce the DC of one poison affecting the target by 2. This reduction remains until the end of your next turn.</p>"
+    },
+    "tag": "utilityPurifyingFlames",
+    "tags": [
+      "Utility Wild Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "R6WcYemLirLVXAfi": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 8,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.vOoDFCJVAFrPmWDC"
+        ],
+        "not": []
+      }
+    }
+  }
+}

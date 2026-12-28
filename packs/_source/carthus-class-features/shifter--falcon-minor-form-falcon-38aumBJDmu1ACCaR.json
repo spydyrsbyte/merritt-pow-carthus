@@ -1,0 +1,104 @@
+{
+  "_id": "38aumBJDmu1ACCaR",
+  "_key": "!items!38aumBJDmu1ACCaR",
+  "name": "Minor Form (Falcon)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6042000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "bKDTVoJT2LnR73xA": {
+        "_id": "bKDTVoJT2LnR73xA",
+        "name": "Take the Minor Form",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "I0FGysRHb7ti2n2A": {
+        "_id": "I0FGysRHb7ti2n2A",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "oef6lDaM": {
+        "_id": "oef6lDaM",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You gain a +4 competence bonus on Perception checks. This bonus increases to +6 at 8th level and +8 at 15th level.</p>"
+    },
+    "tag": "falconMinorFormFalcon",
+    "tags": [
+      "Falcon"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "bKDTVoJT2LnR73xA": {
+          "spend": {
+            "tag": "shifterAspect",
+            "cost": 1
+          },
+          "group": {
+            "name": "minorForm",
+            "max": "1 + gte(@classLevel, 9) + gte(@classLevel, 14)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.r0bAV7ceMJ5JzQEY",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "I0FGysRHb7ti2n2A": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.r0bAV7ceMJ5JzQEY"
+          ]
+        }
+      }
+    }
+  }
+}

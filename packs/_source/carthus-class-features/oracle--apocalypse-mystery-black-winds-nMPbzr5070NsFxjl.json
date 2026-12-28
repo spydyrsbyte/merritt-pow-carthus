@@ -1,0 +1,80 @@
+{
+  "_id": "nMPbzr5070NsFxjl",
+  "_key": "!items!nMPbzr5070NsFxjl",
+  "name": "Black Winds",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6077000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "jzsGQDDFWp2LV1Uu": {
+        "_id": "jzsGQDDFWp2LV1Uu",
+        "name": "Black Winds",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + gte(@class.unlevel, 9) + gte(@class.unlevel, 9)"
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>Once per day, you can spew forth the foul air of pestilence in a 30-ft. cone. This acts as gust of wind. Creatures in the area must also make a successful Fortitude save or contract red ache with an immediate onset rather than 1d3 days. The save DC of the disease equals 10 + half your oracle level + your Charisma modifier. You may use this ability twice per day at 9th level and three times per day at 15th level.</p>"
+    },
+    "tag": "apocalypseMysteryBlackWinds",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.35GRb43xSTD9WhhE"
+        ],
+        "not": []
+      }
+    }
+  }
+}

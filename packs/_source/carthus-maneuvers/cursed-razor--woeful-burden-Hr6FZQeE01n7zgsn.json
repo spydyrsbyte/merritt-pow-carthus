@@ -1,0 +1,102 @@
+{
+  "_id": "Hr6FZQeE01n7zgsn",
+  "_key": "!items!Hr6FZQeE01n7zgsn",
+  "name": "Woeful Burden",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "yA29ROidH7wBuhzr",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "cursed-razor",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [
+      "curse"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Cursed Razor (Strike) [curse]</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>This insidious strike leaves a creature burdened with phantom weight that bears them down. Make a melee attack. If it hits, it deals an additional 1d6 damage for every 4 initiator levels you possess, and the target takes a penalty to each of their movement speeds equal to 10 feet + 5 feet per four initiator levels. In addition, a struck target becomes cursed for a number of rounds equal to your initiator level. </p><p>At Initiator Level 10 the damage from this attack increases to 5d6 + 1d6 per 2 Initiator Levels beyond 10.</p>",
+      "summary": "Your melee attack curses the target and reduces their movement speed by 10 feet + 5 feet per four initiator levels."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(floor(@initiator.level/4)*(1-gte(@initiator.level, 10))+(5+floor((@initiator.level-10)/2))*gte(@initiator.level, 10))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "9DC1vbtm": {
+        "name": "Woeful Burden, rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Woeful Burden",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiator",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Cursed.</p>"
+            },
+            "changes": {
+              "PIxR7GwL": {
+                "_id": "PIxR7GwL",
+                "formula": "-(10+5*floor(@initiator/4))",
+                "target": "landSpeed",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvaqk3p02iy03hcrdot0scq"
+    },
+    "merritt-pow": {}
+  }
+}

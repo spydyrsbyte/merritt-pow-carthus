@@ -1,0 +1,78 @@
+{
+  "_id": "DEEKq8HFqkJ9IEH0",
+  "_key": "!items!DEEKq8HFqkJ9IEH0",
+  "name": "The Bear's Jig",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6056000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "KphH083lcGnkEHp5": {
+        "_id": "KphH083lcGnkEHp5",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "caxCRlpY": {
+        "_id": "caxCRlpY",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>The Bear's Jig (String, Wing)</strong></p><p>Your music makes animals act like people.</p><p>Prerequisite: Perform (string) or Perform (wind) 11 ranks.</p><p>Cost: Feat or 4th-level bard spell known.</p><p>Effect: In the Varisian musical The Bear, a lively tune plays whenever the eponymous animal tumbles onto stage. When played with skill, the song actually has the power to grant an animal temporary intelligence. Choose a non-hostile animal within line of sight that can see and hear you perform. This masterpiece affects the target as the awaken spell for as long as you maintain the performance. Abilities that extend the duration of a bardic performance (such as Lingering Performance) affect this masterpiece.</p><p>Use: 1 round of bardic performance per round.</p><p>Action: 1 full round.</p>"
+    },
+    "tag": "masterpieceTheBearsJig",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "KphH083lcGnkEHp5": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "note": "Action: 1 full round."
+        }
+      }
+    }
+  }
+}

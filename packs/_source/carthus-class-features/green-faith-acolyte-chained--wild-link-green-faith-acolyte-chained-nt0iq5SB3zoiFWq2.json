@@ -1,0 +1,70 @@
+{
+  "_id": "nt0iq5SB3zoiFWq2",
+  "_key": "!items!nt0iq5SB3zoiFWq2",
+  "name": "Wild Link (Green Faith Acolyte Chained)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "TD8xySIaUxgt2ZAN",
+  "sort": 202000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At the indicated levels, a Green Faith acolyte increases her effective druid level by 1 for determining the powers and uses per day of her wild shape ability. If a Green Faith acolyte doesn’t have the wild shape class ability, she instead gains the wild shape ability of a 4th-level druid when she has a wild link bonus of +4, increasing her effective druid level by 1 for each iteration of this ability beyond +4.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Green Faith Acolyte Chained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "sGp69koHZ2Gph10p": {
+        "target": "effect",
+        "text": "Effective druid level for wild shape: +[[ceil((@class.unlevel - 1) / 2) + gte(@class.unlevel, 10)]]."
+      }
+    },
+    "actions": {
+      "rlotcyZje8IQt5QJ": {
+        "_id": "rlotcyZje8IQt5QJ",
+        "name": "Change Form",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "@attributes.hd.total",
+          "units": "hour"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "if(gte(@classes.druid.level, 4), floor((@classes.druid.level + ceil((@class.unlevel - 1) / 2) + gte(@class.unlevel, 10) - 2) / 2) - floor((@classes.druid.level - 2) / 2)) + if(lt(@classes.druid.level, 4), gte(@class.unlevel, 8) * (1 + gte(@class.unlevel, 10)))"
+    },
+    "tag": "wildShape"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cm1x1jkhr000903hbytvis7a5"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "_id": "LlKBvGnXg1sMbwoE",
+  "_key": "!items!LlKBvGnXg1sMbwoE",
+  "name": "Pain Binding",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "l1PWdSbm0UMY1BtU",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "oz8BtpHHVzGrUw0E": {
+        "_id": "oz8BtpHHVzGrUw0E",
+        "name": "Pain Binding",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        }
+      }
+    },
+    "scriptCalls": {
+      "lAD62jHo": {
+        "_id": "lAD62jHo",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "painBinding",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>By spending 1 ki point when she makes a single unarmed strike against a living creature as a standard action, the scarred monk can link her own pain to the creature struck. For a number of rounds equal to the total number of mortifications the scarred monk has, any time the scarred monk takes lethal damage, the creature she has bound her pain to must succeed at a Will save (DC = 10 + 1/2 the monk’s level + the monk’s Charisma modifier) or take an amount of lethal damage equal to half of it. The effects of pain binding end immediately once the pain-bound creature falls unconscious or dead.</p>"
+    },
+    "tags": [
+      "Mortification"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "oz8BtpHHVzGrUw0E": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "_id": "d4cHTpzVTnODtmI4",
+  "_key": "!items!d4cHTpzVTnODtmI4",
+  "name": "Salamander Scales",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5174000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 4th level, you gain fire resistance 5 and a +1 natural armor bonus to AC. At 8th level, your fire resistance increases to 10 and your natural armor bonus increases to +2. At 16th level, your fire resistance increases to 20 and your natural armor bonus increases to +3.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "changes": {
+      "LJ8SMwro": {
+        "_id": "LJ8SMwro",
+        "formula": "1 + gte(@class.unlevel, 8) + gte(@class.unlevel, 16)",
+        "target": "nac",
+        "type": "untyped"
+      }
+    },
+    "eres": [
+      {
+        "formula": "5 + 5 * gte(@class.unlevel, 8) + 10 * gte(@class.unlevel, 16)",
+        "types": [
+          "fire"
+        ]
+      }
+    ],
+    "tags": [
+      "4th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.UvgYHQkATuPpxPxr"
+        ],
+        "not": []
+      }
+    }
+  }
+}

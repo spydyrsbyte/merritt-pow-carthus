@@ -1,0 +1,79 @@
+{
+  "_id": "364doA8skCG5r3I5",
+  "_key": "!items!364doA8skCG5r3I5",
+  "name": "Rings of Pain",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "l1PWdSbm0UMY1BtU",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "zoTVCUjRJ3JtWXqb": {
+        "_id": "zoTVCUjRJ3JtWXqb",
+        "name": "Rings of Pain",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "creatures in the area"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.wis.mod",
+          "description": "half"
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "30"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "tag": "ringsOfPain",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The scarred monk has pierced her flesh with numerous large metal rings. As a standard action and at the cost of 2 ki points, she can tear one of these piercings free from her flesh to flood her body with searing pain. As she does so, she exudes waves of agony in a 30-foot radius to deal damage equal to twice the monk’s unarmed strike modified by twice her Wisdom modifier to all creatures in the area of effect. A successful Will save (DC = 10 + 1/2 the monk’s level + her Wisdom modifier) halves the damage, but on a failed Will save, a creature is sickened by the pain for 1 round. A scarred monk must be at least 10th level to take this mortification.</p>"
+    },
+    "tags": [
+      "Mortification"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

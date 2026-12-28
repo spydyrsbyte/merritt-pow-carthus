@@ -1,0 +1,72 @@
+{
+  "_id": "bVCFgn1DTQeGAHCC",
+  "_key": "!items!bVCFgn1DTQeGAHCC",
+  "name": "Firewater Breath",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xujI0jdgDT3GMnKd",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "HHaYTtQ2tsXkbj54": {
+        "_id": "HHaYTtQ2tsXkbj54",
+        "name": "Firewater Breath",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "creatures in the area"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.wis.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "20d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "cone",
+          "size": "30"
+        }
+      }
+    },
+    "tag": "firewaterBreath",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 18th level, a drunken master can take a drink and expel a gout of alcohol-fueled fire in a 30-foot cone. Creatures within the cone take 20d6 points of fire damage. A successful Reflex saving throw (DC 10 + 1/2 the monk’s level + the monk’s Wis modifier) halves the damage. Using this ability is a standard action that consumes 4 ki points from the monk’s ki pool. The monk must have at least 1 drunken ki point to use this ability.</p><p><em>This ability replaces the ki power gained at 18th level. The drunken master may never take elemental burst</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

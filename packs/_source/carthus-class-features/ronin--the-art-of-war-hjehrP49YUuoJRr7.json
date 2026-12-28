@@ -1,0 +1,86 @@
+{
+  "_id": "hjehrP49YUuoJRr7",
+  "_key": "!items!hjehrP49YUuoJRr7",
+  "name": "The Art of War",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "WDZCYsm0DEBUTTct",
+  "sort": 1003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 10<sup>th</sup> level, a Ronin manages to unite his artistic pursuits and his martial talents into one perfect combination. When the Ronin makes a Sudden Strike attack against a creature he is flanking or against a creature that is denied its Dexterity bonus to its AC, the Ronin’s Sudden Strike damage dice increase to d8s. When he makes an attack with Vital Strike, he rolls his weapon damage an additional time (as though he had a “Greatest” Vital Strike). Lastly, once per day, the Ronin can make a Sudden Strike without needing to study a target and set up the attack first.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Ronin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "ou8r30Zbh0qCaELw": {
+        "target": "attack",
+        "text": "Vital Strike: roll the weapon damage one more time."
+      }
+    },
+    "actions": {
+      "AL7Az9OzUE0gpBXH": {
+        "_id": "AL7Az9OzUE0gpBXH",
+        "name": "Sudden Strike without Studying",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "theArtOfWar"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "tbp1isox"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "war": {
+          "label": "The Art of War: Sudden Strike with d8s (flanking or no Dexterity), in place of the d6s",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "first": true,
+          "multiplied": true,
+          "dice": {
+            "count": "ceil(@classLevel / 2)",
+            "size": "8"
+          }
+        }
+      }
+    }
+  }
+}

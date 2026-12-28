@@ -1,0 +1,43 @@
+{
+  "_id": "utTk38Pj2UIwpQvq",
+  "_key": "!items!utTk38Pj2UIwpQvq",
+  "name": "Bonus Feat (Water Dancer)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fbOXiwA9ppqzDdd7",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 1st level, 2nd level, and every 4 levels thereafter, a monk can select a bonus feat. These feats must be taken from the following list: Catch Off-Guard, Combat Reflexes, Deflect Arrows, Dodge, Improved Grapple, Scorpion Strike, and Throw Anything. </p><p>At 6th level, the following feats are added to the list: Gorgon’s Fist, Deft Maneuvers, Powerful Maneuvers. </p><p>At 10th level, the following feats are added to the list: Improved Critical, Medusa’s Wrath, Snatch Arrows, and Spring Attack. A monk need not have any of the prerequisites normally required for these feats to select them.</p><p><strong>Water Dancer:</strong> not gained at level 1, 2, 6, 10, 14, 18.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "fjkapxbj": {
+        "_id": "fjkapxbj",
+        "formula": "max(0, 1 + floor((@class.unlevel + 2) / 4) - gte(@class.unlevel, 1) - gte(@class.unlevel, 2) - gte(@class.unlevel, 6) - gte(@class.unlevel, 10) - gte(@class.unlevel, 14) - gte(@class.unlevel, 18))",
+        "target": "bonusFeats",
+        "type": "untyped"
+      }
+    },
+    "tag": "bonusFeat"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kkwiy0dml3j6ixjhf1l7w"
+    }
+  }
+}

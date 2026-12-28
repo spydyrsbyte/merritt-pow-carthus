@@ -1,0 +1,93 @@
+{
+  "_id": "x5rkFv6AAawwxucb",
+  "_key": "!items!x5rkFv6AAawwxucb",
+  "name": "Bringer of Brightness",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "otcBKK2VFBAIssVl",
+  "sort": 510000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 5th level, once per day a Lantern Bearer can engulf herself in a brilliant radiance. This functions as a <em>holy aura</em> spell targeting only the Lantern Bearer, and uses the same formula for caster level and save DC as her lantern arcana.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Lantern Bearer Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "JI5jbyTfVrQHUzfW": {
+        "_id": "JI5jbyTfVrQHUzfW",
+        "name": "Holy Aura",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "18 + max(@abilities.int.mod, @abilities.wis.mod, @abilities.cha.mod)",
+          "description": "see text"
+        },
+        "duration": {
+          "value": "@attributes.hd.total",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "PDb4FQLd": {
+        "_id": "PDb4FQLd",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "bringerOfBrightness"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ola5t0djv3j6i03q2ekdw"
+    },
+    "merritt-pow": {
+      "use": {
+        "JI5jbyTfVrQHUzfW": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.wJhqpAT6rIAACzS6",
+              "duration": "@attributes.hd.total"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

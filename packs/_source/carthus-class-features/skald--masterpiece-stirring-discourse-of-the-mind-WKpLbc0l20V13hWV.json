@@ -1,0 +1,74 @@
+{
+  "_id": "WKpLbc0l20V13hWV",
+  "_key": "!items!WKpLbc0l20V13hWV",
+  "name": "Stirring Discourse of the Mind",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6245000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "cX1ka4eKN2ns7ujg": {
+        "_id": "cX1ka4eKN2ns7ujg",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "G6Fy64ON": {
+        "_id": "G6Fy64ON",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Stirring Discourse of the Mind (Oratory)</strong></p><p>You lecture your audience on the merits of studious endeavors and inspire them with new insights into the subject matter. As a result of your discourse, those who listen become more receptive to knowledge.</p><p>Prerequisite: Perform (oratory) 4 ranks.</p><p>Cost: Feat or 2nd-level bard spell known.</p><p>Effect: Upon completion of your lecture, anyone who listened to your performance gains a +4 insight bonus on Knowledge checks to perform research in a library, and on Spellcraft checks to identify the properties of magic items. This bonus lasts for 10 minutes.</p><p>Use: 2 rounds of bardic performance.</p><p>Action: 1 minute.</p>"
+    },
+    "tag": "masterpieceStirringDiscourseOfTheMind",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "cX1ka4eKN2ns7ujg": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 2
+          },
+          "note": "Action: 1 minute."
+        }
+      }
+    }
+  }
+}

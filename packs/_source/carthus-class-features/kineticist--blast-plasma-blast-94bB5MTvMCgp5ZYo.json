@@ -1,0 +1,109 @@
+{
+  "_id": "94bB5MTvMCgp5ZYo",
+  "_key": "!items!94bB5MTvMCgp5ZYo",
+  "name": "Plasma Blast",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "l3IWlGakNUpDs0P1",
+  "sort": 6039000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "gtnvNM3ak7QpSrYL": {
+        "_id": "gtnvNM3ak7QpSrYL",
+        "name": "Blast",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one target"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "rsak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(2 * ceil(@class.unlevel / 2))d6 + 2 * ceil(@class.unlevel / 2) + max(0, @abilities.con.mod) + 2 * min(@resources.burn.value, floor(@class.unlevel / 3))",
+              "types": [
+                "bludgeoning",
+                "fire"
+              ]
+            }
+          ]
+        },
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "attackBonus": "min(@resources.burn.value, floor(@class.unlevel / 3))"
+      }
+    },
+    "scriptCalls": {
+      "yWmMJUpG": {
+        "_id": "yWmMJUpG",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> air, fire; <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -; <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.2kdrfJXVvz499xKu]{air blast}, @UUID[Compendium.pf1.class-abilities.Item.EE6S0y5Cv5hahL4V]{fire blast}</p><p><strong>Blast Type</strong> physical; <strong>Damage</strong> half bludgeoning, half fire</p><hr><p>You launch a gust of air and then use your fire to superheat the gust into plasma just as it strikes a single foe.</p>"
+    },
+    "tag": "blastPlasmaBlast",
+    "tags": [
+      "Composite Blasts"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "gtnvNM3ak7QpSrYL": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "2",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Ea1EyJTPZ6U4dc9q",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.vOoDFCJVAFrPmWDC"
+        ],
+        "not": []
+      }
+    }
+  }
+}

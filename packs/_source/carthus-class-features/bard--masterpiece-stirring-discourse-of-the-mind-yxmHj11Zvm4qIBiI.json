@@ -1,0 +1,74 @@
+{
+  "_id": "yxmHj11Zvm4qIBiI",
+  "_key": "!items!yxmHj11Zvm4qIBiI",
+  "name": "Stirring Discourse of the Mind",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6050000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "i4Fj7DbfYzV0MWgH": {
+        "_id": "i4Fj7DbfYzV0MWgH",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "oVRCzT1C": {
+        "_id": "oVRCzT1C",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Stirring Discourse of the Mind (Oratory)</strong></p><p>You lecture your audience on the merits of studious endeavors and inspire them with new insights into the subject matter. As a result of your discourse, those who listen become more receptive to knowledge.</p><p>Prerequisite: Perform (oratory) 4 ranks.</p><p>Cost: Feat or 2nd-level bard spell known.</p><p>Effect: Upon completion of your lecture, anyone who listened to your performance gains a +4 insight bonus on Knowledge checks to perform research in a library, and on Spellcraft checks to identify the properties of magic items. This bonus lasts for 10 minutes.</p><p>Use: 2 rounds of bardic performance.</p><p>Action: 1 minute.</p>"
+    },
+    "tag": "masterpieceStirringDiscourseOfTheMind",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "i4Fj7DbfYzV0MWgH": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 2
+          },
+          "note": "Action: 1 minute."
+        }
+      }
+    }
+  }
+}

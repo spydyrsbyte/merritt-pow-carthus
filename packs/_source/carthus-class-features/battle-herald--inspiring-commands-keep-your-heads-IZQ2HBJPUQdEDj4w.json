@@ -1,0 +1,85 @@
+{
+  "_id": "IZQ2HBJPUQdEDj4w",
+  "_key": "!items!IZQ2HBJPUQdEDj4w",
+  "name": "Keep Your Heads",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "C3ojQE539TmdGt6Y",
+  "sort": 6020000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Battle Herald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "atJjwqaW9rbjGxu6": {
+        "_id": "atJjwqaW9rbjGxu6",
+        "name": "Issue the Command",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "allies within 60 ft."
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "mU09MlNq": {
+        "_id": "mU09MlNq",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Allies apply the battle herald's inspiring command bonus on Will saves and concentration checks.</p>"
+    },
+    "tag": "inspiringCommandsKeepYourHeads",
+    "tags": [
+      "Inspiring Commands"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "atJjwqaW9rbjGxu6": {
+          "spend": {
+            "tag": "inspiringCommand",
+            "cost": 1
+          },
+          "to": "allies",
+          "feet": 60,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.jc8dULTGocA5YHMB",
+              "level": "1 + floor((@classLevel - 1) / 3)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

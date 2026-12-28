@@ -1,0 +1,86 @@
+{
+  "_id": "E7JUqQs8iCSTYSHp",
+  "_key": "!items!E7JUqQs8iCSTYSHp",
+  "name": "Master Warleader",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "UfSBNBNG60EmfN9P",
+  "sort": 1714000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 17th level, the warlord’s peerless ability in the theater of war has enabled him to utilize the tactical skills of his allies as well as his own with the greatest of speed. The warlord may now use his warleader class feature as a swift action</p>"
+    },
+    "associations": {
+      "classes": [
+        "Warlord"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "MtFHrKkBXMNB7Raj": {
+        "_id": "MtFHrKkBXMNB7Raj",
+        "name": "Share a Teamwork Feat",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "max(1, 3 + @abilities.cha.mod)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "59cbdh0s": {
+        "_id": "59cbdh0s",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "masterWarleader"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cly10d93i0dhc3j6i4oq1gz95"
+    },
+    "merritt-pow": {
+      "use": {
+        "MtFHrKkBXMNB7Raj": {
+          "level": 17,
+          "spend": {
+            "tag": "warleader",
+            "cost": 1
+          },
+          "to": "allies",
+          "feet": 30,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.4BOBRPCO9ATcAMcR",
+              "duration": "3 + @initiation"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

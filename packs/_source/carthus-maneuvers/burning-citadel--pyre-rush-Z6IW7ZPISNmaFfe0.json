@@ -1,0 +1,137 @@
+{
+  "_id": "Z6IW7ZPISNmaFfe0",
+  "_key": "!items!Z6IW7ZPISNmaFfe0",
+  "name": "Pyre Rush",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "eE2dSfXy5UKTRk98",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "burning-citadel",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Burning Citadel (Rush)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>As part of initiating this rush you may move up to your move speed. You and any creature adjacent to you at any point of your movement gains 1 immolation stack. At 5th level and every 5 levels after they gain an addition stack of immolation. At 10th level you instead grant these stacks to any creature you threaten during your movement.</p>",
+      "summary": "Move and immolate any creature adjacent to you."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "tt8X0041OfRuSp6T": {
+        "_id": "tt8X0041OfRuSp6T",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": ""
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "HgLpdQCB": {
+        "name": "Immolation",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Immolation",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Immolation: [[1+floor(@initiator/5)]] stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "yd2AkvP2": {
+        "name": "Immolation (you)",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Immolation (you)",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Immolation: [[1+floor(@initiator/5)]] stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "b921huk5"
+    },
+    "merritt-pow": {}
+  }
+}

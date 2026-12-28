@@ -1,0 +1,40 @@
+{
+  "_id": "qhoZO5esogqC0iqm",
+  "_key": "!items!qhoZO5esogqC0iqm",
+  "name": "Armiger's Mark",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "lldWqVXQnkUuaUzA",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "changes": {
+      "oMy1VY07": {
+        "_id": "oMy1VY07",
+        "formula": "10 + floor(@item.level / 2)",
+        "target": "asf",
+        "type": "untyped"
+      }
+    },
+    "contextNotes": {
+      "rjxbrD1t1qkVTf9Y": {
+        "target": "attack",
+        "text": "[[-4 - 2 * gte(@item.level, 8) - 2 * gte(@item.level, 16)]] unless attacking the warder who marked you."
+      }
+    },
+    "tag": "armigersMarked",
+    "description": {
+      "value": "<p>Marked by a warder: a penalty on attack rolls against anyone other than the warder, and a higher chance of arcane spell failure.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

@@ -1,0 +1,84 @@
+{
+  "_id": "ZBEC7C0FCMjjK5kA",
+  "_key": "!items!ZBEC7C0FCMjjK5kA",
+  "name": "Banshee’s Requiem",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6015000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "1ln1fK26Gx4qMUtP": {
+        "_id": "1ln1fK26Gx4qMUtP",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "see text"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Fortitude (see text)"
+        }
+      }
+    },
+    "scriptCalls": {
+      "XtNXGt9w": {
+        "_id": "XtNXGt9w",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Banshee’s Requiem (Sing)</strong></p><p>By filling your performance with the mournful angst of a lost love, your song evokes the inexorable pull of the grave upon every living thing.</p><p>Prerequisite: Perform (sing) 17 ranks.</p><p>Cost: Feat or 6th-level bard spell known.</p><p>Effect: All living creatures you select within 30 feet at the start of your turn each round gain 2 negative levels unless they succeed at a Fortitude saving throw (DC = 10 + 1/2 your bard level + your Charisma bonus). This is a death effect and a sonic effect. This performance has audible components.</p><p>Use: 3 rounds of bardic performance per round.</p><p>Action: 1 full round action.</p>"
+    },
+    "tag": "masterpieceBansheesRequiem",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "1ln1fK26Gx4qMUtP": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 3
+          },
+          "note": "Action: 1 full round action."
+        }
+      }
+    }
+  }
+}

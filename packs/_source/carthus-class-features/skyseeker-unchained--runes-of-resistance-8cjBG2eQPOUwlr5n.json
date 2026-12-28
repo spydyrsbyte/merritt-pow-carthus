@@ -1,0 +1,104 @@
+{
+  "_id": "8cjBG2eQPOUwlr5n",
+  "_key": "!items!8cjBG2eQPOUwlr5n",
+  "name": "Runes of Resistance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kjopeJOrZmEvHxga",
+  "sort": 307000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 3rd level, a Skyseeker can use his armor to shrug off all manner of magical attacks for a short period of time. As a move action, the Skyseeker can gain spell resistance equal to 5 + his Hit Dice if wearing light armor or 10 + his Hit Dice if wearing medium or heavy armor. Dismissing this ability is a swift action. A Skyseeker can use this ability for a number of rounds per day equal to his class level. These rounds need not be consecutive.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Skyseeker Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "R3TZkGpiC9HDrkJ0": {
+        "_id": "R3TZkGpiC9HDrkJ0",
+        "name": "Spell Resistance for a Round",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      },
+      "gZL2eZqjnFKJJkHd": {
+        "_id": "gZL2eZqjnFKJJkHd",
+        "name": "Another Round",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "bhnfA2bC": {
+        "_id": "bhnfA2bC",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "@class.unlevel"
+    },
+    "tag": "runesOfResistance"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "si66ietd"
+    },
+    "merritt-pow": {
+      "use": {
+        "R3TZkGpiC9HDrkJ0": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.02DOSfNSESsyzOce",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

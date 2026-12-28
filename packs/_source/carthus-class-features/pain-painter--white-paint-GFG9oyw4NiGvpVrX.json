@@ -1,0 +1,85 @@
+{
+  "_id": "GFG9oyw4NiGvpVrX",
+  "_key": "!items!GFG9oyw4NiGvpVrX",
+  "name": "White Paint",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "yFFsKY53XAQQhjsv",
+  "sort": 1014000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>The target receives 1 temporary negative level. Successive attacks add an additional temporary negative level, to a maximum of the Pain Painter's Charisma modifier. This ability cannot be removed via an action- it lasts 1 hour. The condition cannot reduce a creature's hit points or Hit Dice below 1. This is a negative energy Death effect.</p><p>Attacks with the paintbrush can be used in place of Attacks of Opportunity, and the Pain Painter is considered armed as long as paint remains on the brush. These conditions are nonmagical, cannot be dispelled, and can be removed via a move action. This action removes the condition, but the nonmagical paint remains for 24 hours or until washed off with water and soap.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pain Painter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "FEZLLrRzcXpIO49J": {
+        "_id": "FEZLLrRzcXpIO49J",
+        "name": "Paint the Target",
+        "sort": 0,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak",
+        "duration": {
+          "value": "1",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "GNEdIgzF": {
+        "_id": "GNEdIgzF",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "whitePaint"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "t24m5lxw"
+    },
+    "merritt-pow": {
+      "use": {
+        "FEZLLrRzcXpIO49J": {
+          "to": "target",
+          "amount": {
+            "min": 1,
+            "max": "max(1, @abilities.cha.mod)",
+            "label": "negative levels"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.mFCEr9pGw2MkGVyn",
+              "level": "@amount"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

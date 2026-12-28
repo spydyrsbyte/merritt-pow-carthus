@@ -1,0 +1,74 @@
+{
+  "_id": "vRoa4KTUIFzsYksJ",
+  "_key": "!items!vRoa4KTUIFzsYksJ",
+  "name": "Resolute",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ajc9LqGxzud3PlfE",
+  "sort": 6121000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Samurai"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Civn0oM5F2uunVE5": {
+        "_id": "Civn0oM5F2uunVE5",
+        "name": "Resolute",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "X9jmJ4Ec": {
+        "_id": "X9jmJ4Ec",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>§2§ At 2nd level, whenever the cavalier takes damage from a melee or ranged attack while wearing heavy armor, the cavalier can convert 1 point of lethal damage to 1 point of nonlethal damage. He can use this ability once each time he takes damage. This ability cannot be used to convert ability damage, ability drain, or energy damage to nonlethal damage. At 6th level, and every four levels thereafter, the amount of damage the cavalier can convert increases by 1.</p>"
+    },
+    "tag": "orderOfTheShieldResolute",
+    "tags": [
+      "Order of the Shield"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Civn0oM5F2uunVE5": {
+          "spend": {
+            "tag": "resolve",
+            "cost": 1
+          },
+          "note": "Roll the Fortitude or Will save twice and take the better result."
+        }
+      }
+    }
+  }
+}

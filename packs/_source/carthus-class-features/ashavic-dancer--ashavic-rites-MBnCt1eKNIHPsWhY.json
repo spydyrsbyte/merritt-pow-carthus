@@ -1,0 +1,76 @@
+{
+  "_id": "MBnCt1eKNIHPsWhY",
+  "_key": "!items!MBnCt1eKNIHPsWhY",
+  "name": "Ashavic Rites",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XCg3w3QoHwy2bNo9",
+  "sort": 201000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 2nd level, an Ashavic dancer’s mind-affecting Ashavic performances overcome an undead creature’s immunity to mind-affecting effects, even if the undead is mindless. While maintaining any Ashavic or bardic performance, he can spend 1 additional round of the performance when he casts a mind-affecting spell to allow that spell to overcome an undead creature’s immunity to mind-affecting effects as well.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Ashavic Dancer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "lZcMmHmocy6DaHbQ": {
+        "_id": "lZcMmHmocy6DaHbQ",
+        "name": "Affect Undead with a Mind-Affecting Spell",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "A5V9PWGf": {
+        "_id": "A5V9PWGf",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "ashavicRites"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5b2ini0fa73j6iebu0uum6"
+    },
+    "merritt-pow": {
+      "use": {
+        "lZcMmHmocy6DaHbQ": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

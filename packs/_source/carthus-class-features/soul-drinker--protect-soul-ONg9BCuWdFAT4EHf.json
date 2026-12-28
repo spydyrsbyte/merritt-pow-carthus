@@ -1,0 +1,77 @@
+{
+  "_id": "ONg9BCuWdFAT4EHf",
+  "_key": "!items!ONg9BCuWdFAT4EHf",
+  "name": "Protect Soul",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "jxv65SSI5T0CCmb0",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Soul Drinker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "kaTggS9HjslNAezT": {
+        "_id": "kaTggS9HjslNAezT",
+        "name": "Avoid Negative Levels",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "k1HaHaJT": {
+        "_id": "k1HaHaJT",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>A souldrinker can spend soul points to avoid gaining a negative level, at a rate of 1 soul point per negative level negated.</p>"
+    },
+    "tag": "protectSoul"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "kaTggS9HjslNAezT": {
+          "amount": {
+            "min": 1,
+            "max": "@resources.soulPool.value",
+            "label": "negative levels avoided"
+          },
+          "spend": {
+            "tag": "soulPool",
+            "cost": "@amount"
+          }
+        }
+      }
+    }
+  }
+}

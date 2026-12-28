@@ -1,0 +1,98 @@
+{
+  "_id": "XvTUBszpUeRRxdLJ",
+  "_key": "!items!XvTUBszpUeRRxdLJ",
+  "name": "Unfolding Wind Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6075000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "KlVvEkyAbdwknUqj": {
+        "target": "attack",
+        "text": "Unfolding Wind Infusion: Before your first attack and again after each unarmed strike with the infused blast, you can move 5 feet without provoking attacks of opportunity."
+      }
+    },
+    "actions": {
+      "BvmZM3YcbEU1Ovic": {
+        "_id": "BvmZM3YcbEU1Ovic",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "mKlnKuhM": {
+        "_id": "mKlnKuhM",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> air; <strong>Type</strong> substance infusion; <strong>Level</strong> 5; <strong>Burn</strong> 3<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.46k194zXN7eLBQ19]{kinetic fist}, member of the Monastery of Unfolding Wind<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.2kdrfJXVvz499xKu]{air}, @UUID[Compendium.pf1.class-abilities.Item.uw3gyMEiEhG3rWqQ]{thunderstorm}<br><strong>Saving Throw</strong> none</p><hr><p>Unfolding winds carry you along. Before your first attack and again after each unarmed strike with the infused blast, you can move 5 feet without provoking attacks of opportunity.</p><p>You can use this infusion only while also using the kinetic fist form infusion.</p>"
+    },
+    "tag": "infusionUnfoldingWindInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "BvmZM3YcbEU1Ovic": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "3",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Ea1EyJTPZ6U4dc9q"
+        ],
+        "not": []
+      }
+    }
+  }
+}

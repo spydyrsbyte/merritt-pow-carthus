@@ -1,0 +1,104 @@
+{
+  "_id": "3VhG4O0S8sPnGRZ1",
+  "_key": "!items!3VhG4O0S8sPnGRZ1",
+  "name": "Minor Form (Snake)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6098000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "fj0MpDw83UmIJa6W": {
+        "_id": "fj0MpDw83UmIJa6W",
+        "name": "Take the Minor Form",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "6E4UcXGhP8zdbudE": {
+        "_id": "6E4UcXGhP8zdbudE",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "mJCSaq4z": {
+        "_id": "mJCSaq4z",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You gain a +2 bonus on attack rolls when making attacks of opportunity and a +2 dodge bonus to your AC against attacks of opportunity. These bonuses increase to +4 at 8th level and +6 at 15th level.</p>"
+    },
+    "tag": "snakeMinorFormSnake",
+    "tags": [
+      "Snake"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "fj0MpDw83UmIJa6W": {
+          "spend": {
+            "tag": "shifterAspect",
+            "cost": 1
+          },
+          "group": {
+            "name": "minorForm",
+            "max": "1 + gte(@classLevel, 9) + gte(@classLevel, 14)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.ndN8ZibGiTsHeBBl",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "6E4UcXGhP8zdbudE": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.ndN8ZibGiTsHeBBl"
+          ]
+        }
+      }
+    }
+  }
+}

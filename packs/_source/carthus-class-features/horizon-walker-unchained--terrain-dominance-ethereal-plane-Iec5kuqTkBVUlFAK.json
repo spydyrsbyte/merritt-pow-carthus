@@ -1,0 +1,82 @@
+{
+  "_id": "Iec5kuqTkBVUlFAK",
+  "_key": "!items!Iec5kuqTkBVUlFAK",
+  "name": "Terrain Dominance (Ethereal Plane)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NJIZ8mCrdZiErziL",
+  "sort": 6018000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Horizon Walker Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "sbYHIEtR8LLJ6UaY": {
+        "_id": "sbYHIEtR8LLJ6UaY",
+        "name": "Ethereal Jaunt",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "description": {
+      "value": "<p>The walker gains ethereal jaunt as a spell-like ability once per day (caster level equal to the character's level). He must have at least 4th level in this PRC before selecting this power.</p>"
+    },
+    "tag": "terrainDominanceEtherealPlane",
+    "tags": [
+      "Terrain Dominance",
+      "Terrain Dominance or Mastery"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "native": {
+          "label": "Terrain Dominance: native of the terrain (Ethereal Plane)",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "attack": "2 * @resources.favoredTerrainPlanes.value",
+          "damage": "2 * @resources.favoredTerrainPlanes.value"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

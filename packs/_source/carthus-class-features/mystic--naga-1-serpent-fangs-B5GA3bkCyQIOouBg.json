@@ -1,0 +1,76 @@
+{
+  "_id": "B5GA3bkCyQIOouBg",
+  "_key": "!items!B5GA3bkCyQIOouBg",
+  "name": "Serpent Fangs",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5157000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 1st level, you grow serpentine fangs. These fangs are treated as a natural weapon, granting you a bite attack as a primary natural weapon. This attack deals damage equal to 1d8 (1d6 if you are Small) + your Strength modifier. At 4th level, your fangs are considered magic weapons for the purpose of overcoming damage reduction. At 8th level, the damage increases to 1d10 (1d8 if you are Small) + your Strength modifier.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "actions": {
+      "E7AhYdOB1z7HG0H3": {
+        "_id": "E7AhYdOB1z7HG0H3",
+        "sort": 0,
+        "name": "Bite",
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": ""
+        },
+        "actionType": "mwak",
+        "ability": {
+          "attack": "str",
+          "damage": "str",
+          "critMult": 2
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "sizeRoll(1, ifelse(gte(@class.unlevel, 8), 10, 8), @size)",
+              "types": [
+                "piercing"
+              ]
+            }
+          ]
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "notes": {
+          "effect": [
+            "From 4th level these count as magic weapons for overcoming damage reduction."
+          ]
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    }
+  }
+}

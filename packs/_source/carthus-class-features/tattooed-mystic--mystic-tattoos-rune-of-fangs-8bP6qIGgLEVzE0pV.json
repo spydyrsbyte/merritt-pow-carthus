@@ -1,0 +1,62 @@
+{
+  "_id": "8bP6qIGgLEVzE0pV",
+  "_key": "!items!8bP6qIGgLEVzE0pV",
+  "name": "Rune of Fangs",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YK3KOb5ar8RzqQft",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Tattooed Mystic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "uses": {
+      "per": "charges",
+      "value": 1,
+      "maxFormula": "5"
+    },
+    "description": {
+      "value": "<p>These jagged runes cover the mystic’s face, giving him a bestial expression. While polymorphed or otherwise transformed into a form with natural attacks, the mystic gains an enhancement bonus on his attack and damage rolls equal to 1/2 his level with one natural attack, chosen when he assumes that form. Each time he selects this tattoo, he can choose one additional natural attack to apply the bonus to.</p>"
+    },
+    "tag": "mysticTattoosRuneOfFangs",
+    "tags": [
+      "Mystic Tattoos"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "fangs": {
+          "label": "Rune of Fangs: chosen natural attack while transformed",
+          "types": [
+            "mwak"
+          ],
+          "type": "enh",
+          "attack": "floor(@classLevel / 2)",
+          "damage": "floor(@classLevel / 2)"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": true,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

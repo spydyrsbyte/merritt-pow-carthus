@@ -1,0 +1,96 @@
+{
+  "_id": "zwXo2FtKJFUG3E6t",
+  "_key": "!items!zwXo2FtKJFUG3E6t",
+  "name": "Domain Specialization",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Y5PExggBBPI1tfFa",
+  "sort": 202000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 2nd level, a divine scion chooses a domain granted by her deity—this domain becomes the divine scion’s chosen specialization in representing her deity, but she doesn’t gain additional spell slots and powers from it. If she chooses the domain that she already had from another class- then she adds her Divine Scion levels for the purpose of domain powers and gains domain spell slots as indicated. Every time a divine scion casts a domain spell from her specialized domain, she heals damage equal to twice the spell’s level.</p><p>In addition, each domain specialization grants a spell-like ability (which functions at a caster level equal to the divine scion’s total character level) and a permanent sacred bonus (or profane, if the divine scion is evil) on a single type of d20 roll. The specific spell-like abilities and bonuses granted are listed below. Spells marked with an asterisk (*) are detailed in the Advanced Player’s Guide, while spells marked with two asterisks (**) are detailed in Ultimate Magic.</p><p>Additionally, Divine Scion levels count as Oracle levels for purposes of calculating the effects of revelations and curse. </p><ul><li><strong>Air</strong>: fly 1/day; +4 on Fly checks</li><li><strong>Animal</strong>: beast shape I 1/day; +4 on Handle Animal checks</li><li><strong>Artifice</strong>: crafter’s fortune* 3/day; +4 on Craft checks</li><li><strong>Chaos</strong>: detect law constant ; +2 on Will saves</li><li><strong>Charm</strong>: beguiling gift* 3/day; +4 on Diplomacy checks</li><li><strong>Community</strong>: tongues 1/day; +4 on Diplomacy checks</li><li><strong>Darkness</strong>: shadow weapon** 3/day; +4 on Perception checks</li><li><strong>Death</strong>: murderous command** 3/day; +2 on Fortitude saves</li><li><strong>Destruction</strong>: break* 3/day; +4 on Intimidate checks</li><li><strong>Earth</strong>: stone fist* 3/day; +4 on Survival checks</li><li><strong>Evil</strong>: detect good constant; +2 on Will saves</li><li><strong>Fire</strong>: flame arrow 1/day; +4 on Acrobatics checks</li><li><strong>Glory</strong>: archon’s aura** 1/day; +4 on Intimidate checks</li><li><strong>Good</strong>: detect evil constant; +2 on Will saves</li><li><strong>Healing</strong>: symbol of healing** 1/day; +4 on Heal checks</li><li><strong>Knowledge</strong>: identify 3/day; +4 on Knowledge checks (choose one)</li><li><strong>Law</strong>: detect chaos constant; +2 on Will saves</li><li><strong>Liberation</strong>: remove sickness** 3/day; +4 on Escape Artist checks</li><li><strong>Luck</strong>: divine favor 3/day; +2 on Reflex saves</li><li><strong>Madness</strong>: fumbletongue** 3/day; +4 on Bluff checks</li><li><strong>Magic</strong>: detect magic constant; +4 on Spellcraft checks</li><li><strong>Nobility</strong>: command 1/day; +4 on Diplomacy checks</li><li><strong>Plant</strong>: speak with plants 1/day; +2 on Fortitude saves</li><li><strong>Protection</strong>: wrathful mantle* 1/day; +1 to Armor Class</li><li><strong>Repose</strong>: sanctify corpse 3/day; +2 on Fortitude saves</li><li><strong>Rune</strong>: comprehend languages 3/day; +4 on Linguistics checks</li><li><strong>Scalykind</strong>: summon nature’s ally III (reptilian creatures only), 1/day; +2 on Reflex saves</li><li><strong>Strength</strong>: burst bonds* 3/day; +4 on combat maneuver checks</li><li><strong>Sun</strong>: daylight 1/day; +4 on Perception checks</li><li><strong>Travel</strong>: expeditious retreat 3/day; +4 on Acrobatics checks</li><li><strong>Trickery</strong>: glibness 1/day; +4 on Stealth checks</li><li><strong>Void</strong>: deeper darkness 1/day; +4 on concentration checks</li><li><strong>War</strong>: true strike 3/day; +1 on weapon damage rolls</li><li><strong>Water</strong>: water walk 1/day; +4 on Swim checks</li><li><strong>Weather</strong>: cloak of winds* 1/day; +4 on Survival checks</li></ul>"
+    },
+    "associations": {
+      "classes": [
+        "Divine Scion Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "2pQjCX7QLvyVpjGY": {
+        "_id": "2pQjCX7QLvyVpjGY",
+        "name": "Cast a Domain Spell: Heal Yourself",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "PFkRw8xN": {
+        "_id": "PFkRw8xN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "domainSpecialization"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5aj7yq0cu23j6iqb2jnknx"
+    },
+    "merritt-pow": {
+      "use": {
+        "2pQjCX7QLvyVpjGY": {
+          "amount": {
+            "min": 1,
+            "max": "9",
+            "label": "spell level"
+          },
+          "healing": "2 * @amount * (1 + gte(@classLevel, 5))"
+        }
+      }
+    },
+    "merritt-qol": {
+      "picks": [
+        {
+          "id": "iRc4EK95M2ulDTeS",
+          "level": 2,
+          "name": "Domain Specialization",
+          "filters": {
+            "tag": [
+              "Domain Specialization"
+            ],
+            "class": [
+              "Divine Scion Unchained"
+            ],
+            "pack": []
+          }
+        }
+      ]
+    }
+  }
+}

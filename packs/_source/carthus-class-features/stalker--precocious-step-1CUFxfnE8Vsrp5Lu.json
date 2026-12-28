@@ -1,0 +1,83 @@
+{
+  "_id": "1CUFxfnE8Vsrp5Lu",
+  "_key": "!items!1CUFxfnE8Vsrp5Lu",
+  "name": "Precocious Step",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ANqKBuXHSG80EYrN",
+  "sort": 6030000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stalker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "CiaGAGjopOF5AxOl": {
+        "_id": "CiaGAGjopOF5AxOl",
+        "name": "Precocious Step",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "max(1, @abilities.wis.mod)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Plbtnt7S": {
+        "_id": "Plbtnt7S",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>By relying on his combat insight to steer him effortlessly through a dangerous spot, the stalker may spend one point of ki as a swift action and for a number rounds equal to his stalker initiation modifier (min 1); you do not take a -10 to acrobatics to move through threatened squares at full speed.</p>"
+    },
+    "tag": "precociousStep",
+    "tags": [
+      "Stalker Art"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "CiaGAGjopOF5AxOl": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.n5Rt96F22StvCUJy",
+              "duration": "@initiation"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

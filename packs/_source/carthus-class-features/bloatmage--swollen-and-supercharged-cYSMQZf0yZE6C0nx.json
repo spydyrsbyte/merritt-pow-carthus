@@ -1,0 +1,103 @@
+{
+  "_id": "cYSMQZf0yZE6C0nx",
+  "_key": "!items!cYSMQZf0yZE6C0nx",
+  "name": "Swollen and Supercharged",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0hmGW7K68THN69MP",
+  "sort": 505000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 5th level, each time a bloatmage's bloat roll would put them at a total number of blood points such that they would be sickened, they gain a stacking +1 to all bloat rolls made for that day(1d8+1, 1d8+2, etc) - resetting when they fly into a homicidal rage or at dawn each day(Whichever comes first).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Bloatmage"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "XXTG3heAAmBwf9WX": {
+        "_id": "XXTG3heAAmBwf9WX",
+        "name": "A Bloat Made You Sickened",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "thmGUgstw9y57ZNY": {
+        "_id": "thmGUgstw9y57ZNY",
+        "name": "Reset (dawn or homicidal rage)",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "7FiZO8ol": {
+        "_id": "7FiZO8ol",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "20"
+    },
+    "tag": "swollenAndSupercharged"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5j3rn409263j6i5udqtoau"
+    },
+    "merritt-pow": {
+      "use": {
+        "XXTG3heAAmBwf9WX": {
+          "refill": {
+            "tag": "swollenAndSupercharged",
+            "amount": "1"
+          }
+        },
+        "thmGUgstw9y57ZNY": {
+          "note": "Set the uses of this feature to 0."
+        }
+      }
+    }
+  }
+}

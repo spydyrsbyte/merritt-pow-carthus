@@ -1,0 +1,120 @@
+{
+  "_id": "w2CQcueIveDut7Eu",
+  "_key": "!items!w2CQcueIveDut7Eu",
+  "name": "Cursed Doll",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "YVHVW3SXtllHAAGf",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "doll-judgement",
+    "level": 5,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Doll Judgement (Counter)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Initiation Action</strong> Immediate action</p>\n<p><strong>Range</strong> close range</p>\n<p><strong>Target</strong> one animated doll.</p>\n<p><strong>Duration</strong> Initiation modifier rounds.</p>\n<hr>\n<p><em>You affix a cursed doll to your foe, binding misfortune to their flesh.</em><br>When one of your dolls hits and deals damage to a creature, you may initiate this counter. The creature must succeed at a Reflex save or the doll clings to it, and be affected by a <em>bestow curse</em> effect of your choice for a number of rounds equal to your initiation modifier. If the creature fails the saving throw your doll dissolves into dark magic and reappears next to you at the end of the effects duration. If the creature dies your doll reappears next to you immediately.</p><p>At 15th level this instead affects the target as per <em>greater bestow curse.</em></p>",
+      "summary": "Your doll dissolves and curses a target"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "dRCmrNtIBB3cD9sO": {
+        "_id": "dRCmrNtIBB3cD9sO",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "save",
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one animated doll."
+        },
+        "duration": {
+          "units": "seeText"
+        },
+        "save": {
+          "type": "ref",
+          "dc": "@initiator.dc",
+          "description": "negates"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "ZwFHcT82": {
+        "name": "Bestow curse",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Bestow curse",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Under a bestow curse effect (greater from level 15).</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "vsql434l"
+    },
+    "merritt-pow": {}
+  }
+}

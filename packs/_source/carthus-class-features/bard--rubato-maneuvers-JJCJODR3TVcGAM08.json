@@ -1,0 +1,168 @@
+{
+  "_id": "JJCJODR3TVcGAM08",
+  "_key": "!items!JJCJODR3TVcGAM08",
+  "name": "Maneuvers (Rubato)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "mzXlhU45gRQAzgx2",
+  "sort": 6013000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "iFUcGO2xj5dscJZi": {
+        "_id": "iFUcGO2xj5dscJZi",
+        "name": "Recover All Maneuvers",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "vPUHQ7Z6D356aY5k": {
+        "_id": "vPUHQ7Z6D356aY5k",
+        "name": "Recover a Maneuver (standard)",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "lc3aY6xKYLvKSM29": {
+        "_id": "lc3aY6xKYLvKSM29",
+        "name": "Recover Maneuvers (standard)",
+        "sort": 200000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "ht7DIeuJ4fhHkTtZ": {
+        "_id": "ht7DIeuJ4fhHkTtZ",
+        "name": "Recover a Maneuver (move)",
+        "sort": 300000,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "y1VIHi1EoeLzoQ8i": {
+        "_id": "y1VIHi1EoeLzoQ8i",
+        "name": "Recover Maneuvers (move)",
+        "sort": 400000,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "BTRUrjsj": {
+        "_id": "BTRUrjsj",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "maneuvers",
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Maneuvers</strong></p><p>A rubato begins his career with knowledge of three martial maneuvers. The disciplines available to him are Iron Blade, Elemental Flux, Golden Lion, and Mithral Current.</p><p>Once the rubato knows a maneuver, he must ready it before he can use it (see Maneuvers Readied, below). A maneuver usable by rubati is considered an extraordinary ability unless otherwise noted in it or its discipline's description. A rubato's maneuvers are not affected by spell resistance, and he does not provoke attacks of opportunity when he initiates one.</p><p>The rubato learns additional maneuvers at higher levels, as indicated on Table: 6th Level Initiators. The maximum level of maneuvers gained through rubato levels is limited by those listed in that table as well, although this restriction does not apply to maneuvers added to his maneuvers known through other methods, such as prestige classes or the Advanced Study feat. A rubato must meet a maneuver's prerequisite to learn it. See the Systems and Use chapter in Path of War for more details on how maneuvers are used.</p><p>Upon reaching 4th level, and at every even numbered initiator level thereafter (6th, 8th, 10th, and so on), the rubato can choose to learn a new maneuver in place of one he already knows. In effect, he loses the old maneuver in exchange for the new one. He can choose a new maneuver of any level he likes, as long as he observes the restriction on the highest-level maneuvers he knows; the rubato need not replace the old maneuver with a maneuver of the same level. He can swap only a single maneuver at any given level. A rubato's initiation modifier is Charisma, and each rubato level is counted as a full initiator level.</p><p><strong>Maneuvers Readied</strong></p><p>A rubato can ready all three of his maneuvers known at 1st level, and as he advances in level and learns more maneuvers, he is able to ready more, but must still choose which maneuvers to ready. A rubato must always ready his maximum number of maneuvers readied. He readies his maneuvers by practicing weapon drills or communing with the primal rhythm for ten minutes. The maneuvers he chooses remain readied until he decides to practice again and change them. The rubato does not need to sleep or rest for any long period of time in order to ready his maneuvers; any time he spends ten minutes practicing, he can change his readied maneuvers.</p><p>A rubato begins an encounter with all his readied maneuvers unexpended, regardless of how many times he might have already used them since he chose them. When he initiates a maneuver, he expends it for the current encounter, so each of his readied maneuvers can be used once per encounter (unless he recovers them, as described below).</p><p>In order for the rubato to recover maneuvers, he must expend tempo. A rubato can regain maneuvers in the following ways.</p><ul><li>Full round action: Recover all expended maneuvers</li><li>Standard action + 1 tempo: Regain 1 maneuver</li><li>Standard action + 2 tempo: Regain your initiator modifier in maneuvers</li><li>Move action + 2 tempo: Regain 1 maneuver</li><li>Move action + 4 tempo: Regain your initiator modifier in maneuvers</li></ul><p>A rubato may not recover a maneuver by spending tempo in the same round that he initiated it, though he might be able to recover it in another way.</p><p><em>This ability replaces spells.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "disciplines": {
+        "list": [
+          "steel-blade",
+          "elemental-flux",
+          "golden-lion",
+          "mithral-current"
+        ]
+      },
+      "use": {
+        "iFUcGO2xj5dscJZi": {
+          "recover": 99,
+          "recoverOnly": true
+        },
+        "vPUHQ7Z6D356aY5k": {
+          "recover": 1,
+          "recoverOnly": true,
+          "animus": 1
+        },
+        "lc3aY6xKYLvKSM29": {
+          "recover": "max(1, @initiation)",
+          "recoverOnly": true,
+          "animus": 2
+        },
+        "ht7DIeuJ4fhHkTtZ": {
+          "recover": 1,
+          "recoverOnly": true,
+          "animus": 2
+        },
+        "y1VIHi1EoeLzoQ8i": {
+          "recover": "max(1, @initiation)",
+          "recoverOnly": true,
+          "animus": 4
+        }
+      }
+    }
+  }
+}

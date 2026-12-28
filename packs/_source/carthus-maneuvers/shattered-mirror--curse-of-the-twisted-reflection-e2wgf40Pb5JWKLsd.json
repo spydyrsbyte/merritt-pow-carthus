@@ -1,0 +1,120 @@
+{
+  "_id": "e2wgf40Pb5JWKLsd",
+  "_key": "!items!e2wgf40Pb5JWKLsd",
+  "name": "Curse of the Twisted Reflection",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "GUTBG3kgknRmDlfh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "shattered-mirror",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [
+      "curse",
+      "mind-affecting"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Shattered Mirror (Strike) [curse, mind-affecting]</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One Shattered Mirror Maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>With a hideous strike, you distort the perceptions of your enemies. Make an attack. If it hits, it deals an additional +3d6 damage, which increases by 1d6 at 8th level and every 2 initiator levels thereafter, and the target must succeed at a Will save or become Confused for a number of rounds equal to your initiation modifier. In addition, a struck target becomes cursed for a number of rounds equal to your initiation modifier, regardless of whether or not it succeeded on its save.</p>",
+      "summary": "Your melee attack curses the target and may confuse them."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "((3 + max(0, 1 + floor((@initiator.level - 8) / 2))))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "negates confused"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "jd3H6Z28": {
+        "name": "Confused, rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Confused (Curse of the Twisted Reflection)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "conditions": [
+              "confused"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "G5srq5yz": {
+        "name": "Cursed",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Cursed",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Cursed.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6mkm4y00k903hcad4uln0s"
+    },
+    "merritt-pow": {}
+  }
+}

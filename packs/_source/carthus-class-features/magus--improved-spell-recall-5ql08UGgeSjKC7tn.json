@@ -1,0 +1,107 @@
+{
+  "_id": "5ql08UGgeSjKC7tn",
+  "_key": "!items!5ql08UGgeSjKC7tn",
+  "name": "Improved Spell Recall",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "2CGNPkiv8QWKDug5",
+  "sort": 1113000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 11th level, the magus's ability to recall spells using his arcane pool becomes more efficient. Whenever he recalls a spell with spell recall, he expends a number of points from his arcane pool equal to 1/2 the spell's level (minimum 1). Furthermore, instead of recalling a used spell, as a swift action the magus can prepare a spell of the same level that he has in his spellbook. He does so by expending a number of points from his arcane pool equal to the spell's level (minimum 1). The magus cannot apply metamagic feats to a spell prepared in this way. The magus does not need to reference his spellbook to prepare a spell in this way.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Magus"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ZOF9SXihslrDNErG": {
+        "_id": "ZOF9SXihslrDNErG",
+        "name": "Recall a Spell",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "SuGc6Tee5pTvvokA": {
+        "_id": "SuGc6Tee5pTvvokA",
+        "name": "Prepare Another Spell of the Same Level",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "JACe9vwA": {
+        "_id": "JACe9vwA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "improvedSpellRecall"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kji9y0dj33j6isdrkeren"
+    },
+    "merritt-pow": {
+      "use": {
+        "ZOF9SXihslrDNErG": {
+          "amount": {
+            "min": 1,
+            "max": "3",
+            "label": "arcane pool points (half the spell level)"
+          },
+          "spend": {
+            "tag": "arcanePool",
+            "cost": "@amount"
+          },
+          "note": "The spell is prepared again."
+        },
+        "SuGc6Tee5pTvvokA": {
+          "amount": {
+            "min": 1,
+            "max": "6",
+            "label": "arcane pool points (spell level)"
+          },
+          "spend": {
+            "tag": "arcanePool",
+            "cost": "@amount"
+          }
+        }
+      }
+    }
+  }
+}

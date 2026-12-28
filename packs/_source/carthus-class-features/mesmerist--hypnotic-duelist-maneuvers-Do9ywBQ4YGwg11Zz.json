@@ -1,0 +1,124 @@
+{
+  "_id": "Do9ywBQ4YGwg11Zz",
+  "_key": "!items!Do9ywBQ4YGwg11Zz",
+  "name": "Maneuvers (Hypnotic Duelist)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "nTtWJzxEI8Gd3ayX",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "DqBfEaINEX1dNT8z": {
+        "_id": "DqBfEaINEX1dNT8z",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "ZIrBm0tUv2E5bRTG": {
+        "_id": "ZIrBm0tUv2E5bRTG",
+        "name": "Recover Maneuvers from the Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "h7ZwoUBhOHzuVGP4": {
+        "_id": "h7ZwoUBhOHzuVGP4",
+        "name": "Recover on a Claim",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "SJy5fpaB": {
+        "_id": "SJy5fpaB",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "maneuvers",
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Maneuvers</strong></p><p>A hypnotic duelist begins his career with knowledge of three martial maneuvers. The disciplines available to him are Iron Blade, Leaden Hyena, Shattered Mirror, and Veiled Moon.</p><p>Once the hypnotic duelist knows a maneuver, he must ready it before he can use it (see Maneuvers Readied, below). A maneuver usable by hypnotic duelists is considered an extraordinary ability unless otherwise noted in it or its discipline's description. A hypnotic duelist's maneuvers are not affected by spell resistance, and he does not provoke attacks of opportunity when he initiates one.</p><p>The hypnotic duelist learns additional maneuvers at higher levels, as indicated on Table: Archetype Maneuver Progression. The maximum level of maneuvers gained through hypnotic duelist levels is limited by those listed in that table as well, although this restriction does not apply to maneuvers added to his maneuvers known through other methods, such as prestige classes or the Advanced Study feat. A hypnotic duelist must meet a maneuver's prerequisite to learn it.</p><table><tr><th>Level</th><th>Maximum Maneuver Level</th><th>Maneuvers Known</th><th>Maneuvers Readied</th></tr><tr><td>1st</td><td>1</td><td>3</td><td>3</td></tr><tr><td>2nd</td><td>1</td><td>4</td><td>3</td></tr><tr><td>3rd</td><td>1</td><td>5</td><td>3</td></tr><tr><td>4th</td><td>2</td><td>6</td><td>4</td></tr><tr><td>5th</td><td>2</td><td>6</td><td>4</td></tr><tr><td>6th</td><td>2</td><td>6</td><td>4</td></tr><tr><td>7th</td><td>3</td><td>7</td><td>4</td></tr><tr><td>8th</td><td>3</td><td>7</td><td>4</td></tr><tr><td>9th</td><td>4</td><td>8</td><td>4</td></tr><tr><td>10th</td><td>4</td><td>8</td><td>5</td></tr><tr><td>11th</td><td>5</td><td>9</td><td>5</td></tr><tr><td>12th</td><td>5</td><td>9</td><td>5</td></tr><tr><td>13th</td><td>6</td><td>10</td><td>5</td></tr><tr><td>14th</td><td>6</td><td>11</td><td>5</td></tr><tr><td>15th</td><td>6</td><td>11</td><td>6</td></tr><tr><td>16th</td><td>6</td><td>12</td><td>6</td></tr><tr><td>17th</td><td>6</td><td>13</td><td>6</td></tr><tr><td>18th</td><td>6</td><td>14</td><td>6</td></tr><tr><td>19th</td><td>7</td><td>14</td><td>6</td></tr><tr><td>20th</td><td>7</td><td>15</td><td>7</td></tr></table><p>Upon reaching 4th level, and at every even numbered initiator level thereafter (6th, 8th, 10th, and so on), the hypnotic duelist can choose to learn a new maneuver in place of one he already knows. In effect, he loses the old maneuver in exchange for the new one. He can choose a new maneuver of any level he likes, as long as he observes the restriction on the highest-level maneuvers he knows; the hypnotic duelist need not replace the old maneuver with a maneuver of the same level. He can swap only a single maneuver at any given level.</p><p>A hypnotic duelist's initiation modifier is Charisma, and each hypnotic duelist level is counted as a full initiator level.</p><p><strong>Maneuvers Readied</strong></p><p>A hypnotic duelist can ready all three of his maneuvers known at 1st level, and as he advances in level and learns more maneuvers, he is able to ready more, but must still choose which maneuvers to ready. A hypnotic duelist must always ready his maximum number of maneuvers readied.</p><p>He readies his maneuvers by practicing weapon drills or meditating on the nature of falsehood and illusion for ten minutes. The maneuvers he chooses remain readied until he decides to practice again and change them. The hypnotic duelist does not need to sleep or rest for any long period of time in order to ready his maneuvers; any time he spends ten minutes meditating, he can change his readied maneuvers.</p><p>A hypnotic duelist begins an encounter with all his readied maneuvers unexpended, regardless of how many times he might have already used them since he chose them. When he initiates a maneuver, he expends it for the current encounter, so each of his readied maneuvers can be used once per encounter (unless he recovers them, as described below).</p><p>In order for the hypnotic duelist to recover maneuvers, he must tap into the mental vulnerabilities of his enemies by activating his claiming gaze class feature; the hypnotic duelist recovers a single expended maneuver whenever he Claims a creature, and he recovers a number of expended maneuvers equal to his hypnotic duelist initiation modifier (minimum 2) whenever a creature he has Claimed is reduced to 0 or less hit points. Alternately, the hypnotic duelist may concentrate on his psychic power to recover a single maneuver as a standard action.</p><p><em>This replaces the mesmerist spellcasting.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "disciplines": {
+        "list": [
+          "steel-blade",
+          "leaden-hyena",
+          "shattered-mirror",
+          "veiled-moon"
+        ]
+      },
+      "use": {
+        "DqBfEaINEX1dNT8z": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "ZIrBm0tUv2E5bRTG": {
+          "recover": "max(2, @initiation)",
+          "note": "In order for the hypnotic duelist to recover maneuvers, he must tap into the mental vulnerabilities of his enemies by activating his claiming gaze class feature; the hypnotic duelist recovers a single expended maneuver whenever he Claims a creature, and he rec"
+        },
+        "h7ZwoUBhOHzuVGP4": {
+          "recover": 1,
+          "note": "When you Claim a creature."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "_id": "ZA1JtG3ynLdPGuse",
+  "_key": "!items!ZA1JtG3ynLdPGuse",
+  "name": "Delayed Spells",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RVTsOlg9YCljrhWU",
+  "sort": 6554000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 8th level, you can delay the effects of a spell you cast by up to 1 round per inquisitor level. You choose the duration of the delay when you cast the spell and can cause the spell to take effect immediately during the period of delay by concentrating as a standard action. You can use this ability once per day plus an additional time per day for every 4 inquisitor levels you have beyond 8th.</p>"
+    },
+    "actions": {
+      "nq5rbpk2prh7npd2": {
+        "_id": "nq5rbpk2prh7npd2",
+        "activation": {
+          "type": "free",
+          "unchained": {
+            "type": "free"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "@class.level"
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "floor((@class.unlevel - 4) / 4)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "clandestineInquisitionDelayedSpells",
+    "tags": [
+      "Clandestine Inquisition"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

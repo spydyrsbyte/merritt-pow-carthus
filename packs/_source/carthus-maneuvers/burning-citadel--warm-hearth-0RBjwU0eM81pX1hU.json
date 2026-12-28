@@ -1,0 +1,74 @@
+{
+  "_id": "0RBjwU0eM81pX1hU",
+  "_key": "!items!0RBjwU0eM81pX1hU",
+  "name": "Warm Hearth",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "eE2dSfXy5UKTRk98",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "burning-citadel",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Burning Citadel (Strike)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> one creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Make a melee attack, if successful the attack deals +1d6 points of fire damage and you you remove all stacks of immolation from your target to heal you 1d3 for each stack removed. The damage of this maneuver increases by 1d6 at 8th level and every 4 levels after.</p>",
+      "summary": "Remove all stacks of immolation from an enemy to heal yourself"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((1 + max(0, 1 + floor((@initiator.level - 8) / 4))))d6",
+      "damageTypes": [
+        "fire"
+      ],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "CfXDMNSb": {
+        "text": "You heal [[1d3]] per stack of immolation removed.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "egxibte3"
+    },
+    "merritt-pow": {}
+  }
+}

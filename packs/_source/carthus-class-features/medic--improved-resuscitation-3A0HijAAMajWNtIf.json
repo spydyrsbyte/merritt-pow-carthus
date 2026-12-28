@@ -1,0 +1,68 @@
+{
+  "_id": "3A0HijAAMajWNtIf",
+  "_key": "!items!3A0HijAAMajWNtIf",
+  "name": "Improved Resuscitation",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sYzrDcL8wWTSrZqb",
+  "sort": 1416000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 14th level, the medic’s ability to stave off the death of her allies broaches on the supernatural. The medic may use Resuscitation as a standard action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Medic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "lOSJcsHvGSDmJrM7": {
+        "_id": "lOSJcsHvGSDmJrM7",
+        "name": "Improved Resuscitation",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one living creature, or one that died within 1 round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "RPQpZWry": {
+        "_id": "RPQpZWry",
+        "name": "Heal the target",
+        "value": "const { applyAid, distanceBetween } = game.modules.get(\"merritt-pow\").api;\nconst text = (key, data = {}) => game.i18n.format(`MERRITT_POW.Medic.${key}`, data);\nconst stop = (key, data) => {\n  ui.notifications.warn(text(key, data));\n  shared.reject = true;\n};\nconst { cost, spell } = item.getFlag(\"merritt-pow\", \"requests\")[action.id];\nconst [target, ...others] = game.user.targets;\nif (!target?.actor || others.length) return stop(\"OneAlly\");\nif (!token) return stop(\"NoToken\");\nconst range = pf1.utils.convertDistance(5)[0];\nif (distanceBetween(token, target) > range) return stop(\"OutOfRange\", { name: target.name, range });\nconst triage = actor.items.find((other) => other.type === \"feat\" && other.getFlag(\"merritt-pow\", \"triage\"));\nif (!triage || triage.charges < cost) return stop(\"NoTriage\", { cost, charges: triage?.charges ?? 0 });\nconst patient = target.actor;\nif (patient.system.traits?.living === false) return stop(\"NotLiving\", { name: target.name });\nconst level = item.$meta.class?.system.level ?? 0;\nconst dead = patient.statuses.has(\"dead\") || patient.system.attributes.hp.value <= -patient.system.abilities.con.total;\nconst notes = [];\nconst aid = {};\nif (spell === \"heal\") {\n  if (dead) return stop(\"Dead\", { name: target.name });\n  aid.healing = Math.min(150, 10 * level);\n  aid.removeConditions = [\"blind\", \"confused\", \"dazed\", \"dazzled\", \"deaf\", \"exhausted\", \"fatigued\", \"nauseated\", \"sickened\", \"stunned\"];\n  aid.abilityDamage = Object.fromEntries(Object.entries(patient.system.abilities).filter(([, ability]) => ability.damage > 0).map(([id, ability]) => [id, ability.damage]));\n  notes.push(text(\"HealSpell\"));\n}\nelse {\n  const since = patient.effects.find((effect) => effect.statuses.has(\"dead\"))?.start?.time;\n  if (dead && Number.isFinite(since) && game.time.worldTime - since > CONFIG.time.roundTime) return stop(\"Dead\", { name: target.name });\n  const formula = `5d8 + ${Math.min(25, level)}`;\n  const roll = await new Roll.defaultImplementation(formula).evaluate({ allowInteractive: false });\n  aid.healing = roll.total;\n  aid.revive = dead;\n  notes.push(text(\"Rolled\", { formula, total: roll.total }));\n  if (dead) notes.push(text(\"NegativeLevel\", { name: target.name }));\n}\nif (!await applyAid({ source: item, target: patient, aid })) {\n  shared.reject = true;\n  return;\n}\nawait triage.addCharges(-cost);\nnotes.unshift(text(\"Healed\", { name: target.name, amount: aid.healing }));\n(shared.templateData.footnotes ??= []).push(...notes.map((note) => ({ text: note })));",
+        "category": "use"
+      }
+    },
+    "tag": "improvedResuscitation"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "k042bm8u"
+    },
+    "merritt-pow": {
+      "requests": {
+        "lOSJcsHvGSDmJrM7": {
+          "cost": 3,
+          "spell": "breathOfLife"
+        }
+      }
+    }
+  }
+}

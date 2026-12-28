@@ -1,0 +1,112 @@
+{
+  "_id": "AEn8YKNn9uLYUiwS",
+  "_key": "!items!AEn8YKNn9uLYUiwS",
+  "name": "Smite Chaos",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NTlfIsVVZW3oYFdj",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>This ability functions as the paladin’s smite evil class feature but against chaotic-aligned creatures. This ability is twice as effective against outsiders with the chaotic subtype, chaotic-aligned aberrations, and fey.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Black Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "mtVMNxJudHYkV4CQ": {
+        "target": "ac",
+        "text": "+[[max(0, @abilities.cha.mod)]] deflection against attacks by the target of Smite Chaos"
+      }
+    },
+    "actions": {
+      "sZjF0QdlhkDY5gnM": {
+        "_id": "sZjF0QdlhkDY5gnM",
+        "name": "Smite Chaos",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one target in sight"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "3PWsoz2E": {
+        "_id": "3PWsoz2E",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + floor((@class.unlevel - 1) / 3)"
+    },
+    "tag": "smiteChaos"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5jimz80be93j6ip4owhbyc"
+    },
+    "merritt-pow": {
+      "use": {
+        "sZjF0QdlhkDY5gnM": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.86GDzqmBI2ZMQpD7"
+            }
+          ],
+          "note": "Without effect when the target is not chaotic."
+        }
+      },
+      "attackOptions": {
+        "smite": {
+          "label": "Smite Chaos",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "target": "smiteChaosTarget",
+          "attack": "max(0, @abilities.cha.mod)",
+          "damage": "@classLevel",
+          "note": "bypasses all damage reduction"
+        },
+        "strong": {
+          "label": "Smite Chaos: first hit on a chaotic outsider, chaotic aberration or fey",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "damage": "@classLevel"
+        }
+      }
+    }
+  }
+}

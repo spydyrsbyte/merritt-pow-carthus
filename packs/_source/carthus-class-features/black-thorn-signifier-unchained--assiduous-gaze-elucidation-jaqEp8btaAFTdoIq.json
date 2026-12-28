@@ -1,0 +1,78 @@
+{
+  "_id": "jaqEp8btaAFTdoIq",
+  "_key": "!items!jaqEp8btaAFTdoIq",
+  "name": "Elucidation",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ClxP597ApuCXeAC6",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Black Thorn Signifier Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "X6yqQXUhooanJwUd": {
+        "_id": "X6yqQXUhooanJwUd",
+        "name": "Examine",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature, object or 5-foot square"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "fr9VvbFk": {
+        "_id": "fr9VvbFk",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The Black Thorn signifer can discern each active spell on the target, including the spell’s effect and caster level.</p>"
+    },
+    "tag": "assiduousGazeElucidation",
+    "tags": [
+      "Assiduous Gaze"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "X6yqQXUhooanJwUd": {
+          "spend": {
+            "tag": "assiduousGaze",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

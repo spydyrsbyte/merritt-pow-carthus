@@ -1,0 +1,82 @@
+{
+  "_id": "rpFhMEyYMHdBrIF0",
+  "_key": "!items!rpFhMEyYMHdBrIF0",
+  "name": "Earned Arrogance",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "IY8lKXXqGNltzc7H",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "sleeping-goddess",
+    "level": 3,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Sleeping Goddess (Strike)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> 1/2 initiator level rounds</p>\n<hr>\n<p>Those who follow the Sleeping Goddess learn that confidence is not something granted freely; it is earned through hardship, victory, and the certainty that you stand above lesser foes. With deliberate recklessness you expose yourself, inviting danger with the quiet certainty that your opponent is not worthy of the risk.</p><p>When initiating this maneuver, choose a penalty to your attack roll up to a maximum equal to your initiation modifier. Make a melee attack against a creature. If the attack hits, it deals an additional 2 points of damage and you gain 1d6 temporary hit points for each point of penalty you voluntarily took on the attack roll.</p><p>These temporary hit points last for 1/2 your initiator level rounds.</p><p>If the target creature’s CR is lower than your Hit Dice, the maneuver’s effects are reduced. For every point of CR the creature has below your Hit Dice, reduce the temporary hit points gained by 1d6 and reduce the bonus damage by 2. The maneuver provides no additional damage or temporary hit points if these reductions reduce the values to 0 or less.</p>",
+      "summary": ""
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "aAQsPXdi": {
+        "text": "Temporary hit points: 1d6 per point of penalty: 1 [[1d6]], 2 [[2d6]], 3 [[3d6]], 4 [[4d6]], 5 [[5d6]], for [[floor(@initiator.level / 2)]] rounds. Lower challenge rating: one die and 2 damage less per point.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "quigptig"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "qyfh7N2D": {
+          "any": true,
+          "label": "Penalty taken on the attack",
+          "amount": "max(1,@initiation)",
+          "attack": "-@amount",
+          "damage": "2*@amount"
+        }
+      }
+    }
+  }
+}

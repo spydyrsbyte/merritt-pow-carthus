@@ -1,0 +1,113 @@
+{
+  "_id": "u5n8KUfWnRLoXLkA",
+  "_key": "!items!u5n8KUfWnRLoXLkA",
+  "name": "Remote Bomb",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Swdek9ZSMSVbUdpt",
+  "sort": 6053000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Alchemist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "description": {
+      "value": "<p>The alchemist can spend two uses of his daily bombs to create a special bomb that is manually detonated. When the bomb is created, the alchemist also creates a catalyst distillate, which requires no extra time or cost. A remote bomb is inert unless triggered by this distillate. The bomb is detonated as a standard action when the distillate fumes are exposed to the rest of the bomb. An alchemist must be within 60 feet of the bomb for the distillate to successfully trigger the bomb. A catalyst distillate can detonate a bomb even if the bomb has already been hurled at a target. Triggering the distillate outside of the 60-foot range or after 1 hour has no effect.</p>"
+    },
+    "actions": {
+      "DH7BzjyDcxzurIXU": {
+        "_id": "DH7BzjyDcxzurIXU",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "img": "systems/pf1/icons/items/inventory/bomb.jpg",
+        "name": "Prepare",
+        "sort": 0,
+        "uses": {
+          "cost": "2"
+        }
+      },
+      "yZRauLAT006X1QPd": {
+        "_id": "yZRauLAT006X1QPd",
+        "ability": {
+          "damage": "int",
+          "damageMult": 1
+        },
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "size": "5",
+          "type": "circle"
+        },
+        "damage": {
+          "nonCritParts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2) - 1)d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ],
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": "Detonate",
+        "notes": {
+          "effect": [
+            "[[ceil(@class.unlevel / 2) + @abilities.int.mod]] Splash Damage"
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Reflex halves splash damage",
+          "type": "ref"
+        },
+        "sort": 100000,
+        "touch": true,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "discoveriesRemoteBomb",
+    "tags": [
+      "Discoveries"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

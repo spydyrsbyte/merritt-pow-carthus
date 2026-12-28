@@ -1,0 +1,48 @@
+{
+  "_id": "4uQRVWPUVRwBujsO",
+  "_key": "!items!4uQRVWPUVRwBujsO",
+  "name": "Energumen (Dexterity)",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BkER6rqkDqO3vHhC",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "changes": {
+      "CLmz57CC": {
+        "_id": "CLmz57CC",
+        "formula": "2 + 2 * gte(@item.level, 5) + 2 * gte(@item.level, 7)",
+        "target": "dex",
+        "type": "profane"
+      }
+    },
+    "contextNotes": {
+      "aMRORYOmjpqcabXH": {
+        "target": "fort",
+        "text": "+[[4 * gte(@item.level, 5)]] against poison; from 7th level immune to electricity and poison"
+      }
+    },
+    "eres": [
+      {
+        "formula": "10 * gte(@item.level, 5)",
+        "types": [
+          "electric"
+        ]
+      }
+    ],
+    "tag": "energumenDexterityBuff",
+    "description": {
+      "value": "<p>Possessed by a demonic spirit. Confused afterwards for as many rounds.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

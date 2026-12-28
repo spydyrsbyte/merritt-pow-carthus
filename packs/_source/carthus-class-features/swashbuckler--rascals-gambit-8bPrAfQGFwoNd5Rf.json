@@ -1,0 +1,135 @@
+{
+  "_id": "8bPrAfQGFwoNd5Rf",
+  "_key": "!items!8bPrAfQGFwoNd5Rf",
+  "name": "Rascal’s Gambit",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "jpEnNw6NM2vmvLhH",
+  "sort": 6055000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "VKs7MR7srbg23oZo": {
+        "_id": "VKs7MR7srbg23oZo",
+        "name": "Begin the Gambit",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "Oe4VTSQfMSjKoADq": {
+        "_id": "Oe4VTSQfMSjKoADq",
+        "name": "Success",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "84AL3FFD8SDsBxgB": {
+        "_id": "84AL3FFD8SDsBxgB",
+        "name": "Failure (Rake)",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ROedUBp1": {
+        "_id": "ROedUBp1",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Risk:</strong> The swashbuckler makes a feint attempt.</p><p><strong>Reward:</strong> The creature the swashbuckler successfully feinted at becomes flat-footed until the start of its next turn.</p>"
+    },
+    "tag": "rascalsGambit",
+    "tags": [
+      "Gambit"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "VKs7MR7srbg23oZo": {
+          "combat": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.UBiGBWoWjfTZMDFa",
+              "level": "max(0, floor(@initiation / 2))"
+            }
+          ]
+        },
+        "Oe4VTSQfMSjKoADq": {
+          "recover": "max(1, @initiation)",
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.u0as7GOyjDuClPmE",
+              "level": "max(1, @initiation)"
+            }
+          ],
+          "note": "A maneuver initiated as part of the gambit cannot be recovered."
+        },
+        "84AL3FFD8SDsBxgB": {
+          "recover": 1,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.w0VZ3EEHHZz0mS6a"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

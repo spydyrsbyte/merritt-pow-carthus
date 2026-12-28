@@ -1,0 +1,94 @@
+{
+  "_id": "TwvrrQ3tzS1JUgeA",
+  "_key": "!items!TwvrrQ3tzS1JUgeA",
+  "name": "Farseer’s Foretelling",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "aI3rI9A3x8BoE9Vz",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When you regain spells or spell slots, you may roll a number of d20s equal to your Farseer level. At any point until you regain spells or spell slots again, you may replace any attack roll, saving throw, or skill check made by yourself or an ally that you can see with the results of one of those foretold dice. Alternately you may replace the attack roll of an enemy with the results of one your foretold dice. In either case, you must do so before the roll is made, and you can do so no more than once per round.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Farseer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "VASzLDGZOEDwcL2N": {
+        "_id": "VASzLDGZOEDwcL2N",
+        "name": "Foretell",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d20",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      },
+      "llqAJTo72zn1Ru6m": {
+        "_id": "llqAJTo72zn1Ru6m",
+        "name": "Use a Foretold Die",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "@class.unlevel"
+    },
+    "tag": "farseersForetelling"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clwbo3oci00uq3j6i8nzn4584"
+    }
+  }
+}

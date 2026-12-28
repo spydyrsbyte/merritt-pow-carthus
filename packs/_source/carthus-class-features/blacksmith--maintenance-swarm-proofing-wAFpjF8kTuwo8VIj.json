@@ -1,0 +1,81 @@
+{
+  "_id": "wAFpjF8kTuwo8VIj",
+  "_key": "!items!wAFpjF8kTuwo8VIj",
+  "name": "Swarm Proofing",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ohmt31Qwwd5nda3g",
+  "sort": 6025000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Blacksmith"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "3uR0wUp7lqorxoU7": {
+        "_id": "3uR0wUp7lqorxoU7",
+        "name": "Perform the Maintenance",
+        "sort": 0,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "you and [[max(1, 1 + @abilities.con.mod)]] allies"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "UYgoS5cG": {
+        "_id": "UYgoS5cG",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The blacksmith sews durable, yet flexible material into the gaps of the clothing and armor; all creatures affected by this maintenance gain DR 2/- against swarms of any size; at 5th level and every 5 levels thereafter the DR increases by 2.</p>"
+    },
+    "tag": "maintenanceSwarmProofing",
+    "tags": [
+      "Maintenances"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "3uR0wUp7lqorxoU7": {
+          "to": "targets",
+          "selfToo": true,
+          "max": "max(1, 1 + @abilities.con.mod) + 1",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.UvbKshLrrygvcH2P",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "_id": "zw3B4Zl96XzkYB42",
+  "_key": "!items!zw3B4Zl96XzkYB42",
+  "name": "Captivating Song",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5272000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 4th level, when bloodraging, you can sing as a swift action to lower the defenses of one opponent within 30 feet. This functions as a feint, except you use Perform (Sing) instead of Bluff. At 20th level, when using this ability, you may choose to affect all enemies within 30 feet.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "actions": {
+      "SwF7oCgIzDYPjtae": {
+        "_id": "SwF7oCgIzDYPjtae",
+        "sort": 0,
+        "name": "Captivating Song",
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one opponent; all enemies from 20th level"
+        }
+      }
+    },
+    "scriptCalls": {
+      "dLvbnqwn": {
+        "_id": "dLvbnqwn",
+        "name": "Perform check",
+        "value": "const result = await actor.rollSkill(\"perform\");\nif (!result?.roll) shared.reject = true;\nelse (shared.templateData.footnotes ??= []).push({ text: `${item.name}: ${result.roll.total}` });",
+        "category": "use"
+      }
+    },
+    "tags": [
+      "4th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.FmbY7nMWUOTADsHd"
+        ],
+        "not": []
+      }
+    }
+  }
+}

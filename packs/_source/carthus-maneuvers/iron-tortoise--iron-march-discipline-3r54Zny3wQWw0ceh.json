@@ -1,0 +1,107 @@
+{
+  "_id": "3r54Zny3wQWw0ceh",
+  "_key": "!items!3r54Zny3wQWw0ceh",
+  "name": "Iron March Discipline",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-daggers-paired-orange.webp",
+  "folder": "w7fz5y40mfcFhs2F",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "stance",
+    "discipline": "iron-tortoise",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Iron Tortoise (Stance)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Prerequisites</strong> You must have a shield on your person (wielded or stowed)</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> 1 hour per initiator level</p>\n<hr>\n<p><em>The tortoise does not rush. It does not rest. Its endurance is not loud, but absolute. Where others stumble, it continues. Where others collapse, it stands.</em></p><ul><li><strong>Effect (Level 1):</strong> You gain a <strong>+2 competence bonus on Constitution checks and Fortitude saves</strong> made to resist <strong>fatigue</strong> or <strong>exhaustion</strong>, including from forced marching, swimming, starvation, environmental conditions, or lack of sleep.</li><li><strong>Level 5:</strong> You gain <strong>Endurance</strong> and <strong>Diehard</strong> as bonus feats while this stance is active, even if you do not meet their prerequisites.</li><li><strong>Level 10:</strong> You may <strong>ignore the effects</strong> of <strong>nonlethal damage</strong>, <strong>fatigue</strong>, and <strong>exhaustion</strong> for the duration of the stance. These effects are suppressed, not removed.</li><li><strong>Level 15:</strong> You gain a <strong>competence bonus to your Strength</strong> for determining <strong>carrying capacity</strong> equal to <strong>twice your initiation modifier</strong>. Additionally, allies may choose to use <strong>your d20 result</strong> (with their own modifiers) for any <strong>Constitution check or Fortitude save</strong> to resist <strong>fatigue</strong> or <strong>exhaustion</strong>.</li><li><strong>Level 20:</strong> <strong>Once while this stance is active</strong>, you may choose to <strong>automatically succeed</strong> on a <strong>Fortitude save</strong> you would otherwise fail. If you do, you immediately <strong>exit this stance</strong>, and may not enter it again for <strong>24 hours</strong>.</li></ul>",
+      "summary": ""
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "qXZIhhI2T9nlDC25": {
+        "_id": "qXZIhhI2T9nlDC25",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "seeText"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "contextNotes": {
+      "ApHEfya2": {
+        "target": "fort",
+        "text": "+2 competence to resist fatigue or exhaustion"
+      },
+      "lMuKVULj": {
+        "target": "con",
+        "text": "+2 competence to resist fatigue or exhaustion"
+      }
+    },
+    "changes": {
+      "JI6BAVKg": {
+        "_id": "JI6BAVKg",
+        "formula": "2*@initiator.mod*gte(@initiator.level, 15)",
+        "target": "carryStr",
+        "type": "competence"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": null
+    },
+    "merritt-pow": {}
+  }
+}

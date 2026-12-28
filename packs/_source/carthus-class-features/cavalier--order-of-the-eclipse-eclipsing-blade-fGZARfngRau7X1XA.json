@@ -1,0 +1,65 @@
+{
+  "_id": "fGZARfngRau7X1XA",
+  "_key": "!items!fGZARfngRau7X1XA",
+  "name": "Eclipsing Blade",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ra78la0SadpqVfF1",
+  "sort": 6039000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Cavalier"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 8th level, the samurai can cast Darkness on a weapon he is holding. The Darkness does not affect the vision of any order of the eclipse samurai, or that of their mounts. The spell immediately ends if the weapon leaves the samurai’s hand. He may do this once per day, plus one additional time per day for every four levels he possesses above 8th (to a maximum of four times per day at 20th level).</p>"
+    },
+    "actions": {
+      "0cz1iut1gdno56y8": {
+        "_id": "0cz1iut1gdno56y8",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "minute",
+          "value": "@class.level"
+        },
+        "name": null,
+        "range": {
+          "units": "touch"
+        },
+        "sort": 0,
+        "target": {
+          "value": "weapon held"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "floor((@class.unlevel - 4) / 4)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "orderOfTheEclipseEclipsingBlade",
+    "tags": [
+      "Order of the Eclipse"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

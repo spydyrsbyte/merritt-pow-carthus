@@ -1,0 +1,44 @@
+{
+  "_id": "AfE2pHwCT7tc3rFy",
+  "_key": "!items!AfE2pHwCT7tc3rFy",
+  "name": "Fast Movement (Barbarian)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "wRWgyQg1WXijGikZ",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A barbarian’s base speed is faster than the norm for her race by 10 feet. This benefit applies only when she is wearing no armor, light armor, or medium armor, and not carrying a heavy load. Apply this bonus before modifying the barbarian’s speed because of any load carried or armor worn. This bonus stacks with any other bonuses to the barbarian’s base speed.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Barbarian"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "9dJszLzU": {
+        "_id": "9dJszLzU",
+        "formula": "10 * lte(@armor.type, 2) * lt(@attributes.encumbrance.level, 2)",
+        "target": "landSpeed",
+        "type": "untyped"
+      }
+    },
+    "tag": "fastMovement"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv7m1pcz0iss3j6gx0wt4w2w"
+    }
+  }
+}

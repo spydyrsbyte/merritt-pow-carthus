@@ -1,0 +1,116 @@
+{
+  "_id": "91rmKZLE0EVF2pQd",
+  "_key": "!items!91rmKZLE0EVF2pQd",
+  "name": "Bloody Rose Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "75zDbLZ702mUJTJ7",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "intoxicating-petal",
+    "level": 3,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Intoxicating Petal (Strike)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Weapon attack</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Make a melee or ranged attack. If you hit it inflicts [sprout 3] on the struck creature and bleed damage equal to twice the sprout that creature is affected by. The DC to heal bleeding on the target increases by the sprout the creature is afflicted from.</p><p>For every 3 Initiator Levels beyond 6, the sprout inflicted increases by 1.</p><p>At Initiator Level 12 the bleed damage inflicted increases to three times the sprout they’re suffering from.</p>",
+      "summary": "Strike a sprouted foe and bleed them"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "WK1C18fG": {
+        "name": "Sprout 3+max(0,fl((L-6)/3))",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Sprout 3+max(0,fl((L-6)/3))",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Sprout: [[3+max(0,floor((@initiator-6)/3))]] stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "KmQkWybi": {
+        "name": "Bleed",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Bleed",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Bleeds [[2+gte(@initiator,12)]] points of damage per stack of sprout each round.</p>"
+            },
+            "conditions": [
+              "bleed"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "zjsrvyxe"
+    },
+    "merritt-pow": {}
+  }
+}

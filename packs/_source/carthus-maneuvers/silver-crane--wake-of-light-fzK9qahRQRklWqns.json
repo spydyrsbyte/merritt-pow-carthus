@@ -1,0 +1,100 @@
+{
+  "_id": "fzK9qahRQRklWqns",
+  "_key": "!items!fzK9qahRQRklWqns",
+  "name": "Wake of Light",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "RRMUr5RTzpArVc2n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "silver-crane",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Silver Crane (Rush)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> 1 minute</p>\n<hr>\n<p>Move up to your movement speed. You leave a trail of lingering motes of light in every square you move through. Other creatures can move onto a square containing a mote to heal 1d2 hit points. At level 9 and 18 the healing increases by 1d2. The healing of multiple motes in one round stacks, but counts as only a single source of healing.</p>",
+      "summary": "Move up to your movement speed and heal allies that pass through your trail."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "9FtP8Tuveix1YMmC": {
+        "_id": "9FtP8Tuveix1YMmC",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "XCwNW4iN": {
+        "name": "Heal",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "(1+gte(@initiator, 9)+gte(@initiator, 18))d2",
+        "temporary": "",
+        "buff": {}
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ihqw2e77"
+    },
+    "merritt-pow": {}
+  }
+}

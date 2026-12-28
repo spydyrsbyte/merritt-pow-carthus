@@ -1,0 +1,98 @@
+{
+  "_id": "P94NWFbPIlYPrPqE",
+  "_key": "!items!P94NWFbPIlYPrPqE",
+  "name": "Synaptic Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6129000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "C7UtKzfuvHR8Wu7d": {
+        "_id": "C7UtKzfuvHR8Wu7d",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Will negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "TGajZTEy": {
+        "_id": "TGajZTEy",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> @UUID[Compendium.pf1.class-abilities.Item.0hZcMVeCISThwZPp]{air}; <strong>Type</strong> substance infusion; <strong>Level</strong> 3; <strong>Burn</strong> 2<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.xnjjIPQZ7hBsE8uB]{electric}, @UUID[Actor.y2NYzKPqJpnB38qc.Item.3w7lvvz7EueDHD8F]{charged water}, @UUID[Compendium.pf1.class-abilities.Item.uw3gyMEiEhG3rWqQ]{thunderstorm}<br><strong>Saving Throw</strong> Will negates</p><hr><p>Your blast sends strange electric signals through the target’s body, scrambling its synapses and causing it to become staggered for 1 round. The target is aware it can choose to take a move action to remove the staggered condition inflicted by this infusion. This infusion is a mind-affecting effect.</p>"
+    },
+    "tag": "infusionSynapticInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "C7UtKzfuvHR8Wu7d": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "2",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Ea1EyJTPZ6U4dc9q"
+        ],
+        "not": []
+      }
+    }
+  }
+}

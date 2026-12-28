@@ -1,0 +1,90 @@
+{
+  "_id": "cFtuDDOR3VuSwn2C",
+  "_key": "!items!cFtuDDOR3VuSwn2C",
+  "name": "Pants on Fire",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "elCS0F3HX6M6VBaJ",
+  "sort": 506000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, as a standard action, you can expend a Ki point and tell a joke. Roll a Perform (Comedy) check. One target creature within 60 ft. must make a Will save (DC 10 + your Harlequin level + your Charisma modifier) or take an amount of fire damage equal to the result of your Perform (Comedy) check.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Harlequin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "dyP4d0QVRSZe1RMl": {
+        "_id": "dyP4d0QVRSZe1RMl",
+        "name": "Tell a Joke",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + @class.unlevel + @abilities.cha.mod",
+          "description": "negates"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d20 + @skills.perform.mod",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "vVyNYF61": {
+        "_id": "vVyNYF61",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "pantsOnFire"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "j45rzkud"
+    },
+    "merritt-pow": {
+      "use": {
+        "dyP4d0QVRSZe1RMl": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

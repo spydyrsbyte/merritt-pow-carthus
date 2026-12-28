@@ -1,0 +1,74 @@
+{
+  "_id": "yXh9mECLT9WG2SZa",
+  "_key": "!items!yXh9mECLT9WG2SZa",
+  "name": "The Lonely Mastiff",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6277000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Acf13R8FOhCygtEw": {
+        "_id": "Acf13R8FOhCygtEw",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "0oweMDQk": {
+        "_id": "0oweMDQk",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>The Lonely Mastiff (Oratory, Sing, Wind)</strong></p><p>You perform a melancholy piece about a masterless dog that even causes shadows to sob.</p><p>Prerequisite: Perform (Oratory) 13 ranks, Perform (Sing) 13 ranks, or Perform (Wind) 13 ranks.</p><p>Cost: Feat or 5th-level bard spell known.</p><p>Effect: You perform a dour melody that siphons happiness from those who hear its mournful tune. When you complete this masterpiece, shadows from all around you coalesce into a hound that obeys your commands, as summon nature's ally v except this masterpiece summons a Shadow Mastiff instead of any of the usual options. This creature follows your commands unquestioningly and remains for as long as you maintain the performance, up to a maximum number of rounds equal to your bard level.</p><p>Use: 1 bardic performance round per round.</p><p>Action: 1 standard action.</p>"
+    },
+    "tag": "masterpieceTheLonelyMastiff",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Acf13R8FOhCygtEw": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 1
+          },
+          "note": "Action: 1 standard action."
+        }
+      }
+    }
+  }
+}

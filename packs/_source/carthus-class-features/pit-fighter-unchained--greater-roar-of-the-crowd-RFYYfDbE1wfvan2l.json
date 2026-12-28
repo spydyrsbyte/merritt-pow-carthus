@@ -1,0 +1,108 @@
+{
+  "_id": "RFYYfDbE1wfvan2l",
+  "_key": "!items!RFYYfDbE1wfvan2l",
+  "name": "Greater Roar of the Crowd",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "FoFi3gJUaGHplRpO",
+  "sort": 707000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 7th level, the crowd’s effect on a pit fighter grows even more pronounced. The pit fighter may enter and maintain a rage so long as the crowd’s attitude toward him is friendly or better. If the crowd’s attitude is helpful, the morale bonus to the pit fighter’s Strength and Constitution increases to +6 and the morale bonus on his Will saves increases to +3. Additionally, after using this ability, the pit fighter does not become fatigued until the crowd’s attitude becomes hostile.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pit Fighter Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Nf9SfHjo54qHjxYX": {
+        "_id": "Nf9SfHjo54qHjxYX",
+        "name": "Rage with the Friendly Crowd",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "J27rZ7OReZbkSZ8z": {
+        "_id": "J27rZ7OReZbkSZ8z",
+        "name": "Rage with the Helpful Crowd",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "2DuDoC3J": {
+        "_id": "2DuDoC3J",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "greaterRoarOfTheCrowd"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "e6j8vi4d"
+    },
+    "merritt-pow": {
+      "use": {
+        "Nf9SfHjo54qHjxYX": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.qondoXXxBu1OUhe4",
+              "level": "1",
+              "values": {
+                "raging": "1",
+                "mighty": "0"
+              }
+            }
+          ]
+        },
+        "J27rZ7OReZbkSZ8z": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.qondoXXxBu1OUhe4",
+              "level": "11",
+              "values": {
+                "raging": "1",
+                "mighty": "0"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

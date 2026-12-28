@@ -1,0 +1,84 @@
+{
+  "_id": "ilAxAgs9qE9BjfC1",
+  "_key": "!items!ilAxAgs9qE9BjfC1",
+  "name": "Tempering Touch",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kkborf9zFvGnzBb2",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A sacred sentinel knows that the best way to defend allies is to temper them to be stronger. At 1st level, when a sacred sentinel uses a spell or class feature (but not a magic item or the Heal skill) to heal an ally, the ally gains a defensive bonus. For a number of rounds equal to the sacred sentinel’s class level, whenever the ally fights defensively, uses the full defense action, or uses Power Attack, Piranha Strike, Deadly Aim or Combat Expertise, the ally gains a +1 deflection bonus to AC and a +1 sacred bonus on saving throws. These bonuses increase to +2 at 3rd level and to +3 at 5th level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Sacred Sentinel Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "mHF38RdYu7QH8KBk": {
+        "_id": "mHF38RdYu7QH8KBk",
+        "name": "Temper a Healed Ally",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "an ally you healed"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "LFoHzGAE": {
+        "_id": "LFoHzGAE",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "temperingTouch"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5lia4v0p3v3j6iiqagj636"
+    },
+    "merritt-pow": {
+      "use": {
+        "mHF38RdYu7QH8KBk": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.zFbxdsbnCN9WHL9d",
+              "level": "@classLevel",
+              "duration": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

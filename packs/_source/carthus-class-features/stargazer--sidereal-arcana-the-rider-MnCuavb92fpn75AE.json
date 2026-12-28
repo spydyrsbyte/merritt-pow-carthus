@@ -1,0 +1,79 @@
+{
+  "_id": "MnCuavb92fpn75AE",
+  "_key": "!items!MnCuavb92fpn75AE",
+  "name": "The Rider",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "5DfLyIWIpa5ku9xQ",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stargazer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "GUyGLrRNwbARENNC": {
+        "_id": "GUyGLrRNwbARENNC",
+        "name": "Phantom Steed",
+        "sort": 0,
+        "activation": {
+          "type": "minute",
+          "cost": 10
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "@attributes.hd.total",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "TrHnshj0": {
+        "_id": "TrHnshj0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "description": {
+      "value": "<p>The stargazer can conjure a steed that deters those who would harm him. Once per day, the stargazer can use phantom steed as a spell-like ability; this spell-like ability has the light descriptor, and only the stargazer can ride the mount. The steed is made of starlight, and sheds light as a torch. While riding his star-steed, he is under the effects of sanctuary heightened to 4th level; if he breaks this sanctuary, he can reactivate it after 1 minute. The caster level of these effects is equal to his character level.</p>"
+    },
+    "tag": "siderealArcanaTheRider",
+    "tags": [
+      "Sidereal Arcana"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "GUyGLrRNwbARENNC": {
+          "note": "Sanctuary (4th level) while riding it, Will DC [[14 + max(@abilities.int.mod, @abilities.wis.mod, @abilities.cha.mod)]]."
+        }
+      }
+    }
+  }
+}

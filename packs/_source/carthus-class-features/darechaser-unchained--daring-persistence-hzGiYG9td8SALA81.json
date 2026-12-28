@@ -1,0 +1,72 @@
+{
+  "_id": "hzGiYG9td8SALA81",
+  "_key": "!items!hzGiYG9td8SALA81",
+  "name": "Daring Persistence",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "F8YcC6f4DePWr4hj",
+  "sort": 6016000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Darechaser Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "uFdUe639xxzMlGL5": {
+        "_id": "uFdUe639xxzMlGL5",
+        "name": "Regain Rounds",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "fLTdvozH": {
+        "_id": "fLTdvozH",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The darechaser immediately regains 1d2 rounds of her adrenaline rush ability.</p>"
+    },
+    "tag": "daringPersistence"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "uFdUe639xxzMlGL5": {
+          "refill": {
+            "tag": "adrenalineRush",
+            "amount": "1d2"
+          }
+        }
+      }
+    }
+  }
+}

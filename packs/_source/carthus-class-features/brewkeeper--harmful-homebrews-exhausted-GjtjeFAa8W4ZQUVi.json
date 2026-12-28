@@ -1,0 +1,106 @@
+{
+  "_id": "GjtjeFAa8W4ZQUVi",
+  "_key": "!items!GjtjeFAa8W4ZQUVi",
+  "name": "Exhausted",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "K89gvaC0taHtcAEJ",
+  "sort": 6017000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Brewkeeper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "yjwY5oXGUEpqjipu": {
+        "_id": "yjwY5oXGUEpqjipu",
+        "name": "Add Exhausted",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "creature you hit"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@cl / 2) + max(@abilities.int.mod, @abilities.wis.mod, @abilities.cha.mod)",
+          "description": "sickened for 1 round instead"
+        }
+      }
+    },
+    "scriptCalls": {
+      "OLpCVluH": {
+        "_id": "OLpCVluH",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The target is exhausted for 1 round, and then fatigued for 1 round after that. The brewkeeper must have applied the fatigued condition to the harmful homebrew before selecting this effect.</p>"
+    },
+    "tag": "harmfulHomebrewsExhausted",
+    "tags": [
+      "Harmful Homebrews"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "yjwY5oXGUEpqjipu": {
+          "spend": {
+            "tag": "brewReservoir",
+            "cost": 1
+          },
+          "to": "target",
+          "choose": [
+            {
+              "name": "Exhausted",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.t7qi8ldn9zGkjSCA"
+                }
+              ]
+            },
+            {
+              "name": "Successful save: sickened",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.5kdPZJlPlVcJBS59"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 9,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

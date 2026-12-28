@@ -1,0 +1,115 @@
+{
+  "_id": "n4dAC6U1VZ6daH0i",
+  "_key": "!items!n4dAC6U1VZ6daH0i",
+  "name": "Lunatic Goliath Doll",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "YVHVW3SXtllHAAGf",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "doll-judgement",
+    "level": 9,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Doll Judgement (Boost)</p>\n<p><strong>Level</strong> 9</p>\n<p><strong>Initiation Action</strong> Swift action</p>\n<p><strong>Range</strong> close range</p>\n<p><strong>Target</strong> one animated doll.</p>\n<p><strong>Duration</strong> initation modifier rounds</p>\n<hr>\n<p>You finally develop the strongest doll. You make one of your dolls grow to colossal proportions, increasing in size by four categories. The doll may make two attacks this turn when you channel it. In addition it gains temp hit points equal to your hit dice and dr 10/-. Any attack channeled trough the Goliath Doll Prototype has its level (caster/manifester/initiator, etc) and DC raised by 1.</p>",
+      "summary": "Enlarge to a doll to colossal size"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "6FmfIBKEe3PffAqJ": {
+        "_id": "6FmfIBKEe3PffAqJ",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one animated doll."
+        },
+        "duration": {
+          "units": "seeText"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "tFDvwAQm": {
+        "name": "Goliath doll",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "@attributes.hd.total",
+        "buff": {
+          "name": "Goliath doll",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>DR 10/-. May make two attacks when channeled. Channeled abilities have their level and DC raised by 1.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "jmidt60e"
+    },
+    "merritt-pow": {}
+  }
+}

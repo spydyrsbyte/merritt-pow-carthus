@@ -1,0 +1,76 @@
+{
+  "_id": "5aSEbD5E8zFLkRRQ",
+  "_key": "!items!5aSEbD5E8zFLkRRQ",
+  "name": "Fast Healing (major)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6049000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "MrvbM0nYoxYpVmMg": {
+        "_id": "MrvbM0nYoxYpVmMg",
+        "name": "Fast Healing",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "yIYn3UGA": {
+        "_id": "yIYn3UGA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 10th level, you can touch an ally and grant it fast healing 3 for 1 minute.</p>"
+    },
+    "tag": "healingFastHealingMajor",
+    "tags": [
+      "Healing"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "MrvbM0nYoxYpVmMg": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

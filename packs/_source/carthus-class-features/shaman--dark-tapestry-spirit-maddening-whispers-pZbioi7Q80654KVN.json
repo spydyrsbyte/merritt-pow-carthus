@@ -1,0 +1,75 @@
+{
+  "_id": "pZbioi7Q80654KVN",
+  "_key": "!items!pZbioi7Q80654KVN",
+  "name": "Maddening Whispers",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "eQcBQzV5rqbFjpny",
+  "sort": 6061000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shaman"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At will as a standard action, the shaman can invoke whispers from spirits of the Dark Tapestry to speak directly into the mind of a single target within 30 feet. These whispers utilize no known language, yet the victim nevertheless feels convinced that, somehow, it was almost able to comprehend the message. The target must succeed at a Will saving throw or be confused for 1 round. At 8th level and again at 16th level, the confusion caused by this hex lasts for 1 additional round. Whether or not the save is successful, the shaman cannot target that creature with this hex again for 24 hours. This is a mind-affecting effect.</p>"
+    },
+    "actions": {
+      "ty8ktr5nqg9up01l": {
+        "_id": "ty8ktr5nqg9up01l",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "1 + if(gte(@class.level, 8), 1) + if(gte(@class.level, 16), 1)"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "sort": 0,
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {}
+      }
+    },
+    "tag": "darkTapestrySpiritMaddeningWhispers",
+    "tags": [
+      "Spirit",
+      "Wandering Hex",
+      "Hex (Shaman)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.CGW8pyTYH7lUbv8p"
+        ],
+        "not": []
+      }
+    }
+  }
+}

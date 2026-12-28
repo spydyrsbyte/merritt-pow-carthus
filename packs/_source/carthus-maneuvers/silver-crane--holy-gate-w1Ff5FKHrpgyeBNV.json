@@ -1,0 +1,123 @@
+{
+  "_id": "w1Ff5FKHrpgyeBNV",
+  "_key": "!items!w1Ff5FKHrpgyeBNV",
+  "name": "Holy Gate",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "RRMUr5RTzpArVc2n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "silver-crane",
+    "level": 6,
+    "prerequisite": 1,
+    "descriptors": [
+      "Good"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Silver Crane (Boost) [Good]</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> One Silver Crane Maneuver</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> close range</p>\n<p><strong>Target</strong> Ally</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>Teleport to a space adjacent to an ally within close range. That ally gains a +2 sacred bonus to AC until the start of your next turn.</p><p>At Initiator Level 16 this improves to an ally within medium range and they gain a +4 sacred bonus to AC instead.</p>",
+      "summary": "Teleport adjacent to an ally"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "cWkL4ByhpVKGWosx": {
+        "_id": "cWkL4ByhpVKGWosx",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "Ally"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "XcEASTyk": {
+        "name": "Ally",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Ally",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "changes": {
+              "KQGfimhr": {
+                "_id": "KQGfimhr",
+                "formula": "2+2*gte(@initiator, 16)",
+                "target": "ac",
+                "type": "sacred"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "vlctgvuf"
+    },
+    "merritt-pow": {}
+  }
+}

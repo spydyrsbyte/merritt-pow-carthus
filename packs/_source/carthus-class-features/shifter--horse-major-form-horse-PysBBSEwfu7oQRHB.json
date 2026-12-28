@@ -1,0 +1,77 @@
+{
+  "_id": "PysBBSEwfu7oQRHB",
+  "_key": "!items!PysBBSEwfu7oQRHB",
+  "name": "Major Form (Horse)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6057000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "d0Qs15sgxhn3mEhu": {
+        "_id": "d0Qs15sgxhn3mEhu",
+        "name": "Take the Major Form",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "w58Wp9EL": {
+        "_id": "w58Wp9EL",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Your shape changes to that of a horse. While in this form, you gain a base speed of 50 feet, low-light vision, scent (30 feet), and the ability to move before and after an attack, as if you had the Ride-By Attack feat. At 8th level, you can move through threatened squares without provoking attacks of opportunity, and you gain trample, as the universal monster rule, dealing your shifter claw damage. At 15th level, you gain Powerful Maneuvers as a bonus feat, even if you do not meet the prerequisites.</p>"
+    },
+    "tag": "horseMajorFormHorse",
+    "tags": [
+      "Horse"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "d0Qs15sgxhn3mEhu": {
+          "level": 4,
+          "spend": {
+            "tag": "wildShape",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

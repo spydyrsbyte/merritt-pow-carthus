@@ -1,0 +1,78 @@
+{
+  "_id": "LnRpmfPFXYAWudts",
+  "_key": "!items!LnRpmfPFXYAWudts",
+  "name": "Fierce Command",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "9ffVSYlnHBAR1rpT",
+  "sort": 202000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 2<sup>nd</sup> level, when a Flagbearer hits with the first attack he makes in a round, he can spend a move action letting out a bellowing command to all allies within 30 feet who can hear him. Those allies gain a bonus to weapon damage rolls made against the creature the Flagbearer struck equal to +1d6, plus an additional +1d6 at 4<sup>th</sup> level and every even level thereafter (maximum +5d6 at 10<sup>th</sup> level). This bonus damage is NOT precision damage, and is multiplied as normal weapon damage on a critical hit. This bonus damage lasts until the start of the Flagbearer’s next turn.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Flagbearer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "5xuIMFfVwvDetKj9": {
+        "_id": "5xuIMFfVwvDetKj9",
+        "name": "Bellow a Command",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "0JgU9XEq": {
+        "_id": "0JgU9XEq",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "fierceCommand"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clwbotpa0028p3j6ivsj9tedf"
+    },
+    "merritt-pow": {
+      "use": {
+        "5xuIMFfVwvDetKj9": {
+          "to": "allies",
+          "feet": 30,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.mXGGPmQF5h9sT0uJ",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

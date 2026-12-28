@@ -1,0 +1,81 @@
+{
+  "_id": "GxTPkMVFXZd4nsPD",
+  "_key": "!items!GxTPkMVFXZd4nsPD",
+  "name": "Alluring",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "LCwgSSiDmUECFeZI",
+  "sort": 6052000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "jbGhWGfv2uJRHNFH": {
+        "_id": "jbGhWGfv2uJRHNFH",
+        "name": "Alluring",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "WkxM3GSC": {
+        "_id": "WkxM3GSC",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Your appearance elicits lust in most humanoids, no matter how you try to conceal it. Foes gain a +2 bonus to attack rolls when they deal nonlethal damage to you with lethal attacks, and suffer none of the usual penalties when doing so. Furthermore, you suffer -2 penalty to CMD. You may use your alluring nature to your benefit, gaining a bonus to Diplomacy checks equal to half your oracle level (minimum +1) against creatures that could be sexually attracted to you. If you choose to use this bonus and fail a Diplomacy check, the target of the check feels spurned and its attitude changes to unfriendly (an already unfriendly target becomes hostile).</p><p>At 5th level, a Diplomacy check made to change a target’s attitude toward you lasts one day for every hour you spend making the Diplomacy check.</p><p>At 10th level, as a full-round action you can make a Diplomacy check to influence a single creature’s attitude.</p><p>At 15th level, if you fail a Diplomacy check to influence a target’s attitude, you can spend one hour in the target’s company in order to retry the check, rather than waiting 24 hours to do so.</p>"
+    },
+    "tag": "curseAlluring",
+    "tags": [
+      "Oracle's Curse"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "jbGhWGfv2uJRHNFH": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.jlKodvWfVAs1HnbJ"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

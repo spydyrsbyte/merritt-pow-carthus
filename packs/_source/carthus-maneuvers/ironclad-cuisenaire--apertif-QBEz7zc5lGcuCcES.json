@@ -1,0 +1,113 @@
+{
+  "_id": "QBEz7zc5lGcuCcES",
+  "_key": "!items!QBEz7zc5lGcuCcES",
+  "name": "Apertif",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "tpDiEhbcKNVrwD27",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "ironclad-cuisenaire",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Ironclad Cuisenaire (Rush)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Duration</strong> 5 rounds</p>\n<hr>\n<p><em>A quick drink made to whet the palate and stimulate the appetite…FOR BATTLE! You take a moment to enjoy a small glass of dry sherry. You feel your mouth begin to water in anticipation for the fight ahead.</em></p><p>You gain 1d8 temporary hit points. These last for 5 rounds, until they have been exhausted, or until you recover this maneuver. At 5th level you may add your initiation modifier to the temp hp gained.</p><p>At 7th and 14th level you increase the temp hit points granted by this maneuver by 1d8.</p>",
+      "summary": "Gain temporary hit points"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "GENDZHpDEOExudsZ": {
+        "_id": "GENDZHpDEOExudsZ",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": ""
+        },
+        "duration": {
+          "value": "5",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "Qk3KwRn6": {
+        "name": "Temporary hit points, 5 rounds",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "(1+gte(@initiator, 7)+gte(@initiator, 14))d8+gte(@initiator, 5)*@initiation",
+        "buff": {
+          "name": "Apertif",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "5",
+              "end": "initiative"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cluj8wfrb032p3j6idqrm03oz"
+    },
+    "merritt-pow": {}
+  }
+}

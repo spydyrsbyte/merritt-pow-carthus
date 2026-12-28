@@ -1,0 +1,40 @@
+{
+  "_id": "hiEzmY6CWjsYO9vI",
+  "_key": "!items!hiEzmY6CWjsYO9vI",
+  "name": "Comrade's Bond",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DR09CRO5Az9mPlEK",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "tag": "comradesBondAllyBuff",
+    "description": {
+      "value": "<p>Half of the falcon's bonus against slavers.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "slaver": {
+          "label": "Comrade's Bond: slaver or slave owner",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "attack": "1 + gte(@item.level, 4)",
+          "damage": "1 + gte(@item.level, 4)"
+        }
+      }
+    }
+  }
+}

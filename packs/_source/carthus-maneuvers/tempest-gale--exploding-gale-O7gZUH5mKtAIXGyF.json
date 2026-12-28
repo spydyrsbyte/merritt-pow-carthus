@@ -1,0 +1,72 @@
+{
+  "_id": "O7gZUH5mKtAIXGyF",
+  "_key": "!items!O7gZUH5mKtAIXGyF",
+  "name": "Exploding Gale",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "ArXdOsaPxZJzTvW9",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "tempest-gale",
+    "level": 3,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Tempest Gale (Strike)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Ranged attack</p>\n<p><strong>Target</strong> One creature and adjacent squares (see text)</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Even those who hide behind their fellows cannot save themselves from your deadly shots. Make a ranged attack. If it hits, it deals an additional 3d6 points of damage which increases by 1d6 at 8th level and every 2 levels after. In addition sparks and shrapnel explode from the attack, dealing damage to creatures adjacent to the target equal to 1d6 + your initiator modifier. Creatures other than the primary target can make a Reflex save to avoid the damage. </p><p>At Initiator Level 12, the explosion’s range increases to 10 feet from your primary target and it’s damage increases to 3d6, +1d6 per 4 Initiator Levels beyond 12, + your Initiator Modifier, and creatures that pass the reflex save take half damage instead of avoiding it completely.</p>",
+      "summary": "Your ranged attack deals extra damage and explodes outwards, the shrapnel dealing damage to adjacent creatures equal to your initiation modifier."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "ranged",
+      "attackBonus": "",
+      "damage": "((3 + max(0, 1 + floor((@initiator.level - 8) / 2))))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "ref",
+        "dc": "",
+        "description": "secondary targets: negates, from level 12 half"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "03FGxsH9": {
+        "text": "Creatures within [[5+5*gte(@initiator.level,12)]] ft. of the target: [[(1+gte(@initiator.level,12)*(2+floor((@initiator.level-12)/4)))d6+@initiator.mod]] damage.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6pzbwd014203hcuugwmfm9"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "_id": "mX1jjfqpaeIpMpZJ",
+  "_key": "!items!mX1jjfqpaeIpMpZJ",
+  "name": "Mercy: Paralyzed",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "nGNycFwKgQDKorBC",
+  "sort": 6042000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Paladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "QuqQWQQVpr4LwAx0": {
+        "_id": "QuqQWQQVpr4LwAx0",
+        "name": "Apply to the Healed Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "creature healed"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "gIcKTcrT": {
+        "_id": "gIcKTcrT",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The target is no longer paralyzed.</p>"
+    },
+    "tag": "mercyParalyzed",
+    "tags": [
+      "Mercy"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "QuqQWQQVpr4LwAx0": {
+          "to": "target",
+          "selfToo": true,
+          "removeConditions": [
+            "paralyzed"
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

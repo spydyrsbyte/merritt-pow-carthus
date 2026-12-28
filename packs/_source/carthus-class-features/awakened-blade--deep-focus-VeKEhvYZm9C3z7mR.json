@@ -1,0 +1,134 @@
+{
+  "_id": "VeKEhvYZm9C3z7mR",
+  "_key": "!items!VeKEhvYZm9C3z7mR",
+  "name": "Deep Focus",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Xfjk0iaD91M5Ey61",
+  "sort": 103000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>You have learned to focus your subconscious mind even while awake. You can psychically focus your subconscious in the same manner in which you gain psychic focus normally. At any time when you need to expend your psychic focus, you can expend your subconscious focus instead. </p>"
+    },
+    "associations": {
+      "classes": [
+        "Awakened Blade"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "heWV0GwUNiBg7Ybz": {
+        "_id": "heWV0GwUNiBg7Ybz",
+        "name": "Gain Focus",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "gUDEsQbPn7EMcDp0": {
+        "_id": "gUDEsQbPn7EMcDp0",
+        "name": "Gain Subconscious Focus",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "6gWP76ylPwcJNdMu": {
+        "_id": "6gWP76ylPwcJNdMu",
+        "name": "Use the Subconscious Focus",
+        "sort": 200000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ukgBLbfW": {
+        "_id": "ukgBLbfW",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "deepFocus"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "q9lccc8u"
+    },
+    "merritt-pow": {
+      "use": {
+        "heWV0GwUNiBg7Ybz": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.OJRrz7AV46wmlNos"
+            }
+          ]
+        },
+        "gUDEsQbPn7EMcDp0": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.gnrHZE8cr71578Kn"
+            }
+          ]
+        },
+        "6gWP76ylPwcJNdMu": {
+          "needs": {
+            "tag": "subconsciousFocus",
+            "name": "Subconscious Focus"
+          },
+          "ends": "subconsciousFocus",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.OJRrz7AV46wmlNos"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "_id": "AxwWIKBgMrkNfSkr",
+  "_key": "!items!AxwWIKBgMrkNfSkr",
+  "name": "Desert Fortitude",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5210000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 8th level, you gain resistance 5 to electricity and fire. In addition, you gain endure elements as a constant spell-like ability and a +2 competence bonus on saves against arcane spells. At 16th level, your resistance to electricity and fire increases to 10.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "contextNotes": {
+      "2Ii1LOVKThIKqOgt": {
+        "target": "allSavingThrows",
+        "text": "+2 competence bonus against arcane spells. Under endure elements."
+      }
+    },
+    "eres": [
+      {
+        "formula": "ifelse(gte(@class.unlevel, 16), 10, 5)",
+        "types": [
+          "electric"
+        ]
+      },
+      {
+        "formula": "ifelse(gte(@class.unlevel, 16), 10, 5)",
+        "types": [
+          "fire"
+        ]
+      }
+    ],
+    "tags": [
+      "8th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.i7vHLrTGnjJ6xTaO"
+        ],
+        "not": []
+      }
+    }
+  }
+}

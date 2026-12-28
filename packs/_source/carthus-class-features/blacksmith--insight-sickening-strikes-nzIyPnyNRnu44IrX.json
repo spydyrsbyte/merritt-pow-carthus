@@ -1,0 +1,83 @@
+{
+  "_id": "nzIyPnyNRnu44IrX",
+  "_key": "!items!nzIyPnyNRnu44IrX",
+  "name": "Sickening Strikes",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "oK2g3FNmZFFCz79m",
+  "sort": 6047000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Blacksmith"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "RSbp7VmhV9mXSP1N": {
+        "_id": "RSbp7VmhV9mXSP1N",
+        "name": "Sicken the Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "creature damaged by a bludgeoning weapon"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Ep0wRTfs": {
+        "_id": "Ep0wRTfs",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The blacksmith’s time at the forge has taught him how to put every iota of his mighty frame into each swing of his weapon, resulting in truly devastating attacks. When the blacksmith successfully deals damage to a creature with a bludgeoning melee weapon, the creature must succeed on a Fortitude saving throw (DC 10 + 1/2 the blacksmith’s class level + his Constitution modifier) or be sickened for 1 round. Regardless of whether a creature passes or fails its save against this effect, it cannot be affected by this ability again for 1d4 rounds.</p>"
+    },
+    "tag": "insightSickeningStrikes",
+    "tags": [
+      "Smithing Insights"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "RSbp7VmhV9mXSP1N": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Vgj3i7fjed5fwEam"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

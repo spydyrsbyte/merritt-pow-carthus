@@ -1,0 +1,95 @@
+{
+  "_id": "1FHzKDMCHxb3cqOT",
+  "_key": "!items!1FHzKDMCHxb3cqOT",
+  "name": "Umbral Shield",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AWWWuHSaaTrW4SAq",
+  "sort": 6028000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "GVPgql1nejdzSyfq": {
+        "target": "fort",
+        "text": "Immune to the dazzled condition while this trick is in effect."
+      }
+    },
+    "actions": {
+      "akFBSxMHXO8AU6AU": {
+        "_id": "akFBSxMHXO8AU6AU",
+        "name": "Implant",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "0Uz3GfXSKhEBGI0I": {
+        "_id": "0Uz3GfXSKhEBGI0I",
+        "name": "Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the subject of the trick"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "90dZnOD9": {
+        "_id": "90dZnOD9",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The subject ignores any harmful effects of bright light or sunlight for 1 minute. The mesmerist can trigger this trick whenever the subject would be exposed to harmful bright light (such as sunlight is to a vampire). The subject is immune to the dazzled condition while this trick is in effect.</p>"
+    },
+    "tag": "mesmeristTricksUmbralShield",
+    "tags": [
+      "Mesmerist Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "akFBSxMHXO8AU6AU": {
+          "spend": {
+            "tag": "mesmeristTricks",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

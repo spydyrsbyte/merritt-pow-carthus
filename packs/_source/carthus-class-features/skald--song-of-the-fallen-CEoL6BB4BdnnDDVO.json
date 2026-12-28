@@ -1,0 +1,105 @@
+{
+  "_id": "CEoL6BB4BdnnDDVO",
+  "_key": "!items!CEoL6BB4BdnnDDVO",
+  "name": "Song of the fallen",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kHfK3DJCnD1GECuH",
+  "sort": 1420000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 14th level, a skald can temporarily revive dead allies to continue fighting, with the same limitations as raise dead. The skald selects a dead ally within 60 feet and expends 1 round of raging song to bring that ally back to life. The revived ally is alive but staggered. Each round, the skald may expend another 1 round of raging song to keep that ally alive for another round. The ally automatically dies if the skald ends this performance or is interrupted. The skald may revive multiple allies with this ability (either at the same time or over successive rounds) but must expend 1 round of raging song per revived ally per round to maintain the effect.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "y6XpssBWArVIsCiD": {
+        "_id": "y6XpssBWArVIsCiD",
+        "name": "Revive a Dead Ally",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "one dead ally within 60 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "vwTkw0u5F0Oz4pIC": {
+        "_id": "vwTkw0u5F0Oz4pIC",
+        "name": "Keep the Ally Alive for Another Round",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "LnneIaLG": {
+        "_id": "LnneIaLG",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "tag": "songOfTheFallen"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kmn1y0drv3j6izf64devu"
+    },
+    "merritt-pow": {
+      "use": {
+        "y6XpssBWArVIsCiD": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 1
+          },
+          "to": "target",
+          "feet": 60,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.LeRBL8uoQ4Cou6AB"
+            }
+          ]
+        },
+        "vwTkw0u5F0Oz4pIC": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

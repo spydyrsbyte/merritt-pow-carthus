@@ -1,0 +1,73 @@
+{
+  "_id": "zj8xPsj6yRVjC1bk",
+  "_key": "!items!zj8xPsj6yRVjC1bk",
+  "name": "Reactive Performance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "aqCSc54WzJNJF16J",
+  "sort": 6004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Argent Dramaturge"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "AG8GKyAz7wXWPBI3": {
+        "_id": "AG8GKyAz7wXWPBI3",
+        "name": "Countersong or Distraction",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "MlxgHy7S": {
+        "_id": "MlxgHy7S",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The argent dramaturge can activate her countersong or distraction bardic performance as an immediate action. When she does so, she must expend 2 rounds of bardic performance rather than 1. An argent dramaturge must have the countersong and distraction bardic performances to select this dramaturgical flourish.</p>"
+    },
+    "tag": "dramaturgicalFlourishesReactivePerformance",
+    "tags": [
+      "Dramaturgical Flourishes"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "AG8GKyAz7wXWPBI3": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

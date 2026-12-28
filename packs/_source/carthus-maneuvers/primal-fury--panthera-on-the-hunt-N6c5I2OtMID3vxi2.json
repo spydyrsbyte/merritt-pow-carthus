@@ -1,0 +1,83 @@
+{
+  "_id": "N6c5I2OtMID3vxi2",
+  "_key": "!items!N6c5I2OtMID3vxi2",
+  "name": "Panthera on the Hunt",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "primal-fury",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 full round action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>With a deep breath and the tightening of honed muscles, the Primal Fury disciple may launch off into a lightning-fast charge. You gain a +1 circumstance bonus to attack and +2 circumstance bonus to damage on the first attack you make as part of this charge, and you do not provoke attacks of opportunity from the target of your charge (though you still provoke from any other creatures). This bonus increases by +1 and +2 respectively for every 6 Initiator Levels. </p><p>At Initiator Level 6, you may make an attack action at the end of the charge in place of the normally granted attack, though you may not combine this ability with the Pounce ability, Spirited Charge feat or the doubled damage from using a lance.</p>",
+      "summary": "The martial disciple gains a bonus to hit and double that to damage on a charge attack, and ignores attacks of opportunity"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "full",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvms0k004gj03hcejvg4iu1"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "yz9HgQ24": {
+          "any": true,
+          "label": "Charge",
+          "attack": "2",
+          "checked": true
+        },
+        "JaTT6FJI": {
+          "always": true,
+          "any": true,
+          "attack": "1+floor(@initiator/6)",
+          "damage": "2+2*floor(@initiator/6)",
+          "first": true,
+          "label": "Panthera on the Hunt"
+        }
+      }
+    }
+  }
+}

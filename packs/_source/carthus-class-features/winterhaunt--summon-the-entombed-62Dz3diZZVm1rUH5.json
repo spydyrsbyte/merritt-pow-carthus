@@ -1,0 +1,64 @@
+{
+  "_id": "62Dz3diZZVm1rUH5",
+  "_key": "!items!62Dz3diZZVm1rUH5",
+  "name": "Summon the Entombed",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DCwuZXcaynEUIKG7",
+  "sort": 907000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 9th level, a winterhaunt gains the spell-like ability to summon one of the entombed to do his bidding. Treat this as a <em>summon monster IX</em> spell, except that the winterhaunt can only summon entombed with it. The caster level of this ability is equal to the winterhaunt's class level plus his Charisma modifier. The winterhaunt may use this spell-like ability once per day. See <a href=\"https://www.realmshelps.net/monsters/block/Entombed\" target=\"_blank\" rel=\"nofollow noopener\">entombed</a>.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Winterhaunt"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "xxBMbFSNtLcPCGfA": {
+        "_id": "xxBMbFSNtLcPCGfA",
+        "name": "Summon",
+        "sort": 0,
+        "activation": {
+          "type": "round"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "max(1, @class.unlevel + @abilities.cha.mod)",
+          "units": "round"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "summonTheEntombed"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8h2fgv017l3j6inh60xrjc"
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "_id": "qlCYCusUufFvl97s",
+  "_key": "!items!qlCYCusUufFvl97s",
+  "name": "Boogie Woogie",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "zk0nVYARtBRTjuU6",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "veiled-moon",
+    "level": 4,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Veiled Moon (Boost)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> None</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> close range</p>\n<p><strong>Target</strong> two creatures</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>You swap the position of two creatures within close range of you with a clap of your hands. If either of the creatures is unwilling, they are allowed a will save to negate, which if successful, causes the entire maneuver to fail, and any willing targets take 3d6 damage. An unwilling target who fails their save is considered flat footed against the next attack against them.</p>",
+      "summary": "You swap the position of two creatures within 30 feet of you. If either creature is unwilling they get a will save to resist."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "ENebnkJHHYR8DkCR": {
+        "_id": "ENebnkJHHYR8DkCR",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "save",
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "two creatures"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "will",
+          "dc": "@initiator.dc",
+          "description": "negates; willing targets then take @Damage[3d6]{3d6 damage}"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "n52YsiwN": {
+        "name": "Flat-footed against the next attack",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Flat-footed against the next attack",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Flat-footed against the next attack.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "wh468hy3"
+    },
+    "merritt-pow": {}
+  }
+}

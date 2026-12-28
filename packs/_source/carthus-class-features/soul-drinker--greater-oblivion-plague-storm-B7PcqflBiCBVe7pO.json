@@ -1,0 +1,83 @@
+{
+  "_id": "B7PcqflBiCBVe7pO",
+  "_key": "!items!B7PcqflBiCBVe7pO",
+  "name": "Greater Oblivion (Plague Storm)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "5U2zP96oSHciO9tA",
+  "sort": 6017000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Soul Drinker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "lgZdhMqMVoFiMVei": {
+        "_id": "lgZdhMqMVoFiMVei",
+        "name": "Plague Storm",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "uNLR2jTK": {
+        "_id": "uNLR2jTK",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "greaterOblivionPlagueStorm",
+    "description": {
+      "value": "<p>Plague Storm at will as a spell-like ability for 3 soul points.</p>"
+    },
+    "tags": [
+      "Greater Oblivion"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "lgZdhMqMVoFiMVei": {
+          "spend": {
+            "tag": "soulPool",
+            "cost": 3
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ZDM6D8uvrgTgd4I5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

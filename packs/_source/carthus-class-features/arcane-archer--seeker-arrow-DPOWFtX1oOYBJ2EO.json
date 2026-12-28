@@ -1,0 +1,75 @@
+{
+  "_id": "DPOWFtX1oOYBJ2EO",
+  "_key": "!items!DPOWFtX1oOYBJ2EO",
+  "name": "Seeker Arrow",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "o2WSXTD31PHcxB6Z",
+  "sort": 402000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 4th level, an arcane archer can launch an arrow at a target known to him within range, and the arrow travels to the target, even around corners. Only an unavoidable obstacle or the limit of the arrow's range prevents the arrow's flight. This ability negates cover and concealment modifiers, but otherwise the attack is rolled normally. Using this ability is a standard action (and shooting the arrow is part of the action). An arcane archer can use this ability once per day at 4th level, and one additional time per day for every two levels beyond 4th, to a maximum of four times per day at 10th level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Arcane Archer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "9fH6lNKEKVr4L9S5": {
+        "_id": "9fH6lNKEKVr4L9S5",
+        "name": "Seeker Arrow",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one target known to you within range"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "FWtBwfvY": {
+        "_id": "FWtBwfvY",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1 + floor((@class.unlevel - 4) / 2)"
+    },
+    "tag": "seekerArrow"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5m4xxk005j3j6iwidmwpbi"
+    },
+    "merritt-pow": {
+      "use": {
+        "9fH6lNKEKVr4L9S5": {
+          "note": "Attack roll as normal, no cover or concealment."
+        }
+      }
+    }
+  }
+}

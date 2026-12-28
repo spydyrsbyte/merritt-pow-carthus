@@ -1,0 +1,81 @@
+{
+  "_id": "yqWV4fmcI2Bm3SKk",
+  "_key": "!items!yqWV4fmcI2Bm3SKk",
+  "name": "Polish",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ohmt31Qwwd5nda3g",
+  "sort": 6022000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Blacksmith"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "BoPvFIv1CS1RLLjq": {
+        "_id": "BoPvFIv1CS1RLLjq",
+        "name": "Perform the Maintenance",
+        "sort": 0,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "you and [[max(1, 1 + @abilities.con.mod)]] allies"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "RmJeRecI": {
+        "_id": "RmJeRecI",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The blacksmith polishes his allies metal armor and shields, giving them a clean polish that can even deflect magical attacks. Once per day, when an affected ally would normally be hit by a ray attack, they may deflect it as a free action that can be taken even when it is not their turn so that they take no damage and are unaffected by it. The ally must be aware of the attack and not flat-footed. The blacksmith and his affected allies may reflect one additional ray per day at 5th level and every 5 levels thereafter.</p>"
+    },
+    "tag": "maintenancePolish",
+    "tags": [
+      "Maintenances"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "BoPvFIv1CS1RLLjq": {
+          "to": "targets",
+          "selfToo": true,
+          "max": "max(1, 1 + @abilities.con.mod) + 1",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.9wbAH8v7k5zGpjo8",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

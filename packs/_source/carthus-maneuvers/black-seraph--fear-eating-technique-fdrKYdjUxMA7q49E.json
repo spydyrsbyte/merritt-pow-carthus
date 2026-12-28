@@ -1,0 +1,101 @@
+{
+  "_id": "fdrKYdjUxMA7q49E",
+  "_key": "!items!fdrKYdjUxMA7q49E",
+  "name": "Fear Eating Technique",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "rSwAKTQQmUH4ERlz",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "black-seraph",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [
+      "evil"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Black Seraph (Boost) [evil]</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>The disciple’s soul hungers for the fear it inspires on the battlefield, and rewards can be gained by inspiring it with greater vigor. </p><p>Upon successful demoralization of an enemy, initiating this boost restores 1d6 hit points to the disciple, plus an additional +1d6 hit point per three initiator levels. This is a supernatural maneuver.</p>",
+      "summary": "Successful demoralization restores 1d6 +1d6 / 3 initiator level in hit points."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "MAM8wjlRhPkHWcqC": {
+        "_id": "MAM8wjlRhPkHWcqC",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "heal",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(1+floor(@initiator.level/3))d6",
+              "types": [
+                "positive"
+              ]
+            }
+          ]
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnv6ejba022403hcsdktzbro"
+    },
+    "merritt-pow": {}
+  }
+}

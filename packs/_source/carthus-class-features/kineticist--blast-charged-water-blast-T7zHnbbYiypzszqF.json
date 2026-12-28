@@ -1,0 +1,109 @@
+{
+  "_id": "T7zHnbbYiypzszqF",
+  "_key": "!items!T7zHnbbYiypzszqF",
+  "name": "Charged Water Blast",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "l3IWlGakNUpDs0P1",
+  "sort": 6027000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "gEoPOPTnc0JZGnLT": {
+        "_id": "gEoPOPTnc0JZGnLT",
+        "name": "Blast",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one target"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "rsak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(2 * ceil(@class.unlevel / 2))d6 + 2 * ceil(@class.unlevel / 2) + max(0, @abilities.con.mod) + 2 * min(@resources.burn.value, floor(@class.unlevel / 3))",
+              "types": [
+                "bludgeoning",
+                "electric"
+              ]
+            }
+          ]
+        },
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "attackBonus": "min(@resources.burn.value, floor(@class.unlevel / 3))"
+      }
+    },
+    "scriptCalls": {
+      "le63NCo8": {
+        "_id": "le63NCo8",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> air, water; <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -; <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.xnjjIPQZ7hBsE8uB]{electric blast}, @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water blast}</p><p><strong>Blast Type</strong> physical; <strong>Damage</strong> half bludgeoning, half electricity</p><hr><p>You slam a single foe with a stream of electrically charged water.</p>"
+    },
+    "tag": "blastChargedWaterBlast",
+    "tags": [
+      "Composite Blasts"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "gEoPOPTnc0JZGnLT": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "2",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Ea1EyJTPZ6U4dc9q",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

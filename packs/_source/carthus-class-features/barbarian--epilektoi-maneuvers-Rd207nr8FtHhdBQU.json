@@ -1,0 +1,190 @@
+{
+  "_id": "Rd207nr8FtHhdBQU",
+  "_key": "!items!Rd207nr8FtHhdBQU",
+  "name": "Maneuvers (Epilektoi)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AP2oZ15oFF88wqLL",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Barbarian"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "AqBgSVz5DeDjMAvP": {
+        "_id": "AqBgSVz5DeDjMAvP",
+        "name": "Choose",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "CudhZ6sHZwNdACkV": {
+        "_id": "CudhZ6sHZwNdACkV",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "RjFGvhRRTqsqeHV4": {
+        "_id": "RjFGvhRRTqsqeHV4",
+        "name": "Recover Maneuvers (full round)",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "RIVMSQpc": {
+        "_id": "RIVMSQpc",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      },
+      "VpNv9kkh": {
+        "_id": "VpNv9kkh",
+        "name": "Choose",
+        "value": "if (action.name !== \"Choose\") return;\nshared.reject = true;\ngame.modules.get(\"merritt-pow\").api.openChoices(item);",
+        "category": "use"
+      }
+    },
+    "tag": "maneuvers",
+    "showInCombat": true,
+    "description": {
+      "value": "<p>An epilektoi knows disciplines based on the alignment of their god</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "disciplines": {
+        "list": [
+          "steel-blade"
+        ],
+        "choice": [
+          {
+            "count": 1,
+            "options": [
+              "iron-tortoise",
+              "silver-crane",
+              "sleeping-goddess"
+            ],
+            "alignment": "good",
+            "all": true
+          },
+          {
+            "count": 1,
+            "options": [
+              "black-seraph",
+              "cursed-razor",
+              "unquiet-grave"
+            ],
+            "alignment": "evil",
+            "all": true
+          },
+          {
+            "count": 1,
+            "options": [
+              "eternal-guardian",
+              "piercing-thunder",
+              "veiled-moon"
+            ],
+            "alignment": "neutralGoodEvil",
+            "all": true
+          },
+          {
+            "count": 1,
+            "options": [
+              "golden-lion",
+              "scarlet-throne",
+              "solar-wind"
+            ],
+            "alignment": "lawful",
+            "all": true
+          },
+          {
+            "count": 1,
+            "options": [
+              "elemental-flux",
+              "primal-fury",
+              "shattered-mirror"
+            ],
+            "alignment": "chaotic",
+            "all": true
+          },
+          {
+            "count": 1,
+            "options": [
+              "broken-blade",
+              "mithral-current",
+              "tempest-gale"
+            ],
+            "alignment": "neutralLawChaos",
+            "all": true
+          }
+        ]
+      },
+      "use": {
+        "CudhZ6sHZwNdACkV": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "RjFGvhRRTqsqeHV4": {
+          "recover": "max(2, @initiation)",
+          "refill": {
+            "tag": "rageRounds",
+            "amount": 1
+          },
+          "note": "If you are fatigued from raging: Fortitude save, DC 10 + the rounds the fatigue would last, ends it. If fewer than 2 maneuvers came back, remove the regained round of rage."
+        }
+      }
+    }
+  }
+}

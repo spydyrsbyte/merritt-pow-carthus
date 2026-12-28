@@ -1,0 +1,109 @@
+{
+  "_id": "ddjP2P9HjVKUgc18",
+  "_key": "!items!ddjP2P9HjVKUgc18",
+  "name": "Metal Blast",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "l3IWlGakNUpDs0P1",
+  "sort": 6028000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "NFDs0Os8KeKBAWLf": {
+        "_id": "NFDs0Os8KeKBAWLf",
+        "name": "Blast",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one target"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "rsak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(2 * ceil(@class.unlevel / 2))d6 + 2 * ceil(@class.unlevel / 2) + max(0, @abilities.con.mod) + 2 * min(@resources.burn.value, floor(@class.unlevel / 3))",
+              "types": [
+                "bludgeoning",
+                "piercing",
+                "slashing"
+              ]
+            }
+          ]
+        },
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "attackBonus": "min(@resources.burn.value, floor(@class.unlevel / 3))"
+      }
+    },
+    "scriptCalls": {
+      "kgBowv9n": {
+        "_id": "kgBowv9n",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> earth; <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -; <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong> primary element (earth), @UUID[Compendium.pf1.class-abilities.Item.Fjsv2wNC223ofCE8]{expanded element} (earth)</p><p><strong>Blast Type</strong> physical; <strong>Damage</strong> bludgeoning, piercing, or slashing</p><hr><p>You shape metal into clumps, shards, or blades and send them flying.</p>"
+    },
+    "tag": "blastMetalBlast",
+    "tags": [
+      "Composite Blasts"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "NFDs0Os8KeKBAWLf": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "2",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.9X9q7rSigakvfmxt"
+        ],
+        "not": []
+      }
+    }
+  }
+}

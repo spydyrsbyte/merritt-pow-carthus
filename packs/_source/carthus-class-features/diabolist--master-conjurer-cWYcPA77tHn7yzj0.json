@@ -1,0 +1,87 @@
+{
+  "_id": "cWYcPA77tHn7yzj0",
+  "_key": "!items!cWYcPA77tHn7yzj0",
+  "name": "Master Conjurer",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "rN4f5KwvckFAtEpo",
+  "sort": 1011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 10th level, when a diabolist calls a devil whose name she knows, she can cast the calling spell as a standard action and bargain with the devil as a move action. She adds half her Bluff, Diplomacy, or Intimidate modifier to the bargaining Charisma check (if any).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Diabolist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "93oAdXDeSC27rFqo": {
+        "_id": "93oAdXDeSC27rFqo",
+        "name": "Call a Devil",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "5KHS60hfT3LVhtBb": {
+        "_id": "5KHS60hfT3LVhtBb",
+        "name": "Bargain",
+        "sort": 100000,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "pzdEGwQs": {
+        "_id": "pzdEGwQs",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "masterConjurer"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5g18ue0wwi3j6i2bgzeepp"
+    },
+    "merritt-pow": {
+      "use": {
+        "5KHS60hfT3LVhtBb": {
+          "note": "Adds half of Bluff, Diplomacy or Intimidate: [[floor(max(@skills.bluff.mod, @skills.diplomacy.mod, @skills.intimidate.mod) / 2)]]."
+        }
+      }
+    }
+  }
+}

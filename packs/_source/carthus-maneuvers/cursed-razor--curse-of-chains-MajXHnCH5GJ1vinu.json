@@ -1,0 +1,95 @@
+{
+  "_id": "MajXHnCH5GJ1vinu",
+  "_key": "!items!MajXHnCH5GJ1vinu",
+  "name": "Curse of Chains",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "yA29ROidH7wBuhzr",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "cursed-razor",
+    "level": 6,
+    "prerequisite": 2,
+    "descriptors": [
+      "curse"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Cursed Razor (Strike) [curse]</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> Two cursed razor maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>Phantom chains trail in the wake of your strike and spread through your enemies like wildfire. Make a melee attack against a target within 30ft. If it hits, it deals weapon damage as normal, and the target must succeed at a Will save (DC 15 + your initiation modifier) or become cursed, entangled, and immobilized for as long as they are cursed, though they may spend a full0round action to attempt another will save to end this effect early.</p><p>While the target is entangled, opponents that move through or end their turn in a space adjacent to the target must make a Will save themselves or also be cursed, entangled and immobilized for one round if they weren’t already.</p>",
+      "summary": "Your melee attack causes the target to become cursed, entangled, and immobilized unless it succeeds at a Will save; other opponents near them must also save or become cursed and paralyzed."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "15+@initiator.mod",
+        "description": "negates"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "OKPXq0bP": {
+        "name": "Cursed, entangled and immobilized",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Cursed, entangled and immobilized",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Cursed. Immobilized. A full-round action allows another Will save.</p>"
+            },
+            "conditions": [
+              "entangled"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvat4qy02ls03hc81mh3vzo"
+    },
+    "merritt-pow": {}
+  }
+}

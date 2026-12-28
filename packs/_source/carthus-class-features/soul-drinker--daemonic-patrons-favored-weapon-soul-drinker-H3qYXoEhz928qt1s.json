@@ -1,0 +1,75 @@
+{
+  "_id": "H3qYXoEhz928qt1s",
+  "_key": "!items!H3qYXoEhz928qt1s",
+  "name": "Daemonic Patron's Favored Weapon (Soul Drinker)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "2gE9DTguHTpIe7dh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "class": "soulDrinker",
+    "tag": "daemonicPatronsFavoredWeapon",
+    "description": {
+      "value": "<p>Proficiency with the daemonic patron's favored weapon.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Soul Drinker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "zAfLidRgG7rIMa7y": {
+        "_id": "zAfLidRgG7rIMa7y",
+        "name": "Choose",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        }
+      }
+    },
+    "scriptCalls": {
+      "TJwgmkZB": {
+        "_id": "TJwgmkZB",
+        "name": "Choose",
+        "value": "if (action.name !== \"Choose\") return;\nshared.reject = true;\ngame.modules.get(\"merritt-pow\").api.openChoices(item);",
+        "category": "use"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ik0hx04963j6ivug93615"
+    },
+    "merritt-pow": {
+      "classChoices": {
+        "fields": [
+          {
+            "key": "favoredWeapon",
+            "kind": "weapon",
+            "label": "Daemonic patron's favored weapon",
+            "proficient": true
+          }
+        ]
+      }
+    }
+  }
+}

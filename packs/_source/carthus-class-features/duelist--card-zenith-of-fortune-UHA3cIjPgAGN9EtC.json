@@ -1,0 +1,108 @@
+{
+  "_id": "UHA3cIjPgAGN9EtC",
+  "_key": "!items!UHA3cIjPgAGN9EtC",
+  "name": "Zenith of Fortune",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sGKPJwJyVlhybuAE",
+  "sort": 6032000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "wxAtgeoJPXbEfkdF": {
+        "_id": "wxAtgeoJPXbEfkdF",
+        "name": "Boost: Roll",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d100",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      },
+      "FbfEIjc4rQuY62R1": {
+        "_id": "FbfEIjc4rQuY62R1",
+        "name": "Win",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "oZfP3l92": {
+        "_id": "oZfP3l92",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When you initiate this boost, roll 1d100. On a roll of 98, 99, or 100 you gain a +2 luck bonus to all d20 and damage rolls for the rest of combat. This luck bonus can stack with other luck bonuses.</p>"
+    },
+    "tag": "cardZenithOfFortune",
+    "tags": [
+      "Professional Gambler",
+      "Special Card"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "wxAtgeoJPXbEfkdF": {
+          "note": "98 or higher wins."
+        },
+        "FbfEIjc4rQuY62R1": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.LKLdnfvFBUAA17uV"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

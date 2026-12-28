@@ -1,0 +1,66 @@
+{
+  "_id": "3adkiqy7H7yXDLC0",
+  "_key": "!items!3adkiqy7H7yXDLC0",
+  "name": "Injections",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "T3S9YLyqnIwBWHQZ",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "epm3HGHEX49nWSCw": {
+        "_id": "epm3HGHEX49nWSCw",
+        "name": "Injections",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "msak",
+        "duration": {
+          "value": "max(1, floor(@class.unlevel / 2))",
+          "units": "minute"
+        },
+        "touch": true,
+        "ability": {
+          "attack": "str",
+          "critMult": 2
+        }
+      }
+    },
+    "tag": "injections",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 1st level, the toxitician uses his skill with alchemy and his own psychic powers to create injections. The toxitician can create a number of injections per day equal to his mesmerist level + his Charisma modifier. It takes 1 hour to create the injections. An injection is inert until the toxitician attempts to use it, taking a swift action to infuse it with his psychic power to activate it.</p><p>Using an injection requires taking a move action to attempt a melee touch attack. If the attack hits, the target of an injection takes a –2 penalty on its Will saving throws for a number of minutes equal to 1/2 the toxitican’s class level (minimum 1). The penalty becomes –3 at 8th level. The toxitician can simultaneously attempt a DC 20 Sleight of Hand check to inject the target surreptitiously. If the toxitician uses Sleight of Hand, the target can attempt a Perception check to detect the attempt, opposed by the Sleight of Hand check result, but detecting the attempt doesn’t prevent the creature from being injected. Whenever the toxitician uses Sleight of Hand to administer one of his injections, he can implant it rather than injecting it and then trigger the effect of the injection at a later time. At any point before he regains his injections, the toxitician can trigger an implanted injection as a free action. The toxitician must be within medium range (100 feet + 10 feet per mesmerist level) of the target of the implanted injection.</p><p>If either the melee touch attack or the Sleight of Hand check (if attempted) fails, the injection isn’t delivered but can still be used again—once activated, it remains potent for 1 day. An injection that hasn’t been administered becomes inert if it leaves the toxitician’s possession, reactivating as soon as it returns to his keeping.</p><p>The penalties from multiple injections don’t stack, nor do the penalties from injections stack with penalties from mesmerist stares or witches’ evil eye hexes.</p><p><em>This ability replaces hypnotic stare.</em></p>"
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, @class.unlevel + @abilities.cha.mod)"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

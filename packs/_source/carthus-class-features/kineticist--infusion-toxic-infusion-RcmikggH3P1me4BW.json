@@ -1,0 +1,104 @@
+{
+  "_id": "RcmikggH3P1me4BW",
+  "_key": "!items!RcmikggH3P1me4BW",
+  "name": "Toxic Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6072000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "0E69Ga7ZLld3QLlT": {
+        "target": "fort",
+        "text": "Toxic Infusion: Burn 3 Associated Blasts autumn, spring, summer, verdant, winter, wood Saving Throw Fortitude negates The plants in your blast are mildly toxic."
+      }
+    },
+    "actions": {
+      "Bh0JY9WqJuh22V9C": {
+        "_id": "Bh0JY9WqJuh22V9C",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Fortitude negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "VnJYQOqa": {
+        "_id": "VnJYQOqa",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> wood; <strong>Type</strong> substance infusion; <strong>Level</strong> 4; <strong>Burn</strong> 3<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.nI1EC4e6FSmllJzj]{autumn}, @UUID[Compendium.pf1.class-abilities.Item.EPhQUeumcajhM96w]{spring}, @UUID[Compendium.pf1.class-abilities.Item.FBNw1GmX4x4L0KLs]{summer}, @UUID[Compendium.pf1.class-abilities.Item.NmJtPUtpCehLUcQh]{verdant}, @UUID[Compendium.pf1.class-abilities.Item.RPpRx5PCFJqHJgr2]{winter}, @UUID[Compendium.pf1.class-abilities.Item.EhVGGmeNtPvYXGbh]{wood}<br><strong>Saving Throw</strong> Fortitude negates</p><hr><p>The plants in your blast are mildly toxic. All creatures that take piercing or slashing damage from your blast are sickened for 1 round.</p>"
+    },
+    "tag": "infusionToxicInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Bh0JY9WqJuh22V9C": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "3",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 8,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3ZlEC46nM5VHbIyT"
+        ],
+        "not": []
+      }
+    }
+  }
+}

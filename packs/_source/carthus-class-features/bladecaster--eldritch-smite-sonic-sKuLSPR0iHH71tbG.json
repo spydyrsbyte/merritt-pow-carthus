@@ -1,0 +1,47 @@
+{
+  "_id": "sKuLSPR0iHH71tbG",
+  "_key": "!items!sKuLSPR0iHH71tbG",
+  "name": "Eldritch Smite (Sonic)",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "m6i24JvEk183hRMb",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "tag": "eldritchSmiteSonicBuff",
+    "description": {
+      "value": "<p>Extra damage from a burned spell.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "smite": {
+          "always": true,
+          "quiet": true,
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "dice": {
+            "count": "@item.level",
+            "size": "1",
+            "bonus": "@item.level"
+          },
+          "damageTypes": [
+            "sonic"
+          ]
+        }
+      }
+    }
+  }
+}

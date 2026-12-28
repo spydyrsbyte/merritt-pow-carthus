@@ -1,0 +1,94 @@
+{
+  "_id": "6gdppP2FwDmBhEls",
+  "_key": "!items!6gdppP2FwDmBhEls",
+  "name": "Explosive Skip",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7n8w61kJJVzslokp",
+  "sort": 6013000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skipper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "1XOyzKBeQBz0uPja": {
+        "_id": "1XOyzKBeQBz0uPja",
+        "name": "Explode",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.wis.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, floor(@class.unlevel / 2)))d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "10"
+        }
+      }
+    },
+    "scriptCalls": {
+      "aGDsTp7V": {
+        "_id": "aGDsTp7V",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Rather than attacking after skipping, a skipper can channel her psychic energy into a caustic explosion. By expending her psychic focus, the skipper deals a number of d6s equal to half her skipper level to all creatures within a 10 foot radius. Creatures caught in the radius can attempt a Reflex save to only take half damage (DC equal to 10 + ½ skipper level + Wisdom modifier).</p>"
+    },
+    "tag": "skillExplosiveSkip",
+    "tags": [
+      "Skipping Skills"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "1XOyzKBeQBz0uPja": {
+          "ends": "psionicFocus",
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          }
+        }
+      }
+    }
+  }
+}

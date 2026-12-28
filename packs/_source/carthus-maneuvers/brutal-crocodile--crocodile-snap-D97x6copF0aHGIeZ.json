@@ -1,0 +1,94 @@
+{
+  "_id": "D97x6copF0aHGIeZ",
+  "_key": "!items!D97x6copF0aHGIeZ",
+  "name": "Crocodile Snap",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "obETJ8xmkcicYZ5h",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "brutal-crocodile",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [
+      "lock"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Brutal Crocodile (Strike) [lock]</p>\n<p><strong>Level</strong> 0</p>\n<p><strong>Prerequisites</strong> None</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Hold fast and don’t let go! Make a melee attack. If it hits, the target must make a fort save or be locked until the end of your next turn. At 5th level and every 5 levels after this attack deals an additional 1d6 damage.</p><p>After initiating this strike you may immediately re-prepare it.</p>",
+      "summary": "Strike a foe and stop them from moving away from you"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(floor(@initiator.level/5))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "fort",
+        "dc": "",
+        "description": "negates locked"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "bq50KjpZ": {
+        "name": "Locked",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Locked",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnEnd"
+            },
+            "description": {
+              "value": "<p>Locked.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6rt4ca01rf03hcpm86e5sz"
+    },
+    "merritt-pow": {}
+  }
+}

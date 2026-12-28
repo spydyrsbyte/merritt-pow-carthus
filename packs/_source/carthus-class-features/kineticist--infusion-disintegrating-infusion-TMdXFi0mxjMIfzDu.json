@@ -1,0 +1,104 @@
+{
+  "_id": "TMdXFi0mxjMIfzDu",
+  "_key": "!items!TMdXFi0mxjMIfzDu",
+  "name": "Disintegrating Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6083000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "Fh8FLaTndbAZ1ay3": {
+        "target": "fort",
+        "text": "Disintegrating Infusion: Burn 4 Associated Blasts force Saving Throw Fortitude partial;"
+      }
+    },
+    "actions": {
+      "bHZhyEOcAVPKUE57": {
+        "_id": "bHZhyEOcAVPKUE57",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Fortitude partial"
+        }
+      }
+    },
+    "scriptCalls": {
+      "KYIizppP": {
+        "_id": "KYIizppP",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> aether; <strong>Type</strong> substance infusion; <strong>Level</strong> 6; <strong>Burn</strong> 4<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.UFCJLtUflZ8HQwzs]{force}<br><strong>Saving Throw</strong> Fortitude partial; see text</p><hr><p>You can use force to rip your targets apart. Against creatures, your kinetic blast deals double its normal amount of damage, but targets receive a saving throw to reduce the damage to half the blast’s normal amount of damage (for a total of 1/4 of the blast’s increased damage). Any creature reduced to 0 or fewer hit points by the blast is disintegrated, as the spell @UUID[Compendium.pf1.spells.Item.sxyiwj0z95piv96i]{disintegrate}.</p><p>You can use the infused blast to destroy force effects or objects as disintegrate, but for each force effect or 10-foot cube of nonliving matter you destroy in this way, you must accept 1 point of burn, which can’t be reduced by effects such as infusion specialization or gather power.</p>"
+    },
+    "tag": "infusionDisintegratingInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "bHZhyEOcAVPKUE57": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "4",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.gexaLLYXNboyG6fD"
+        ],
+        "not": []
+      }
+    }
+  }
+}

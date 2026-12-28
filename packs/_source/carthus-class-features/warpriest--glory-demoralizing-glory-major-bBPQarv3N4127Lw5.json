@@ -1,0 +1,78 @@
+{
+  "_id": "bBPQarv3N4127Lw5",
+  "_key": "!items!bBPQarv3N4127Lw5",
+  "name": "Demoralizing Glory (major)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6043000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "FjDVSLefMUejKwLL": {
+        "target": "skill.intimidate",
+        "text": "Demoralizing Glory: when you successfully damage an opponent with a melee attack or attack spell, as a swift action you can attempt to demoralize that opponent with the Intimidate skill using your ranks in Intimidate or your warpriest level, whichever is higher."
+      }
+    },
+    "actions": {
+      "bMfxU08d4CyLZL38": {
+        "_id": "bMfxU08d4CyLZL38",
+        "name": "Demoralizing Glory",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "TTCDPD3X": {
+        "_id": "TTCDPD3X",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 10th level, when you successfully damage an opponent with a melee attack or attack spell, as a swift action you can attempt to demoralize that opponent with the Intimidate skill using your ranks in Intimidate or your warpriest level, whichever is higher.</p>"
+    },
+    "tag": "gloryDemoralizingGloryMajor",
+    "tags": [
+      "Glory"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "bMfxU08d4CyLZL38": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

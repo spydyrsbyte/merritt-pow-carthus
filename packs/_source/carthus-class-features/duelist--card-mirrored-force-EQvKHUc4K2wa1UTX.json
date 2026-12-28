@@ -1,0 +1,70 @@
+{
+  "_id": "EQvKHUc4K2wa1UTX",
+  "_key": "!items!EQvKHUc4K2wa1UTX",
+  "name": "Mirrored Force",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sGKPJwJyVlhybuAE",
+  "sort": 6022000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "OSC4liFqShXNcdOB": {
+        "_id": "OSC4liFqShXNcdOB",
+        "name": "Counter",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "VgvHDgFg": {
+        "_id": "VgvHDgFg",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You may initiate this counter in response to a creature successfully attacking you or an ally within close range. The target must reroll the attack and take the lower result.</p>"
+    },
+    "tag": "cardMirroredForce",
+    "tags": [
+      "Professional Gambler",
+      "Special Card"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "OSC4liFqShXNcdOB": {
+          "note": "The target rerolls the attack and takes the lower result."
+        }
+      }
+    }
+  }
+}

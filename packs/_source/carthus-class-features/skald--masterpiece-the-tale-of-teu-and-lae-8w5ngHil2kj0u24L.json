@@ -1,0 +1,84 @@
+{
+  "_id": "8w5ngHil2kj0u24L",
+  "_key": "!items!8w5ngHil2kj0u24L",
+  "name": "The Tale of Teu and Lae",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6281000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "wbDqjlJYnvQ2MBsc": {
+        "_id": "wbDqjlJYnvQ2MBsc",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "see text"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Will (see text)"
+        }
+      }
+    },
+    "scriptCalls": {
+      "WY3pOQEH": {
+        "_id": "WY3pOQEH",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>The Tale of Teu and Lae (Oratory)</strong></p><p>You give a rousing speech that causes you to magically switch places with another creature.</p><p>Prerequisite: Perform (Oratory) 13 ranks.</p><p>Cost: Feat or 5th-level bard spell known.</p><p>Effect: You perform a rousing rendition of a celestial myth that causes the heavens to realign your place in the cosmos with one target within 30 feet. While performing this masterpiece, you can spend a move or immediate action to switch places with one target that is your size or smaller within 30 feet of you, as teleport. This performance can only be used once per round. If used in response to being the target of an attack or spell that deals damage to you, the target becomes the target of the triggering attack or spell instead of you. If you were affected by a condition or object that impeded your ability to move (such as the entangle} or chain of perdition} spells or being locked in a grapple or a set of manacles), the target gains those limitations instead. The target may attempt a Will save to negate this effect (DC equals 10 + 1/2 your bard level + your Charisma modifier).</p><p>If you fail to teleport out of the area of a damaging effect or an effect that impedes your ability to move, it may still affect you. If the target creature cannot fit safely into the new space without squeezing, or you try to teleport the target into an occupied space or a space it could not normally stand in, the performance fails. This masterpiece cannot be used to target an unconscious or dead creature.</p><p>Use: 1 bardic performance round per round.</p><p>Action: 1 full round.</p>"
+    },
+    "tag": "masterpieceTheTaleOfTeuAndLae",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "wbDqjlJYnvQ2MBsc": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 1
+          },
+          "note": "Action: 1 full round."
+        }
+      }
+    }
+  }
+}

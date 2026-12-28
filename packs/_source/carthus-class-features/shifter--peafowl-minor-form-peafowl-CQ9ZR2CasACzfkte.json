@@ -1,0 +1,104 @@
+{
+  "_id": "CQ9ZR2CasACzfkte",
+  "_key": "!items!CQ9ZR2CasACzfkte",
+  "name": "Minor Form (Peafowl)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6089000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "mYdNzyWh0efo3E6I": {
+        "_id": "mYdNzyWh0efo3E6I",
+        "name": "Take the Minor Form",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "RwY6daRn4A760Je9": {
+        "_id": "RwY6daRn4A760Je9",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "74yV8gVf": {
+        "_id": "74yV8gVf",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You gain a +2 enhancement bonus to your Charisma score. At 8th level the bonus increases to +4, and at 15th level it increases to +6.</p>"
+    },
+    "tag": "peafowlMinorFormPeafowl",
+    "tags": [
+      "Peafowl"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "mYdNzyWh0efo3E6I": {
+          "spend": {
+            "tag": "shifterAspect",
+            "cost": 1
+          },
+          "group": {
+            "name": "minorForm",
+            "max": "1 + gte(@classLevel, 9) + gte(@classLevel, 14)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.rk6PXqmRj0QwkvTN",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "RwY6daRn4A760Je9": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.rk6PXqmRj0QwkvTN"
+          ]
+        }
+      }
+    }
+  }
+}

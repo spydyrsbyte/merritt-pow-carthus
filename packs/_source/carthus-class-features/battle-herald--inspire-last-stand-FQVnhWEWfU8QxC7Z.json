@@ -1,0 +1,82 @@
+{
+  "_id": "FQVnhWEWfU8QxC7Z",
+  "_key": "!items!FQVnhWEWfU8QxC7Z",
+  "name": "Inspire Last Stand",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1gIEbf1Xc4vmPHCX",
+  "sort": 908000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 9th level, a battle herald may use inspiring command to grant herself and all allies within 30 feet the benefits of the Diehard feat. Conscious affected creatures also gain the benefits of inspire courage while at negative hit points.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Battle Herald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "BDhOpxubuTKbK1bY": {
+        "_id": "BDhOpxubuTKbK1bY",
+        "name": "Inspire Last Stand",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "WIg8DjV0": {
+        "_id": "WIg8DjV0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "inspireLastStand"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5j3k0z091m3j6irugetfsx"
+    },
+    "merritt-pow": {
+      "use": {
+        "BDhOpxubuTKbK1bY": {
+          "spend": {
+            "tag": "inspiringCommand",
+            "cost": 1
+          },
+          "to": "allies",
+          "feet": 30,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.E7yKK9uzXKBkKs70",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "_id": "h17EDQXHvkI4FCXP",
+  "_key": "!items!h17EDQXHvkI4FCXP",
+  "name": "Skip",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "4f6ABU6upFQJ6N8N",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As long as she maintains her psychic focus, a skipper can teleport to a nearby space within her line of sight as a move action. The “skip distance” column above indicates the distance that she may teleport. Skipping does not provoke an attack of opportunity.</p><p>The skipper can use this ability for three-dimensional movement, such as teleporting onto a ledge or platform. The skipper cannot teleport upwards into the air, and she cannot teleport into objects or other creatures. The skipper must be teleported onto a clear, supported surface. The skipper must have a clear path to where they teleport to and may not teleport through solid objects like windows. Attempts to teleport outside these rules always fail. Additionally, a skipper cannot use her skip ability while wearing armor heavier than light armor or while being encumbered.</p><hr>"
+    },
+    "associations": {
+      "classes": [
+        "Skipper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "8tvljKUhA84x5Viq": {
+        "_id": "8tvljKUhA84x5Viq",
+        "name": "Skip",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "XcoZTXET": {
+        "_id": "XcoZTXET",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "skip"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "krw1pxoq"
+    },
+    "merritt-pow": {
+      "use": {
+        "8tvljKUhA84x5Viq": {
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Kux1vxRgSBKSIOlA"
+            }
+          ],
+          "note": "Skip distance: [[5 * (@classLevel + 1 - floor(@classLevel / 4))]] feet."
+        }
+      }
+    }
+  }
+}

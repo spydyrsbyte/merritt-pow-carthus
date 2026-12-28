@@ -1,0 +1,84 @@
+{
+  "_id": "kdyI2JGI49B1LXb4",
+  "_key": "!items!kdyI2JGI49B1LXb4",
+  "name": "Curative Enhancement (Dazed)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "GdcfGLv2ejCBkuiN",
+  "sort": 6012000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Thuvian Alchemist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "9khyoGmsNLKm0GPx": {
+        "_id": "9khyoGmsNLKm0GPx",
+        "name": "Remove Dazed",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "the creature that drinks the solution"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "jAJ2Wuzm": {
+        "_id": "jAJ2Wuzm",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "curativeEnhancementDazed",
+    "description": {
+      "value": "<p>Your healing solution can remove the condition dazed. The solution uses two extracts or spells and heals one step less.</p>"
+    },
+    "tags": [
+      "Curative Enhancement"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "9khyoGmsNLKm0GPx": {
+          "to": "target",
+          "removeConditions": [
+            "dazed"
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 5,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

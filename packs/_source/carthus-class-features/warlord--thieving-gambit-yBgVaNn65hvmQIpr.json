@@ -1,0 +1,135 @@
+{
+  "_id": "yBgVaNn65hvmQIpr",
+  "_key": "!items!yBgVaNn65hvmQIpr",
+  "name": "Thieving Gambit",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "GH0BexgKT0UIh15m",
+  "sort": 6028000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warlord"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "2f4RgvKZuUks4hX9": {
+        "_id": "2f4RgvKZuUks4hX9",
+        "name": "Begin the Gambit",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "zzDfgPESSoSZRRAB": {
+        "_id": "zzDfgPESSoSZRRAB",
+        "name": "Success",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "CgzEccWIZIgbMuVR": {
+        "_id": "CgzEccWIZIgbMuVR",
+        "name": "Failure (Rake)",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "oJU4IFSe": {
+        "_id": "oJU4IFSe",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Risk:</strong> The warlord attempts a steal combat maneuver against an opponent.</p><p><strong>Reward:</strong> By successfully stealing an opponent’s item, the warlord infuriates them to the point of heedless anger. That opponent takes a penalty to their AC equal to the warlord’s initiation modifier, but gains a +2 bonus on damage rolls against the warlord. Both the penalty and bonus last until the start of the warlord’s next turn.</p>"
+    },
+    "tag": "thievingGambit",
+    "tags": [
+      "Gambit"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "2f4RgvKZuUks4hX9": {
+          "combat": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.zbg2zixqEm1KoFqR",
+              "level": "max(0, floor(@initiation / 2))"
+            }
+          ]
+        },
+        "zzDfgPESSoSZRRAB": {
+          "recover": "max(2, @initiation)",
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.WlrSD5wfVukrNLXo",
+              "level": "max(1, @initiation)"
+            }
+          ],
+          "note": "A maneuver initiated as part of the gambit cannot be recovered."
+        },
+        "CgzEccWIZIgbMuVR": {
+          "recover": 1,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.hS0fAr2KDC1n09Uk"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "_id": "qucBgbSGbBU7FlgW",
+  "_key": "!items!qucBgbSGbBU7FlgW",
+  "name": "Suffering",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "3rbNjMxBA5E3wo1u",
+  "sort": 6011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Scar Seeker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "GkeubvpnGQnFsKgU": {
+        "_id": "GkeubvpnGQnFsKgU",
+        "name": "Harden",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "SRN3nNsE": {
+        "_id": "SRN3nNsE",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 1,
+      "maxFormula": "2"
+    },
+    "description": {
+      "value": "<p>As a swift action, the scar seeker’s skin and nerves harden until the beginning of his next turn, granting him DR 2/— and a +2 bonus on saving throws against spells and effects with the emotionUM or fear descriptor. At 7th level, he can select this scar a second time to increase the damage reduction and saving throw bonus to half his class level.</p>"
+    },
+    "tag": "enduringScarsSuffering",
+    "tags": [
+      "Enduring Scars"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "GkeubvpnGQnFsKgU": {
+          "spend": {
+            "tag": "enduringScar",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.ZDoNJ5slYDnhVzVM",
+              "level": "if(gte(@item.uses.value, 2), max(2, floor(@classLevel / 2))) + if(lt(@item.uses.value, 2), 2)"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": true,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

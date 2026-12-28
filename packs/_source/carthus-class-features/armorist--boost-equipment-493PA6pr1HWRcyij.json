@@ -1,0 +1,262 @@
+{
+  "_id": "493PA6pr1HWRcyij",
+  "_key": "!items!493PA6pr1HWRcyij",
+  "name": "Boost Equipment",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "p1TZ3CoAippRMFMW",
+  "sort": 1006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>Beginning at 10th level, instead of summoning equipment, the armorist may touch a piece of magical equipment and spend a spell point to increase its enhancement bonus by half the bonus she may grant to summoned equipment (minimum +1). This has the same duration as summoned equipment and causes the item to count as summoned equipment for the purpose of arsenal tricks. This requires a standard action to boost equipment being wielded by another, but can be done with the same action cost as summoning equipment if the armorist is already touching or wielding the piece of equipment. The armorist must be able to summon a type of equipment (weapons, shields, or armor) in order to boost a piece of similar equipment.</p><p>Just as with summoned equipment, a boost cannot raise a piece of equipment’s enhancement bonus higher than +5, but can be traded for special abilities. Boosting an item a second time replaces the first boosting, and pieces of bound equipment cannot be boosted.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Armorist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "1PXHezs2xxCEf3RL": {
+        "_id": "1PXHezs2xxCEf3RL",
+        "name": "Boost a Weapon",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "s6luT5Cn3PHizCa9": {
+        "_id": "s6luT5Cn3PHizCa9",
+        "name": "Boost a Armor",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "hzXzVnmACG6yBKag": {
+        "_id": "hzXzVnmACG6yBKag",
+        "name": "Boost a Shield",
+        "sort": 200000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "HHoJ9bxDZNzubZGG": {
+        "_id": "HHoJ9bxDZNzubZGG",
+        "name": "Boost an Ally's Weapon",
+        "sort": 300000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "OVoh5IEPKB3OnKSI": {
+        "_id": "OVoh5IEPKB3OnKSI",
+        "name": "Boost an Ally's Armor",
+        "sort": 400000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "DlKTqxTmqs2z3EEV": {
+        "_id": "DlKTqxTmqs2z3EEV",
+        "name": "Boost an Ally's Shield",
+        "sort": 500000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "d9hueEmI": {
+        "_id": "d9hueEmI",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "boostEquipment"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "l6f4r8a0"
+    },
+    "merritt-pow": {
+      "use": {
+        "1PXHezs2xxCEf3RL": {
+          "spend": {
+            "tag": "manaPool",
+            "cost": "1 - @dFlags.infiniteArsenal.on"
+          },
+          "amount": {
+            "min": 0,
+            "max": "max(1, floor(@classLevel / 6))",
+            "label": "enhancement"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.vVxExxZMP1fw1YmW",
+              "level": "@amount",
+              "duration": "@classLevel * (1 + 59 * @dFlags.infiniteArsenal.on)"
+            }
+          ]
+        },
+        "s6luT5Cn3PHizCa9": {
+          "spend": {
+            "tag": "manaPool",
+            "cost": "1 - @dFlags.infiniteArsenal.on"
+          },
+          "amount": {
+            "min": 0,
+            "max": "max(1, floor(@classLevel / 6))",
+            "label": "enhancement"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.hNalhd1YxJnv595n",
+              "level": "@amount",
+              "duration": "@classLevel * (1 + 59 * @dFlags.infiniteArsenal.on)"
+            }
+          ]
+        },
+        "hzXzVnmACG6yBKag": {
+          "spend": {
+            "tag": "manaPool",
+            "cost": "1 - @dFlags.infiniteArsenal.on"
+          },
+          "amount": {
+            "min": 0,
+            "max": "max(1, floor(@classLevel / 6))",
+            "label": "enhancement"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.o0bmB08A8t82iTlx",
+              "level": "@amount",
+              "duration": "@classLevel * (1 + 59 * @dFlags.infiniteArsenal.on)"
+            }
+          ]
+        },
+        "HHoJ9bxDZNzubZGG": {
+          "spend": {
+            "tag": "manaPool",
+            "cost": "1 - @dFlags.infiniteArsenal.on"
+          },
+          "amount": {
+            "min": 0,
+            "max": "max(1, floor(@classLevel / 6))",
+            "label": "enhancement"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.vVxExxZMP1fw1YmW",
+              "level": "@amount",
+              "duration": "@classLevel * (1 + 59 * @dFlags.infiniteArsenal.on)"
+            }
+          ],
+          "to": "target"
+        },
+        "OVoh5IEPKB3OnKSI": {
+          "spend": {
+            "tag": "manaPool",
+            "cost": "1 - @dFlags.infiniteArsenal.on"
+          },
+          "amount": {
+            "min": 0,
+            "max": "max(1, floor(@classLevel / 6))",
+            "label": "enhancement"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.hNalhd1YxJnv595n",
+              "level": "@amount",
+              "duration": "@classLevel * (1 + 59 * @dFlags.infiniteArsenal.on)"
+            }
+          ],
+          "to": "target"
+        },
+        "DlKTqxTmqs2z3EEV": {
+          "spend": {
+            "tag": "manaPool",
+            "cost": "1 - @dFlags.infiniteArsenal.on"
+          },
+          "amount": {
+            "min": 0,
+            "max": "max(1, floor(@classLevel / 6))",
+            "label": "enhancement"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.o0bmB08A8t82iTlx",
+              "level": "@amount",
+              "duration": "@classLevel * (1 + 59 * @dFlags.infiniteArsenal.on)"
+            }
+          ],
+          "to": "target"
+        }
+      }
+    }
+  }
+}

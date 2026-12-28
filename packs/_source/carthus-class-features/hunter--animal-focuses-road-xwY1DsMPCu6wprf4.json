@@ -1,0 +1,104 @@
+{
+  "_id": "xwY1DsMPCu6wprf4",
+  "_key": "!items!xwY1DsMPCu6wprf4",
+  "name": "Road",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "02pAc4hTyX6iBVW8",
+  "sort": 6026000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Hunter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ABSGKSQtTvC97i6X": {
+        "_id": "ABSGKSQtTvC97i6X",
+        "name": "Take the Focus",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "QWNkJAkXoE4D34gU": {
+        "_id": "QWNkJAkXoE4D34gU",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Opd4m8nj": {
+        "_id": "Opd4m8nj",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The creature gains a +10-foot enhancement bonus to its base speed while running, charging, or withdrawing. This bonus increases to +20 feet at 8th level and +30 feet at 15th level.</p>"
+    },
+    "tag": "animalFocusesRoad",
+    "tags": [
+      "Animal Focuses"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ABSGKSQtTvC97i6X": {
+          "spend": {
+            "tag": "animalFocus",
+            "cost": 1
+          },
+          "group": {
+            "name": "animalFocus",
+            "max": "1 + gte(@classLevel, 8)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.3tzJoodZtxrvEck0",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "QWNkJAkXoE4D34gU": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.3tzJoodZtxrvEck0"
+          ]
+        }
+      }
+    }
+  }
+}

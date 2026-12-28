@@ -1,0 +1,159 @@
+{
+  "_id": "Af26DgyrfG0p6S0d",
+  "_key": "!items!Af26DgyrfG0p6S0d",
+  "name": "Maneuvers (Bushi Stalker)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YU1qHJo0SWqCbpPU",
+  "sort": 6012000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stalker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Dw2WFUtASf5wGwY1": {
+        "_id": "Dw2WFUtASf5wGwY1",
+        "name": "Choose",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "6QbOXknFJHLMmnJY": {
+        "_id": "6QbOXknFJHLMmnJY",
+        "name": "Sheathe and Recover",
+        "sort": 100000,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "Zj1W0YdxzE0aiybi": {
+        "_id": "Zj1W0YdxzE0aiybi",
+        "name": "Recover Maneuvers (full round)",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ETne9GiS": {
+        "_id": "ETne9GiS",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      },
+      "oCFAEUDU": {
+        "_id": "oCFAEUDU",
+        "name": "Choose",
+        "value": "if (action.name !== \"Choose\") return;\nshared.reject = true;\ngame.modules.get(\"merritt-pow\").api.openChoices(item);",
+        "category": "use"
+      },
+      "W67xRASq": {
+        "_id": "W67xRASq",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "maneuvers",
+    "showInCombat": true,
+    "description": {
+      "value": "<p>A bushi trades one of his available disciplines for the Mithral Current discipline, and gains Perform as a class skill. He otherwise learns, readies, and initiates maneuvers as a standard member of his base class.</p><p><em>This ability alters maneuvers.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "disciplines": {
+        "choice": [
+          {
+            "count": 1,
+            "options": [],
+            "alignment": "",
+            "trade": true
+          }
+        ],
+        "list": []
+      },
+      "use": {
+        "6QbOXknFJHLMmnJY": {
+          "recover": 1,
+          "note": "Once per round. Not a maneuver initiated this round."
+        },
+        "Zj1W0YdxzE0aiybi": {
+          "recover": "max(2, @initiation)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.9DmqMpzbkBdN8IYd",
+              "values": {
+                "modifier": "max(0, @initiation)"
+              },
+              "needsLevel": 2
+            },
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.jyZNI285NKRehSgJ"
+            },
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.82TfYWBCpywogwIz",
+              "feature": "concealedRecovery"
+            },
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.RrRDFSJIBwajNPpa",
+              "feature": "deadlyRecoveryArt",
+              "values": {
+                "modifier": "max(0, @initiation)"
+              }
+            }
+          ],
+          "note": "You may move up to your base speed; this does not provoke attacks of opportunity."
+        }
+      }
+    }
+  }
+}

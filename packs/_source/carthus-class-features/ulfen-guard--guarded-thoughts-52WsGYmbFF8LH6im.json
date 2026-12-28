@@ -1,0 +1,73 @@
+{
+  "_id": "52WsGYmbFF8LH6im",
+  "_key": "!items!52WsGYmbFF8LH6im",
+  "name": "Guarded Thoughts",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "mCg4EcAnknyrUORL",
+  "sort": 202000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 2nd level, if the Ulfen Guard fails a saving throw against a charm or compulsion effect, she immediately receives an additional save with a +5 circumstance bonus if the effect would compel her to attack her chosen ally. The guard can use this ability any number of times, but only once per effect.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Ulfen Guard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "S2SxBk4fn2nbVuZy": {
+        "_id": "S2SxBk4fn2nbVuZy",
+        "name": "Second Save against Charm or Compulsion",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "59VqB8mT": {
+        "_id": "59VqB8mT",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "guardedThoughts"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5nuual09vi3j6intxspytg"
+    },
+    "merritt-pow": {
+      "use": {
+        "S2SxBk4fn2nbVuZy": {
+          "note": "+5 circumstance if the effect would make you attack your chosen ally. Once for each effect."
+        }
+      }
+    }
+  }
+}

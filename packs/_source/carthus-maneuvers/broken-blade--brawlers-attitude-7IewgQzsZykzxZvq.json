@@ -1,0 +1,120 @@
+{
+  "_id": "7IewgQzsZykzxZvq",
+  "_key": "!items!7IewgQzsZykzxZvq",
+  "name": "Brawler’s Attitude",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "4tRy5goo6gg8Ra3B",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "broken-blade",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Broken Blade (Boost)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>By using the skill of the empty-handed warriors that came before him, the disciple focuses his will to using his body in less conventional ways in combat. </p><p>When initiating this boost, the initiator gains a +3 competence bonus to his next CMB check when using his unarmed strike or discipline weapon to perform the a combat maneuver listed in Deft Maneuvers. This bonus improves by 1 at 4th initiator level and every 4 levels after.</p>",
+      "summary": "Gain a bonus to an unarmed deft maneuver"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "iN2QOv4bCFzkLtWl": {
+        "_id": "iN2QOv4bCFzkLtWl",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "AcMcuOiA": {
+        "name": "Brawler’s Attitude, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Brawler’s Attitude",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "changes": {
+              "wD6eVqzN": {
+                "_id": "wD6eVqzN",
+                "formula": "3+floor(@initiator/4)",
+                "target": "cmb",
+                "type": "competence"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnubir2401jh03hcz0cs0uov"
+    },
+    "merritt-pow": {}
+  }
+}

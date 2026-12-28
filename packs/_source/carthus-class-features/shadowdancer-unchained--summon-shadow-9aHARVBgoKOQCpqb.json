@@ -1,0 +1,88 @@
+{
+  "_id": "9aHARVBgoKOQCpqb",
+  "_key": "!items!9aHARVBgoKOQCpqb",
+  "name": "Summon Shadow",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "bDgHTBFBZAiopJFl",
+  "sort": 305000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 3rd level, a shadowdancer can summon a shadow, an undead shade. Unlike a normal shadow, this shadow's alignment matches that of the shadowdancer, and the creature cannot create spawn. The summoned shadow receives a +4 bonus on Will saves made to halve the damage from positive channeled energy and the shadow cannot be turned or commanded. This shadow serves as a companion to the shadowdancer and can communicate intelligibly with the shadowdancer. This shadow has a number of hit points equal to half the shadowdancer's total. The shadow uses the shadowdancer's base attack bonus and base save bonuses.</p><p>If a shadow companion is destroyed, or the shadowdancer chooses to dismiss it, the shadowdancer must attempt a DC 15 Fortitude save. If the saving throw fails, the shadowdancer gains one permanent negative level. A successful saving throw avoids this negative level. A destroyed or dismissed shadow companion can be replaced by meditating at nightfall for 10 minutes. This removes all negative levels gained through this ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Shadowdancer Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "cILfgqFjemgdI0dL": {
+        "target": "effect",
+        "text": "Shadow: [[floor(@attributes.hp.max / 2)]] hit points, your base attack bonus and base saves."
+      }
+    },
+    "actions": {
+      "vCsyFPbJwGHZyhAe": {
+        "_id": "vCsyFPbJwGHZyhAe",
+        "name": "Summon the Shadow",
+        "sort": 0,
+        "activation": {
+          "type": "minute",
+          "cost": 10
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "b171lHeX40k0ICAE": {
+        "_id": "b171lHeX40k0ICAE",
+        "name": "Fortitude Save after Losing the Shadow",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "yourself"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "15",
+          "description": "negates a permanent negative level"
+        }
+      }
+    },
+    "tag": "summonShadow"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5lxcue01763j6g6tgivy6d"
+    }
+  }
+}

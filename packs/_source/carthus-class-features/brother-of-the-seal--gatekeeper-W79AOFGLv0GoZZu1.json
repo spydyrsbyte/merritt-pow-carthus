@@ -1,0 +1,60 @@
+{
+  "_id": "W79AOFGLv0GoZZu1",
+  "_key": "!items!W79AOFGLv0GoZZu1",
+  "name": "Gatekeeper",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "qJ36kCYEwuJmYJPX",
+  "sort": 202000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 2nd level, a Brother of the Seal may select either <em>hold portal </em>or <em>arcane lock</em>, and he gains the ability to cast the selected spell once per day. Once made, this choice cannot be reversed. At 6th level, and again at 10th level, a Brother of the Seal may cast the selected spell an additional time per day.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Brother of the Seal"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "rHkwwDBKYHEGmBgF": {
+        "_id": "rHkwwDBKYHEGmBgF",
+        "name": "Hold Portal or Arcane Lock",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1 + gte(@class.unlevel, 6) + gte(@class.unlevel, 10)"
+    },
+    "tag": "gatekeeper"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5c3iaq0j733j6ijyph9as7"
+    }
+  }
+}

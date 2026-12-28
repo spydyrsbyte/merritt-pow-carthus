@@ -1,0 +1,82 @@
+{
+  "_id": "QEiT2LpeojQ4zh2d",
+  "_key": "!items!QEiT2LpeojQ4zh2d",
+  "name": "Awesome Blow (Brother of the Seal)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "qJ36kCYEwuJmYJPX",
+  "sort": 405000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 4th level, a Brother of the Seal gains Awesome Blow as a bonus feat, even if he does not meet the prerequisites, adding his Wisdom modifier on awesome blow combat maneuver checks and dealing damage to his target equal to that dealt by his unarmed strike. Hardness ignored by the Brother of the Seal’s water splitting stone ability applies when determining damage dealt to an obstacle while using an awesome blow combat maneuver.</p><p>A Brother of the Seal can expend 1 <em>ki </em>point or one use of Stunning Fist in conjunction with this ability to affect a creature of his own size with an awesome blow, or 2 <em>ki</em> points or two uses of Stunning Fist to affect a creature one size larger. Using Stunning Fist or ki points in this fashion has no effect other than increasing the size of creature he can affect with his awesome blow.</p><p>At 8th level, a Brother of the Seal can affect creatures up to his size with his Awesome Blow feat without expending a use of Stunning Fist or a <em>ki </em>point. In addition, he may affect a creature of any size larger than itself by spending 1 <em>ki </em>point or one use of Stunning Fist per size category of difference.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Brother of the Seal"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "1IHTFCAgbC6LG71V": {
+        "target": "cmb",
+        "text": "+[[@abilities.wis.mod]] on awesome blow combat maneuvers"
+      }
+    },
+    "actions": {
+      "bsybTFXjKCFdruKh": {
+        "_id": "bsybTFXjKCFdruKh",
+        "name": "Spend Ki on an Awesome Blow",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "aODp5a6L": {
+        "_id": "aODp5a6L",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "awesomeBlow"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5c3iaq0j733j6ijyph9as7"
+    },
+    "merritt-pow": {
+      "use": {
+        "bsybTFXjKCFdruKh": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

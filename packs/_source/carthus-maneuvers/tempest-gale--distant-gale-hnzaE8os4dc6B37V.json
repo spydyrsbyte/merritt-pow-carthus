@@ -1,0 +1,75 @@
+{
+  "_id": "hnzaE8os4dc6B37V",
+  "_key": "!items!hnzaE8os4dc6B37V",
+  "name": "Distant Gale",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "ArXdOsaPxZJzTvW9",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "tempest-gale",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Tempest Gale (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Firing with the strength of the winds at your back, you unleash an attack that becomes more dangerous the more distance it travels. Make a ranged attack. If it hits, it deals weapon damage as normal plus an additional +1 point of damage for every 20 feet of distance between you and the target (up to a maximum of your initiator modifier). For every 3 Initiator Levels you possess, this damage increases by 1 per 20 feet of distance and the maximum damage bonus increases by your initiator modifier.</p><p>At level 10 this bonus damage increases to +5 per 20 feet which increases by 1 per 20 feet between you and your target for every 2 initiator possess past 10th level.</p>",
+      "summary": "Your ranged attack deals +1 damage for every 20 feet between you and the target (maximum +5)."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "ranged",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6py5a8011l03hc9ovsmxm5"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "YOLobSUq": {
+          "any": true,
+          "label": "Distance (one per 20 ft.)",
+          "amount": "max(1,@initiation*(1+floor(@initiator/3)))",
+          "damage": "min(@initiation*(1+floor(@initiator/3)),@amount*((1+floor(@initiator/3))*(1-gte(@initiator, 10))+(5+floor((@initiator-10)/2))*gte(@initiator, 10)))"
+        }
+      }
+    }
+  }
+}

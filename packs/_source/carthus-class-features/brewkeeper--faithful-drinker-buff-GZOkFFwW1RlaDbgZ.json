@@ -1,0 +1,40 @@
+{
+  "_id": "GZOkFFwW1RlaDbgZ",
+  "_key": "!items!GZOkFFwW1RlaDbgZ",
+  "name": "Faithful Drinker",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7EEjHdkYbHKtL1nT",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "changes": {
+      "pAtYYQAG": {
+        "_id": "pAtYYQAG",
+        "formula": "2 * lt(@item.level, 10)",
+        "target": "will",
+        "type": "sacred"
+      },
+      "JP8PfOIn": {
+        "_id": "JP8PfOIn",
+        "formula": "2 * gte(@item.level, 10)",
+        "target": "allSavingThrows",
+        "type": "sacred"
+      }
+    },
+    "tag": "faithfulDrinkerBuff",
+    "description": {
+      "value": "<p>+2 sacred on Will saves, from 10th level on all saves.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

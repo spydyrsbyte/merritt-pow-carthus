@@ -1,0 +1,83 @@
+{
+  "_id": "UIT6G7lBApSx4cdD",
+  "_key": "!items!UIT6G7lBApSx4cdD",
+  "name": "Rejuvenation",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "LT0654m2FlKtq3m4",
+  "sort": 408000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>When a lich with at least 4 lich class levels is destroyed, its phylactery (which is generally hidden by the lich in a safe place far from where it chooses to dwell) immediately begins to rebuild the undead spellcaster's body nearby. This process takes 1d10 days—if the body is destroyed before that time passes, the phylactery merely starts the process anew. After this time passes, the lich wakens fully healed (albeit without any gear it left behind on its old body), usually with a burning need for revenge.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Lich"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "LmhMc5Fx2AVHxU1K": {
+        "_id": "LmhMc5Fx2AVHxU1K",
+        "name": "Rejuvenate at the Phylactery",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d10",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "PHoWaBEK": {
+        "_id": "PHoWaBEK",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "rejuvenation"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ci2499gz"
+    },
+    "merritt-pow": {
+      "use": {
+        "LmhMc5Fx2AVHxU1K": {
+          "note": "Days until the body is rebuilt."
+        }
+      }
+    }
+  }
+}

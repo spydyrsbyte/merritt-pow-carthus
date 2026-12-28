@@ -1,0 +1,84 @@
+{
+  "_id": "T5BYND78I83lFFdJ",
+  "_key": "!items!T5BYND78I83lFFdJ",
+  "name": "Bane (Inquisitor)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DPaCvMbAmAgPBRgi",
+  "sort": 511000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, an inquisitor can imbue one of her weapons with the <em>bane </em>weapon special ability as a swift action. She must select one creature type when she uses this ability (and a subtype if the creature type selected is humanoid or outsider). Once selected, the type can be changed as a swift action. This ability only functions while the inquisitor wields the weapon. If dropped or taken, the weapon resumes granting this ability if it is returned to the inquisitor before the duration expires. This ability lasts for a number of rounds per day equal to the inquisitor’s level. These rounds do not need to be consecutive.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "3bf0owfm3RQMx9qg": {
+        "_id": "3bf0owfm3RQMx9qg",
+        "name": "Imbue the Weapon",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "1yQoS3wU": {
+        "_id": "1yQoS3wU",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "@class.unlevel"
+    },
+    "tag": "bane"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kjww80djs3j6iy63tdcqj"
+    },
+    "merritt-pow": {
+      "use": {
+        "3bf0owfm3RQMx9qg": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.2fO2FgbLeHu6vT10",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

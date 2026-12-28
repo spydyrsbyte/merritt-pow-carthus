@@ -1,0 +1,163 @@
+{
+  "_id": "ZW8EaTwuCtzER3AH",
+  "_key": "!items!ZW8EaTwuCtzER3AH",
+  "name": "Ghost Hunting Blow",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "zk0nVYARtBRTjuU6",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "veiled-moon",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Veiled Moon (Boost)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> One round</p>\n<hr>\n<p>By reaching across the barrier between worlds, the disciple may strike at disembodied spirits as easily he would strike a normal mortal. Any and all of the initiator’s attacks made this round, including attacks of opportunity, are made as if the initiator’s weapon possessed the <em>ghost touch </em>property and all your attacks against incorporeal targets deal +1d6 Force damage, which increases by 1d6 damage per 5 Initiator Levels for that duration.. This is an Ethereal plane using maneuver.</p>",
+      "summary": "Momentarily grants the disciple’s attacks the ghost touch property."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "A8OiUIvSBx545A5H": {
+        "_id": "A8OiUIvSBx545A5H",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "IuTqTHlf": {
+        "name": "Ghost Hunting Blow, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Ghost Hunting Blow",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "ppcCEkZ8": {
+                  "weaponOnly": true,
+                  "always": true,
+                  "note": "ghost touch",
+                  "label": "Ghost Hunting Blow"
+                }
+              }
+            }
+          }
+        }
+      },
+      "ow7v96Ly": {
+        "name": "Ghost Hunting Blow, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Ghost Hunting Blow",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "ppcCEkZ8": {
+                  "weaponOnly": true,
+                  "label": "Incorporeal target",
+                  "dice": {
+                    "count": "(1+floor(@initiator/5))",
+                    "size": "6"
+                  },
+                  "damageTypes": [
+                    "force"
+                  ],
+                  "checked": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6rcize01kc03hc9h1e84or"
+    },
+    "merritt-pow": {}
+  }
+}

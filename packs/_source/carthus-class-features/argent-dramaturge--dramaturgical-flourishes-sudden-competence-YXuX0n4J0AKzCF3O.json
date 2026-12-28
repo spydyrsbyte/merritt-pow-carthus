@@ -1,0 +1,73 @@
+{
+  "_id": "YXuX0n4J0AKzCF3O",
+  "_key": "!items!YXuX0n4J0AKzCF3O",
+  "name": "Sudden Competence",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "aqCSc54WzJNJF16J",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Argent Dramaturge"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "dVo4egN6i7HETofQ": {
+        "_id": "dVo4egN6i7HETofQ",
+        "name": "Inspire Competence",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "VTljw1Q7": {
+        "_id": "VTljw1Q7",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>An argent dramaturge can activate her inspire competence bardic performance as an immediate action by spending 2 rounds of bardic performance. She can even use this ability after an ally has failed a skill check. If the check would have been successful with the inspire competence bonus, the character attempting the check instead succeeds at that check. An argent dramaturge must have the inspire competence bardic performance to select this dramaturgical flourish.</p>"
+    },
+    "tag": "dramaturgicalFlourishesSuddenCompetence",
+    "tags": [
+      "Dramaturgical Flourishes"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "dVo4egN6i7HETofQ": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

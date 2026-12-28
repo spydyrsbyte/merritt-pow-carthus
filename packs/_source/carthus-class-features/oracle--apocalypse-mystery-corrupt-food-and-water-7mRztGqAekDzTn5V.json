@@ -1,0 +1,80 @@
+{
+  "_id": "7mRztGqAekDzTn5V",
+  "_key": "!items!7mRztGqAekDzTn5V",
+  "name": "Corrupt Food and Water",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6080000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "xviQNW42gDR3cn3F": {
+        "_id": "xviQNW42gDR3cn3F",
+        "name": "Corrupt Food and Water",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>With a touch, you can infect a day’s rations or a flask of liquid with filth fever. Creatures consuming the food or drink must make a Fortitude save or contract a disease of the list of the epidemic spell. You may do this once per day for every 4 oracle levels you possess (minimum 1). At 5th level, a creature infected this way also spreads the disease as per the epidemic spell.</p>"
+    },
+    "tag": "apocalypseMysteryCorruptFoodAndWater",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.35GRb43xSTD9WhhE"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "_id": "QKznFTNPHM22BlGo",
+  "_key": "!items!QKznFTNPHM22BlGo",
+  "name": "Poison Lore",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "k3l3YQJwEJtBlHxy",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Noble Aspirant"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "D0fqmreVf7nWaFk0": {
+        "_id": "D0fqmreVf7nWaFk0",
+        "name": "Identify a Poison",
+        "sort": 0,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "chIVFt1JfUbYpFGa": {
+        "_id": "chIVFt1JfUbYpFGa",
+        "name": "Neutralize a Dose",
+        "sort": 100000,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "9Y16nell": {
+        "_id": "9Y16nell",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A noble aspirant who selects this talent can spend 1 minute physically examining a poison in order to attempt a Knowledge (nature) check to identify any natural poison or a Knowledge (arcana) check to identify any magical poison (DC equals the poison’s saving throw DC). Once the poison has been identified, she can spend 1 minute and attempt a Craft (alchemy) check (DC equals the poison’s saving throw DC) to neutralize 1 dose of the poison. Success renders the dose harmless. The drow aspirant has no chance of accidentally poisoning herself when examining or attempting to neutralize a poison. The noble aspirant must possess the poison use ability to select this talent.</p>"
+    },
+    "tag": "poisonLore",
+    "tags": [
+      "Noble Reservoir"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "D0fqmreVf7nWaFk0": {
+          "note": "Knowledge (nature) or Knowledge (arcana) against the DC of the poison."
+        },
+        "chIVFt1JfUbYpFGa": {
+          "note": "Craft (alchemy) against the DC of the poison."
+        }
+      }
+    }
+  }
+}

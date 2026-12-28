@@ -1,0 +1,81 @@
+{
+  "_id": "ZA8QgfWtK3U5OTtZ",
+  "_key": "!items!ZA8QgfWtK3U5OTtZ",
+  "name": "Unstoppable Seal",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "tB8Emx0X585zNbAn",
+  "sort": 507000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, when placing an elemental seal on a genie or when using her Elemental Seal feature to create glyphs of warding, the genie binder can expend points from her binding pool to increase the saving throw DC to resist the effect by 2 for each point expended. In addition, the Glyphs of Warding created by the Elemental Seal ability now function as Greater Glyphs of Warding. If the Genie Binder spends at least 3 points from her binding pool to enhance a single glyph of warding, its' damage becomes the <a href=\"https://www.worldanvil.com/w/zheng-kitar-jatubs/a/true-elements-material\" target=\"_blank\" rel=\"nofollow noopener\">True Elemental</a> counterpart to its normal damage type.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Genie Binder"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "uQtw6DWNKZOeiJUt": {
+        "_id": "uQtw6DWNKZOeiJUt",
+        "name": "Raise the DC",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "KUFbhh8l": {
+        "_id": "KUFbhh8l",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "unstoppableSeal"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5j4bk7093a3j6izsi48nvg"
+    },
+    "merritt-pow": {
+      "use": {
+        "uQtw6DWNKZOeiJUt": {
+          "amount": {
+            "min": 1,
+            "max": "@resources.bindingPool.value",
+            "label": "points (+2 to the DC each)"
+          },
+          "spend": {
+            "tag": "bindingPool",
+            "cost": "@amount"
+          }
+        }
+      }
+    }
+  }
+}

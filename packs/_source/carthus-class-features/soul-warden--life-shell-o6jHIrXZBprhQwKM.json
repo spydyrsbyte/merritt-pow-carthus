@@ -1,0 +1,83 @@
+{
+  "_id": "o6jHIrXZBprhQwKM",
+  "_key": "!items!o6jHIrXZBprhQwKM",
+  "name": "Life Shell",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "6SIvoxhVUv0Tif5Q",
+  "sort": 1008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 10th level, a soul warden can create a dome of energy that repels undead creatures. This ability functions identically to <em>antilife shell</em>, except it hedges out only undead creatures and not creatures of any other type. Living creatures within the affected area gain fast healing 1 for the duration of the effect. A soul warden can activate this spell-like ability for up to 10 minutes per day. The duration need not be consecutive, but it must be expended in 1-minute increments.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Soul Warden"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "osnuRBfZss1tnovE": {
+        "_id": "osnuRBfZss1tnovE",
+        "name": "Raise the Dome for a Minute",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "10"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "GjikEvix": {
+        "_id": "GjikEvix",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "10"
+    },
+    "tag": "lifeShell"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ieqhj035q3j6izjt7dd4v"
+    },
+    "merritt-pow": {
+      "use": {
+        "osnuRBfZss1tnovE": {
+          "note": "Living creatures in the area gain fast healing 1."
+        }
+      }
+    }
+  }
+}

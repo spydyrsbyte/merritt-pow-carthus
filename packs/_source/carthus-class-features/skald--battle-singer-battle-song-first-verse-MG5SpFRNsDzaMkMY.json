@@ -1,0 +1,71 @@
+{
+  "_id": "MG5SpFRNsDzaMkMY",
+  "_key": "!items!MG5SpFRNsDzaMkMY",
+  "name": "Battle Song — First Verse",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "4xLrseviJVr1706p",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Ty251quw7tzExe7U": {
+        "_id": "Ty251quw7tzExe7U",
+        "name": "Battle Song — First Verse",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "15"
+        },
+        "target": {
+          "value": "creatures in the area"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(2 + floor((@class.unlevel - 3) / 2))d6",
+              "types": [
+                "sonic"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "cone",
+          "size": "15"
+        }
+      }
+    },
+    "tag": "battleSongFirstVerse",
+    "description": {
+      "value": "<p>At 3rd level, as a standard action, a battle singer can spend 1 round of skald performance to damage all creatures in a 15-foot cone, dealing 2d6 sonic damage plus 1d6 damage for every 2 levels they possess past 3rd level. (Fortitude save halves).</p><p><em>This replaces the rage power gained at 3rd level</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

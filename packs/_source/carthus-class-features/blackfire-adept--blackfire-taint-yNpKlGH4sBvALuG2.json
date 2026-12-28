@@ -1,0 +1,107 @@
+{
+  "_id": "yNpKlGH4sBvALuG2",
+  "_key": "!items!yNpKlGH4sBvALuG2",
+  "name": "Blackfire Taint",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fhclv8qDF8JPE8El",
+  "sort": 201000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 2nd level, as a standard action, a Blackfire Adept can corrupt the planar substrate into strands of blackfire that create a destructive resonance between herself and a target within 30 feet. She gains a +1 profane bonus on attack rolls and caster level checks against the target, and the target takes a –1 penalty on saving throws against the adept’s attacks (or –2 if the attack is a conjuration effect). The taint lasts a number of rounds equal to her class level, though a successful Will save (DC 10 + the Blackfire Adept’s class level + the Blackfire Adept’s Charisma modifier) reduces this to 1 round. The effect immediately ends if the target moves more than 30 feet away from the Blackfire Adept.</p><p>The profane bonus and penalty become +2 and –2 (–3 against conjuration effects) at 6th level. They become +3 and –3 (–4 against conjuration effects) at 10th level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Blackfire Adept"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "nTJZXduF796qYDol": {
+        "target": "cl",
+        "text": "+1 profane on caster level checks against a target with Blackfire Taint"
+      }
+    },
+    "actions": {
+      "Em6p837v17lDFFlV": {
+        "_id": "Em6p837v17lDFFlV",
+        "name": "Taint a Target",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + @class.unlevel + @abilities.cha.mod",
+          "description": "negates"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "4bIpwI3V": {
+        "_id": "4bIpwI3V",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "blackfireTaint"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls597vgq08113j6ifv8jc3wr"
+    },
+    "merritt-pow": {
+      "use": {
+        "Em6p837v17lDFFlV": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.tl2aoMc4PIr5bqRT",
+              "duration": "@classLevel"
+            }
+          ]
+        }
+      },
+      "attackOptions": {
+        "taint": {
+          "label": "Blackfire Taint",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "target": "blackfireTaint",
+          "attack": "1",
+          "type": "profane"
+        }
+      }
+    }
+  }
+}

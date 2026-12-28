@@ -1,0 +1,90 @@
+{
+  "_id": "SHMZPUw6YaWqERy7",
+  "_key": "!items!SHMZPUw6YaWqERy7",
+  "name": "Greater Mass Warp",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "TN1ewlSozXfCXIQg",
+  "sort": 1908000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 19th level, the warpmind learns to make her mass warp even more potent. She can choose to use her mass warp to teleport a total number of creatures equal to half her total Hit Dice, regardless of the number of Hit Dice those creatures possess.</p><hr>"
+    },
+    "associations": {
+      "classes": [
+        "Warpmind"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "APi94Xy712ThZVNu": {
+        "_id": "APi94Xy712ThZVNu",
+        "name": "Warp by Number",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "several creatures"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(1 + floor(@class.unlevel / 3))d8 + (1 + floor(@class.unlevel / 3)) * @dFlags.warpMastery.on",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "XWIRywfK": {
+        "_id": "XWIRywfK",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "greaterMassWarp"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "awene6m3"
+    },
+    "merritt-pow": {
+      "use": {
+        "APi94Xy712ThZVNu": {
+          "ends": "psionicFocus",
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "note": "Warp distance: [[5 * (1 + floor(@classLevel / 2))]] feet. Up to [[floor(@attributes.hd.total / 2)]] creatures."
+        }
+      }
+    }
+  }
+}

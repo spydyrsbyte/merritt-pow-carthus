@@ -1,0 +1,73 @@
+{
+  "_id": "WG1wRrrjmsbPGQGc",
+  "_key": "!items!WG1wRrrjmsbPGQGc",
+  "name": "Produce Silk",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6394000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "PwaL5qQptx9YVPYB": {
+        "_id": "PwaL5qQptx9YVPYB",
+        "name": "Produce Silk",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "6vZtaTBd": {
+        "_id": "6vZtaTBd",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A Tsuchigumo ninja can spend a Ki point as a swift action to produce 50 ft of silk rope to appear in her free hand. This silk rope retains the same quality as masterwork silk rope but evaporates after 1 hour per ninja level and can be used as though it were a grappling hook. She cannot use this Ki Power if she does not have a free hand. Whenever she produces silk with her Ki Power, she can choose to form her silk ropes into any of weapons listed above.</p>"
+    },
+    "tag": "tsuchigumoClanProduceSilk",
+    "tags": [
+      "Tsuchigumo Clan"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "PwaL5qQptx9YVPYB": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

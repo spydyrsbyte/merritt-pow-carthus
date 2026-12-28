@@ -1,0 +1,111 @@
+{
+  "_id": "IS3BSywpHWVNkuPk",
+  "_key": "!items!IS3BSywpHWVNkuPk",
+  "name": "Disciple of Flexibility",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BZCAbL8cUPY7KqOX",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Pain Taster"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "sAXJHwTpNErm7df6": {
+        "_id": "sAXJHwTpNErm7df6",
+        "name": "Perform the Routine",
+        "sort": 0,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      },
+      "0K6yhGeuMDbpMNDS": {
+        "_id": "0K6yhGeuMDbpMNDS",
+        "name": "Perform as the Second Routine",
+        "sort": 100000,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "1sBYbMBY": {
+        "_id": "1sBYbMBY",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>By spending an hour painfully hyper-extending each joint, the pain taster gains a +2 enhancement bonus to Dexterity for 24 hours. The initial torture session for this routine involves tearing major tendons in each limb.</p>"
+    },
+    "tag": "discipleOfFlexibility"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "sAXJHwTpNErm7df6": {
+          "group": {
+            "name": "painRoutine"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.RFAJnREhcd4qEITa",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "0K6yhGeuMDbpMNDS": {
+          "level": 5,
+          "group": {
+            "name": "painRoutineSecond"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.LXWJSJXh136GWONI",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

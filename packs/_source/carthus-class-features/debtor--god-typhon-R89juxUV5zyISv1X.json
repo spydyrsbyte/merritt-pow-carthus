@@ -1,0 +1,101 @@
+{
+  "_id": "R89juxUV5zyISv1X",
+  "_key": "!items!R89juxUV5zyISv1X",
+  "name": "Typhon",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6025000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "dkkeJ0H22eXTIbWh": {
+        "_id": "dkkeJ0H22eXTIbWh",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "4kScyDL07flClXNy": {
+        "_id": "4kScyDL07flClXNy",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "B5y1ogVW": {
+        "_id": "B5y1ogVW",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtTyphon",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Monsters</p><p>1st keen senses, 2nd bloody tears and jagged smile, 3rd–rage, 4th–strong jaw, 5th–beast shape III, 6th primal regression, 7th magical beast shape, 8th–frightful aspect, 9th–dominate monster</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "dkkeJ0H22eXTIbWh": {
+          "refill": {
+            "tag": "debtTyphon",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

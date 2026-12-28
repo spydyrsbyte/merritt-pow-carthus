@@ -1,0 +1,56 @@
+{
+  "_id": "yPnCJhXX4DRlQp0j",
+  "_key": "!items!yPnCJhXX4DRlQp0j",
+  "name": "Auspicious Display",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "2GInL0zoEm1UVb02",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A prophet of Kalistrade projects an air of confidence and inviolability by displaying his wealth and status. So long as the prophet wears 1,000 gp worth of purely decorative jewelry, clothing, or other adornments, he gains a +1 dodge bonus to AC and a +1 morale bonus on saving throws. This bonus (and the necessary value of his accouterments) increases as he gains levels, to +2 for 4,000 gp at 3rd level and +3 for 8,000 gp at 5th level</p>"
+    },
+    "associations": {
+      "classes": [
+        "Prophet of Kalistrade Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "F5H4Eh1W": {
+        "_id": "F5H4Eh1W",
+        "formula": "1 + gte(@class.unlevel, 3) + gte(@class.unlevel, 5)",
+        "target": "ac",
+        "type": "dodge"
+      },
+      "MLPg8ncH": {
+        "_id": "MLPg8ncH",
+        "formula": "1 + gte(@class.unlevel, 3) + gte(@class.unlevel, 5)",
+        "target": "allSavingThrows",
+        "type": "morale"
+      }
+    },
+    "contextNotes": {
+      "lBi5RwxvnGkvsoHg": {
+        "target": "effect",
+        "text": "Decorative wealth to wear: [[1000 + 3000 * gte(@class.unlevel, 3) + 4000 * gte(@class.unlevel, 5)]] gp."
+      }
+    },
+    "tag": "auspiciousDisplay"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5l8lwh0noh3j6imqx68crz"
+    }
+  }
+}

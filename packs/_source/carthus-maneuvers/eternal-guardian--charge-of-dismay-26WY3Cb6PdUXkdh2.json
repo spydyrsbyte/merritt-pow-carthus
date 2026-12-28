@@ -1,0 +1,128 @@
+{
+  "_id": "26WY3Cb6PdUXkdh2",
+  "_key": "!items!26WY3Cb6PdUXkdh2",
+  "name": "Charge of Dismay",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "OchKN6Lutrno5wTM",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "eternal-guardian",
+    "level": 6,
+    "prerequisite": 2,
+    "descriptors": [
+      "fear"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Eternal Guardian (Strike) [fear]</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> Two Eternal Guardian maneuvers</p>\n<p><strong>Initiation Action</strong> 1 full-round action</p>\n<p><strong>Range</strong> Melee attack and 30 ft. (see text)</p>\n<p><strong>Target</strong> One creature (see text)</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>The disciple barrels through the enemy lines, terrifying his foes. Make a charge attack that does not provoke attacks of opportunity. If it hits, it deals weapon damage as normal plus an additional 6d6 points of damage, this damage increases by 1d6 at 14th level and every 2 levels after. Additionally after you charge, each creature within 30 feet must succeed at a Will save or gain two stacks of Frightened for 1d3 rounds and shaken for one minute after. Creatures with more hit dice than your initiator level can’t become frightened by this strike but still become shaken. Any creature that starts its turn without line of sight to you can make another saving throw to end this effect.</p><p>At Initiator Level 16, the duration of the frightened increases to 1d4+1 and it can affect opponents up to close range.</p>",
+      "summary": "Charge attack that deals bonus damage, does not provoke attacks of opportunity, and may frighten nearby enemies."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((6 + max(0, 1 + floor((@initiator.level - 14) / 2))))d6",
+      "damageTypes": [],
+      "activation": "full",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "negates"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "6pAs4uEF": {
+        "name": "Frightened 2",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Frightened 2",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d3",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Frightened: 2 stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "6EygxYkd": {
+        "name": "Shaken, 1 minute",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Shaken (Charge of Dismay)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "minute",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "shaken"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvd56qd032j03hcgqkpox6n"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "HXA14y1u": {
+          "any": true,
+          "label": "Charge",
+          "attack": "2",
+          "checked": true
+        }
+      }
+    }
+  }
+}

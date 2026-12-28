@@ -1,0 +1,76 @@
+{
+  "_id": "35t9aX3o5kSUrWhM",
+  "_key": "!items!35t9aX3o5kSUrWhM",
+  "name": "Medusa’s Sting",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "Cb5sAJnHWYFrx8Tq",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "steel-serpent",
+    "level": 7,
+    "prerequisite": 0,
+    "descriptors": [
+      "Poison"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Steel Serpent (Strike) [Poison]</p>\n<p><strong>Level</strong> 7</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Make a melee attack that  deals an additional 5d6 poison damage and if successful the target must make a Fortitude Save. If they fail, they take 1d6 ability damage to two ability scores of your choice, and at the start of their next two turns they take another 3d6 poison damage and 2 ability damage of the same types. If they succeed, they half the ability damage on hit and do not take extra damage at the start of your following turns. </p><p>For every 5 Initiator Levels beyond 15, the ability damage increases by one dice size (2d4 at IL 20) and the lingering effects on a failed save last for an additional round (3 rounds at IL 20).</p>",
+      "summary": "Attack that inflicts poison damage"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "5d6",
+      "damageTypes": [
+        "poison"
+      ],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "fort",
+        "dc": "",
+        "description": "half ability damage, no lingering effect"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "DrJOhOp9": {
+        "text": "[[(1+gte(@initiator.level,20))d(6-2*gte(@initiator.level,20))]] damage to two abilities. Failed save: at the start of its next [[2+gte(@initiator.level,20)]] turns @Damage[3d6]{3d6 poison damage} and [[2]] ability damage.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "suqr0r39"
+    },
+    "merritt-pow": {}
+  }
+}

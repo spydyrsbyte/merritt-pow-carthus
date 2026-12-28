@@ -1,0 +1,71 @@
+{
+  "_id": "VcJNQ8E5VV1V01fE",
+  "_key": "!items!VcJNQ8E5VV1V01fE",
+  "name": "Natural Remedies",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "QIDvFCPwwpH116bP",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Medic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "46ECnh3QIUXbN0HI": {
+        "_id": "46ECnh3QIUXbN0HI",
+        "name": "Natural Remedies",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "heal",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(1 + floor((@class.unlevel - 2) / 3))d8",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @abilities.wis.mod)"
+    },
+    "tag": "naturalRemedies",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The path of the medicine woman tends to lead her more towards natural means of healing and remedying, relying on the earth as opposed to manufactured curatives. While some may view this as archaic, using plants and other means to successfully heal dates back since ancient times. At 2nd level, as a full-round action, the medicine woman can heal an adjacent ally for 1d8 points of damage. This increases by 1d8 per 3 levels thereafter. The medicine woman can use this ability a number of times per day equal to 3 + her Wisdom modifier.</p><p><em>This ability replaces the second level medical practice.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

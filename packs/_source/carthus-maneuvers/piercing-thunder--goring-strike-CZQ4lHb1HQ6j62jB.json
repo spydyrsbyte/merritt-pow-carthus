@@ -1,0 +1,99 @@
+{
+  "_id": "CZQ4lHb1HQ6j62jB",
+  "_key": "!items!CZQ4lHb1HQ6j62jB",
+  "name": "Goring Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "9OVpFK4FxehgP3tG",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "piercing-thunder",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Piercing Thunder (Strike)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One Piercing Thunder maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> See text</p>\n<p><strong>Target</strong> One or more creatures (see text)</p>\n<p><strong>Area</strong> Line (see text)</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>With a mighty thrust with your weapon, you pierce your enemies, delivering a devastating attack to multiple foes within your reach. During this strike, your weapon’s reach increases by 10 feet. When you initiate this maneuver, your strike targets every creature in a line with a range equal to your reach. Make a melee attack roll and compare it to the AC of each creature within the area. If the attack roll hits a target, it deals weapon damage as normal plus an additional 3d6 points of damage, and the target must succeed at a Fortitude save (DC 13 + your initiation modifier) or suffer 1d4 points of bleed damage. Use the same damage roll for each target. This strike can only be initiated with a discipline weapon or a piercing weapon</p><p>At 8th initiator level and every 2 levels after the damage of this strike increases by 1d6. </p><p>At 10th initiator level and every 5 levels after, you deal an additional 1d4 bleed and your reach increases by a further 5 feet.</p><p>At Initiator Level 12, the bonus damage from this strike increases to 8d6, +2d6 per 3 Initiator Levels beyond 12, the bleed damage increases to 4d6 + 1d6 per 3 Initiator Levels beyond 12</p>",
+      "summary": "Increases reach and attacks opponents in a line, dealing bonus damage."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((3 + max(0, 1 + floor((@initiator.level - 8) / 2)))*(1-gte(@initiator.level, 12))+(8+2*floor((@initiator.level-12)/3))*gte(@initiator.level, 12))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "fort",
+        "dc": "",
+        "description": "negates bleed"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "a6RHjNBk": {
+        "name": "Bleed",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Bleed",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Bleeds [[/r ((1 + max(0, 1 + floor((@initiator - 10) / 5)))*(1-gte(@initiator, 12))+(4+floor((@initiator-12)/3))*gte(@initiator, 12))d(4+2*gte(@initiator, 12))]] points of damage each round.</p>"
+            },
+            "conditions": [
+              "bleed"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "0ESaVTRP": {
+        "text": "Reach +[[10+5*max(0,1+floor((@initiator.level-10)/5))]] ft.: compare the attack roll with each creature in the line.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvmc2ip04an03hcf3hqxsnh"
+    },
+    "merritt-pow": {}
+  }
+}

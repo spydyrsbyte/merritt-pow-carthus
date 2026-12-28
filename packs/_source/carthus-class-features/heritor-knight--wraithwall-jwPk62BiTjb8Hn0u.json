@@ -1,0 +1,87 @@
+{
+  "_id": "jwPk62BiTjb8Hn0u",
+  "_key": "!items!jwPk62BiTjb8Hn0u",
+  "name": "Wraithwall",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "bbqiBGOtTISzqvdB",
+  "sort": 404000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, once per day as a standard action, a heritor knight can inspire allies within 30 feet. Allies inspired this way treat all armor they wear as having the <em>ghost touch</em> special ability. In addition, inspired allies gain a +4 sacred bonus on saving throws against effects that would cause ability damage, ability drain, or negative levels. This effect lasts for 1 minute.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Heritor Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "BmXO1dZihgJ92PGR": {
+        "_id": "BmXO1dZihgJ92PGR",
+        "name": "Inspire Your Allies",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "g8W7LAHA": {
+        "_id": "g8W7LAHA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "wraithwall"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "wv7wpe9f"
+    },
+    "merritt-pow": {
+      "use": {
+        "BmXO1dZihgJ92PGR": {
+          "to": "allies",
+          "feet": 30,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.4kYdanuSEfEQtmiG",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

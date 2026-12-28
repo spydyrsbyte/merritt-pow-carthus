@@ -1,0 +1,121 @@
+{
+  "_id": "ORPIuP7b8i5CHYgT",
+  "_key": "!items!ORPIuP7b8i5CHYgT",
+  "name": "Traitor’s Roar",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "yA29ROidH7wBuhzr",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "cursed-razor",
+    "level": 7,
+    "prerequisite": 3,
+    "descriptors": [
+      "compulsion",
+      "curse",
+      "mind-affecting"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Cursed Razor (Strike) [compulsion, curse, mind-affecting]</p>\n<p><strong>Level</strong> 7</p>\n<p><strong>Prerequisites</strong> Three cursed razor maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>Channeling dark energies through your blade, you poison the loyalty of those you strike. Make a melee attack or a ranged attack against a target within 30ft. If it hits the target is cursed and must make a will save. If they fail, they are filled with an overwhelming feeling of hatred for its allies until the start fo your next turn and must act in whichever way they believe to cause the most harm or hinderance to their allies. This maneuver does not change their feelings towards their enemies. </p><p>At Initiator Level 18, the duration of this effect extends for as long as they are cursed but they may attempt a Will save as a free action at the start of each of your turns to end this effect early.</p>",
+      "summary": "Your attack curses the target and causes them to violently betray their allies unless they succeed at a Will save."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "negates"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "4wAOgxvD": {
+        "name": "Cursed",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Cursed",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Cursed.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "7XfYZuOB": {
+        "name": "Hatred of its allies",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Hatred of its allies",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "description": {
+              "value": "<p>Must act to harm its allies.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvatvsn02mp03hcoi2slq9c"
+    },
+    "merritt-pow": {}
+  }
+}

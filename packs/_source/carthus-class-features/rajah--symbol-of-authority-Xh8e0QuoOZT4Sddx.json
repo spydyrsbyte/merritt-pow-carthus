@@ -1,0 +1,80 @@
+{
+  "_id": "Xh8e0QuoOZT4Sddx",
+  "_key": "!items!Xh8e0QuoOZT4Sddx",
+  "name": "Symbol of Authority",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xUFOYfugGknmm7b9",
+  "sort": 1411000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>With a grand gesture, the rajah extends their indomitable will to their allies. At 14th level, a rajah can grant one of their allies the effect of their indomitable class feature for a single Will save against a mind-affecting or fear effect. They can only do so once per round; activating this ability is a free action that can be taken even if it isn't the rajah's turn. The rajah must be able to see their ally to use this ability on them.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Rajah"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "K3cZqhG42sRm1667": {
+        "_id": "K3cZqhG42sRm1667",
+        "name": "Symbol of Authority",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "unlimited"
+        },
+        "target": {
+          "value": "one ally"
+        },
+        "uses": {
+          "cost": "0",
+          "self": {
+            "value": 1,
+            "maxFormula": "1",
+            "per": "round"
+          }
+        }
+      }
+    },
+    "scriptCalls": {
+      "LTQEUqTE": {
+        "_id": "LTQEUqTE",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "symbolOfAuthority"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ubabug7h"
+    },
+    "merritt-pow": {
+      "use": {
+        "K3cZqhG42sRm1667": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.0VsO9GVsOmROxawd"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

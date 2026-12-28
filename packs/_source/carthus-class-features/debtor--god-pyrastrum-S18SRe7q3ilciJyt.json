@@ -1,0 +1,101 @@
+{
+  "_id": "S18SRe7q3ilciJyt",
+  "_key": "!items!S18SRe7q3ilciJyt",
+  "name": "Pyrastrum",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6029000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "JM0E5b0wzml3i6Ht": {
+        "_id": "JM0E5b0wzml3i6Ht",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "tlx1MOLCQhsl3Xdp": {
+        "_id": "tlx1MOLCQhsl3Xdp",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "N99X9xBB": {
+        "_id": "N99X9xBB",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtPyrastrum",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Fire</p><p>1st—burning hands, 2nd—produce flame, 3rd—fireball, 4th—wall of fire, 5th—fire shield, 6th—fire seeds, 7th—elemental body IV (fire only), 8th—incendiary cloud, 9th—elemental swarm (fire spell only).</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "JM0E5b0wzml3i6Ht": {
+          "refill": {
+            "tag": "debtPyrastrum",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

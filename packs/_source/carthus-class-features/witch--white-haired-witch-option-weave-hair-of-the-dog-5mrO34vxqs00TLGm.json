@@ -1,0 +1,88 @@
+{
+  "_id": "5mrO34vxqs00TLGm",
+  "_key": "!items!5mrO34vxqs00TLGm",
+  "name": "Hair of the Dog",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "oyJeou5SD30nAKzk",
+  "sort": 6011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Witch"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "XmdQqdesZHoNy77z": {
+        "_id": "XmdQqdesZHoNy77z",
+        "name": "Hair of the Dog",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "max(1, floor(@class.unlevel / 2))",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "6eVlZ02S": {
+        "_id": "6eVlZ02S",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "hairOfTheDog",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When the white-haired witch successfully strikes a living foe with her hair, she can attempt to absorb aspects of the creature's biology and gain its defensive adaptations as a swift action instead of grappling as a free action. If the creature has an innate poison or is a carrier of a disease for which it takes no penalties, the witch can gain immunity to the affliction for a number of rounds equal to 1/2 her witch level. If she is already suffering from the affliction, this halts the condition as delay poison or delay disease. If the creature has a resistance or immunity to acid, cold, electricity, fire or sonic damage, the witch can grant herself one such resistance or immunity instead. The witch can absorb only one defensive trait per attack. Absorbing a defensive trait sickens the target creature for one round. Once a creature has been targeted with this ability it cannot be subjected to it again for 24 hours. A successful fortitude save from the target creature negates the nausea and prevents the witch from absorbing its defensive trait.</p><p>Leg Hair (Ex) The witch can lift herself off the ground with limbs of hair, walking with a 30 foot move speed. The hair must stand on adequate footing to hold the witch, and can lift her a distance equal to half her hair's reach. Any trip attempt against the witch targets the hair's CMD, and the hair gains a +4 to bonus to CMD vs trip attempts. This weave can be taken up to two additional times. Each additional time it is taken, the maximum height the hair can reach is increased by 5 feet, the bonus to CMD increases by +4, and the hair's move speed increases by 10 feet.</p>"
+    },
+    "tags": [
+      "Weave"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "XmdQqdesZHoNy77z": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.0ssPnQ0ATYAgeDPs",
+              "duration": "max(1, floor(@classLevel / 2))"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

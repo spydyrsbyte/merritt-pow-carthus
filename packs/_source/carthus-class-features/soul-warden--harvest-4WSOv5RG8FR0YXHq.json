@@ -1,0 +1,82 @@
+{
+  "_id": "4WSOv5RG8FR0YXHq",
+  "_key": "!items!4WSOv5RG8FR0YXHq",
+  "name": "Harvest",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "6SIvoxhVUv0Tif5Q",
+  "sort": 404000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, whenever a soul warden destroys an undead creature using channel positive energy, channel damage, or a spell with an instantaneous duration, he regains a use of channel damage. A soul warden can regain only one use of channel damage per round, and can regain a number of uses of channel damage per day up to his class level. A soul warden cannot use this to exceed his maximum number of uses of channel damage per day.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Soul Warden"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "gs4ON4CE5hfxEkgr": {
+        "_id": "gs4ON4CE5hfxEkgr",
+        "name": "Regain a Use of Channel Damage",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "xAd75lw9": {
+        "_id": "xAd75lw9",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "@class.unlevel"
+    },
+    "tag": "harvest"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ieqhj035q3j6izjt7dd4v"
+    },
+    "merritt-pow": {
+      "use": {
+        "gs4ON4CE5hfxEkgr": {
+          "refill": {
+            "tag": "channelDamage",
+            "amount": "1"
+          },
+          "note": "After destroying an undead; once a round."
+        }
+      }
+    }
+  }
+}

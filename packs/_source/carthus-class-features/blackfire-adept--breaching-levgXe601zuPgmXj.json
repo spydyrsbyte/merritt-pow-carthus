@@ -1,0 +1,74 @@
+{
+  "_id": "levgXe601zuPgmXj",
+  "_key": "!items!levgXe601zuPgmXj",
+  "name": "Breaching",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fhclv8qDF8JPE8El",
+  "sort": 504000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, when a Blackfire Adept attempts to call or summon a creature from one of her blackfire pact subtypes into an area where summoning is blocked by a magical effect (such as <em>magic circle against evil</em>, <em>forbiddance</em>, or <em>dimensional lock</em>), or when a creature within 30 feet she has called or summoned from her blackfire pact would have its attacks against a creature blocked by such an effect, as a swift action she can sacrifice a prepared spell or spell slot of the same level as the warding effect. If her caster level is higher than the caster level of the warding effect, it is immediately negated. If it is the same or lower, a caster level check (DC 11 + the caster level of the warding) is required to negate the warding effect.</p><p>At 10th level, a Blackfire Adept’s breaching can penetrate and destroy an <em>antimagic field</em>, a <em>prismatic sphere</em>, or an extradimensional shelter like a <em>mage’s magnificent mansion</em>, though a caster level check is always required regardless of the Blackfire Adept’s caster level. She can summon creatures into a naturally magic-dead area (such as the Mana Wastes) with a successful DC 31 caster level check, but the magic-dead area is not negated</p>"
+    },
+    "associations": {
+      "classes": [
+        "Blackfire Adept"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "HDMVIc2jCm4fsS3p": {
+        "_id": "HDMVIc2jCm4fsS3p",
+        "name": "Break the Ward",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "44m6jhRg": {
+        "_id": "44m6jhRg",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "breaching"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls597vgq08113j6ifv8jc3wr"
+    },
+    "merritt-pow": {
+      "use": {
+        "HDMVIc2jCm4fsS3p": {
+          "slot": {
+            "min": "1"
+          },
+          "note": "Caster level check against the warding effect."
+        }
+      }
+    }
+  }
+}

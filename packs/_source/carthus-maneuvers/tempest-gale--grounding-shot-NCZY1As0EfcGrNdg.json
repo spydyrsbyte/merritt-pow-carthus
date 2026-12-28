@@ -1,0 +1,115 @@
+{
+  "_id": "NCZY1As0EfcGrNdg",
+  "_key": "!items!NCZY1As0EfcGrNdg",
+  "name": "Grounding Shot",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "ArXdOsaPxZJzTvW9",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "tempest-gale",
+    "level": 5,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Tempest Gale (Strike)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Prerequisites</strong> Two Tempest Gale maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>Your slings and arrows can bring down even the mightiest fliers, dropping them to the earth where their wings mean nothing. Make a ranged attack. If it hits, it deals weapon damage as normal plus an additional 5d6 points of damage, and if the target of the attack is flying, they must make a reflex save or lose their ability to fly for a number of rounds equal to your initiation modifier, falling to the ground prone and taking falling damage as normal. The damage from this maneuver increases by 1d6 at 12th level and every 2 levels after.</p><p>At Initiator Level 15, the bonus damage from this strike increases to +10d6, +2d6 per 3 Initiator Levels beyond 15</p>",
+      "summary": "Your ranged attack deals extra damage and if the target is flying, they must succeed at a Fly check opposed by your Sleight of Hand check or lose the ability to fly."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "ranged",
+      "attackBonus": "",
+      "damage": "((5 + max(0, 1 + floor((@initiator.level - 12) / 2)))*(1-gte(@initiator.level, 15))+(10+2*floor((@initiator.level-15)/3))*gte(@initiator.level, 15))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "ref",
+        "dc": "",
+        "description": "flying target: negates"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "QRT5AuXd": {
+        "name": "Cannot fly",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Cannot fly",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Cannot fly.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "w6e1N9j0": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Grounding Shot)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6pzowa015103hccpu83oyt"
+    },
+    "merritt-pow": {}
+  }
+}

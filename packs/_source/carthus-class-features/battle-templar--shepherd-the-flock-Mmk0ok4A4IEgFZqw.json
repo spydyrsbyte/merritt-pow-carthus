@@ -1,0 +1,92 @@
+{
+  "_id": "Mmk0ok4A4IEgFZqw",
+  "_key": "!items!Mmk0ok4A4IEgFZqw",
+  "name": "Shepherd the Flock",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Lb5Uns3HKJkGqtM5",
+  "sort": 607000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Those under his care must be protected; a credo of the battle templar. At 6th level, the battle templar's spells take on a defensive nature as he casts them to protect himself and his allies. Whenever he casts a spell through his Reach of the Divine class feature, the target also gains a +4 sacred or profane (alignment dependent) bonus to their AC for one minute (multiple uses of this ability do not increase the duration or the protection of this ability).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Battle Templar"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "FJiZ5K3xFb15jkPY": {
+        "_id": "FJiZ5K3xFb15jkPY",
+        "name": "Shepherd the Flock",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "target of Reach of the Divine"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "yLKUmxTN": {
+        "_id": "yLKUmxTN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "shepherdTheFlock"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "xax6ic4q"
+    },
+    "merritt-pow": {
+      "use": {
+        "FJiZ5K3xFb15jkPY": {
+          "to": "target",
+          "selfToo": true,
+          "choose": [
+            {
+              "name": "Sacred",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.hLIocSaCYcgvDYoj"
+                }
+              ]
+            },
+            {
+              "name": "Profane",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.OSaqDiAnbn8GvESD"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

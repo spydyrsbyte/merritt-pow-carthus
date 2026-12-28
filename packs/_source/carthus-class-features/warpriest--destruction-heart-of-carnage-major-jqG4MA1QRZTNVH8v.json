@@ -1,0 +1,82 @@
+{
+  "_id": "jqG4MA1QRZTNVH8v",
+  "_key": "!items!jqG4MA1QRZTNVH8v",
+  "name": "Heart of Carnage (major)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6031000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "fd9pD7hKhKEES7SK": {
+        "target": "attack",
+        "text": "Heart of Carnage: +4 insight bonus"
+      }
+    },
+    "actions": {
+      "TKle7s8zm7hBIlVG": {
+        "_id": "TKle7s8zm7hBIlVG",
+        "name": "Heart of Carnage",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "LYvn9vQC": {
+        "_id": "LYvn9vQC",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 10th level, you can touch an ally and bless it with even greater destructive power. For 1 minute, the ally gains a +4 insight bonus on attack rolls made to confirm critical hits and has a 50% chance to treat any critical hit or sneak attack against it as a normal hit.</p>"
+    },
+    "tag": "destructionHeartOfCarnageMajor",
+    "tags": [
+      "Destruction"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "TKle7s8zm7hBIlVG": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

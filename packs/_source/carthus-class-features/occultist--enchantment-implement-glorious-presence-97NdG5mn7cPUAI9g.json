@@ -1,0 +1,82 @@
+{
+  "_id": "97NdG5mn7cPUAI9g",
+  "_key": "!items!97NdG5mn7cPUAI9g",
+  "name": "Glorious Presence",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6032000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "ADxMoYZgL94QqHEo": {
+        "target": "chaSkills",
+        "text": "Glorious Presence: +1 competence bonus"
+      }
+    },
+    "actions": {
+      "6WDR6lIEkyWZeoSd": {
+        "_id": "6WDR6lIEkyWZeoSd",
+        "name": "Glorious Presence",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "g1uP0KPq": {
+        "_id": "g1uP0KPq",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The implement invokes the presence of those who have worn it in the past. The implement’s wearer gains a +1 competence bonus on all Charisma-based skill checks and ability checks for every 2 points of mental focus invested in the implement, to a maximum bonus of 1 + 1 for every 4 occultist levels you possess.</p>"
+    },
+    "tag": "enchantmentImplementGloriousPresence",
+    "tags": [
+      "Enchantment Implement"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "6WDR6lIEkyWZeoSd": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

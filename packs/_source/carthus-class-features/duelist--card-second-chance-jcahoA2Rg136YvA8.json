@@ -1,0 +1,70 @@
+{
+  "_id": "jcahoA2Rg136YvA8",
+  "_key": "!items!jcahoA2Rg136YvA8",
+  "name": "Second Chance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sGKPJwJyVlhybuAE",
+  "sort": 6023000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "d0wVRGWmggs1zG8p": {
+        "_id": "d0wVRGWmggs1zG8p",
+        "name": "Counter",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "GhGaTC10": {
+        "_id": "GhGaTC10",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You may initaite this counter when you fail to hit, fail a saving throw, or fail a skill check. You may reroll your check with advantage.</p>"
+    },
+    "tag": "cardSecondChance",
+    "tags": [
+      "Professional Gambler",
+      "Special Card"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "d0wVRGWmggs1zG8p": {
+          "note": "Reroll the failed attack, save or check with advantage."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "_id": "IXX5MHsW9F4NFT8H",
+  "_key": "!items!IXX5MHsW9F4NFT8H",
+  "name": "Summon Demon",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BkER6rqkDqO3vHhC",
+  "sort": 404000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>Once per day at 4th level, a demoniac can cast <em>summon monster VI</em> to conjure one succubus, 1d3 babaus, or 1d4+1 brimoraksB6 to serve her. At 8th level, the demoniac also gains the ability to cast <em>summon monster VIII</em> once per day to conjure one hezrou, 1d3 vrocks, or 1d4+1 succubi to serve her.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Demoniac"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "oH7ktnWlKHvFQuOq": {
+        "_id": "oH7ktnWlKHvFQuOq",
+        "name": "Summon Monster VI",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "5KHXuMBZtgwyxNzA": {
+        "_id": "5KHXuMBZtgwyxNzA",
+        "name": "Summon Monster VIII",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Zbrm2AIz": {
+        "_id": "Zbrm2AIz",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1 + gte(@class.unlevel, 8)"
+    },
+    "tag": "summonDemon"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5f9xao0wan3j6ial7lgdvp"
+    },
+    "merritt-pow": {
+      "use": {
+        "oH7ktnWlKHvFQuOq": {
+          "note": "1 succubus, [[1d3]] babaus or [[1d4 + 1]] brimoraks."
+        },
+        "5KHXuMBZtgwyxNzA": {
+          "level": 8,
+          "note": "1 hezrou, [[1d3]] vrocks or [[1d4 + 1]] succubi."
+        }
+      }
+    }
+  }
+}

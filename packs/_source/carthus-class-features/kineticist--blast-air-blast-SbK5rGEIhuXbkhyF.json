@@ -1,0 +1,83 @@
+{
+  "_id": "SbK5rGEIhuXbkhyF",
+  "_key": "!items!SbK5rGEIhuXbkhyF",
+  "name": "Air Blast",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1r9qp9D4MJBhrNXg",
+  "sort": 6015000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Xi5G12W3s8zMsVEa": {
+        "_id": "Xi5G12W3s8zMsVEa",
+        "name": "Blast",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one target"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "rsak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2))d6 + ceil(@class.unlevel / 2) + max(0, @abilities.con.mod) + 2 * min(@resources.burn.value, floor(@class.unlevel / 3))",
+              "types": [
+                "bludgeoning"
+              ]
+            }
+          ]
+        },
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "attackBonus": "min(@resources.burn.value, floor(@class.unlevel / 3))"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element </strong>air; <strong>Type </strong>simple blast (Sp); <strong>Level </strong>-; <strong>Burn </strong>0</p><p><strong>Blast Type </strong>physical; <strong>Damage </strong>bludgeoning</p><hr><p>You batter a single foe with a gust of air.</p>"
+    },
+    "tag": "blastAirBlast",
+    "tags": [
+      "Simple Blasts"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Ea1EyJTPZ6U4dc9q"
+        ],
+        "not": []
+      }
+    }
+  }
+}

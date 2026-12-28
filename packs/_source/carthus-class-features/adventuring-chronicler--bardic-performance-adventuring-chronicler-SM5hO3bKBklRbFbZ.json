@@ -1,0 +1,61 @@
+{
+  "_id": "SM5hO3bKBklRbFbZ",
+  "_key": "!items!SM5hO3bKBklRbFbZ",
+  "name": "Bardic Performance (Adventuring Chronicler)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0lBz5cgJFj65DBlL",
+  "sort": 305000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 3rd level, a Pathfinder chronicler gains this ability, which functions like the bard class feature of the same name, except that the chronicler's effective bard level is 2 lower than her class level. Levels in this class stack with levels in any other class that grants a similar ability to determine her effective bard level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Adventuring Chronicler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ikNqBIzN2nBNQ2Xa": {
+        "_id": "ikNqBIzN2nBNQ2Xa",
+        "name": "Maintain for Another Round",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 4 + @abilities.cha.mod + 2 * (@class.unlevel - 3))"
+    },
+    "tag": "bardicPerformance",
+    "showInCombat": true
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5olz2o0dlp3j6inayntlcm"
+    }
+  }
+}

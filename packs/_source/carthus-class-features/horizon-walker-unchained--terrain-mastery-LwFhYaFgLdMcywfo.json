@@ -1,0 +1,112 @@
+{
+  "_id": "LwFhYaFgLdMcywfo",
+  "_key": "!items!LwFhYaFgLdMcywfo",
+  "name": "Terrain Mastery",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EFrCnTYhjCgLbtee",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 1st level, a Horizon Walker selects a favored terrain to master. While within this terrain the Horizon Walker may, as a move action, grant a +2 bonus on Climb, Stealth, Perception, Survival and Swim checks made by all allies within 30 feet who can see and hear him; this may be done in the same action as is taken to designate a previously visited locale as his hunting ground. This bonus lasts for a number of rounds equal to the Horizon Walker’s Wisdom modifier (minimum 1). At level, the Horizon Walker selects another terrain to master.</p><p>Mastery of each terrain has additional benefits, outlined below; these benefits apply to the Horizon Walker at all times whether or not he is in the relevant terrain.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Horizon Walker Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "XDQuuHofgHI5zPJC": {
+        "_id": "XDQuuHofgHI5zPJC",
+        "name": "Guide Your Allies",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft. that see and hear you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "op63Y91j": {
+        "_id": "op63Y91j",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "terrainMastery"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5h2tx311sa3j6ipqhvshu2"
+    },
+    "merritt-pow": {
+      "use": {
+        "XDQuuHofgHI5zPJC": {
+          "to": "allies",
+          "feet": 30,
+          "notSelf": true,
+          "duration": "max(1, @abilities.wis.mod)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.1W6FVMwFGamTYVcm",
+              "level": "@classLevel",
+              "duration": "max(1, @abilities.wis.mod)"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "picks": [
+        {
+          "id": "Wa0DsewLVGAtpL4A",
+          "level": 1,
+          "name": "Terrain Mastery",
+          "filters": {
+            "tag": [
+              "Terrain Mastery"
+            ],
+            "class": [
+              "Horizon Walker Unchained"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "gL01jMTzY8h5QquT",
+          "level": 3,
+          "name": "Terrain Mastery",
+          "filters": {
+            "tag": [
+              "Terrain Mastery"
+            ],
+            "class": [
+              "Horizon Walker Unchained"
+            ],
+            "pack": []
+          }
+        }
+      ]
+    }
+  }
+}

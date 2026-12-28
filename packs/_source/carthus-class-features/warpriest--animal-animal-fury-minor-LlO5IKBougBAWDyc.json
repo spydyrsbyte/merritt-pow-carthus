@@ -1,0 +1,87 @@
+{
+  "_id": "LlO5IKBougBAWDyc",
+  "_key": "!items!LlO5IKBougBAWDyc",
+  "name": "Animal Fury (minor)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "DA4u8QWErJ7bXTLr": {
+        "_id": "DA4u8QWErJ7bXTLr",
+        "name": "Animal Fury",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "OJdiugGY": {
+        "_id": "OJdiugGY",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 1st level, you can touch one ally and grant it feral features. The ally gains 2 claw attacks that each deal 1d6 points of damage if the ally is Medium or 1d4 if it’s Small, or 1 bite attack that deals 1d8 points of damage if the ally is Medium or 1d6 if it’s Small. These are primary natural attacks that replace any similar primary natural attacks the ally might have. This effect lasts for 1 minute.</p>"
+    },
+    "tag": "animalAnimalFuryMinor",
+    "tags": [
+      "Animal"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "DA4u8QWErJ7bXTLr": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

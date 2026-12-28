@@ -1,0 +1,137 @@
+{
+  "_id": "sgoYgyGbyBUa57SO",
+  "_key": "!items!sgoYgyGbyBUa57SO",
+  "name": "Eldritch Smite",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "m6i24JvEk183hRMb",
+  "sort": 6016000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bladecaster"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "vegiUfJEi7dpBd98": {
+        "_id": "vegiUfJEi7dpBd98",
+        "name": "Eldritch Smite",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1 + gte(@class.unlevel, 5) + gte(@class.unlevel, 9)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "gD15hbtx": {
+        "_id": "gD15hbtx",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The bladecaster adds 2 points of extra damage per level of the spell. If the weapon possesses an enhancement that inflicts elemental damage (such as flaming) or if the spell possesses an elemental type (such as wall of fire possessing the [Fire] type), then this bonus damage uses that energy type; otherwise it is force damage.</p>"
+    },
+    "tag": "eldritchSmite"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "vegiUfJEi7dpBd98": {
+          "slot": {
+            "kinds": [
+              "arcane"
+            ]
+          },
+          "choose": [
+            {
+              "name": "Force",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.FlSb7vte7HZhAEV8",
+                  "level": "@slot",
+                  "duration": "1 + gte(@classLevel, 5) + gte(@classLevel, 9)"
+                }
+              ]
+            },
+            {
+              "name": "Acid",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.ksCaN3PzLD6tQPq3",
+                  "level": "@slot",
+                  "duration": "1 + gte(@classLevel, 5) + gte(@classLevel, 9)"
+                }
+              ]
+            },
+            {
+              "name": "Cold",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pEpkeQlo6NWdKKi6",
+                  "level": "@slot",
+                  "duration": "1 + gte(@classLevel, 5) + gte(@classLevel, 9)"
+                }
+              ]
+            },
+            {
+              "name": "Electricity",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.1HWvnkR5vnnx0xd0",
+                  "level": "@slot",
+                  "duration": "1 + gte(@classLevel, 5) + gte(@classLevel, 9)"
+                }
+              ]
+            },
+            {
+              "name": "Fire",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.rlvmhcPu4JyOYx9D",
+                  "level": "@slot",
+                  "duration": "1 + gte(@classLevel, 5) + gte(@classLevel, 9)"
+                }
+              ]
+            },
+            {
+              "name": "Sonic",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.sKuLSPR0iHH71tbG",
+                  "level": "@slot",
+                  "duration": "1 + gte(@classLevel, 5) + gte(@classLevel, 9)"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

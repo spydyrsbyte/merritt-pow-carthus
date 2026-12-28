@@ -1,0 +1,77 @@
+{
+  "_id": "M8EOFEQWBjCENKiJ",
+  "_key": "!items!M8EOFEQWBjCENKiJ",
+  "name": "Mercy: Fatigued",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "nGNycFwKgQDKorBC",
+  "sort": 6020000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Paladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "lQt1ZGVL3tSQZKD0": {
+        "_id": "lQt1ZGVL3tSQZKD0",
+        "name": "Apply to the Healed Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "creature healed"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "8jHCpZY6": {
+        "_id": "8jHCpZY6",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The target is no longer fatigued.</p>"
+    },
+    "tag": "mercyFatigued",
+    "tags": [
+      "Mercy"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "lQt1ZGVL3tSQZKD0": {
+          "to": "target",
+          "selfToo": true,
+          "removeConditions": [
+            "fatigued"
+          ]
+        }
+      }
+    }
+  }
+}

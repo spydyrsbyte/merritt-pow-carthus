@@ -1,0 +1,77 @@
+{
+  "_id": "xukwZucJN4vBIjC1",
+  "_key": "!items!xukwZucJN4vBIjC1",
+  "name": "Sacred Flame",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "j4HBBWvpcmAILge1",
+  "sort": 203000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 2nd level, the silver pyromancer can expend a use of his channel positive energy as part of casting any spell or activating a spell-like ability with the fire descriptor, or any class or racial ability that deals fire damage. If he does so, the fire damage dealt is now half fire damage and half holy damage.</p><p>At 5th level, the silver pyromancer can expend a use of his channel positive energy as part of casting any spell or activating a spell-like ability with the fire descriptor, or any class or racial ability that deals fire damage. If he does so, the fire damage dealt is now entirely holy damage.</p><p>Neither version of this alteration stacks with any other options that change the damage type dealt by spells (i.e. Elemental Spell metamagic feat, etc), nor does it apply to fire effects created by magical items or other effects. </p>"
+    },
+    "associations": {
+      "classes": [
+        "Silver Pyromancer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "HY00x0stOzpgtGpd": {
+        "_id": "HY00x0stOzpgtGpd",
+        "name": "Turn Fire into Holy Damage",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "qeg17TTa": {
+        "_id": "qeg17TTa",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "sacredFlame"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cm0942l2500vz3j6iel7i2qlg"
+    },
+    "merritt-pow": {
+      "use": {
+        "HY00x0stOzpgtGpd": {
+          "spend": {
+            "tag": "channelEnergy",
+            "cost": 1
+          },
+          "note": "Half of the fire damage is holy, from 5th level all of it."
+        }
+      }
+    }
+  }
+}

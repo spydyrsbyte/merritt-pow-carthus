@@ -1,0 +1,101 @@
+{
+  "_id": "2xaPtgT88MgZBZkk",
+  "_key": "!items!2xaPtgT88MgZBZkk",
+  "name": "The Council of the Eight Great Mages",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6012000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "n9oYdvbYC79Coouy": {
+        "_id": "n9oYdvbYC79Coouy",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "Dr6Wcvy5LbKk55yy": {
+        "_id": "Dr6Wcvy5LbKk55yy",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "p0CD831n": {
+        "_id": "p0CD831n",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtTheCounciloftheEightGreatMages",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Magic</p><p>1st—identify, 2nd—magic mouth, 3rd—dispel magic, 4th—imbue with spell ability, 5th—spell resistance, 6th—antimagic field, 7th—spell turning, 8th—protection from spells, 9th—mage's disjunction.</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "n9oYdvbYC79Coouy": {
+          "refill": {
+            "tag": "debtTheCounciloftheEightGreatMages",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "_id": "kZU2JEPlcdcMboH9",
+  "_key": "!items!kZU2JEPlcdcMboH9",
+  "name": "Sure Shot",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "5jF2yCn4oaYFoDNZ",
+  "sort": 204000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A justiciar is skilled with crossbows. At 2nd level, she gains the ability to make a sure shot. A number of times per day equal to her class level, a justiciar may add her Charisma bonus on an attack roll made with a crossbow and deal 1 extra point of damage per justiciar level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Justicar"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "@class.unlevel"
+    },
+    "tag": "sureShot"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "jao1fe8b"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "sure": {
+          "label": "Sure Shot",
+          "types": [
+            "rwak"
+          ],
+          "groups": [
+            "crossbows"
+          ],
+          "checked": false,
+          "attack": "max(0, @abilities.cha.mod)",
+          "damage": "@classLevel",
+          "spend": {
+            "tag": "sureShot",
+            "cost": "1"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "_id": "gw4qoVP0iIYpDDxM",
+  "_key": "!items!gw4qoVP0iIYpDDxM",
+  "name": "Chop, Chop!",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "tpDiEhbcKNVrwD27",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "ironclad-cuisenaire",
+    "level": 4,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Ironclad Cuisenaire (Rush)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> Two Ironclad Cuisenaire Maneuvers</p>\n<p><strong>Initiation Action</strong> Move action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<hr>\n<p><em>“Speed is key in a busy kitchen. Those royals get impatient if they have to wait more than two minutes between courses”- Barlow Tehrak, Ironclad Cuisenaire Adept and Personal chef of King Chester Gaar III.</em></p><p>You set your feet, grit your teeth and get to work, quickly. For one round per Initiator Level, you are affected as if by the haste spell. In addition upon initiating this maneuver you increase your initiative count by your initiation modifier, potentially allowing you to move earlier during the next round. You lose all benefits of this maneuver at the end of its duration or when you recover this maneuver.</p>",
+      "summary": "Increase your speed and ability to strike"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "pUrO3VtbyWZKTgb5": {
+        "_id": "pUrO3VtbyWZKTgb5",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "QYFfpAG9": {
+        "name": "Chop, Chop!, rounds",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Chop, Chop!",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiator",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>As the haste spell. Initiative count +[[@initiation]].</p>"
+            },
+            "changes": {
+              "FeNY7Uxa": {
+                "_id": "FeNY7Uxa",
+                "formula": "1",
+                "target": "attack",
+                "type": "untyped"
+              },
+              "qBOZSkmH": {
+                "_id": "qBOZSkmH",
+                "formula": "1",
+                "target": "ac",
+                "type": "dodge"
+              },
+              "nBNLc8Wq": {
+                "_id": "nBNLc8Wq",
+                "formula": "1",
+                "target": "ref",
+                "type": "dodge"
+              },
+              "ILD46JC8": {
+                "_id": "ILD46JC8",
+                "formula": "30",
+                "target": "landSpeed",
+                "type": "enh"
+              }
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "LsbYUuXA": {
+                  "weaponOnly": true,
+                  "always": true,
+                  "attacks": "(@fullAttack)",
+                  "label": "Chop, Chop!"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "eib7r5f7"
+    },
+    "merritt-pow": {}
+  }
+}

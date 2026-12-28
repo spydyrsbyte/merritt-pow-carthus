@@ -1,0 +1,75 @@
+{
+  "_id": "1KAVXXxK3AwZzJjQ",
+  "_key": "!items!1KAVXXxK3AwZzJjQ",
+  "name": "Forbidden Wrath",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sGKPJwJyVlhybuAE",
+  "sort": 6031000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Y7Nhy1nOSTKecd3C": {
+        "_id": "Y7Nhy1nOSTKecd3C",
+        "name": "Win",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "a7f5fpgL": {
+        "_id": "a7f5fpgL",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When you add this card to your deck, add four &quot;blank cards&quot; with no effects as well. When you have all 5 of these cards in your hand, you gain a +2 luck bonus to all d20 and damage rolls for the rest of combat. This luck bonus can stack with other luck bonuses.</p>"
+    },
+    "tag": "cardForbiddenWrath",
+    "tags": [
+      "Professional Gambler",
+      "Special Card"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Y7Nhy1nOSTKecd3C": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.LKLdnfvFBUAA17uV"
+            }
+          ],
+          "note": "All five cards in hand."
+        }
+      }
+    }
+  }
+}

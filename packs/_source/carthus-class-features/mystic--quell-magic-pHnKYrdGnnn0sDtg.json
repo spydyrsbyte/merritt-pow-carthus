@@ -1,0 +1,67 @@
+{
+  "_id": "pHnKYrdGnnn0sDtg",
+  "_key": "!items!pHnKYrdGnnn0sDtg",
+  "name": "🎲 Quell Magic",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Rl2IzMpuyddIieDM",
+  "sort": 911000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Starting at 9th level, a mystic can channel her animus to act as a sort of null-magic energy, smothering active magical effects with its flow. In order to use this ability, the mystic must have identified an ongoing spell or power through a Spellcraft check or other method. As a standard action, she can spend a number of points of animus equal to or greater than that spell or power’s level to attempt to dispel that effect as if by Dispel Magic. You gain a bonus to the Caster Level check equal to the amount of animus points spent. This ability can only be used on effects within 30 feet, although the mystic does not need to identify the effect while it is within that range, and it remains suppressed even if it leaves that range.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "quellMagic",
+    "actions": {
+      "XHa3lLMC5AYzdCGh": {
+        "_id": "XHa3lLMC5AYzdCGh",
+        "sort": 0,
+        "name": "Quell Magic",
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one identified ongoing spell or power"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "fJlpFOSW": {
+        "_id": "fJlpFOSW",
+        "name": "Quell magic",
+        "value": "const { animusPoints, setAnimusPoints } = game.modules.get(\"merritt-pow\").api;\nconst text = (key, data = {}) => game.i18n.format(`MERRITT_POW.Mystic.${key}`, data);\nconst stop = (message) => {\n  ui.notifications.warn(message);\n  shared.reject = true;\n};\nconst initiator = item.$meta.initiator;\nif (!initiator) return stop(text(\"NoInitiator\"));\nconst pool = animusPoints(actor);\nconst dispels = !!item.getFlag(\"merritt-pow\", \"dispels\");\nif (pool < 1) return stop(game.i18n.format(\"MERRITT_POW.Animus.TooFew\", { cost: 1, points: pool }));\nconst { createFormGroup, createSelectInput } = foundry.applications.fields;\nconst numbers = (from, to) => Array.from({ length: Math.max(0, to - from + 1) }, (_, index) => ({ value: String(from + index), label: String(from + index) }));\nconst select = (name, label, options) => createFormGroup({ label: text(label), input: createSelectInput({ name, options }) }).outerHTML;\nconst picked = await foundry.applications.api.DialogV2.prompt({\n  window: { title: item.name },\n  classes: [\"merritt-pow\"],\n  content: select(\"level\", \"SpellLevel\", numbers(0, 9)) + (dispels ? select(\"points\", \"PointsSpent\", numbers(1, pool)) : \"\"),\n  ok: { label: text(\"Choose\"), callback: (event, button) => ({ level: Number(button.form.elements.level.value), points: Number(button.form.elements.points?.value) }) },\n  rejectClose: false\n});\nif (!picked) {\n  shared.reject = true;\n  return;\n}\nconst cost = dispels ? Math.max(picked.points, picked.level) : picked.level;\nif (cost > pool) return stop(game.i18n.format(\"MERRITT_POW.Animus.TooFew\", { cost, points: pool }));\nlet note = text(\"Suppressed\", { level: picked.level, rounds: Math.max(0, initiator.system.settings.modifier.value) });\nif (dispels) {\n  const roll = await new Roll.defaultImplementation(`1d20 + ${initiator.system.settings.level} + ${cost}`).evaluate({ allowInteractive: false });\n  note = `${text(\"CasterLevel\", { total: roll.total })} (${roll.formula})`;\n}\nif (cost) await setAnimusPoints(actor, pool - cost);\n(shared.templateData.footnotes ??= []).push({ text: note });",
+        "category": "use"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cly132pdb0ny43j6h9morug0y"
+    },
+    "merritt-pow": {
+      "dispels": true
+    }
+  }
+}

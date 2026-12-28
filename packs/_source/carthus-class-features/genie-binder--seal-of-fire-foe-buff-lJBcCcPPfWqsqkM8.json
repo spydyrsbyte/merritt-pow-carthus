@@ -1,0 +1,53 @@
+{
+  "_id": "lJBcCcPPfWqsqkM8",
+  "_key": "!items!lJBcCcPPfWqsqkM8",
+  "name": "Seal of Fire",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "tB8Emx0X585zNbAn",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "hour",
+      "value": "24",
+      "end": "initiative"
+    },
+    "eres": [
+      {
+        "formula": "10 + 10 * gte(@item.level, 5)",
+        "types": [
+          "fire"
+        ]
+      }
+    ],
+    "tag": "sealOfFireFoeBuff",
+    "description": {
+      "value": "<p>One weapon is flaming burst; sees through smoke and clouds.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "f": {
+          "label": "Seal of Fire (flaming burst)",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "dice": {
+            "count": "1",
+            "size": "6"
+          },
+          "damageTypes": [
+            "fire"
+          ]
+        }
+      }
+    }
+  }
+}

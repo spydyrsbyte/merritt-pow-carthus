@@ -1,0 +1,87 @@
+{
+  "_id": "iNFv6O6EfjkvrJpY",
+  "_key": "!items!iNFv6O6EfjkvrJpY",
+  "name": "Vampiric Skip",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7n8w61kJJVzslokp",
+  "sort": 6030000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skipper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "nHzBMBXQGTN1kV8O": {
+        "_id": "nHzBMBXQGTN1kV8O",
+        "name": "Heal for Half the Inertial Strike",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "QvC9VtsY": {
+        "_id": "QvC9VtsY",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The skipper’s inertial strike becomes a life-draining conduit. When she uses her inertial strike ability on an attack against a living, corporeal creature, with at least half your hit dice, she may choose to inflict only 1/2 her inertial strike damage and heal an equal amount of hit points. The skipper must be 4th level to select this skipping skill.</p>"
+    },
+    "tag": "skillVampiricSkip",
+    "tags": [
+      "Skipping Skills"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "nHzBMBXQGTN1kV8O": {
+          "amount": {
+            "min": 1,
+            "max": "25",
+            "label": "hit points"
+          },
+          "healing": "@amount"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "_id": "HwmATBqUeW92FH0f",
+  "_key": "!items!HwmATBqUeW92FH0f",
+  "name": "Glorious Thunder Charge",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "9OVpFK4FxehgP3tG",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "piercing-thunder",
+    "level": 6,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Piercing Thunder (Strike)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> Two Piercing Thunder maneuvers</p>\n<p><strong>Initiation Action</strong> 1 full-round action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>Brandishing his potent weapon in a glorious display of martial superiority, the disciple charges to battle his foe with determination matched by only the gods themselves. Make a charge attack that does not provoke attacks of opportunity from the target of your charge. If it hits, it deals weapon damage as normal plus an additional 8d6 points of damage, and the target must succeed at a Fortitude save or become nauseated for 1d3 rounds. Immediately after your attack, you may make an Acrobatics check to jump as a free action.</p><p>The damage from this maneuver increases by 2d6 at 15th level and every 3 levels after.</p>",
+      "summary": "Charge attack that deals +8d6 damage, does not provoke attacks of opportunity, and may nauseate the target."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((8 + 2 * max(0, 1 + floor((@initiator.level - 15) / 3))))d6",
+      "damageTypes": [],
+      "activation": "full",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "fort",
+        "dc": "",
+        "description": "negates nauseated"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "ciG0u2xX": {
+        "name": "Nauseated, 1d3 rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Nauseated (Glorious Thunder Charge)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d3",
+              "end": "initiative"
+            },
+            "conditions": [
+              "nauseated"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvmcrcx04cd03hcey37dnca"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "76KKqZIL": {
+          "any": true,
+          "label": "Charge",
+          "attack": "2",
+          "checked": true
+        }
+      }
+    }
+  }
+}

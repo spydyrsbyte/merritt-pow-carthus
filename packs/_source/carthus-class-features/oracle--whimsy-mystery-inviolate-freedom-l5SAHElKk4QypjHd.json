@@ -1,0 +1,78 @@
+{
+  "_id": "l5SAHElKk4QypjHd",
+  "_key": "!items!l5SAHElKk4QypjHd",
+  "name": "Inviolate Freedom",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6574000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "6A73pxD5Q7y6ZxND": {
+        "_id": "6A73pxD5Q7y6ZxND",
+        "name": "Inviolate Freedom",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + gte(@class.unlevel, 11) + gte(@class.unlevel, 16) + gte(@class.unlevel, 19)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You do not take kindly to those attempting to oppress you. Once per day as an immediate action when subjected to any circumstance or condition that impedes your movement, you can swap positions or conditions with another creature within 60 feet. An unwilling creature can resist this effect with a Will save (DC = 10 + half your oracle level + your Charisma modifier). The creature who you swap with becomes the receiver of such conditions instead of you. You may use this ability once per day at 11th level and one additional time at 16th and 19th. You must be at least 11th level to select this revelation.</p>"
+    },
+    "tag": "whimsyMysteryInviolateFreedom",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 11,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.sYa1OyINjVa1qQFo"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "_id": "3sr5FMmnBAQ1BpPC",
+  "_key": "!items!3sr5FMmnBAQ1BpPC",
+  "name": "Silver Crown Strike",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "888hKBm1bZ9t9J4f",
+  "sort": 709000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p> At 7th level, the landsknecht learns one of the most powerful secret techniques known to man. He adds silver crown strike to his maneuvers known, even if he cannot normally learn a maneuver of its level, and can ready and initiate it as normal.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Landsknecht"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "5gdi2aM3MoByWCH5": {
+        "_id": "5gdi2aM3MoByWCH5",
+        "name": "Silver Crown Strike",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "wbnEqbut": {
+        "_id": "wbnEqbut",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "silverCrownStrike"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "kj79jelx"
+    },
+    "merritt-pow": {
+      "use": {
+        "5gdi2aM3MoByWCH5": {
+          "expend": {
+            "types": [
+              "strike"
+            ],
+            "count": 1
+          },
+          "note": "Make a full attack with one weapon and add up all damage before damage reduction."
+        }
+      }
+    }
+  }
+}

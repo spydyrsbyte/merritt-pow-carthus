@@ -1,0 +1,94 @@
+{
+  "_id": "968lq5I31nRMCDJS",
+  "_key": "!items!968lq5I31nRMCDJS",
+  "name": "Exhausted",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "HtgKE1Mu1sBevDCa",
+  "sort": 6041000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Antipaladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "kBeL4ireG7FiysM5": {
+        "_id": "kBeL4ireG7FiysM5",
+        "name": "Afflict the Touched Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "creature touched"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Fortitude negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "uqMjrSO5": {
+        "_id": "uqMjrSO5",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The target is no longer exhausted. The paladin must have the fatigue mercy before selecting this mercy.</p>"
+    },
+    "tag": "crueltyExhausted",
+    "tags": [
+      "Cruelty"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "kBeL4ireG7FiysM5": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.M02qXunHSpFKBlj4"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 9,
+        "repeat": false,
+        "requires": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.cZpVmwCSAXu99ZVT"
+        ],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "_id": "BpZYSnnDagKEUTbW",
+  "_key": "!items!BpZYSnnDagKEUTbW",
+  "name": "Unnerving Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6123000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "AaKLv1E4ij0ZuwkD": {
+        "target": "will",
+        "text": "Unnerving Infusion: Burn 2 Associated Blasts negative, void Saving Throw Will negates Your kinetic blast sends the fear of oblivion into your foes."
+      }
+    },
+    "actions": {
+      "MtNL6aHcQSaTIByE": {
+        "_id": "MtNL6aHcQSaTIByE",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Will negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "WZYmydEg": {
+        "_id": "WZYmydEg",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> void; <strong>Type</strong> substance infusion; <strong>Level</strong> 3; <strong>Burn</strong> 2<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.5nsEctu8uFhluFt9]{negative}, @UUID[Compendium.pf1.class-abilities.Item.4rTbkpI9ZRgKrNrP]{void}<br><strong>Saving Throw</strong> Will negates</p><hr><p>Your kinetic blast sends the fear of oblivion into your foes. Whenever an infused blast deals negative energy damage to a living foe, it is shaken for 1 round.</p><p>This shaken condition doesn’t stack with itself.</p>"
+    },
+    "tag": "infusionUnnervingInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "MtNL6aHcQSaTIByE": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "2",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ICX83ovP7v4SG0HH"
+        ],
+        "not": []
+      }
+    }
+  }
+}

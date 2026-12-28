@@ -1,0 +1,85 @@
+{
+  "_id": "4tGimgyGY9sCUveB",
+  "_key": "!items!4tGimgyGY9sCUveB",
+  "name": "Tuck and Roll",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "C3ojQE539TmdGt6Y",
+  "sort": 6031000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Battle Herald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "NFsSljKF7qtE60Vf": {
+        "_id": "NFsSljKF7qtE60Vf",
+        "name": "Issue the Command",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "allies within 60 ft."
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "aG8Nb7fy": {
+        "_id": "aG8Nb7fy",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Allies apply the battle herald's inspiring command bonus on Reflex saves and Acrobatics checks.</p>"
+    },
+    "tag": "inspiringCommandsTuckAndRoll",
+    "tags": [
+      "Inspiring Commands"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "NFsSljKF7qtE60Vf": {
+          "spend": {
+            "tag": "inspiringCommand",
+            "cost": 1
+          },
+          "to": "allies",
+          "feet": 60,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.1U2B5f1tVorqDXK8",
+              "level": "1 + floor((@classLevel - 1) / 3)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

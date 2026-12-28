@@ -1,0 +1,56 @@
+{
+  "_id": "dNitQ658eUXhYSL1",
+  "_key": "!items!dNitQ658eUXhYSL1",
+  "name": "Black Knight Armor",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NTlfIsVVZW3oYFdj",
+  "sort": 204000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 2nd level, a Black Knight earns the right to wear Black Knight plate, which does not reduce his speed. While wearing this armor, the Black Knight reduces its armor check penalty by 1 and increases the maximum Dexterity bonus allowed by 1. At 5th level, these adjustments increase to 2. At 8th level, these adjustments increase to 3.</p><p><strong>Disciplines</strong>: At 3rd level, a Black Knights gains access to his first discipline, choosing one associated with his specific order. At 6th level, the Black Knight gains a second discipline, choosing from any listed as being available to “any order.” At 9th level, the Black Knight gains his third discipline, choosing this one from any of the disciplines listed below, even those from another order, with the exception of pentamic faith. When applicable, the save DC to resist a discipline’s effect is equal to 10 + the Black Knight's level + his Charisma modifier. The Black Knight can use any one discipline a number of times per day equal to the total number of disciplines he has access to, so at 3rd level he can use his discipline once per day. At 6th level, he can use both disciplines twice per day each. At 9th level, he can use all three of his disciplines three times per day.</p><p>See here for a full list of Black Knight Disciplines.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Black Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "FIGDhAyO": {
+        "_id": "FIGDhAyO",
+        "formula": "-(gte(@class.unlevel, 2) + gte(@class.unlevel, 5) + gte(@class.unlevel, 8)) * gte(@armor.type, 3)",
+        "target": "acpA",
+        "type": "untyped"
+      },
+      "sAzI8smG": {
+        "_id": "sAzI8smG",
+        "formula": "(gte(@class.unlevel, 2) + gte(@class.unlevel, 5) + gte(@class.unlevel, 8)) * gte(@armor.type, 3)",
+        "target": "mDexA",
+        "type": "untyped"
+      }
+    },
+    "contextNotes": {
+      "ZYwOJ4CpwJOuZkxR": {
+        "target": "landSpeed",
+        "text": "Black Knight plate does not reduce speed."
+      }
+    },
+    "tag": "blackKnightArmor"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5jimz80be93j6ip4owhbyc"
+    }
+  }
+}

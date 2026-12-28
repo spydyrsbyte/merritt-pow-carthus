@@ -1,0 +1,78 @@
+{
+  "_id": "bLNkfqTiIV2SDpIR",
+  "_key": "!items!bLNkfqTiIV2SDpIR",
+  "name": "Dimensional Hop (major)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6095000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "oGqhJaCXdfPsfYAp": {
+        "target": "attack",
+        "text": "Dimensional Hop: This teleportation doesn't provoke attacks of opportunity."
+      }
+    },
+    "actions": {
+      "hXvULm0kB5A7tPMV": {
+        "_id": "hXvULm0kB5A7tPMV",
+        "name": "Dimensional Hop",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "qU5E6gcG": {
+        "_id": "qU5E6gcG",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 10th level, you can teleport up to 20 feet as a move action. You can increase this distance by expending another use of your blessing—each use spent grants an additional 20 feet. You must have line of sight to your destination. This teleportation doesn’t provoke attacks of opportunity. You can bring other willing creatures with you, but each such creature requires expending one additional use of your blessing, regardless of the distance traveled. (For example, transporting yourself 40 feet costs 2 uses of your blessing, and transporting an additional person this distance costs 1 more use.)</p>"
+    },
+    "tag": "travelDimensionalHopMajor",
+    "tags": [
+      "Travel"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "hXvULm0kB5A7tPMV": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

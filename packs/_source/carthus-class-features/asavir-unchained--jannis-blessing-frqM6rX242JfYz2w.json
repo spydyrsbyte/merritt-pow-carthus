@@ -1,0 +1,86 @@
+{
+  "_id": "frqM6rX242JfYz2w",
+  "_key": "!items!frqM6rX242JfYz2w",
+  "name": "Janni’s Blessing",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Gw5PXVkPcHeFkc6K",
+  "sort": 512000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, when an asavir rolls a d20 to resolve an attack, saving throw, or skill check, she can roll twice and choose the better result. The asavir can use this ability once per day for herself and once per day for her mount. Both the asavir and her mount gain a +1 luck bonus on all saving throws.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Asavir Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "ZrAaiWgt": {
+        "_id": "ZrAaiWgt",
+        "formula": "1",
+        "target": "allSavingThrows",
+        "type": "luck"
+      }
+    },
+    "actions": {
+      "BjoWoFflzqNnFaUT": {
+        "_id": "BjoWoFflzqNnFaUT",
+        "name": "Roll Twice",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Ha4gsntN": {
+        "_id": "Ha4gsntN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "jannisBlessing"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5op8d20dxd3j6i0t8m8xzf"
+    },
+    "merritt-pow": {
+      "use": {
+        "BjoWoFflzqNnFaUT": {
+          "note": "For yourself. The mount has a use of its own."
+        }
+      }
+    }
+  }
+}

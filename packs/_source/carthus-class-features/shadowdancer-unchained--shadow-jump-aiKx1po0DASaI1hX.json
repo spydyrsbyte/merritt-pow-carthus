@@ -1,0 +1,83 @@
+{
+  "_id": "aiKx1po0DASaI1hX",
+  "_key": "!items!aiKx1po0DASaI1hX",
+  "name": "Shadow Jump",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "bDgHTBFBZAiopJFl",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A shadowdancer gains the ability to travel between shadows as if by means of a <em>Dimension Door </em>spell. Each jump takes a move action to perform, and unlike the <em>Dimension Door </em>spell, the shadowdancer can take actions after jumping. The limitation is that the magical transport must begin and end in an area with at least some dim light. A shadowdancer can jump up to a total of 40 feet each day in this way; this may be a single jump of 40 feet, two jumps of 20 feet,  or four jumps of 10 feet each. At each level, the distance a shadowdancer can jump each day doubles (80 feet at 2nd, 160 feet at 3rd, 320 feet at 4th, and 640 feet at 5th). This amount can be split among many jumps, but each one, no matter how small, counts as a 10-foot increment.</p><p><strong>Shadow Illusion</strong> <strong>(Sp)</strong>: A shadowdancer can create visual illusions. This ability functions as <em>Minor image,</em> using twice the shadowdancer's level as the caster level. A shadowdancer can use this ability once per day for every shadowdancer level she has attained and additional 4 times when she reaches 5th level. The DC for this ability is Charisma-based.</p><p>At third level, the shadowdancer can expend a use of this ability to cast <em>Mirror Image</em> as a swift action.</p><p>At fourth level, the shadowdancer can expend a use of this ability to cast <em>Major Image</em> or <em>Shadow Conjuration</em>.</p><p>At fifth level, the shadowdancer can expend two uses of this ability to cast <em>Shadow Evocation</em>.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Shadowdancer Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "rhxrAsL79McTpLBD": {
+        "_id": "rhxrAsL79McTpLBD",
+        "name": "Jump",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "5uQAlDTi": {
+        "_id": "5uQAlDTi",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "4 + 4 * gte(@class.unlevel, 2) + 8 * gte(@class.unlevel, 3) + 16 * gte(@class.unlevel, 4) + 32 * gte(@class.unlevel, 5)"
+    },
+    "tag": "shadowJump"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5lxcue01763j6g6tgivy6d"
+    },
+    "merritt-pow": {
+      "use": {
+        "rhxrAsL79McTpLBD": {
+          "amount": {
+            "min": 1,
+            "max": "@resources.shadowJump.value",
+            "label": "10-foot steps"
+          },
+          "spend": {
+            "tag": "shadowJump",
+            "cost": "@amount"
+          }
+        }
+      }
+    }
+  }
+}

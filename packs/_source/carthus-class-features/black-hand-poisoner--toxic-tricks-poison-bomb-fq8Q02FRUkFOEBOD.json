@@ -1,0 +1,80 @@
+{
+  "_id": "fq8Q02FRUkFOEBOD",
+  "_key": "!items!fq8Q02FRUkFOEBOD",
+  "name": "Poison Bomb",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DnFgL7s3sOvdFOXS",
+  "sort": 6017000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Black Hand Poisoner"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Xa4v7CyYQDgYnU8r": {
+        "_id": "Xa4v7CyYQDgYnU8r",
+        "name": "Throw a Poison Bomb",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "20"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "15"
+        }
+      }
+    },
+    "scriptCalls": {
+      "SA03YsHe": {
+        "_id": "SA03YsHe",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>As the ninja trick (Ultimate Combat 15). A black hand poisoner must possess the smoke bomb toxic trick before selecting this trick.</p>"
+    },
+    "tag": "toxicTricksPoisonBomb",
+    "tags": [
+      "Toxic Tricks",
+      "Toxic Trick"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Xa4v7CyYQDgYnU8r": {
+          "spend": {
+            "tag": "toxicTrick",
+            "cost": 1
+          },
+          "note": "One dose of inhaled poison is spent."
+        }
+      }
+    }
+  }
+}

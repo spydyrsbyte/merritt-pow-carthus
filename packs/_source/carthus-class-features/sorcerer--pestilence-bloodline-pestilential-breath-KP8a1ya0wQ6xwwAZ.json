@@ -1,0 +1,74 @@
+{
+  "_id": "KP8a1ya0wQ6xwwAZ",
+  "_key": "!items!KP8a1ya0wQ6xwwAZ",
+  "name": "Pestilential Breath",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vprAhKHrtJcVy11S",
+  "sort": 6238000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Sorcerer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 15th level, the sickness within your body finally becomes so potent that your very breath is deadly. Once per day as a standard action, you can exhale a cloud of pestilence in a 30-foot cone. Those caught in the area of this miasmic cloud receive a single Fortitude save to avoid suffering the effects of two different diseases. The DC of this save is equal to 10 + 1/2 your sorcerer level + your Charisma modifier. You can choose what two diseases you inflict on each target that succumbs to your plague breath, but they must be two different diseases chosen from the following list: blinding sickness, bubonic plague, cackle fever, filth fever, leprosy, mindfire, red ache, shakes, or slimy doom. The victim suffers the initial effects of these two diseases immediately — use the diseases’ frequency and save DC normally to determine further effects as detailed on page 557 of the Pathfinder RPG Core Rulebook. At 17th level, you can use this ability twice per day. At 20th level you can use this ability three times per day.</p>"
+    },
+    "actions": {
+      "hvohidu6ddnba24a": {
+        "_id": "hvohidu6ddnba24a",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "color": "#1eb300",
+          "size": "30",
+          "type": "cone"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "seeText"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Fortitude negates",
+          "type": "fort"
+        },
+        "sort": 0,
+        "target": {
+          "value": "30-ft. cone"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "1 + if(gt(@class.unlevel, 16), 1) + if(gte(@class.unlevel, 20), 1)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "pestilenceBloodlinePestilentialBreath",
+    "tags": [
+      "Pestilence Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

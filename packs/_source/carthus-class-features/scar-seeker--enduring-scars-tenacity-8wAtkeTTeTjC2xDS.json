@@ -1,0 +1,82 @@
+{
+  "_id": "8wAtkeTTeTjC2xDS",
+  "_key": "!items!8wAtkeTTeTjC2xDS",
+  "name": "Tenacity",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "3rbNjMxBA5E3wo1u",
+  "sort": 6012000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Scar Seeker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Iuep1MKZtq2QW4aY": {
+        "_id": "Iuep1MKZtq2QW4aY",
+        "name": "Answer a Critical Hit or Sneak Attack",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "max(1, max(@abilities.wis.mod, @abilities.cha.mod))",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "eWfoDA18": {
+        "_id": "eWfoDA18",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When a scar seeker is struck by a critical hit or sneak attack, the scar seeker can gain a +2 morale bonus on attack rolls, skill checks, ability checks, and saving throws for a number of rounds equal to his Charisma or Wisdom modifier as an immediate action. If the scar seeker already receives a morale bonus on one or more of these rolls, the morale bonus increases by 1 while this ability lasts.</p>"
+    },
+    "tag": "enduringScarsTenacity",
+    "tags": [
+      "Enduring Scars"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Iuep1MKZtq2QW4aY": {
+          "spend": {
+            "tag": "enduringScar",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.s423PHTF19hPDl0n",
+              "duration": "max(1, max(@abilities.wis.mod, @abilities.cha.mod))"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

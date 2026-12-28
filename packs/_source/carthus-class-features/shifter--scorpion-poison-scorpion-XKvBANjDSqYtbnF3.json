@@ -1,0 +1,78 @@
+{
+  "_id": "XKvBANjDSqYtbnF3",
+  "_key": "!items!XKvBANjDSqYtbnF3",
+  "name": "Poison (Scorpion)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6095000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "gM3ZdarhmPi5p7Qc": {
+        "_id": "gM3ZdarhmPi5p7Qc",
+        "name": "Take the Major Form",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "VTc42CaN": {
+        "_id": "VTc42CaN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Sting—injury; save Fort DC = 10 + half your shifter level + your Constitution modifier; frequency 1/ round for 6 rounds; effect 1d3 Strength damage; cure 2 consecutive saves.</p>"
+    },
+    "tag": "scorpionPoisonScorpion",
+    "tags": [
+      "Scorpion"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "gM3ZdarhmPi5p7Qc": {
+          "level": 4,
+          "spend": {
+            "tag": "wildShape",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "_id": "UixDbmPheeSElFh7",
+  "_key": "!items!UixDbmPheeSElFh7",
+  "name": "Elemental Armor (Electricity)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZHP1Cyvwp7DJ2HPt",
+  "sort": 6024000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Vigilante"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "AQZFGoSLP8wO1wGZ": {
+        "target": "effect",
+        "text": "In the vigilante identity. From 16th level immune to electricity."
+      }
+    },
+    "eres": [
+      {
+        "formula": "5 + 5 * gte(@class.unlevel, 8)",
+        "types": [
+          "electric"
+        ]
+      }
+    ],
+    "actions": {
+      "rfHmynE4NN5C3ShC": {
+        "_id": "rfHmynE4NN5C3ShC",
+        "name": "Damage a Creature that Strikes or Grapples You",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "a creature that hits with a natural or non-reach melee weapon, or tries to grapple"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(1 + gte(@class.unlevel, 12))d6",
+              "types": [
+                "electric"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "1hQis2Dz": {
+        "_id": "1hQis2Dz",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When in her vigilante identity, the warlock gains armor made of elemental energy. She is surrounded by a nimbus of ice, lightning, or flames, granting her resistance 5 to cold, electricity, or fire, respectively. The damage type must be chosen when she selects this talent, and it can’t be changed. At 4th level, the warlock’s armor deals 1d6 points of damage of the chosen energy type to any creature striking the warlock with a natural weapon or a non-reach melee weapon. A creature that attempts a grapple combat maneuver check against the warlock also takes this damage. A creature can take damage in this way no more than once per round. At 8th level, the energy resistance increases to 10. At 12th level, the damage increases to 2d6 points. At 16th level, the warlock becomes immune to the chosen damage type while in her vigilante identity.</p>"
+    },
+    "tag": "elementalArmorElectricity",
+    "tags": [
+      "Warlock Talent",
+      "Vigilante Talent (Warlock)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "rfHmynE4NN5C3ShC": {
+          "level": 4,
+          "note": "Once a round for each creature."
+        }
+      }
+    }
+  }
+}

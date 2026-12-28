@@ -1,0 +1,82 @@
+{
+  "_id": "wZLDV3TYx6LzNLRg",
+  "_key": "!items!wZLDV3TYx6LzNLRg",
+  "name": "Spirit Warrior",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "PD4oto3MelQ12uEv",
+  "sort": 907000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 9th level, the competence bonus provided by the rage prophet's <em>guidance </em>increases to his rage prophet level when used while battling a fey, outsider, undead, or incorporeal creature. His ability to give his armor and weapons the <em>ghost touch </em>property becomes an immediate action instead of a swift action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Rage Prophet"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "gYN5l11hohEyJtT6": {
+        "_id": "gYN5l11hohEyJtT6",
+        "name": "Ghost Touch (immediate)",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "eEoaQmdM": {
+        "_id": "eEoaQmdM",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "spiritWarrior"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5hxp1201lj3j6ijxcgplvg"
+    },
+    "merritt-pow": {
+      "use": {
+        "gYN5l11hohEyJtT6": {
+          "spend": {
+            "tag": "rageRounds",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.YtDT2Kw3Q9Rnkscx"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

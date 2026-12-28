@@ -1,0 +1,77 @@
+{
+  "_id": "rNSMvPBdVLzNmX6P",
+  "_key": "!items!rNSMvPBdVLzNmX6P",
+  "name": "Major Form (Wolverine)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6124000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "b1PAyJpbq3Cc8i84": {
+        "_id": "b1PAyJpbq3Cc8i84",
+        "name": "Take the Major Form",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "tpxN7oa4": {
+        "_id": "tpxN7oa4",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Your shape changes to that of a dire wolverine (Bestiary 279). While in this form, you gain a base speed of 30 feet, a climb speed of 10 feet, low-light vision, scent (30 feet), a bite attack (1d6 damage), and two claw attacks (1d8 damage). While in dire wolverine form, you gain the barbarian’s rage power, but can activate this rage only in a round after you’ve taken damage. You can rage for a number of rounds each day equal to your shifter level. This ability otherwise functions the same as the barbarian rage ability (unlike a dire wolverine, you can choose to end this rage voluntarily). At 8th level, you can choose two barbarian rage powers, treating your shifter level as your effective barbarian level for the purposes of meeting prerequisites. At 15th level, you are no longer fatigued at the end of your rage.</p>"
+    },
+    "tag": "wolverineMajorFormWolverine",
+    "tags": [
+      "Wolverine"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "b1PAyJpbq3Cc8i84": {
+          "level": 4,
+          "spend": {
+            "tag": "wildShape",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

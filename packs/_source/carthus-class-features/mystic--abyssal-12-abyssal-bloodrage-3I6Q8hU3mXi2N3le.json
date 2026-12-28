@@ -1,0 +1,64 @@
+{
+  "_id": "3I6Q8hU3mXi2N3le",
+  "_key": "!items!3I6Q8hU3mXi2N3le",
+  "name": "Abyssal Bloodrage",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5042000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 12th level, the morale bonus to Strength granted by your bloodrage increases by 2, but the penalty to AC becomes –4 instead of –2. At 16th level, this bonus increases by 4 instead. At 20th level, it increases by 6 instead.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "changes": {
+      "e3DMC7Z0": {
+        "_id": "e3DMC7Z0",
+        "formula": "2 + 2 * gte(@class.unlevel, 16) + 2 * gte(@class.unlevel, 20)",
+        "target": "str",
+        "type": "morale"
+      },
+      "6vKQ0xWT": {
+        "_id": "6vKQ0xWT",
+        "formula": "-2",
+        "target": "ac",
+        "type": "untyped"
+      }
+    },
+    "tags": [
+      "12th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.HtBvbCFs5FBDLL8X"
+        ],
+        "not": []
+      }
+    }
+  }
+}

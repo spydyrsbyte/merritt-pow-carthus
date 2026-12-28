@@ -1,0 +1,72 @@
+{
+  "_id": "DIDWAIaUa1XhrJck",
+  "_key": "!items!DIDWAIaUa1XhrJck",
+  "name": "Painful Reminder",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "dWFAG9Wx6A57Y7t7",
+  "sort": 6095000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Psychic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a swift action, you can cause an enemy to take 1d6 points of nonlethal damage if you dealt damage to that enemy with a spell since the start of your previous turn. You can use this ability a number of times per day equal to 3 + your Charisma modifier.</p>\n<p>This damage increases to 2d6 at 8th level and to 3d6 at 15th level.</p>"
+    },
+    "actions": {
+      "m60a5imq1fu7hxts": {
+        "_id": "m60a5imq1fu7hxts",
+        "actionType": "save",
+        "activation": {
+          "type": "swift",
+          "unchained": {
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(1 + if(gte(@class.unlevel, 8), 1) + if(gte(@class.unlevel, 15), 1))d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "nonlethal": true,
+        "sort": 0,
+        "target": {
+          "value": "creature damaged"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "3 + @abilities.cha.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "powerPainfulReminder",
+    "tags": [
+      "Discipline Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

@@ -1,0 +1,81 @@
+{
+  "_id": "tFhmzC1hDrxSMmvD",
+  "_key": "!items!tFhmzC1hDrxSMmvD",
+  "name": "Planar Channel",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "2BEdAV8UlcTcp6OT",
+  "sort": 201000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 2nd level, a Riftwarden can channel baneful planar energies against creatures with the extraplanar subtype, regardless of alignment or plane of origin, similar to the cleric’s channel energy ability. The Riftwarden deals damage dice as a cleric of a level equal to her selected spellcasting class level. This energy can only harm, not heal. This ability cannot be used with feats, magic items, etc, that modify the effects of channel energy; however any such feats or items that affect the number of uses or effective caster level of channel energy can apply. A Riftwarden can use this ability a number of times per day equal to 3 + her bonus for the relevant ability of the spellcasting class she selected. DC of this ability is equal to 10 + half of Riftwarden’s character level + her spellcasting modifier. </p>"
+    },
+    "associations": {
+      "classes": [
+        "Rift Warden Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "9C4eOreG8Delvs8l": {
+        "_id": "9C4eOreG8Delvs8l",
+        "name": "Channel",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "extraplanar creatures within 30 ft."
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@attributes.hd.total / 2) + max(@abilities.int.mod, @abilities.wis.mod, @abilities.cha.mod)",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, ceil((max(@classes.wizard.level, @classes.sorcerer.level, @classes.arcanist.level, @classes.witch.level, @classes.magus.level, @classes.bard.level, @classes.summoner.level) + max(0, @class.unlevel - 1)) / 2)))d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "30"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + max(@abilities.int.mod, @abilities.wis.mod, @abilities.cha.mod))"
+    },
+    "tag": "planarChannel"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "lzfan91w"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "_id": "iahcJGx7t2lMXCKL",
+  "_key": "!items!iahcJGx7t2lMXCKL",
+  "name": "Rage Powers",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "33HzhmzDRLNHNPJK",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Barbarian"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "QcWmJVa0GxUqhGxA": {
+        "_id": "QcWmJVa0GxUqhGxA",
+        "name": "Rage Powers",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "xRSa7a1f": {
+        "_id": "xRSa7a1f",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "ragePowers",
+    "description": {
+      "value": "<p><em>An instinctual warrior can gain the following Monk in place of rage powers. In place of spending ki points the instinctual warrior expends twice as many rounds of rage.</em></p><ul><li>Diamond Body</li><li>Diamond Mind</li><li>Diamond Soul</li></ul>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "QcWmJVa0GxUqhGxA": {
+          "spend": {
+            "tag": "rageRounds",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

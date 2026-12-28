@@ -1,0 +1,93 @@
+{
+  "_id": "eyCZj2UV5MayvjZo",
+  "_key": "!items!eyCZj2UV5MayvjZo",
+  "name": "Elemental Exile",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EmhExrN5fVC6lq5a",
+  "sort": 6287000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "YS7f9j1So5WgeG9o": {
+        "target": "will",
+        "text": "Elemental Exile: Burn 1 Saving Throw Will negates;"
+      }
+    },
+    "actions": {
+      "bPi8ioxHS65X0bCW": {
+        "_id": "bPi8ioxHS65X0bCW",
+        "name": "Use",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "wOes7m6W": {
+        "_id": "wOes7m6W",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> universal; <strong>Type</strong> utility (Sp); <strong>Level</strong> 8; <strong>Burn</strong> 1<br><strong>Saving Throw</strong> Will negates; <strong>SR</strong> yes</p><hr><p>You transport a single creature you touch to the plane associated with your element. Precise accuracy regarding a particular arrival location on the intended plane is almost impossible. The creature appears 5 to 500 miles (5d%) from your intended destination. Elemental exile transports creatures instantaneously and then ends. The creature must find other means to travel back (such as casting @UUID[Compendium.pf1.spells.q3st18udsalnyz5v]{Plane Shift} or using elemental exile again).</p>"
+    },
+    "tag": "utilityElementalExile",
+    "tags": [
+      "Utility Wild Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "bPi8ioxHS65X0bCW": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 16,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

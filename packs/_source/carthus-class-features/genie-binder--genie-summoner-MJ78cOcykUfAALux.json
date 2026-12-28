@@ -1,0 +1,76 @@
+{
+  "_id": "MJ78cOcykUfAALux",
+  "_key": "!items!MJ78cOcykUfAALux",
+  "name": "Genie Summoner",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "tB8Emx0X585zNbAn",
+  "sort": 205000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 2nd level, a genie binder adds several types of genie to the creatures she can summon using the indicated summon monster spells: djinni (summon monster V), efreeti or shaitan (summon monster VI), or marid (summon monster VII). Each time she summons a genie in this way, she must expend 1 point from her binding pool, and summoned genies cannot cast wish.</p><p>At 4th level, whenever a Genie Binder summons Genies in this manner(or when they call or bind them with planar binding or planar ally), they gain bonuses as if they were summoned while the Genie Binder possessed the Augment Summoning Feat for as long as they remain in the Genie Binder's service.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Genie Binder"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "iqjnAYDiU6cxlNhs": {
+        "_id": "iqjnAYDiU6cxlNhs",
+        "name": "Pay for a Summoned Genie",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "YVIFznCJ": {
+        "_id": "YVIFznCJ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "genieSummoner"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5j4bk7093a3j6izsi48nvg"
+    },
+    "merritt-pow": {
+      "use": {
+        "iqjnAYDiU6cxlNhs": {
+          "spend": {
+            "tag": "bindingPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

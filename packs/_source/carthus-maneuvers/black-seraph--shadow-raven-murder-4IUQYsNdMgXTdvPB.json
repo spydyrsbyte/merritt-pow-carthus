@@ -1,0 +1,141 @@
+{
+  "_id": "4IUQYsNdMgXTdvPB",
+  "_key": "!items!4IUQYsNdMgXTdvPB",
+  "name": "Shadow Raven Murder",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "rSwAKTQQmUH4ERlz",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "black-seraph",
+    "level": 6,
+    "prerequisite": 2,
+    "descriptors": [
+      "evil",
+      "mind-affecting"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Black Seraph (Strike) [evil, mind-affecting]</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> Two Black Seraph maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> 30-ft cone</p>\n<p><strong>Duration</strong> Instant</p>\n<p><strong>Saving Throw</strong> Reflex half</p>\n<hr>\n<p>The power of a Black Seraph disciple’s hatred is made manifest by summoning a swarming mass of beating wings with razor tipped wings made of shadow that he directs at his foes in a cone of terror and rage. </p><p>The initiator extends his hand or weapon and from this point a 60-ft cone of shadowy birds rip and rend at the disciple’s foes and inflict 12d6 points of profane damage; a successful Reflex save (DC 16 + initiation modifier) halves this damage. All targets within this maneuver’s effects are shaken for the disciple’s initiation modifier in rounds.</p>",
+      "summary": "A 60-ft cone of screaming, shadowy birds causing 12d6 profane damage and leaves foes shaken."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "AvHRonzfGfoBREBd": {
+        "_id": "AvHRonzfGfoBREBd",
+        "name": "Initiate",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "12d6",
+              "types": [
+                "profane"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "cone",
+          "size": "60",
+          "origin": {
+            "self": true
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": ""
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "ref",
+          "dc": "@initiator.dc",
+          "description": "half"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "A8M2STAI": {
+        "name": "Shaken, rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Shaken (Shadow Raven Murder)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "conditions": [
+              "shaken"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnv6g3h1025403hcdm39nepb"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "_id": "uhxTQbkOt1fC0u4J",
+  "_key": "!items!uhxTQbkOt1fC0u4J",
+  "name": "Maneuvers (Privateer Warlord)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "327WQQDmCCCtc0z7",
+  "sort": 6014000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warlord"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "tizoJuFWCBI5Vg6P": {
+        "_id": "tizoJuFWCBI5Vg6P",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "aSCvMxMRWxDeRGhu": {
+        "_id": "aSCvMxMRWxDeRGhu",
+        "name": "Recover Maneuvers",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "44LDjyMw": {
+        "_id": "44LDjyMw",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "maneuvers",
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Maneuvers</strong></p><p>The disciplines available to a privateer are Golden Lion, Solar Wind, Steel Serpent, Tempest Gale, and Thrashing Dragon. If the privateer does not have these disciplines’ associated skills as class skills, he gains them as class skills. He otherwise learns, readies, initiates maneuvers as a standard member of his base class.</p><p><em>This ability alters maneuvers.</em></p><p><strong>Maneuvers Readied</strong></p><p>Instead of recovering maneuvers when executing gambits, a privateer must spend a full-round action laughing intimidatingly. When he does so, he recovers a number of expended maneuvers equal to his privateer initiation modifier (minimum 1) and can make an Intimidate check to demoralize all opponents within 30 feet. This ability counts as the Dazzling Display feat for the purposes of meeting prerequisites and for effects or abilities that augment or alter the Dazzling Display feat. Alternatively, the privateer can recover a single maneuver as a standard action.</p><p><em>This ability alters maneuvers readied.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "disciplines": {
+        "list": [
+          "golden-lion",
+          "solar-wind",
+          "steel-serpent",
+          "tempest-gale",
+          "thrashing-dragon"
+        ]
+      },
+      "use": {
+        "tizoJuFWCBI5Vg6P": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "aSCvMxMRWxDeRGhu": {
+          "recover": "max(1, @initiation)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "_id": "Q2r6808D3RiAtuQR",
+  "_key": "!items!Q2r6808D3RiAtuQR",
+  "name": "Weather’s Fury",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "cNNfTZeOYQuUcnsP",
+  "sort": 607000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 6th level, a Storm Kindler can deal additional damage with her storm shape. In addition to her unarmed strike or any energy blast  damage, she deals 3d6 points of electricity damage (while in whirlwind form) or cold damage (while in vortex form) to each creature that fails its Reflex saves. This damage increases to 4d6 at 8th level, and 5d6 at 10th level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Storm Kindler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "lDR7jjhFTF9dAXIH": {
+        "_id": "lDR7jjhFTF9dAXIH",
+        "name": "Electricity (whirlwind)",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "a creature that failed its save against the storm shape"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(3 + gte(@class.unlevel, 8) + gte(@class.unlevel, 10))d6",
+              "types": [
+                "electric"
+              ]
+            }
+          ]
+        }
+      },
+      "S9xJXvjpWzHxsmtU": {
+        "_id": "S9xJXvjpWzHxsmtU",
+        "name": "Cold (vortex)",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "a creature that failed its save against the storm shape"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(3 + gte(@class.unlevel, 8) + gte(@class.unlevel, 10))d6",
+              "types": [
+                "cold"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "tag": "weathersFury"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "d7cdupop"
+    }
+  }
+}

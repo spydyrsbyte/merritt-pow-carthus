@@ -1,0 +1,88 @@
+{
+  "_id": "K44L2K2w2QTMJ4Lk",
+  "_key": "!items!K44L2K2w2QTMJ4Lk",
+  "name": "Steal Magic",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6374000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "IMeFlt1rPMUo4xON": {
+        "_id": "IMeFlt1rPMUo4xON",
+        "name": "Steal Magic",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "vjqyBIyw": {
+        "_id": "vjqyBIyw",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>On a successful sneak attack, an Ishikawa ninja can spend two ki points to transfer an ongoing magical effect from her target to herself as though she had cast Arcana Theft as the spell, using her ninja level as her effective caster level, but a duration of a stolen effect is equal to ninja’s charisma modifier. The ninja must be at least 12th level to select this trick.</p>"
+    },
+    "tag": "ishikawaClanStealMagic",
+    "tags": [
+      "Clan",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "IMeFlt1rPMUo4xON": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 2
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.PTHuIHJq5ymHU7oC"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "_id": "NsiTeRpUYasByYqv",
+  "_key": "!items!NsiTeRpUYasByYqv",
+  "name": "Throw Anything (Alchemist)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "OlDDFHvhmLxk31dI",
+  "sort": 104000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>All alchemists gain the Throw Anything feat as a bonus feat at 1st level. An alchemist adds his Intelligence modifier to damage done with splash weapons, including the splash damage if any. This bonus damage is already included in the bomb class feature.</p><hr>"
+    },
+    "associations": {
+      "classes": [
+        "Alchemist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "throwAnything"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8keh3s0cx23j6ixfx7h4av"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "splash": {
+          "label": "Splash weapon (Throw Anything)",
+          "types": [
+            "twak",
+            "rwak"
+          ],
+          "damage": "max(0, @abilities.int.mod)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "_id": "kOzaE6XyZCakXT6m",
+  "_key": "!items!kOzaE6XyZCakXT6m",
+  "name": "Healing Solution",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "GbCGwpMyO6P4cSAP",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A Thuvian Alchemist learns how to convert magical reagents into life-giving admixtures. As a full-round action, she can convert the magical energies of one extract of 1st level or higher into a special extract of <em>cure light wounds</em>. This acts as an infused extract, but it must be used before the end of her next turn or its power is lost. As part of this action she may use this created extract either on herself or on one willing adjacent creature.At 3rd level and every 2 levels thereafter, a Thuvian Alchemist gains the ability to convert extracts or spells into more powerful forms of curative magic: 3rd—<em>cure moderate wounds</em>; 5th—<em>cure serious wounds</em>; 7th—<em>cure critical wounds</em>;. In all cases, the Thuvian Alchemist must expend extracts or spells of the same level or higher as the curative spell in order to complete the conversion. At 9th level she gains the ability to create an infused extract of <em>breath of life</em>, but this requires using two extracts or spells of the same level rather than only one. </p><p>At 5th level this becomes a standard action and at 10th level this becomes a move action.</p><p><strong>Thuvian Discovery</strong>: At 2nd level and again at 4th, 6th, and 8th level, a Thuvian Alchemist gains a new alchemist discovery from one of the rare Thuvian discoveries below or from the following list: <br>bottled ooze, combine extracts, dilution, elixir of life, enhance potion, eternal potion, extend potion, healing touch, infusion, mummification, preserve organs, sandstone solution, or spontaneous healing. </p><ul><li>Bottled Elemental (Su): This functions like the bottled ooze discovery, but allows the Thuvian Alchemist to instead reconstitute an elemental that bursts forth when the bottle is broken. Creating a bottled elemental requires an extract 1 level lower than the elemental’s CR (minimum 1st level). The Thuvian Alchemist must have the bottled ooze discovery and be at least 8th level before selecting this Thuvian discovery.</li><li><em>Capture Elemental (Sp)</em>: A Thuvian Alchemist can capture an elemental inside a specially prepared bottle, vial, or flask, as if using <em>trap the soul </em>as a spell-like ability, though this ability affects only elementals. Preparing the bottle costs 500 gp per Hit Die of the elemental to be trapped and takes 1 day per 1,000 gp of value. If the Thuvian Alchemist tries to capture an elemental with too many Hit Dice, the bottle shatters. The Thuvian Alchemist must have the bottled elemental discovery and be at least 12th level before selecting this Thuvian discovery.</li><li><em>Extra Curative Enhancement (Ex)</em>: The Thuvian Alchemist can select one additional curative enhancement that she can incorporate into her healing solution</li><li><em>Shared Infusion (Su)</em>: When a Thuvian Alchemist creates an infusion extract of a spell that normally affects multiple targets, the extract can affect a number of targets equal to her Intelligence bonus (up to the maximum normally allowed for the spell), though each creature must use a standard action to imbibe the extract. Only creatures that drink from the extract within 1 round of when the first imbiber starts drinking it are affected. A Thuvian Alchemist must have the infusion discovery before selecting this discovery.</li></ul><p>The Thuvian Alchemist must still meet all prerequisites for a Thuvian discovery, including level restrictions. Thuvian Alchemist class levels stack with alchemist levels for the purpose of qualifying for and using these discoveries (but not others). Thuvian discoveries cannot be selected by characters without Thuvian Alchemist levels, but otherwise may be taken with feats and items such as extra discovery.</p><p><strong>Bombs</strong>: A Thuvian Alchemist adds half of her Thuvian Alchemist levels (rounded down) to her alchemist levels for the purpose of progressing Bombs class feature. A character without bombs class feature gains the bombs ability of an alchemist whose level is equal to half of her Thuvian Alchemist level (minimum 1).<br>Additionally she gains Healing Bomb discovery. If she already has Healing Bomb discovery then she may swap it for any alchemist’s or Thuvian Alchemist’s discovery for which she qualifies.</p><p>At 6th level, a Thuvian Alchemist may, as part of action required to create a Healing Solution, throw a Healing Bomb incorporating it affecting all creatures with Healing Solution and Curative Enhancement.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Thuvian Alchemist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "R41cYmrRU5z1jCYk": {
+        "_id": "R41cYmrRU5z1jCYk",
+        "name": "Create and Use a Solution (full round)",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "you or one willing adjacent creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "BKcND4R8l5DPj4Ee": {
+        "_id": "BKcND4R8l5DPj4Ee",
+        "name": "Create and Use a Solution (standard)",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "you or one willing adjacent creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "GBBZQCcFCFBXpzAi": {
+        "_id": "GBBZQCcFCFBXpzAi",
+        "name": "Create and Use a Solution (move)",
+        "sort": 200000,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "you or one willing adjacent creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "JyThVbCo": {
+        "_id": "JyThVbCo",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "healingSolution"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "gi0sc8ds"
+    },
+    "merritt-pow": {
+      "use": {
+        "R41cYmrRU5z1jCYk": {
+          "to": "target",
+          "choose": [
+            {
+              "name": "Cure Light Wounds",
+              "level": 1,
+              "slot": {
+                "min": "1"
+              },
+              "healing": "1d8 + min(5, @attributes.hd.total)"
+            },
+            {
+              "name": "Cure Moderate Wounds",
+              "level": 3,
+              "slot": {
+                "min": "2"
+              },
+              "healing": "2d8 + min(10, @attributes.hd.total)"
+            },
+            {
+              "name": "Cure Serious Wounds",
+              "level": 5,
+              "slot": {
+                "min": "3"
+              },
+              "healing": "3d8 + min(15, @attributes.hd.total)"
+            },
+            {
+              "name": "Cure Critical Wounds",
+              "level": 7,
+              "slot": {
+                "min": "4"
+              },
+              "healing": "4d8 + min(20, @attributes.hd.total)"
+            },
+            {
+              "name": "Breath of Life",
+              "level": 9,
+              "slot": {
+                "min": "5"
+              },
+              "healing": "5d8 + min(25, @attributes.hd.total)",
+              "note": "Uses a second extract or spell of the same level."
+            }
+          ]
+        },
+        "BKcND4R8l5DPj4Ee": {
+          "level": 5,
+          "to": "target",
+          "choose": [
+            {
+              "name": "Cure Light Wounds",
+              "level": 1,
+              "slot": {
+                "min": "1"
+              },
+              "healing": "1d8 + min(5, @attributes.hd.total)"
+            },
+            {
+              "name": "Cure Moderate Wounds",
+              "level": 3,
+              "slot": {
+                "min": "2"
+              },
+              "healing": "2d8 + min(10, @attributes.hd.total)"
+            },
+            {
+              "name": "Cure Serious Wounds",
+              "level": 5,
+              "slot": {
+                "min": "3"
+              },
+              "healing": "3d8 + min(15, @attributes.hd.total)"
+            },
+            {
+              "name": "Cure Critical Wounds",
+              "level": 7,
+              "slot": {
+                "min": "4"
+              },
+              "healing": "4d8 + min(20, @attributes.hd.total)"
+            },
+            {
+              "name": "Breath of Life",
+              "level": 9,
+              "slot": {
+                "min": "5"
+              },
+              "healing": "5d8 + min(25, @attributes.hd.total)",
+              "note": "Uses a second extract or spell of the same level."
+            }
+          ]
+        },
+        "GBBZQCcFCFBXpzAi": {
+          "level": 10,
+          "to": "target",
+          "choose": [
+            {
+              "name": "Cure Light Wounds",
+              "level": 1,
+              "slot": {
+                "min": "1"
+              },
+              "healing": "1d8 + min(5, @attributes.hd.total)"
+            },
+            {
+              "name": "Cure Moderate Wounds",
+              "level": 3,
+              "slot": {
+                "min": "2"
+              },
+              "healing": "2d8 + min(10, @attributes.hd.total)"
+            },
+            {
+              "name": "Cure Serious Wounds",
+              "level": 5,
+              "slot": {
+                "min": "3"
+              },
+              "healing": "3d8 + min(15, @attributes.hd.total)"
+            },
+            {
+              "name": "Cure Critical Wounds",
+              "level": 7,
+              "slot": {
+                "min": "4"
+              },
+              "healing": "4d8 + min(20, @attributes.hd.total)"
+            },
+            {
+              "name": "Breath of Life",
+              "level": 9,
+              "slot": {
+                "min": "5"
+              },
+              "healing": "5d8 + min(25, @attributes.hd.total)",
+              "note": "Uses a second extract or spell of the same level."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

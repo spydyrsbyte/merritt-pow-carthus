@@ -1,0 +1,70 @@
+{
+  "_id": "A0zw63Vavl46YNhF",
+  "_key": "!items!A0zw63Vavl46YNhF",
+  "name": "Ki Master",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0JZxcnDNYd017FBg",
+  "sort": 6024000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "8zOBnEQGFLDCUyEE": {
+        "_id": "8zOBnEQGFLDCUyEE",
+        "name": "Ki Master",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "WT2DihX8": {
+        "_id": "WT2DihX8",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "kiMaster",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 16th level, a kwa can learn three ki slash or two ki thrust tricks in place of a normal ninja trick or master trick. This is applied retroactively. In addition, she o can spend 1 point from her ki pool as a swift action to gain any two ki slash effects or a single ki thrust effect, or may spend 2 points to gain up to three ki slash effects or two ki thrust effects. Effects that provide a numeric bonus can be selected more than once; the effects stack.</p><p><em>This replaces the ninja trick gained at 16th level.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "8zOBnEQGFLDCUyEE": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "_id": "Gt3kVsLgDaMZ4ws5",
+  "_key": "!items!Gt3kVsLgDaMZ4ws5",
+  "name": "Outmanuever",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "8NmWrgzsNxVijzz5",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "s2uuHJyKzWKtlfJt": {
+        "_id": "s2uuHJyKzWKtlfJt",
+        "name": "Outmanuever",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "GNFiyM5l": {
+        "_id": "GNFiyM5l",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "outmanuever",
+    "description": {
+      "value": "<p>The vexing daredevil’s darting movements foil the target’s attempts to box her in. If her next attack hits, the vexing daredevil gains a +4 circumstance bonus on Acrobatics checks to move through the target’s space or threatened area for 1 round. She can also move up to half her speed after the attack hits as a free action. If she wants to use Acrobatics to move through the target’s threatened area or an enemy’s space during this movement, she must reduce her speed or the DC of the Acrobatics check increases by 10, as normal.</p>"
+    },
+    "tags": [
+      "Dazzling Feint"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "s2uuHJyKzWKtlfJt": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Oj0DUkpXOtj0sWa2"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

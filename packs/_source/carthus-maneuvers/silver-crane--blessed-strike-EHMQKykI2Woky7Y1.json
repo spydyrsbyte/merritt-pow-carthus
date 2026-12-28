@@ -1,0 +1,120 @@
+{
+  "_id": "EHMQKykI2Woky7Y1",
+  "_key": "!items!EHMQKykI2Woky7Y1",
+  "name": "Blessed Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "RRMUr5RTzpArVc2n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "silver-crane",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [
+      "Good"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Silver Crane (Strike) [Good]</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Until next turn</p>\n<hr>\n<p>By filling the Silver Crane disciple’s weapon with the strength of his celestial patrons, the warrior funnels their righteous wrath against those that are abominations in the eyes of all that is good. </p><p>The make an attack that inflicts an additional 2d6 points of New Damage Types which increases by 1d6 at 6th level and every 2 levels after.</p><p>This holy damage is doubled against undead and evil outsiders (this replaces the normal 50% bonus damage against evil outsiders).</p><p>At Initiator Level 10, an undead or evil outsider hit by this attack must make a Will save. If they fail, they are dazed for 1 round.</p>",
+      "summary": "Add holy damage to strikes"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "undead or evil outsider, level 10: negates dazed"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "82KC3eKx": {
+        "name": "Dazed, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Dazed (Blessed Strike)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "dazed"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "dfwxb3nj"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "RN7qkrXF": {
+          "any": true,
+          "label": "Undead or evil outsider",
+          "dice": {
+            "count": "(2*(2 + max(0, 1 + floor((@initiator - 6) / 2))))",
+            "size": "6"
+          },
+          "damageTypes": [
+            "sacred"
+          ]
+        },
+        "XowgEQMM": {
+          "any": true,
+          "label": "Any other target",
+          "dice": {
+            "count": "((2 + max(0, 1 + floor((@initiator - 6) / 2))))",
+            "size": "6"
+          },
+          "damageTypes": [
+            "sacred"
+          ],
+          "checked": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "_id": "mvsMzaHjTKlCLLXv",
+  "_key": "!items!mvsMzaHjTKlCLLXv",
+  "name": "Strike of Dispelling",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "oPDaP5usJXz2AHri",
+  "sort": 306000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The tactics and skills learned from the <em>Grimoire Serpentis Ferra</em> instruct disciples how to defeat the defenses and items of their primary foes: spellcasters. With this in mind, the mage hunter learns how to channel his own innate magic and blend it with the martial disciplines of the Path of War. The mage hunter initiating this strike may expend a readied strike to use this strike in its place, and he makes an attack against a target. If the attack hits, the mage hunter may immediately make a dispel check with a caster level equal to his initiator level as if he had cast a targeted <em>dispel magic</em> in addition to doing normal damage. Each effect that is dispelled using this strike inflicts an additional 1d6 points of damage to the target. This strike is treated as a supernatural ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Mage Hunter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "s9hA9xhcHr9UUTJ7": {
+        "_id": "s9hA9xhcHr9UUTJ7",
+        "name": "Strike of Dispelling",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "9RPSoYHveOhi0WqR": {
+        "_id": "9RPSoYHveOhi0WqR",
+        "name": "Damage for Dispelled Effects",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "unlimited"
+        },
+        "target": {
+          "value": "the target"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "GFbHWjcl": {
+        "_id": "GFbHWjcl",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "strikeOfDispelling"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ysjgocwx"
+    },
+    "merritt-pow": {
+      "use": {
+        "s9hA9xhcHr9UUTJ7": {
+          "expend": {
+            "types": [
+              "strike"
+            ],
+            "count": 1
+          },
+          "note": "Make an attack. On a hit, dispel check [[1d20 + @initiator]] as <em>dispel magic</em>."
+        }
+      }
+    }
+  }
+}

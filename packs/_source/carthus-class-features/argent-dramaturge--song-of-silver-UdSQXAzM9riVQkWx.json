@@ -1,0 +1,79 @@
+{
+  "_id": "UdSQXAzM9riVQkWx",
+  "_key": "!items!UdSQXAzM9riVQkWx",
+  "name": "Song of Silver",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ukq9DiuXD442xYjW",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Argent Dramaturge"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "2LtQFGoUhT5b1ELO": {
+        "_id": "2LtQFGoUhT5b1ELO",
+        "name": "Song of Silver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "all weapons within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "MK4AfBIT": {
+        "_id": "MK4AfBIT",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The recovery of the lost lyrics and melody of the famed “Song of Silver” aided the Silver Ravens immeasurably in their fight against the Chelish tyrant Barzillai Thrune. While the true “Song of Silver” must be performed in the Kintargo Opera House by a skilled performer, argent dramaturges have learned to create a lesser version of the “Song of Silver” that can take effect when performed in any location. When the argent dramaturge uses her argent performance to create the “Song of Silver,” all weapons (both natural and manufactured) within a 30-foot radius of the argent dramaturge are treated as if they were silver for the purpose of overcoming damage reduction, and a number of targets equal to the argent dramaturge’s Charisma modifier (minimum 1 target) become immune to fear effects and gain a +4 sacred bonus on saving throws against charm and compulsion effects.</p><p>At 5th level, once per day as an immediate action, an argent dramaturge can grant a single ally who is currently benefiting from the saving throw bonus from the “Song of Silver” the effects of a breath of life spell (CL = the argent dramaturge’s character level). Granting this effect immediately ends the “Song of Silver” performance, and the argent dramaturge must wait 3 rounds before activating a new “Song of Silver” (but she can activate other argent or bardic performances in the meantime).</p><p>At 5th level, the “Song of Silver” affects a 60-foot-radius area around the argent dramaturge.</p>"
+    },
+    "tag": "songOfSilver"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "2LtQFGoUhT5b1ELO": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "to": "allies",
+          "feet": 30,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.hQtSLgMGkAhu6i9T",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

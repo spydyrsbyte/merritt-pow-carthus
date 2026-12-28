@@ -1,0 +1,109 @@
+{
+  "_id": "mlrald46RPnaC7Ms",
+  "_key": "!items!mlrald46RPnaC7Ms",
+  "name": "Buzzing Cloak",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "R9gj512tt4EGtdWK",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Witch"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "A4WYAJyMr19Xy1sh": {
+        "_id": "A4WYAJyMr19Xy1sh",
+        "name": "Buzzing Cloak",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "3d8",
+              "types": [
+                "slashing"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "value": "max(1, floor(@class.unlevel / 2))",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "8wObRrXw": {
+        "_id": "8wObRrXw",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Once per day as a swift action, the witch can surround herself with a chittering aura of magical vermin, the type determined by her patron. The aura extends 10 feet in all directions, lasts for a number of rounds equal to half the witch’s level (minimum 1), and can be dismissed as a free action. While active, the aura grants a +4 enhancement bonus to natural armor and to saving throws against swarm abilities. Additionally, any creature that begins its turn within the aura takes 3d8 slashing damage (Reflex save negates, DC = hex DC). Affected creatures also take a –4 circumstance penalty on Perception checks involving sight or hearing (no save). At 12th level, the slashing damage increases to 6d8 and the bonuses become +6. At 18th level, the damage increases to 9d8 and the bonuses become +8.</p><p>You must be at least 6th level to select this hex.</p>"
+    },
+    "tag": "hexesBuzzingCloak",
+    "tags": [
+      "Hexes"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "A4WYAJyMr19Xy1sh": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.yuCvyqTxzDoO7QGL",
+              "duration": "max(1, floor(@classLevel / 2))"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

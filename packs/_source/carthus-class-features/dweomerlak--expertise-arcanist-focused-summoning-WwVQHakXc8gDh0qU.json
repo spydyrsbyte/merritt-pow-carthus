@@ -1,0 +1,70 @@
+{
+  "_id": "WwVQHakXc8gDh0qU",
+  "_key": "!items!WwVQHakXc8gDh0qU",
+  "name": "Focused Summoning",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6041000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "oKuaZ2yv": {
+        "_id": "oKuaZ2yv",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When an arcanist is on a plane other than the Material Plane, she can expend 1 point from her arcane reservoir as part of casting a spell that summons a single outsider native to that plane. If she does so, the outsider’s attacks bypass all types of DR that it has. For example, a nabasu demon, which has DR/cold iron or DR/good, would bypass both DR/cold iron and DR/good.</p>"
+    },
+    "actions": {
+      "hnbmi5alm7v4c5w6": {
+        "_id": "hnbmi5alm7v4c5w6",
+        "activation": {
+          "type": "free",
+          "unchained": {
+            "type": "free"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "arcanistExploitsFocusedSummoning",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "hnbmi5alm7v4c5w6": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

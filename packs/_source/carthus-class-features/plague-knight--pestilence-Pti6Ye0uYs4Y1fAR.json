@@ -1,0 +1,107 @@
+{
+  "_id": "Pti6Ye0uYs4Y1fAR",
+  "_key": "!items!Pti6Ye0uYs4Y1fAR",
+  "name": "Pestilence",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "OGrkoaoC4qqqPWL7",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A number of times per day equal to your 4 + Constitution modifier, when you make a successful weapon attack, unarmed strike, or natural attack, you may inflict a disease of your choice on the target as a swift action. The disease's base Save DC must be no higher than 10 + your Plague Knight level + your Constitution modifier. Regardless of the disease's usual base Save DC, the creature struck must suceed at a Fortitude saving throw with a DC of 10 + your Plague Knight level + your Constitution Modifier or contract the disease you chose, with an onset time of &quot;immediate&quot;. You gain an additional 1 use of this ability for every level in Plague Knight you reach beyond the first. The list of acceptable diseases is listed here.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Plague Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "tJRwr2RptB3coFgW": {
+        "_id": "tJRwr2RptB3coFgW",
+        "name": "Inflict a Disease",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the creature you hit"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + @class.unlevel + @abilities.con.mod",
+          "description": "negates"
+        }
+      },
+      "QvDzPMAuuvcf11tz": {
+        "_id": "QvDzPMAuuvcf11tz",
+        "name": "Mark a Diseased Creature",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one creature with a disease"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "chXVMiwW": {
+        "_id": "chXVMiwW",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 4 + @abilities.con.mod)"
+    },
+    "tag": "pestilence"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "kyipaofb"
+    },
+    "merritt-pow": {
+      "use": {
+        "QvDzPMAuuvcf11tz": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.X4PwKOP6DtDaYuPa",
+              "unique": false
+            }
+          ]
+        }
+      }
+    }
+  }
+}

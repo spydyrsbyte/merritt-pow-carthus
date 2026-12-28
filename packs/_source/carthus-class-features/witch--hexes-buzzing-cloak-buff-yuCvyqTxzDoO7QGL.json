@@ -1,0 +1,40 @@
+{
+  "_id": "yuCvyqTxzDoO7QGL",
+  "_key": "!items!yuCvyqTxzDoO7QGL",
+  "name": "Buzzing Cloak",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DeScdrgdnFyRZ5Wh",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "max(1, floor(@class.unlevel / 2))",
+      "end": "initiative"
+    },
+    "changes": {
+      "hXI8IulB": {
+        "_id": "hXI8IulB",
+        "formula": "4 + 2 * gte(@item.level, 12) + 2 * gte(@item.level, 18)",
+        "target": "nac",
+        "type": "enh"
+      },
+      "xIaNYYA1": {
+        "_id": "xIaNYYA1",
+        "formula": "4 + 2 * gte(@item.level, 12) + 2 * gte(@item.level, 18)",
+        "target": "allSavingThrows",
+        "type": "enh"
+      }
+    },
+    "tag": "hexesBuzzingCloakBuff",
+    "description": {
+      "value": "<p>From Buzzing Cloak.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

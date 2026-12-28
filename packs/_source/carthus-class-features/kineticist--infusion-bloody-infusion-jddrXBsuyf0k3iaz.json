@@ -1,0 +1,108 @@
+{
+  "_id": "jddrXBsuyf0k3iaz",
+  "_key": "!items!jddrXBsuyf0k3iaz",
+  "name": "Bloody Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6057000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "JHWe4FESQ8q7CceJ": {
+        "target": "ref",
+        "text": "Bloody Infusion: Burn 1 Associated Blasts autumn, bioelectric, bioluminescent, blizzard, bone, charnel, chilled bone, crystal, earth, fossilized, great oak, haunted, ice, injecting, metal, meteor, ravaging nature, sandstorm, shatterstorm, spring, subzero, summer, telekinetic, "
+      }
+    },
+    "actions": {
+      "dOAYUINkMayC5ifC": {
+        "_id": "dOAYUINkMayC5ifC",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Reflex negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "9IpHliLN": {
+        "_id": "9IpHliLN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Element(s) aether, earth, viscera, water, or wood; Type substance infusion; Level 1; Burn 1</p><p>Associated Blasts autumn, bioelectric, bioluminescent, blizzard, bone, charnel, chilled bone, crystal, earth, fossilized, great oak, haunted, ice, injecting, metal, meteor, ravaging nature, sandstorm, shatterstorm, spring, subzero, summer, telekinetic, venus, warped bone, winter, wood</p><p>Saving Throw Reflex negates</p><p>Your blasts have an especially sharp edge to them. Whenever an infused blast hits a foe and deals either piercing or slashing damage, that foe also takes 1 bleed damage per damage die that your blast deals. Bleed damage from this infusion does not stack with itself. Blood kineticists can select this infusion and apply it to their acid rain, blood, bloody murder, charged water, gore, petrolic, prismatic, rainbow, steam, and water blasts, though only if those blasts can be made to deal piercing or slashing damage.</p><p>BLOODY INFUSION, IMPROVED</p><p>Element(s) aether, earth, viscera, water, or wood; Type substance infusion; Level 5; Burn 4</p><p>Prerequisite(s) bloody infusion</p><p>Associated Blasts autumn, bioelectric, bioluminescent, blizzard, bone, charnel, chilled bone, crystal, earth, fossilized, great oak, haunted, ice, injecting, metal, meteor, ravaging nature, sandstorm, shatterstorm, spring, subzero, summer, telekinetic, venus, warped bone, winter, wood</p><p>Saving Throw Reflex negates</p><p>This infusion functions as bloody infusion except that bleed damage from multiple uses of this infusion stacks with itself (although it can only be applied once per round), as well as with bleed caused by bloody infusion and bleeding infusion. The Heal DC needed to end this bleeding effect increases by the amount of bleed damage from which the target is suffering. Blood kineticists can select this infusion and apply it to their acid rain, blood, bloody murder, charged water, gore, petrolic, prismatic, rainbow, steam, and water blasts, though only if those blasts can be made to deal piercing or slashing damage.</p>"
+    },
+    "tag": "infusionBloodyInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "dOAYUINkMayC5ifC": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.gexaLLYXNboyG6fD",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.9X9q7rSigakvfmxt",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ovCoKcmTAbTRDs4p",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3ZlEC46nM5VHbIyT"
+        ],
+        "not": []
+      }
+    }
+  }
+}

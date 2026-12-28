@@ -1,0 +1,86 @@
+{
+  "_id": "EIcYRfZGmda8tkE1",
+  "_key": "!items!EIcYRfZGmda8tkE1",
+  "name": "Shifting Allegiances",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fWA7BjX1bdzkQwuX",
+  "sort": 504000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 5<sup>th</sup> level, whenever you use Divine Betrayal you gain a +1 Sacred or Profane bonus to all saving throws for 1 minute. This bonus increases by 1 for every step of difference the gods alignments were (thus switching from a LG to a CE god would net you a +4 bonus to all saving throws)</p>"
+    },
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "0v5uxIBBZcp0xOz8": {
+        "_id": "0v5uxIBBZcp0xOz8",
+        "name": "After a Divine Betrayal",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "rudpPXun": {
+        "_id": "rudpPXun",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "shiftingAllegiances"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "pafnhy4w"
+    },
+    "merritt-pow": {
+      "use": {
+        "0v5uxIBBZcp0xOz8": {
+          "amount": {
+            "min": 1,
+            "max": "5",
+            "label": "bonus (1 + steps between the alignments)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.NfKNsrXZDGNeHViF",
+              "level": "@amount"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

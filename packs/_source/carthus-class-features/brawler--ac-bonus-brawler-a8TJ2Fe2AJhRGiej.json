@@ -1,0 +1,50 @@
+{
+  "_id": "a8TJ2Fe2AJhRGiej",
+  "_key": "!items!a8TJ2Fe2AJhRGiej",
+  "name": "AC Bonus (Brawler)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "WeAQpkEmQFS44gzb",
+  "sort": 407000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 4th level, when a brawler wears light or no armor, she gains a +1 dodge bonus to AC and CMD. This bonus increases by 1 at 9th, 13th, and 18th levels.</p><p>These bonuses to AC apply against touch attacks. She loses these bonuses while immobilized or helpless, wearing medium or heavy armor, or carrying a medium or heavy load.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Brawler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "ipjt76kz": {
+        "_id": "ipjt76kz",
+        "formula": "(if(and(lt(@armor.type, 2), lt(@attributes.encumbrance.level, 1)), 1)) * clamp(floor((@class.unlevel - 1) / 4), 0, 4)",
+        "target": "ac",
+        "type": "dodge"
+      },
+      "tvl84rm2": {
+        "_id": "tvl84rm2",
+        "formula": "(if(and(lt(@armor.type, 2), lt(@attributes.encumbrance.level, 1)), 1)) * clamp(floor((@class.unlevel - 1) / 4), 0, 4)",
+        "target": "cmd",
+        "type": "dodge"
+      }
+    },
+    "tag": "acBonus"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8khccs0db33j6igi8sga3o"
+    }
+  }
+}

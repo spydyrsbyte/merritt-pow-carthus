@@ -1,0 +1,104 @@
+{
+  "_id": "TBRnwGIXwFJATRSP",
+  "_key": "!items!TBRnwGIXwFJATRSP",
+  "name": "Minor Form (Snapping Turtle)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6103000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "WDeyULqGkv0An7Fh": {
+        "_id": "WDeyULqGkv0An7Fh",
+        "name": "Take the Minor Form",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "om1CtCnA7Aeioz9t": {
+        "_id": "om1CtCnA7Aeioz9t",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "lRZAD9Bp": {
+        "_id": "lRZAD9Bp",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You gain a +2 enhancement bonus to Wisdom. At 8th level, this bonus increases to +4, and at 15th level, it increases to +6.</p>"
+    },
+    "tag": "snappingTurtleMinorFormSnappingTurtle",
+    "tags": [
+      "Snapping Turtle"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "WDeyULqGkv0An7Fh": {
+          "spend": {
+            "tag": "shifterAspect",
+            "cost": 1
+          },
+          "group": {
+            "name": "minorForm",
+            "max": "1 + gte(@classLevel, 9) + gte(@classLevel, 14)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.7SxapaMv8PFQ5bwV",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "om1CtCnA7Aeioz9t": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.7SxapaMv8PFQ5bwV"
+          ]
+        }
+      }
+    }
+  }
+}

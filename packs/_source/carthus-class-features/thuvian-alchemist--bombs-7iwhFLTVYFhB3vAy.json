@@ -1,0 +1,124 @@
+{
+  "_id": "7iwhFLTVYFhB3vAy",
+  "_key": "!items!7iwhFLTVYFhB3vAy",
+  "name": "Bombs",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "GbCGwpMyO6P4cSAP",
+  "sort": 103000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A Thuvian Alchemist adds half of her Thuvian Alchemist levels (rounded down) to her alchemist levels for the purpose of progressing Bombs class feature. A character without bombs class feature gains the bombs ability of an alchemist whose level is equal to half of her Thuvian Alchemist level (minimum 1).</p><p>Additionally she gains Healing Bomb discovery. If she already has Healing Bomb discovery then she may swap it for any alchemist’s or Thuvian Alchemist’s discovery for which she qualifies.</p><p>At 6th level, a Thuvian Alchemist may, as part of action required to create a Healing Solution, throw a Healing Bomb incorporating it affecting all creatures with Healing Solution and Curative Enhancement.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Thuvian Alchemist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "mOK0wOSO3TsXaXxv": {
+        "target": "effect",
+        "text": "From 6th level a healing bomb can be thrown with the action that creates a healing solution."
+      }
+    },
+    "actions": {
+      "y4DVErEr6Bri32BV": {
+        "_id": "y4DVErEr6Bri32BV",
+        "name": "Throw a Bomb",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "20"
+        },
+        "target": {
+          "value": "one target"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "twak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(ceil((max(1, floor(@class.unlevel / 2)) + @classes.alchemist.level) / 2))d6 + @abilities.int.mod",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "touch": true,
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20
+        }
+      },
+      "T2EcULXqp7kY8dAF": {
+        "_id": "T2EcULXqp7kY8dAF",
+        "name": "Splash Damage",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "20"
+        },
+        "target": {
+          "value": "creatures within 5 ft. of the target"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor((max(1, floor(@class.unlevel / 2)) + @classes.alchemist.level) / 2) + @abilities.int.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "ceil((max(1, floor(@class.unlevel / 2)) + @classes.alchemist.level) / 2) + @abilities.int.mod",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "5"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, floor(@class.unlevel / 2)) + @abilities.int.mod * (1 - min(1, @classes.alchemist.level))"
+    },
+    "tag": "bomb"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "gi0sc8ds"
+    }
+  }
+}

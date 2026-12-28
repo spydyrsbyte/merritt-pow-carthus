@@ -1,0 +1,88 @@
+{
+  "_id": "7tsXu0ZFTd5BtQXj",
+  "_key": "!items!7tsXu0ZFTd5BtQXj",
+  "name": "Assassinate",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ROENyimHfoRnVkvl",
+  "sort": 6101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A ninja with this master trick can kill foes that are unable to defend themselves. To attempt to assassinate a target, the ninja must first study her target for 1 round as a standard action. On the following round, if the ninja makes a sneak attack against the target and the target is denied its Dexterity bonus to AC, the sneak attack has the additional effect of possibly killing the target. This attempt automatically fails if the target recognizes the ninja as an enemy. If the sneak attack is successful and the target of this attack fails a Fortitude save, it dies. The DC of this save is equal to 10 + 1/2 the ninja's level + the ninja's Charisma modifier. If the save is successful, the target still takes the sneak attack damage as normal, but it is immune to that ninja's assassinate ability for 1 day.</p>"
+    },
+    "actions": {
+      "0sXmPkw6nYjMjVGs": {
+        "_id": "0sXmPkw6nYjMjVGs",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "1"
+        },
+        "name": "Study",
+        "sort": 0,
+        "uses": {}
+      },
+      "Q4kGOJULDpKsUoxf": {
+        "_id": "Q4kGOJULDpKsUoxf",
+        "actionType": "save",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "name": "Assasinate",
+        "notes": {
+          "effect": [
+            "If the target fails it's save, it dies."
+          ]
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Fortitude negates",
+          "type": "fort"
+        },
+        "sort": 100000,
+        "uses": {}
+      }
+    },
+    "tag": "ninjaTricksAssassinate",
+    "tags": [
+      "Ninja Tricks",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

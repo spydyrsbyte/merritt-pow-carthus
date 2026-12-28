@@ -1,0 +1,124 @@
+{
+  "_id": "eG38P1QAbwkCICfQ",
+  "_key": "!items!eG38P1QAbwkCICfQ",
+  "name": "Plagiarism",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "GUTBG3kgknRmDlfh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "shattered-mirror",
+    "level": 6,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Shattered Mirror (Counter)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> Two Shattered Mirror maneuvers</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> See text</p>\n<hr>\n<p>You copy an opponent’s technique, stripping it from them in the process. You can initiate this counter in response to being targeted with a power, psi-like ability, spell, spell-like ability, or supernatural ability. You gain a +2 bonus to any saves against that effect and you gain the ability to use that ability for a number of rounds equal to your initiation modifier. If the ability is a spell, you can use it once as a spell-like ability. Otherwise, you can use the ability as often as is detailed in the ability description. Calculate the save DCs for the ability based on your initiation modifier and treat your initiator level as your caster level, manifester level, or hit dice, as appropriate for the ability.</p><p>In addition the target must make a will save or become unable to use that ability for a number of rounds equal to your initiation modifier.</p>",
+      "summary": "You temporarily steal an ability used against you."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "jZPFabcjrqOFILXn": {
+        "_id": "jZPFabcjrqOFILXn",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "save",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "seeText"
+        },
+        "save": {
+          "type": "will",
+          "dc": "@initiator.dc",
+          "description": "negates the loss of the ability"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "pbAIBPNa": {
+        "name": "Plagiarism, this turn",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Plagiarism",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "oEGSy2Ua": {
+                "_id": "oEGSy2Ua",
+                "formula": "2",
+                "target": "allSavingThrows",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6mlcbt00mu03hcejnh6d36"
+    },
+    "merritt-pow": {}
+  }
+}

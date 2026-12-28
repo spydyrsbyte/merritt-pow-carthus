@@ -1,0 +1,73 @@
+{
+  "_id": "8vlhW0tQd3lNkPbt",
+  "_key": "!items!8vlhW0tQd3lNkPbt",
+  "name": "Crippling Finish",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vXMKYGDKGdY5RCni",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ZyMkOFFVc55Os3as": {
+        "_id": "ZyMkOFFVc55Os3as",
+        "name": "Crippling Finish",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "EtTxbprK": {
+        "_id": "EtTxbprK",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "cripplingFinish",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Starting at 19th level, when the cutting blur confirms a critical hit against a creature with a strike, the cutting blur may spend 1 grit or panache point to cause the creature to automatically fail any saving throws it would have to make against the strike or any boosts applied to the strike.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ZyMkOFFVc55Os3as": {
+          "spend": {
+            "tag": "panache",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

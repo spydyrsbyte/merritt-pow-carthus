@@ -1,0 +1,82 @@
+{
+  "_id": "RdadTb3zRo86h6F6",
+  "_key": "!items!RdadTb3zRo86h6F6",
+  "name": "Vortex of Flesh",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vprAhKHrtJcVy11S",
+  "sort": 6190000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Sorcerer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 9th level, you can momentarily change into an amalgam of erratic geometric shapes once per day, lashing out at every creature in a 20-foot-radius spread around you as a standard action. This attack deals 1d6 points of bludgeoning, piercing, and slashing damage per sorcerer level. If you benefit from a spell or effect that allows you to overcome damage resistance with your natural attacks (such as magic fang), this attack ignores DR of the same type. Those caught in the area can attempt a Reflex saving throw (DC = 10 + half your sorcerer level + your Charisma modifier) for half damage. At 17th level, you can use this ability twice per day. At 20th level, you can use this ability three times per day.</p>"
+    },
+    "actions": {
+      "53wqweahvt3zs9hs": {
+        "_id": "53wqweahvt3zs9hs",
+        "actionType": "spellsave",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(@class.unlevel)d6",
+              "types": [
+                "bludgeoning",
+                "piercing",
+                "slashing"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "personal"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Reflex half",
+          "type": "ref"
+        },
+        "sort": 0,
+        "target": {
+          "value": "20-ft. radius"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "1 + if(gt(@class.unlevel, 16), 1) + if(gte(@class.unlevel, 20), 1)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "shapechangerBloodlineVortexOfFlesh",
+    "tags": [
+      "Shapechanger Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

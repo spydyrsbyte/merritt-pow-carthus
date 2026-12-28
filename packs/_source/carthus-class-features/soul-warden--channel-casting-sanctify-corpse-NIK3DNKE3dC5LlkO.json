@@ -1,0 +1,69 @@
+{
+  "_id": "NIK3DNKE3dC5LlkO",
+  "_key": "!items!NIK3DNKE3dC5LlkO",
+  "name": "Channel Casting (Sanctify Corpse)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "v6cHI9FRPgBeaOi6",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Soul Warden"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "WiMzMKL5lWNuwGBH": {
+        "_id": "WiMzMKL5lWNuwGBH",
+        "name": "Cast Sanctify Corpse",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "dNpEToFc": {
+        "_id": "dNpEToFc",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "channelCastingSanctifyCorpse",
+    "description": {
+      "value": "<p>Sanctify Corpse can be cast by expending a use of channel damage. From the next level on, it is on the spell list of one of your classes as a spell of level 1.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "WiMzMKL5lWNuwGBH": {
+          "spend": {
+            "tag": "channelDamage",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

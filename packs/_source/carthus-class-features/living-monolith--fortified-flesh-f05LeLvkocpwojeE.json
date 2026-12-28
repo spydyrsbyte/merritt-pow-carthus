@@ -1,0 +1,52 @@
+{
+  "_id": "f05LeLvkocpwojeE",
+  "_key": "!items!f05LeLvkocpwojeE",
+  "name": "Fortified Flesh",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "bEUCpqHxBttjTWHl",
+  "sort": 302000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, the flesh of a living monolith takes on the hardness of stone. A living monolith gains DR 1/— and 10% immunity to critical hits and sneak attacks (as if wearing <em>fortification </em>armor). At 5th level and again at 8th level, this DR increases by 1 and the immunity to critical hits increases by 10%. When a living monolith uses his soul stone to increase his size, these defenses temporarily increase by an additional 1 and 10%, respectively. At 5th level, a living monolith becomes immune to all diseases, including supernatural and magical diseases (such as mummy rot).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Living Monolith"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "H3BtIQrXPDwz9ucq": {
+        "target": "ac",
+        "text": "[[10 * (1 + gte(@class.unlevel, 5) + gte(@class.unlevel, 8) + min(1, @dFlags.monolithGrown.on))]]% immunity to critical hits and sneak attacks"
+      },
+      "4Gg5AfOMHO3t3LyZ": {
+        "target": "fort",
+        "text": "Immune to all diseases from 5th level."
+      }
+    },
+    "dr": [
+      {
+        "formula": "1 + gte(@class.unlevel, 5) + gte(@class.unlevel, 8) + min(1, @dFlags.monolithGrown.on)",
+        "types": []
+      }
+    ],
+    "tag": "fortifiedFlesh"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5jtbao0h0s3j6imliv2yba"
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "_id": "mkc0RKPm8l7kVBbH",
+  "_key": "!items!mkc0RKPm8l7kVBbH",
+  "name": "Maneuvers (Monk)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BTLN1DCltMW4iIMP",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A monk begins her career with knowledge of six martial maneuvers. The disciplines available to her are Iron Blade, Broken Blade, Elemental Flux, Eternal Guardian, Steel Serpent, Thrashing Dragon, and Mithral Current. The monk's initiation modifier is wisdom. See Path of War for how maneuvers work.</p><p>In order for the monk to recover maneuvers, he must take a full-round action, moving up to his speed, then granting an adjacent ally (including himself) an insight bonus to their AC and on saving throws equal to the number of maneuvers they are recovering for one round. If he does so, he recovers a number of expended maneuvers equal to his monk initiation modifier (minimum 2). Alternately, the monk may center himself and realign his ki, recovering a single maneuver as a standard action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Y2rVQO6nCULz9ql8": {
+        "_id": "Y2rVQO6nCULz9ql8",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "9pA9hJjVjEHE8mHr": {
+        "_id": "9pA9hJjVjEHE8mHr",
+        "name": "Recover Maneuvers (yourself)",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "MFP90iz7Xoxqfzfq": {
+        "_id": "MFP90iz7Xoxqfzfq",
+        "name": "Recover Maneuvers (adjacent ally)",
+        "sort": 200000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "5"
+        },
+        "target": {
+          "value": "one adjacent ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "fmAGcMi9": {
+        "_id": "fmAGcMi9",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "tag": "maneuvers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kkwiy0dml3j6ixjhf1l7w"
+    },
+    "merritt-pow": {
+      "use": {
+        "Y2rVQO6nCULz9ql8": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "9pA9hJjVjEHE8mHr": {
+          "recover": "max(2, @initiation)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.vMOpXHmvpflNDK1Y",
+              "level": "max(2, @initiation)"
+            }
+          ],
+          "note": "You move up to your speed first. The bonus equals the number of maneuvers recovered."
+        },
+        "MFP90iz7Xoxqfzfq": {
+          "to": "target",
+          "feet": 5,
+          "recover": "max(2, @initiation)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.vMOpXHmvpflNDK1Y",
+              "level": "max(2, @initiation)"
+            }
+          ],
+          "note": "You move up to your speed first."
+        }
+      },
+      "disciplines": {
+        "list": [
+          "broken-blade",
+          "elemental-flux",
+          "eternal-guardian",
+          "steel-serpent",
+          "thrashing-dragon",
+          "mithral-current"
+        ]
+      }
+    }
+  }
+}

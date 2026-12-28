@@ -1,0 +1,89 @@
+{
+  "_id": "NEEODiGaAn2PQSlY",
+  "_key": "!items!NEEODiGaAn2PQSlY",
+  "name": "Splash of the Styx",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EmhExrN5fVC6lq5a",
+  "sort": 6275000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "vvNyVmd9lDXOX6fn": {
+        "_id": "vvNyVmd9lDXOX6fn",
+        "name": "Use",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "j9V3SOVm": {
+        "_id": "j9V3SOVm",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> water; <strong>Type</strong> utility (Sp); <strong>Level</strong> 5; <strong>Burn</strong> 1<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.races.Item.nVjKDLZSRONzYm8f]{tiefling} or Planar Infusion (Abaddon, Abyss, or Hell)<br><strong>Saving Throw</strong> Will negates; <strong>SR</strong> yes</p><hr><p>You can spend 1 full round to draw upon the waters of the River Styx to erase memories of a target. This functions as @UUID[Compendium.pf1.spells.5ll7q13p0skbgonc]{Modify Memory}, except that it can only eliminate memories.</p>"
+    },
+    "tag": "utilitySplashOfTheStyx",
+    "tags": [
+      "Utility Wild Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "vvNyVmd9lDXOX6fn": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

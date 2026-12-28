@@ -1,0 +1,104 @@
+{
+  "_id": "UV4D9IgAly5BrnGz",
+  "_key": "!items!UV4D9IgAly5BrnGz",
+  "name": "Minor Form (Spider)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6107000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "XFrz0HztoyR5b1It": {
+        "_id": "XFrz0HztoyR5b1It",
+        "name": "Take the Minor Form",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "Igh9xy3VxkLXRPlz": {
+        "_id": "Igh9xy3VxkLXRPlz",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "CiTeQ7Ho": {
+        "_id": "CiTeQ7Ho",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You gain a +2 competence bonus on Climb checks, Stealth checks, saving throws against web effects (magical or otherwise), and checks to break free of webs. This bonus increases to +4 at 8th level and +6 at 15th level.</p>"
+    },
+    "tag": "spiderMinorFormSpider",
+    "tags": [
+      "Spider"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "XFrz0HztoyR5b1It": {
+          "spend": {
+            "tag": "shifterAspect",
+            "cost": 1
+          },
+          "group": {
+            "name": "minorForm",
+            "max": "1 + gte(@classLevel, 9) + gte(@classLevel, 14)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.lvkDfl4eVAce2u6V",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "Igh9xy3VxkLXRPlz": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.lvkDfl4eVAce2u6V"
+          ]
+        }
+      }
+    }
+  }
+}

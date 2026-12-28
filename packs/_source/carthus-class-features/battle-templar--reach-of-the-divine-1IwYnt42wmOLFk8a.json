@@ -1,0 +1,70 @@
+{
+  "_id": "1IwYnt42wmOLFk8a",
+  "_key": "!items!1IwYnt42wmOLFk8a",
+  "name": "Reach of the Divine",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Lb5Uns3HKJkGqtM5",
+  "sort": 203000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 2nd level, the battle templar is capable of aiding an ally with every strike of his weapon or bash of his shield through the use of his divine magic. Whenever the battle templar initiates a martial strike, he may cast a divine spell (with a level equal to or less than the level of the strike initiated) on himself or an ally within touch range as a move action. He must cast this defensively if he is casting within a threatened area to avoid provoking attacks of opportunity.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Battle Templar"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "dXcFgaI5FpGRHUep": {
+        "_id": "dXcFgaI5FpGRHUep",
+        "name": "Cast a Divine Spell",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "you or an ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "YHGnP1ZT": {
+        "_id": "YHGnP1ZT",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "reachOfTheDivine"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "xax6ic4q"
+    },
+    "merritt-pow": {
+      "use": {
+        "dXcFgaI5FpGRHUep": {
+          "note": "The spell's level cannot be higher than the strike's level."
+        }
+      }
+    }
+  }
+}

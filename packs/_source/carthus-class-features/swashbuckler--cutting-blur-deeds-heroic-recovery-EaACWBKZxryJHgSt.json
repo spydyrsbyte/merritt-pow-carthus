@@ -1,0 +1,70 @@
+{
+  "_id": "EaACWBKZxryJHgSt",
+  "_key": "!items!EaACWBKZxryJHgSt",
+  "name": "Heroic Recovery",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vXMKYGDKGdY5RCni",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "rTglfRrk0NYSNlve": {
+        "_id": "rTglfRrk0NYSNlve",
+        "name": "Heroic Recovery",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "AzSPwmo1": {
+        "_id": "AzSPwmo1",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "heroicRecovery",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Starting at 1st level, a cutting blur may spend 1 grit or panache point as a swift action to recover a single expended maneuver</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "rTglfRrk0NYSNlve": {
+          "spend": {
+            "tag": "panache",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

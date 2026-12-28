@@ -1,0 +1,68 @@
+{
+  "_id": "TwQQ0PFqhzjeDAEm",
+  "_key": "!items!TwQQ0PFqhzjeDAEm",
+  "name": "Silencing Strike",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XFfT5yWtId571sDA",
+  "sort": 6014000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Investigator"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "description": {
+      "value": "<p>When the investigator deals damage with a studied strike, the target must succeed at a Fortitude save or be unable to speak for 1d4+1 rounds. A successful save reduces the duration to 1 round. This talent has no effect on creatures immune to critical hits. An investigator must be at least 15th level to select this talent.</p>"
+    },
+    "actions": {
+      "zw03ahs0fmax4pym": {
+        "_id": "zw03ahs0fmax4pym",
+        "actionType": "save",
+        "activation": {
+          "type": "special",
+          "unchained": {
+            "type": "special"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "1d4 +1"
+        },
+        "name": null,
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Fortitude reduces duration to 1 round",
+          "type": "fort"
+        },
+        "sort": 0,
+        "uses": {}
+      }
+    },
+    "tag": "investigatorTalentsSilencingStrike",
+    "tags": [
+      "Investigator Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 15,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

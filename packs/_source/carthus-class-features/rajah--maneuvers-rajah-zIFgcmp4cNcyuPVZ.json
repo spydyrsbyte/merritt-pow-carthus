@@ -1,0 +1,178 @@
+{
+  "_id": "zIFgcmp4cNcyuPVZ",
+  "_key": "!items!zIFgcmp4cNcyuPVZ",
+  "name": "Maneuvers (Rajah)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xUFOYfugGknmm7b9",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A rajah begins their career with knowledge of three martial maneuvers. At 1st level, the martial monarch selects four of the following disciplines and treats those as the disciplines available to them: Steel Blade, Abjurant Champion, Golden Lion, Scarlet Throne, Solar Wind, and one discipline of the initiator's choice.</p><p>A martial monarch's initiation modifier is Charisma. See Path of War for how maneuvers work.</p><p>In order for the rajah to recover maneuvers, they must fan the flames of war, turning the embers of combat within them into a surge of roaring flame. The Rajah makes a ranged touch attack against a creature within close range. They can choose to make this attack through one of their vassals if they wish. On a successful hit the target takes 1d6 points of damage for every maneuver the rajah currently has expended, then the rajah regains their initiation modifier in maneuvers. If the attack misses the Rajah recovers a single maneuver. If this attack hits the rajah, or the ally who the rajah initiated the attack through, gains temp hp equal to the damage dealt. Tthese temp hit points last until the start of the rajahs next turn.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Rajah"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "x1bgDKtOxJAnKu8o": {
+        "_id": "x1bgDKtOxJAnKu8o",
+        "name": "Fan the Flames",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "rsak",
+        "touch": true,
+        "ability": {
+          "attack": "dex",
+          "critMult": 2
+        }
+      },
+      "UkCAvBWxUie2x2oS": {
+        "_id": "UkCAvBWxUie2x2oS",
+        "name": "Recover after a Hit",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "igZuibltJTHh4ZXb": {
+        "_id": "igZuibltJTHh4ZXb",
+        "name": "Recover after a Miss",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "sIkRp08ZMtEyT94R": {
+        "_id": "sIkRp08ZMtEyT94R",
+        "name": "Choose",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        }
+      }
+    },
+    "scriptCalls": {
+      "D74B4WmN": {
+        "_id": "D74B4WmN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      },
+      "zHvIJXKt": {
+        "_id": "zHvIJXKt",
+        "name": "Choose",
+        "value": "if (action.name !== \"Choose\") return;\nshared.reject = true;\ngame.modules.get(\"merritt-pow\").api.openChoices(item);",
+        "category": "use"
+      }
+    },
+    "tag": "rajahManeuvers",
+    "showInCombat": true
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ubabug7h"
+    },
+    "merritt-pow": {
+      "use": {
+        "UkCAvBWxUie2x2oS": {
+          "recover": "max(1, @initiation)",
+          "recoverOnly": true
+        },
+        "igZuibltJTHh4ZXb": {
+          "recover": 1,
+          "recoverOnly": true
+        }
+      },
+      "attackOptions": {
+        "flames": {
+          "label": "Expended maneuvers",
+          "own": true,
+          "always": true,
+          "quiet": true,
+          "dice": {
+            "count": "@expended",
+            "size": "6"
+          },
+          "multiplied": true
+        }
+      },
+      "disciplines": {
+        "list": [],
+        "choice": [
+          {
+            "count": 4,
+            "options": [
+              "steel-blade",
+              "abjurant-champion",
+              "golden-lion",
+              "scarlet-throne",
+              "solar-wind"
+            ],
+            "alignment": ""
+          },
+          {
+            "count": 1,
+            "options": [],
+            "alignment": ""
+          }
+        ]
+      }
+    }
+  }
+}

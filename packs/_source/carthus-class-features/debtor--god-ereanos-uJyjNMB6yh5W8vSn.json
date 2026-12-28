@@ -1,0 +1,101 @@
+{
+  "_id": "uJyjNMB6yh5W8vSn",
+  "_key": "!items!uJyjNMB6yh5W8vSn",
+  "name": "Ereanos",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6017000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "17V7pCdZVkP1YItj": {
+        "_id": "17V7pCdZVkP1YItj",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "GqMF5Uw2GkUD3Bzi": {
+        "_id": "GqMF5Uw2GkUD3Bzi",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "mwiRN4M7": {
+        "_id": "mwiRN4M7",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtEreanos",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Weather (Storms subdomain)</p><p>1st—obscuring mist, 2nd—fog cloud, 3rd—call lightning, 4th—sleet storm, 5th—call lightning storm, 6th—sirocco, 7th—control weather, 8th—whirlwind, 9th—storm of vengeance.</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "17V7pCdZVkP1YItj": {
+          "refill": {
+            "tag": "debtEreanos",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

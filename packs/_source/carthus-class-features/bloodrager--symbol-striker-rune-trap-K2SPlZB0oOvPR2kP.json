@@ -1,0 +1,71 @@
+{
+  "_id": "K2SPlZB0oOvPR2kP",
+  "_key": "!items!K2SPlZB0oOvPR2kP",
+  "name": "Rune Trap",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fX2qXDDjzdxUs2Z8",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bloodrager"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "H9EsDuO0scloal3v": {
+        "_id": "H9EsDuO0scloal3v",
+        "name": "Rune Trap",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6 + floor(@class.unlevel / 2)",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "value": "max(1, @class.unlevel)",
+          "units": "minute"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @abilities.cha.mod)"
+    },
+    "tag": "runeTrap",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 9th level, as a standard action, the symbol striker can use a melee weapon to place a rune trap in any adjacent square. Any creature entering a square containing a rune trap takes 1d6 points of damage plus 1 additional point of damage for every 2 bloodrager levels the symbol striker has. This rune deals either acid, cold, electricity, or fire damage, which is decided at the rune’s creation. The rune is slightly visible requiring a DC 10 + ½ bloodrager’s level + charisma modifier perception check to notice and lasts a number of minutes equal to the symbol striker’s bloodrager level or until discharged. A symbol striker cannot create a rune trap in a square occupied by another creature. This rune counts as a 1st-level spell for the purpose of dispelling. A creature can disarm the rune by succeeding at a DC 26 Disable Device check. The symbol striker can use this ability a number of times per day equal to 3 plus his Charisma modifier.</p><p><em>This replaces the bloodline feat gained at 9th level.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

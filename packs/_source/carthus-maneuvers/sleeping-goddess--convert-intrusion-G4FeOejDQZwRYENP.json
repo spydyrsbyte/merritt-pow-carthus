@@ -1,0 +1,124 @@
+{
+  "_id": "G4FeOejDQZwRYENP",
+  "_key": "!items!G4FeOejDQZwRYENP",
+  "name": "Convert Intrusion",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "IY8lKXXqGNltzc7H",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "sleeping-goddess",
+    "level": 6,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Sleeping Goddess (Counter)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> Two Sleeping Goddess maneuvers</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Personal and 30 ft. (see text)</p>\n<p><strong>Target</strong> You (see text)</p>\n<p><strong>Duration</strong> 1 round (see text)</p>\n<hr>\n<p>With a practiced flourish of your weapon and a surge of spiritual might, you tear magic asunder and redirect its power to assist your allies. You can initiate this counter when in response to being targeted by or within the area of a power, psi-like ability, spell, or spell-like ability. Make a Heal check with a DC of 11 + the effect's caster. If you succeed you and all allies within 30 feet gain a competence bonus on saving throws against this effect equal to half your initiator modifier for one round and and the benefits of the Evasion and Stalwart features against this effect.</p><p><strong>Augment: </strong>You can augment this maneuver in one or more of the following ways:</p><ul><li><strong>Augment</strong>: 2X PP: This counter’s effects apply for X rounds instead of just against the triggering effect.</li><li><strong>Augment</strong>: X PP: If you pass the Autopynosis check, negate the triggering spell’s effect, as long as its caster level (or equivalent) is no higher than 4X.</li><li><strong>Augment</strong>: Psionic Focus: You may use this counter when an ally within 60 feet is targeted instead, applying its effects to them (you still make the Autohypnosis check).</li></ul>",
+      "summary": "Make an heal check to transform an opponent’s spell into a bonus on saving throws for your allies."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "ua9UsHc2adbHuLGF": {
+        "_id": "ua9UsHc2adbHuLGF",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You (see text)"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "heal",
+      "bonus": ""
+    },
+    "effects": {
+      "9lHDgwVS": {
+        "name": "Convert Intrusion, 1 round",
+        "to": "allies",
+        "feet": "30",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Convert Intrusion",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Evasion and stalwart against this effect.</p>"
+            },
+            "changes": {
+              "zBIn0uyI": {
+                "_id": "zBIn0uyI",
+                "formula": "floor(@initiation/2)",
+                "target": "allSavingThrows",
+                "type": "competence"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "sx2lzdmh"
+    },
+    "merritt-pow": {}
+  }
+}

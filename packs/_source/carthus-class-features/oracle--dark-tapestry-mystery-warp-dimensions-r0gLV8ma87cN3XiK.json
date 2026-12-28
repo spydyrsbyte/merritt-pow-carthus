@@ -1,0 +1,81 @@
+{
+  "_id": "r0gLV8ma87cN3XiK",
+  "_key": "!items!r0gLV8ma87cN3XiK",
+  "name": "Warp Dimensions",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6145000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "efi56UoqafkCF0Eu": {
+        "_id": "efi56UoqafkCF0Eu",
+        "name": "Warp Dimensions",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "creatures in the area"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "30"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Your very presence distorts the dimensions in a 30-foot radius. Any creature that attempts to utilize a teleportation effect within this radius must succeed a caster level check (DC = 10 + half of your oracle level + your Charisma modifier) or the teleport effect fails. If the effect fails, the creature that attempted to create that effect must succeed at a Fortitude save (DC 10 + 1/2 your oracle level + your Charisma modifier) or be stunned for 1 round. Activating and disabling this aura is a standard action. You must be at least 9th level to choose this revelation.</p>"
+    },
+    "tag": "darkTapestryMysteryWarpDimensions",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 9,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.i7mvwN1ckRrrDS51"
+        ],
+        "not": []
+      }
+    }
+  }
+}

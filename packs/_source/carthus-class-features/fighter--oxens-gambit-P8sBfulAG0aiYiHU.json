@@ -1,0 +1,128 @@
+{
+  "_id": "P8sBfulAG0aiYiHU",
+  "_key": "!items!P8sBfulAG0aiYiHU",
+  "name": "Oxen’s Gambit",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "I2wwlVtc2dNQ9Qht",
+  "sort": 6039000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Fighter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "VufsV8hdUBHYWe3R": {
+        "_id": "VufsV8hdUBHYWe3R",
+        "name": "Begin the Gambit",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "2CXnROr9q2PmkkCT": {
+        "_id": "2CXnROr9q2PmkkCT",
+        "name": "Success",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "oCe6pEwzXYEv5wpe": {
+        "_id": "oCe6pEwzXYEv5wpe",
+        "name": "Failure (Rake)",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "dL85jIB1": {
+        "_id": "dL85jIB1",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Risk:</strong> The fighter attempts a drag combat maneuver against an opponent.</p><p><strong>Reward:</strong> The fighter boldly grabs his target and drags them around while inspiring his allies to action; for every 5 feet the fighter drags the opponent, his allies (other than himself) may move 5 feet without provoking attacks of opportunity as a free action, even if it isn’t their turns.</p>"
+    },
+    "tag": "oxensGambit",
+    "tags": [
+      "Gambit"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "VufsV8hdUBHYWe3R": {
+          "combat": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.AcMY6BIHCDqAC5uA",
+              "level": "max(0, floor(@initiation / 2))"
+            }
+          ]
+        },
+        "2CXnROr9q2PmkkCT": {
+          "recover": "max(1, @initiation)",
+          "note": "For every 5 feet of the drag, your allies can move 5 feet as a free action without provoking. A maneuver initiated as part of the gambit cannot be recovered."
+        },
+        "oCe6pEwzXYEv5wpe": {
+          "recover": 1,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pzxK9SueTpZ2jwG9"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

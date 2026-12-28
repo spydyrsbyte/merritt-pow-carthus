@@ -1,0 +1,80 @@
+{
+  "_id": "tLSMnE8gW5BxHH8R",
+  "_key": "!items!tLSMnE8gW5BxHH8R",
+  "name": "Fast Healing",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fP7p3EgoCbApXxnJ",
+  "sort": 312000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, you gain fast healing at the rate shown in the table. Until 8th level, this fast healing is stopped for 1 round whenever you are hurt by a silver weapon. </p>"
+    },
+    "associations": {
+      "classes": [
+        "Vampire"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "7kZxW58Pj0gp8Mw3": {
+        "target": "effect",
+        "text": "Fast healing [[lookup(@class.unlevel, 0, 0, 0, 1, 2, 3, 3, 4, 5)]]; until 8th level it stops for 1 round after damage from a silver weapon."
+      }
+    },
+    "actions": {
+      "I1BdxCzCKRjCxseD": {
+        "_id": "I1BdxCzCKRjCxseD",
+        "name": "Heal at the Start of the Turn",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "bSHwtjay": {
+        "_id": "bSHwtjay",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "fastHealing"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "iuerzqus"
+    },
+    "merritt-pow": {
+      "use": {
+        "I1BdxCzCKRjCxseD": {
+          "level": 3,
+          "healing": "lookup(@classLevel, 0, 0, 0, 1, 2, 3, 3, 4, 5)"
+        }
+      }
+    }
+  }
+}

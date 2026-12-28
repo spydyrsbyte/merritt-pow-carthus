@@ -1,0 +1,86 @@
+{
+  "_id": "6HlrD76C8JOhQWGM",
+  "_key": "!items!6HlrD76C8JOhQWGM",
+  "name": "Dual Mind",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "qHgIuEEPQxjCTpdM",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Master Chymist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "wHO31opx": {
+        "_id": "wHO31opx",
+        "formula": "2",
+        "target": "will",
+        "type": "untyped"
+      }
+    },
+    "actions": {
+      "918xCbqN6uOTfEy0": {
+        "_id": "918xCbqN6uOTfEy0",
+        "name": "Second Save against an Enchantment",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "J8W8xvFt": {
+        "_id": "J8W8xvFt",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The chymist's alter ego gives her a +2 bonus on Will saving throws in her normal and mutagenic forms. If she is affected by an enchantment spell or effect and fails her saving throw, she can attempt it again 1 round later at the same DC; if she succeeds, she is free of the effect (as if she had made her original save) and immediately changes to her mutagenic form or back to her normal form. If she has no more uses of the mutate ability remaining for the day, she cannot use dual mind. The character must have an effective alchemist level (alchemist level plus master chymist levels) of at least 10 to select this ability.</p>"
+    },
+    "tag": "advancedMutagensDualMind",
+    "tags": [
+      "Advanced Mutagens",
+      "Advanced Mutagen"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "918xCbqN6uOTfEy0": {
+          "spend": {
+            "tag": "mutate",
+            "cost": 1
+          },
+          "note": "1 round later at the same DC; success ends the effect and changes the form."
+        }
+      }
+    }
+  }
+}

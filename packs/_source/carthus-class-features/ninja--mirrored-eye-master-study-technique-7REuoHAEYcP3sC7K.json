@@ -1,0 +1,74 @@
+{
+  "_id": "7REuoHAEYcP3sC7K",
+  "_key": "!items!7REuoHAEYcP3sC7K",
+  "name": "Study Technique",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "M6Pe4QQgur4GDppq",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Rw6GR2IthToFLaBX": {
+        "_id": "Rw6GR2IthToFLaBX",
+        "name": "Study Technique",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "tDxNUOtS": {
+        "_id": "tDxNUOtS",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "studyTechnique",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Starting at 2nd level, a mirrored-eye master can take a move action to gain the benefit of a combat feat or a ninja trick she doesn’t possess. This effect lasts for 1 minute. The mirrored-eye master must meet all of the feat or trick’s prerequisites. In order to use this ability, the mirrored-eye master must spend 1 point from her ki pool.</p><p><em>The mirrored-eyed master can use this ability again before the duration expires in order to replace the previous combat feat or ninja trick with another choice. If a feat or trick has a daily use limitation (such as Stunning Fist), any uses of that combat feat while using this ability count toward that feat or ninja trick’s daily limit. If a ninja trick gained from this ability has a ki point cost, the ninja must spend the normal amount of ki points to use that trick as usual.</em></p><p>At 8th level, a mirrored-eye master can use this ability to gain the benefit of up to two combat feats or ninja tricks at the same time. She may select one feat or trick as a swift action or two feats or tricks in any combination as a move action. She may use one of these feats or tricks to meet the prerequisite of the second feat or trick; doing so means that she cannot replace a feat or trick currently fulfilling another’s prerequisite without also replacing those feats or tricks that require it. Each individual feat or trick selected beyond the first increases the ki point cost of using this ability by 1 point.</p><p>At 14th level, a mirrored-eye master can use this ability to gain the benefit of three combat feats or ninja tricks at the same time. She may select one feat or trick as a free action, two feats or tricks in any combination as a swift action, or three feats or tricks in any combination as a move action. She may use one feat or trick to meet a prerequisite of the second and third feats or tricks, and use the second feat or trick to meet a prerequisite of the third feat or trick. Each individual feat or trick selected beyond the first increases the ki point cost of using this ability by 1 point.</p><p>At 20th level, a mirrored-eye master can use this ability to gain the benefit of one combat feat or ninja trick as an immediate action, or three combat feats or ninja tricks in any combination as a swift action. Each individual feat or trick selected beyond the first increases the ki point cost of using this ability by 1 point.</p><p><em>This ability replaces hidden master and the ninja tricks gained at 2nd, 8th, 12th, and 20th levels.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Rw6GR2IthToFLaBX": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

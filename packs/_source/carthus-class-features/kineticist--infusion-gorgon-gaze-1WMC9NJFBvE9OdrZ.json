@@ -1,0 +1,101 @@
+{
+  "_id": "1WMC9NJFBvE9OdrZ",
+  "_key": "!items!1WMC9NJFBvE9OdrZ",
+  "name": "Gorgon Gaze",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6069000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "HOFKEe79znIrRMMH": {
+        "_id": "HOFKEe79znIrRMMH",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.dex.mod",
+          "description": "Will negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "k5izIevN": {
+        "_id": "k5izIevN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Element(s) earth, mind, void, or wood; Type form infusion; Level 6; Burn 4</p><p>Associated Blasts crystal, darklight, earth, encephalon, false reality, fossilized, mental, negative, positive, shatterstorm, tundra</p><p>Saving Throw Will negates</p><p>You can concentrate your blast through a piercing gaze. You gain a gaze attack for 1 round per 3 kineticist levels you possess (or until you dismiss it as a free action) which affects those that meet your gaze with the effects of the infused blast, dealing 1/4 your blast’s damage (or half for energy blasts) and triggering the effects of this blast’s substance infusion. You can perform other actions during this time, but attempting to use another kinetic blast immediately dismisses the gaze attack. If this blast’s total burn cost before applying any reduction for gather power is 0, this infusion instead lasts for 1 minute if it is not dismissed early.</p>"
+    },
+    "tag": "infusionGorgonGaze",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "HOFKEe79znIrRMMH": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "4",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.9X9q7rSigakvfmxt",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.sT8vmSiojJ7tYLM4",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ICX83ovP7v4SG0HH",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3ZlEC46nM5VHbIyT"
+        ],
+        "not": []
+      }
+    }
+  }
+}

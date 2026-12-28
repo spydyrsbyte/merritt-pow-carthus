@@ -1,0 +1,97 @@
+{
+  "_id": "swZRx6hgIuQvLTrc",
+  "_key": "!items!swZRx6hgIuQvLTrc",
+  "name": "The Machine Never Sleeps",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6324000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "YlfT3jJopqPrPBT3": {
+        "_id": "YlfT3jJopqPrPBT3",
+        "name": "The Machine Never Sleeps",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "M0Ti8bLx": {
+        "_id": "M0Ti8bLx",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 1 + @abilities.cha.mod)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You can rouse your allies with a touch to keep them alert and ready to work, curing them of the fatigued or sleeping conditions and granting them a +4 bonus on saving throws against sleep effects for one minute. At 7th level, you can also treat the exhausted condition. You can use this ability a number of times per day equal to 1 + your Charisma modifier.</p>"
+    },
+    "tag": "metalMysteryTheMachineNeverSleeps",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "YlfT3jJopqPrPBT3": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.7aBP08Yxdj0unbiN"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3HMFg4AquOUE4ETS"
+        ],
+        "not": []
+      }
+    }
+  }
+}

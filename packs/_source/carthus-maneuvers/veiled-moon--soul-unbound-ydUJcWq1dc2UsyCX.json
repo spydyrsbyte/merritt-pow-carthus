@@ -1,0 +1,116 @@
+{
+  "_id": "ydUJcWq1dc2UsyCX",
+  "_key": "!items!ydUJcWq1dc2UsyCX",
+  "name": "Soul Unbound",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "zk0nVYARtBRTjuU6",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "veiled-moon",
+    "level": 6,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Veiled Moon (Boost)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> None</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> 3 rounds</p>\n<hr>\n<p>Move 10 feet in a straight line without provoking attacks of opportunity, leaving a shadowy image of yourself behind. For the duration of this manuever whenever you damage a foe with a melee attack, they receive one spirit hunter mark. When this maneuver ends, you are teleported back to your original position, and the marks are consumed, damaging the creatures for 1d6 force damage for every mark on them. You can end this maneuver early as an immediate action, doing so immediately teleports you back and triggers the marks, though their damage is reduced to 1d4 force damage. </p>",
+      "summary": "Move 10ft without provoking, leaving behind a shadowy image of yourself. For 3 rounds every foe you damage with a melee attack gains one Mark. at the end of the third round teleport back and deal 1d6 damage for every mark a foe possesses."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "3VzWBScOfZBZfMyw": {
+        "_id": "3VzWBScOfZBZfMyw",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "3",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "VOzdfN4U": {
+        "name": "Spirit marks",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Spirit marks",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "3",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Each creature damaged with a melee attack gains a mark. At the end every mark deals [[/r 1d6]] force damage, [[/r 1d4]] when ended early.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "joq8gjja"
+    },
+    "merritt-pow": {}
+  }
+}

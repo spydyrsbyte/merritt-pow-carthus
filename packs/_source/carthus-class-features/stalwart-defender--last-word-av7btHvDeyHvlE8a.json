@@ -1,0 +1,82 @@
+{
+  "_id": "av7btHvDeyHvlE8a",
+  "_key": "!items!av7btHvDeyHvlE8a",
+  "name": "Last Word",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "4rSuCK3AyTv8wXKT",
+  "sort": 1007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Once per day, while in a defensive stance, a stalwart defender can make one melee attack against an opponent within reach in response to an attack that would reduce him to negative hit points, knock him unconscious, or kill him. For example, a stalwart defender has 1 hit point left when a red dragon bites him; the defender may use this ability even if the dragon's bite would otherwise kill him instantly. If the attack hits, roll the damage dice for the attack twice and add the results together, but do not multiply damage bonuses from Strength, weapon abilities (such as flaming), or precision-based damage (such as sneak attack). This bonus damage is not multiplied on a critical hit (although other damage bonuses are multiplied normally). Once the defender's attack is resolved, he suffers the normal effect of the attack that provoked this ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Stalwart Defender"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "EZsnPJDHg2hodZjf": {
+        "_id": "EZsnPJDHg2hodZjf",
+        "name": "Attack before Falling",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "an opponent within reach"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "TRQJ8ViM": {
+        "_id": "TRQJ8ViM",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "lastWord"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "n127yyys"
+    },
+    "merritt-pow": {
+      "use": {
+        "EZsnPJDHg2hodZjf": {
+          "needs": {
+            "tag": "defensiveStanceBuff",
+            "name": "Defensive Stance"
+          },
+          "note": "On a hit, roll the damage twice and add the results."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "_id": "xT0TBrl0YJDzzr6X",
+  "_key": "!items!xT0TBrl0YJDzzr6X",
+  "name": "Arcane Edge",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "m6i24JvEk183hRMb",
+  "sort": 6015000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bladecaster"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "GElrzPDvcQoVwpzo": {
+        "_id": "GElrzPDvcQoVwpzo",
+        "name": "Arcane Edge",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1 + gte(@class.unlevel, 5) + gte(@class.unlevel, 9)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "bbyqWse9": {
+        "_id": "bbyqWse9",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The bladecaster gains an insight bonus on attack rolls equal to the spell's level.</p>"
+    },
+    "tag": "arcaneEdge"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "GElrzPDvcQoVwpzo": {
+          "slot": {
+            "kinds": [
+              "arcane"
+            ]
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.2LGLdi9VRvnH12t5",
+              "level": "@slot",
+              "duration": "1 + gte(@classLevel, 5) + gte(@classLevel, 9)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

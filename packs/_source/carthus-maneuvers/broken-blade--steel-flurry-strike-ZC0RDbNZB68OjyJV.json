@@ -1,0 +1,81 @@
+{
+  "_id": "ZC0RDbNZB68OjyJV",
+  "_key": "!items!ZC0RDbNZB68OjyJV",
+  "name": "Steel Flurry Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "4tRy5goo6gg8Ra3B",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "broken-blade",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Broken Blade (Strike)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One Broken Blade maneuver</p>\n<p><strong>Initiation Action</strong> 1 Full round action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>The disciple makes a furious set of attacks upon his foe, hammering through defenses and striking rapidly. The initiator may make two attacks against his foe at full base attack bonus with a -5 penalty to hit. Successful hits inflict an additional 2d4 points of damage per hit. At 12th and 18th level the attacks deal an additional 1d4 damage and you may choose to make an extra attack by increasing the penalty you suffer to hit by -3.</p><p><strong>Close Quarters</strong>: You may make a 3rd attack when initiating this maneuver without increasing the penalty</p>",
+      "summary": "Make three or more attacks with bonus damage."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "-5",
+      "damage": "(2+gte(@initiator.level, 12)+gte(@initiator.level, 18))d4",
+      "damageTypes": [],
+      "activation": "full",
+      "attacks": "2",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnubkym401lh03hcv2sd57xa"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "L8opPq71": {
+          "any": true,
+          "label": "Extra attacks at -3 each (levels 12 and 18)",
+          "amount": "max(1,gte(@initiator, 12)+gte(@initiator, 18))",
+          "attacks": "@amount",
+          "attack": "-3*@amount"
+        },
+        "GDoPVlkg": {
+          "any": true,
+          "label": "Close Quarters",
+          "attacks": "1"
+        }
+      }
+    }
+  }
+}

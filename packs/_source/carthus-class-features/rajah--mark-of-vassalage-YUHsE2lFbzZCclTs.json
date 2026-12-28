@@ -1,0 +1,74 @@
+{
+  "_id": "YUHsE2lFbzZCclTs",
+  "_key": "!items!YUHsE2lFbzZCclTs",
+  "name": "Mark of Vassalage",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xUFOYfugGknmm7b9",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Rajah"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "aJx8YqHql0Lj20dC": {
+        "_id": "aJx8YqHql0Lj20dC",
+        "name": "Mark of Vassalage",
+        "sort": 0,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "jzYY3Xsr": {
+        "_id": "jzYY3Xsr",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Mark of Vassalage: By spending one hour in meditation with an ally within your reach (which can be combined with the time it takes to prepare spells or do any other daily preparations) you can place a mark of vassalage upon them. You may mark multiple creature as part of a single hour of meditation.</p>"
+    },
+    "tag": "markOfVassalage"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "aJx8YqHql0Lj20dC": {
+          "to": "targets",
+          "max": 6,
+          "limit": "max(1, 1 + gte(@classLevel, 2) + gte(@classLevel, 5) + gte(@classLevel, 9) + gte(@classLevel, 13) + gte(@classLevel, 17) - max(0, @attributes.hd.total - @classLevel))",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.72RQlEvIgLFFYmf2"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

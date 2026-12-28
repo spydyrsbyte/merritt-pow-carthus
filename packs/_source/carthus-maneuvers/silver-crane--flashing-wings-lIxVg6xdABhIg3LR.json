@@ -1,0 +1,119 @@
+{
+  "_id": "lIxVg6xdABhIg3LR",
+  "_key": "!items!lIxVg6xdABhIg3LR",
+  "name": "Flashing Wings",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "RRMUr5RTzpArVc2n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "silver-crane",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [
+      "Good"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Silver Crane (Strike) [Good]</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>The flashing wings of the Silver Crane daze the foes of the martial disciple, burning their eyes with the light of Heaven. Make a melee attack and if successful, this attack inflicts an additional 1d4 points of damage which increases by 1d4 for every 2 initiator levels you possess, and the target is dazzled for one round.</p><p>At Initiator Level 8, this strikes additional damage becomes 5d6, +1d6 per 2 Initiator Levels beyond 8 damage and the target becomes dazzled for a number of rounds equal to your initiator modifier instead.</p><p>At Initiator Level 16 this strikes additional damage becomes +16d4, +1d4 per Initiator Level beyond 16 and the target becomes dazzled for a number of minutes equal to your initiator modifier instead.</p>",
+      "summary": "Dazzles and damages a foe on hit"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((1+floor(@initiator.level / 2))*(1-gte(@initiator.level, 8))+(5+floor((@initiator.level-8)/2))*gte(@initiator.level, 8)*(1-gte(@initiator.level, 16))+@initiator.level*gte(@initiator.level, 16))d(4+2*gte(@initiator.level, 8)*(1-gte(@initiator.level, 16)))",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "xCixpCYV": {
+        "name": "Dazzled, rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Dazzled (Flashing Wings)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1+gte(@initiator, 8)*(@initiation-1)",
+              "end": "initiative"
+            },
+            "conditions": [
+              "dazzled"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "nYYgc4ZZ": {
+        "name": "Dazzled, minutes",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Dazzled (Flashing Wings)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "minute",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "conditions": [
+              "dazzled"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6nkxwr00pv03hci4hqebnn"
+    },
+    "merritt-pow": {}
+  }
+}

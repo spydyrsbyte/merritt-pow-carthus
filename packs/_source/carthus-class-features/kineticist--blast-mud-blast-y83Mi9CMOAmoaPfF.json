@@ -1,0 +1,108 @@
+{
+  "_id": "y83Mi9CMOAmoaPfF",
+  "_key": "!items!y83Mi9CMOAmoaPfF",
+  "name": "Mud Blast",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "l3IWlGakNUpDs0P1",
+  "sort": 6044000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "PDvmBUNKBDq4L3gy": {
+        "_id": "PDvmBUNKBDq4L3gy",
+        "name": "Blast",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one target"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "rsak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(2 * ceil(@class.unlevel / 2))d6 + 2 * ceil(@class.unlevel / 2) + max(0, @abilities.con.mod) + 2 * min(@resources.burn.value, floor(@class.unlevel / 3))",
+              "types": [
+                "bludgeoning"
+              ]
+            }
+          ]
+        },
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "attackBonus": "min(@resources.burn.value, floor(@class.unlevel / 3))"
+      }
+    },
+    "scriptCalls": {
+      "kbcFNRCE": {
+        "_id": "kbcFNRCE",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> earth, water; <strong>Type</strong> composite blast (Sp); <strong>Level</strong> -; <strong>Burn</strong> 2</p><p><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.0Y83DsaZGk2BnOD4]{earth blast}, @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water blast}</p><p><strong>Blast Type</strong> physical; <strong>Damage</strong> bludgeoning</p><hr><p>You infuse your water into the earth to create a powerful ball of mud and slam a single foe.</p>"
+    },
+    "tag": "blastMudBlast",
+    "tags": [
+      "Composite Blasts"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "PDvmBUNKBDq4L3gy": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "2",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.9X9q7rSigakvfmxt",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

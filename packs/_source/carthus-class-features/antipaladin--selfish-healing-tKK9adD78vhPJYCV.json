@@ -1,0 +1,71 @@
+{
+  "_id": "tKK9adD78vhPJYCV",
+  "_key": "!items!tKK9adD78vhPJYCV",
+  "name": "Selfish Healing",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "5B97MQRLOjvutAsy",
+  "sort": 6049000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Antipaladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "YZE0HPc6k4rkTBXK": {
+        "_id": "YZE0HPc6k4rkTBXK",
+        "name": "Heal Yourself",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "hkkHHtm8": {
+        "_id": "hkkHHtm8",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Beginning at 2nd level, an antipaladin can heal his wounds by touch. This is treated exactly like the paladin’s lay on hands class feature, except it can be used only to heal the antipaladin and cannot be used on other creatures.</p><p>You may replace touch of corruption with this ability</p>"
+    },
+    "tag": "selfishHealing"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "YZE0HPc6k4rkTBXK": {
+          "spend": {
+            "tag": "touchOfCorruption",
+            "cost": 1
+          },
+          "healing": "(max(1, floor(@classLevel / 2)))d6"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "_id": "qHIG7jJ8GeGXI7uA",
+  "_key": "!items!qHIG7jJ8GeGXI7uA",
+  "name": "Inspiration",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "p4b9lyckyp2rHm4z",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>An investigator is beyond knowledgeable and skilled—he also possesses keen powers of observation and deduction that far surpass the abilities of others. An investigator typically uses these powers to aid in their investigations, but can also use these flashes of inspiration in other situations.</p><p>An investigator has the ability to augment skill checks and ability checks through his brilliant inspiration. The investigator has an inspiration pool equal to 1/2 his investigator level + his Intelligence modifier (minimum 1). An investigator’s inspiration pool refreshes each day, typically after he gets a restful night’s sleep. As a free action, he can expend one use of inspiration from his pool to add 1d6 to the result of that check, including any on which he takes 10 or 20. This choice is made after the check is rolled and before the results are revealed. An investigator can only use inspiration once per check or roll. The investigator can use inspiration on any Knowledge, Linguistics, or Spellcraft skill checks without expending a use of inspiration, provided he’s trained in the skill.</p><p>Inspiration can also be used on attack rolls and saving throws, at the cost of expending two uses of inspiration each time from the investigator’s pool. In the case of saving throws, using inspiration is an immediate action rather than a free action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Investigator"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "s7QhJvkkLyShbrYR": {
+        "_id": "s7QhJvkkLyShbrYR",
+        "name": "Skill or Ability Check (+[[1d6]])",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      },
+      "VXgZb8ia2qpVB1bZ": {
+        "_id": "VXgZb8ia2qpVB1bZ",
+        "name": "Attack Roll",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "2"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      },
+      "ArgczSCUYHfdrmiL": {
+        "_id": "ArgczSCUYHfdrmiL",
+        "name": "Saving Throw",
+        "sort": 200000,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "2"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "HxzCLYQu": {
+        "_id": "HxzCLYQu",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, floor(@class.unlevel / 2) + @abilities.int.mod)"
+    },
+    "tag": "inspiration"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clwziw83v2aqa3j6irmuu98sk"
+    },
+    "merritt-pow": {
+      "use": {
+        "s7QhJvkkLyShbrYR": {
+          "note": "Knowledge, Linguistics and Spellcraft checks with a rank cost no inspiration."
+        }
+      }
+    }
+  }
+}

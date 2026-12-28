@@ -1,0 +1,97 @@
+{
+  "_id": "muQDDs65FjDr1BVK",
+  "_key": "!items!muQDDs65FjDr1BVK",
+  "name": "Battlecry",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fYWWWnNwlAdF74Zo",
+  "sort": 6033000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "198mSMVOXJ0Apiqi": {
+        "target": "mdamage",
+        "text": "Allies within 60 feet of the barbarian (excluding barbarian herself) gain a +1 morale bonus on melee damage rolls for a number of rounds equal to the barbarian's Constitution modifier."
+      }
+    },
+    "actions": {
+      "h34wtU86JPo2ZuXB": {
+        "_id": "h34wtU86JPo2ZuXB",
+        "name": "Battlecry",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "max(1, @abilities.con.mod)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "DgkfbAWo": {
+        "_id": "DgkfbAWo",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>By spending two rounds of rage, the barbarian can unleash an inspiring battlecry as a swift action. Allies within 60 feet of the barbarian (excluding barbarian herself) gain a +1 morale bonus on melee damage rolls for a number of rounds equal to the barbarian’s Constitution modifier. This bonus increases by +1 for every 6 levels the barbarian has attained. A barbarian must be at least 4th level to select this rage power.</p>"
+    },
+    "tag": "ragePowersBattlecry",
+    "tags": [
+      "Rage Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "h34wtU86JPo2ZuXB": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.w6hQYK8xkU5uxT6c",
+              "duration": "max(1, @abilities.con.mod)"
+            }
+          ],
+          "to": "allies",
+          "feet": 60
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

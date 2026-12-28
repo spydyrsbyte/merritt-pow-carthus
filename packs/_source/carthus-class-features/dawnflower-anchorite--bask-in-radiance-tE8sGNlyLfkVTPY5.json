@@ -1,0 +1,79 @@
+{
+  "_id": "tE8sGNlyLfkVTPY5",
+  "_key": "!items!tE8sGNlyLfkVTPY5",
+  "name": "Bask in Radiance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "WcCnrfnH0HMYt2WS",
+  "sort": 301000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 3rd level, when a Dawnflower anchorite uses his solar invocation ability, he can designate any number of allies within 30 feet to gain the bonuses granted by solar invocation for as long as he maintains the ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Dawnflower Anchorite"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "KzxMPEiwPS8iEGAE": {
+        "_id": "KzxMPEiwPS8iEGAE",
+        "name": "Include Your Allies",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "xbYDRSNe": {
+        "_id": "xbYDRSNe",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "baskInRadiance"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5j5e6r094t3j6izr622t3l"
+    },
+    "merritt-pow": {
+      "use": {
+        "KzxMPEiwPS8iEGAE": {
+          "to": "allies",
+          "feet": 30,
+          "notSelf": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6gP1bUlBiAJi5FI4",
+              "level": "1 + gte(@classLevel, 5) + gte(@classLevel, 9)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

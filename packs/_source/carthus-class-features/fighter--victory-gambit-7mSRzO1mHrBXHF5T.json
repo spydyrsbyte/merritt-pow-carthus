@@ -1,0 +1,130 @@
+{
+  "_id": "7mSRzO1mHrBXHF5T",
+  "_key": "!items!7mSRzO1mHrBXHF5T",
+  "name": "Victory Gambit",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "I2wwlVtc2dNQ9Qht",
+  "sort": 6045000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Fighter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "wzOU2XWI59VYrSuB": {
+        "_id": "wzOU2XWI59VYrSuB",
+        "name": "Begin the Gambit",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "2zxOEPv1UNaiWt5A": {
+        "_id": "2zxOEPv1UNaiWt5A",
+        "name": "Success",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "7MjOBWOEcC1lZUEa": {
+        "_id": "7MjOBWOEcC1lZUEa",
+        "name": "Failure (Rake)",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Q6RTAllZ": {
+        "_id": "Q6RTAllZ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Risk:</strong> Unlike other gambits, the warlord must activate this gambit at the start of his turn, before taking other actions. When he does so, he chooses an opponent. If he reduces that opponent to 0 or fewer hit points this turn, the gambit is a success. Otherwise, it is a failure. This gambit does not add the warlord’s initiation modifier as a luck bonus on any d20 rolls.</p><p><strong>Reward:</strong> The fighter and each of his allies gain a morale bonus on their next attack roll during this encounter equal to the fighter's initiation modifier.</p>"
+    },
+    "tag": "victoryGambit",
+    "tags": [
+      "Gambit"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "wzOU2XWI59VYrSuB": {
+          "combat": true
+        },
+        "2zxOEPv1UNaiWt5A": {
+          "recover": "max(1, @initiation)",
+          "to": "allies",
+          "feet": 60,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.DwD3UR8nFUAbzNxm",
+              "level": "max(1, @initiation)"
+            }
+          ],
+          "note": "A maneuver initiated as part of the gambit cannot be recovered."
+        },
+        "7MjOBWOEcC1lZUEa": {
+          "recover": 1,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pzxK9SueTpZ2jwG9"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

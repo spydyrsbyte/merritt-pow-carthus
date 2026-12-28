@@ -1,0 +1,84 @@
+{
+  "_id": "pDPm4PvWIiItpH96",
+  "_key": "!items!pDPm4PvWIiItpH96",
+  "name": "Wind Manipulator",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EmhExrN5fVC6lq5a",
+  "sort": 6314000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "description": {
+      "value": "<p><strong>Element</strong> @UUID[Compendium.pf1.class-abilities.Item.0hZcMVeCISThwZPp]{air}; <strong>Type</strong> utility (Sp); <strong>Level</strong> 6; <strong>Burn</strong> 0<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.58QFzTT3dtmAyor2]{engulfing winds}</p><hr><p>You can call forth mighty winds in an enormous area. As a standard action, you can alter the wind around you as if using @UUID[Compendium.pf1.spells.g9koefk7x9szoheo]{Control Winds}, but the change remains only for as long as you continue to take a standard action to concentrate on this effect.</p><p>If you accept 1 point of burn, you can extend the duration to 10 minutes per kineticist level you possess without your needing to concentrate.</p>"
+    },
+    "actions": {
+      "DLxA8jZV2HrWBR7z": {
+        "_id": "DLxA8jZV2HrWBR7z",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "minute",
+          "value": "10 * @class.level"
+        },
+        "name": "Minutes",
+        "sort": 100000,
+        "uses": {}
+      },
+      "XG6CRN0HZfj0j8eu": {
+        "_id": "XG6CRN0HZfj0j8eu",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "concentration": true,
+          "units": "seeText"
+        },
+        "name": "Concentrate",
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "utilityWindManipulator",
+    "tags": [
+      "Utility Wild Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Ea1EyJTPZ6U4dc9q"
+        ],
+        "not": []
+      }
+    }
+  }
+}

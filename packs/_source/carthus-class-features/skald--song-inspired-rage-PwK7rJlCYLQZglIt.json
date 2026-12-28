@@ -1,0 +1,63 @@
+{
+  "_id": "PwK7rJlCYLQZglIt",
+  "_key": "!items!PwK7rJlCYLQZglIt",
+  "name": "Inspired Rage",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kHfK3DJCnD1GECuH",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "changes": {
+      "xciGNbJP": {
+        "_id": "xciGNbJP",
+        "formula": "(2 + 2 * gte(@item.level, 8) + 2 * gte(@item.level, 16))",
+        "target": "str",
+        "type": "morale"
+      },
+      "KHGHqOUU": {
+        "_id": "KHGHqOUU",
+        "formula": "(2 + 2 * gte(@item.level, 8) + 2 * gte(@item.level, 16))",
+        "target": "con",
+        "type": "morale"
+      },
+      "Fuzm6OCu": {
+        "_id": "Fuzm6OCu",
+        "formula": "1 + floor(@item.level / 4)",
+        "target": "will",
+        "type": "morale"
+      },
+      "l1bIr4Wh": {
+        "_id": "l1bIr4Wh",
+        "formula": "-1 * lt(@item.level, 20)",
+        "target": "ac",
+        "type": "untyped"
+      }
+    },
+    "dr": [
+      {
+        "formula": "gte(@item.level, 9) + gte(@item.level, 14) + gte(@item.level, 19)",
+        "types": []
+      }
+    ],
+    "tag": "inspiredRage",
+    "flags": {
+      "dictionary": {
+        "raging": 1
+      }
+    },
+    "description": {
+      "value": "<p>Morale bonuses to Strength, Constitution and Will saves, -1 to Armor Class. No Charisma-, Dexterity- or Intelligence-based skills except Acrobatics, Fly, Intimidate and Ride.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

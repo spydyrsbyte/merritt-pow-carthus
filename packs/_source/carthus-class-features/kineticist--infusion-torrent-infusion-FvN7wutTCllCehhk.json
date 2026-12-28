@@ -1,0 +1,106 @@
+{
+  "_id": "FvN7wutTCllCehhk",
+  "_key": "!items!FvN7wutTCllCehhk",
+  "name": "Torrent Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6074000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "3CUP5l7VGnJNFsOB": {
+        "target": "damage",
+        "text": "Torrent Infusion: Burn 2 Associated Blasts air, blizzard, blue flame, charged water, fire, magma, mud, plasma, sandstorm, steam, thunderstorm, water Saving Throw Reflex half A torrent of energy buffets or burns all foes in a 30-foot line, dealing half your normal amount of blas"
+      }
+    },
+    "actions": {
+      "e3KBbXgu3k9mD7Xo": {
+        "_id": "e3KBbXgu3k9mD7Xo",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.dex.mod",
+          "description": "Reflex half"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ib0XQqj0": {
+        "_id": "ib0XQqj0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> @UUID[Compendium.pf1.class-abilities.Item.0hZcMVeCISThwZPp]{air}, fire, water; <strong>Type</strong> form infusion; <strong>Level</strong> 3; <strong>Burn</strong> 2<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.2kdrfJXVvz499xKu]{air}, @UUID[Compendium.pf1.class-abilities.Item.oUfXiYRD49xjMyS4]{blizzard}, @UUID[Compendium.pf1.class-abilities.Item.EigExN26IFgDVJgS]{blue flame}, @UUID[Compendium.pf1.class-abilities.Item.9k4kcdwciP2fuw0A]{charged water}, @UUID[Compendium.pf1.class-abilities.Item.EE6S0y5Cv5hahL4V]{fire}, @UUID[Compendium.pf1.class-abilities.Item.TQBMkaBkTRDqHes1]{magma}, @UUID[Compendium.pf1.class-abilities.Item.qY2YhMfQmRjbhuma]{mud}, @UUID[Compendium.pf1.class-abilities.Item.Yt771fPXLUJjbsil]{plasma}, @UUID[Compendium.pf1.class-abilities.Item.PEJdja2ThXXArdbd]{sandstorm}, @UUID[Compendium.pf1.class-abilities.Item.nz33vWWSRZIWiDKb]{steam}, @UUID[Compendium.pf1.class-abilities.Item.uw3gyMEiEhG3rWqQ]{thunderstorm}, @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water}<br><strong>Saving Throw</strong> Reflex half</p><hr><p>A torrent of energy buffets or burns all foes in a 30-foot line, dealing half your normal amount of blast damage (or full damage for energy blasts). The saving throw DC is Dexterity-based.</p>"
+    },
+    "tag": "infusionTorrentInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "e3KBbXgu3k9mD7Xo": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "2",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Ea1EyJTPZ6U4dc9q",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.vOoDFCJVAFrPmWDC",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

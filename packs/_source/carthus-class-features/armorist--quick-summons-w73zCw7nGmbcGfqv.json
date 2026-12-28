@@ -1,0 +1,154 @@
+{
+  "_id": "w73zCw7nGmbcGfqv",
+  "_key": "!items!w73zCw7nGmbcGfqv",
+  "name": "Quick Summons",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "p1TZ3CoAippRMFMW",
+  "sort": 1507000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 15th level, the armorist may summon or switch equipment onto herself as an immediate action or free action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Armorist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ufIAUoloCETJBXDj": {
+        "_id": "ufIAUoloCETJBXDj",
+        "name": "Summon a Weapon",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "FyLsXnWigrxij1Sy": {
+        "_id": "FyLsXnWigrxij1Sy",
+        "name": "Summon a Armor",
+        "sort": 100000,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "2V1zcWwDA3CIHqQB": {
+        "_id": "2V1zcWwDA3CIHqQB",
+        "name": "Summon a Shield",
+        "sort": 200000,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "4LiEOMpd": {
+        "_id": "4LiEOMpd",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "quickSummons"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "l6f4r8a0"
+    },
+    "merritt-pow": {
+      "use": {
+        "ufIAUoloCETJBXDj": {
+          "spend": {
+            "tag": "manaPool",
+            "cost": "1 - @dFlags.infiniteArsenal.on"
+          },
+          "amount": {
+            "min": 0,
+            "max": "min(5, floor(@classLevel / 3))",
+            "label": "enhancement"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.vVxExxZMP1fw1YmW",
+              "level": "@amount",
+              "duration": "@classLevel * (1 + 59 * @dFlags.infiniteArsenal.on)"
+            }
+          ]
+        },
+        "FyLsXnWigrxij1Sy": {
+          "spend": {
+            "tag": "manaPool",
+            "cost": "1 - @dFlags.infiniteArsenal.on"
+          },
+          "amount": {
+            "min": 0,
+            "max": "min(5, floor(@classLevel / 3))",
+            "label": "enhancement"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.hNalhd1YxJnv595n",
+              "level": "@amount",
+              "duration": "@classLevel * (1 + 59 * @dFlags.infiniteArsenal.on)"
+            }
+          ]
+        },
+        "2V1zcWwDA3CIHqQB": {
+          "spend": {
+            "tag": "manaPool",
+            "cost": "1 - @dFlags.infiniteArsenal.on"
+          },
+          "amount": {
+            "min": 0,
+            "max": "min(5, floor(@classLevel / 3))",
+            "label": "enhancement"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.o0bmB08A8t82iTlx",
+              "level": "@amount",
+              "duration": "@classLevel * (1 + 59 * @dFlags.infiniteArsenal.on)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

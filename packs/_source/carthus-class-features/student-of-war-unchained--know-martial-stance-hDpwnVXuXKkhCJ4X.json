@@ -1,0 +1,44 @@
+{
+  "_id": "hDpwnVXuXKkhCJ4X",
+  "_key": "!items!hDpwnVXuXKkhCJ4X",
+  "name": "Martial Stance",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vpxfIBE0KswUhih8",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "minute",
+      "value": "1",
+      "end": "initiative"
+    },
+    "tag": "knowMartialStanceBuff",
+    "description": {
+      "value": "<p>Insight bonus against the studied foe.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "group": "knowYourEnemy",
+      "attackOptions": {
+        "martial": {
+          "label": "Martial Stance",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "target": "studiedFoe",
+          "type": "insight",
+          "attack": "(1 + gte(@item.level, 3) + gte(@item.level, 5))",
+          "damage": "(1 + gte(@item.level, 3) + gte(@item.level, 5))",
+          "confirm": "4 * gte(@item.level, 4)"
+        }
+      }
+    }
+  }
+}

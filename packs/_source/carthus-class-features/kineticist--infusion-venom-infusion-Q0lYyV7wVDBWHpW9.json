@@ -1,0 +1,102 @@
+{
+  "_id": "Q0lYyV7wVDBWHpW9",
+  "_key": "!items!Q0lYyV7wVDBWHpW9",
+  "name": "Venom Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6095000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "YhulRCjaCGEwrlZE": {
+        "target": "damage",
+        "text": "Venom Infusion: Creatures that take damage from your blast are sickened for 1 round."
+      }
+    },
+    "actions": {
+      "kctaeJmVsk46DkLX": {
+        "_id": "kctaeJmVsk46DkLX",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Fortitude negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "mFVTgieg": {
+        "_id": "mFVTgieg",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> universal; <strong>Type</strong> substance infusion; <strong>Level</strong> 4; <strong>Burn</strong> 3<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.Es9ZSosCXfOKwfWa]{venom speaker}<br><strong>Associated Blasts</strong> any simple or composite<br><strong>Saving Throw</strong> Fortitude negates</p><hr><p>All of your blasts are mildly toxic. Creatures that take damage from your blast are sickened for 1 round.</p>"
+    },
+    "tag": "infusionVenomInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "kctaeJmVsk46DkLX": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "3",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 8,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

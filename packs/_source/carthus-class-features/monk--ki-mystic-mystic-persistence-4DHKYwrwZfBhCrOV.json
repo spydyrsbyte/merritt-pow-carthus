@@ -1,0 +1,84 @@
+{
+  "_id": "4DHKYwrwZfBhCrOV",
+  "_key": "!items!4DHKYwrwZfBhCrOV",
+  "name": "Mystic Persistence",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "o7FT3ZZX45DaaXxF",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "fmKZ5gtuJ8amdPVL": {
+        "_id": "fmKZ5gtuJ8amdPVL",
+        "name": "Mystic Persistence",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "20"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "20"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "csAa1CnU": {
+        "_id": "csAa1CnU",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "mysticPersistence",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 18th level, a ki mystic can create an aura once per day as a swift action at the cost of at least 2 points of ki. The aura emanates out to a 20-foot radius. The monk and all allies within the aura can roll two dice when making an attack roll or a saving throw and take the better result. The aura lasts for 1 round, plus an additional round for every 2 ki points spent when the monk created the aura. The monk can dismiss the aura at any time as a free action, but the ki points for the full duration of the aura are lost.</p><p><em>This ability replaces the ki power gained at 18th level.</em></p>"
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "fmKZ5gtuJ8amdPVL": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "_id": "nIrOWgLRSiarWz5B",
+  "_key": "!items!nIrOWgLRSiarWz5B",
+  "name": "Turtle-Wall Technique",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-daggers-paired-orange.webp",
+  "folder": "w7fz5y40mfcFhs2F",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "stance",
+    "discipline": "iron-tortoise",
+    "level": 5,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Iron Tortoise (Stance)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Prerequisites</strong> Must be wielding a shield and must not have moved during your turn</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Stance</p>\n<hr>\n<p><em>You do not move. You do not flinch. You are the shell that turns aside every blow. When others advance, you hold. When others fall, you endure.</em></p><ul><li><strong>Level 5:</strong> If an enemy within your reach targets an <strong>ally within your melee reach</strong> with a melee or ranged attack, you may make an <strong>attack roll with your shield</strong> as an <strong>immediate action</strong>. If your roll equals or exceeds their attack roll, the attack <strong>misses</strong>. Allies within your melee reach also gain a <strong>+2 competence bonus to AC</strong> against attacks made by enemies who are within your melee reach.</li><li><strong>Level 10:</strong> If you attack a creature that targeted an ally within your melee reach (who benefited from this stance's AC bonus), you deal <strong>additional precision damage equal to your initiator level</strong> on your first successful attack against that creature before the end of your next turn.</li><li><strong>Level 15:</strong> When you use this stance’s <strong>intercept effect</strong> (Level 5), you may choose to treat the <strong>attack roll</strong> made with your shield as a <strong>shield bash</strong>. If you do, resolve it as both an intercept and a melee attack. For this bash, your shield’s <strong>enhancement bonus to AC</strong> also applies as an <strong>enhancement bonus on attack and damage rolls</strong>.</li><li><strong>Level 20:</strong> When an enemy within your melee reach makes an attack that <strong>targets a creature other than you</strong>, it <strong>provokes an attack of opportunity</strong> from you. Attacks of opportunity made this way deal <strong>additional precision damage equal to half your initiator level</strong>.</li></ul><hr>",
+      "summary": ""
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "6Y6tRRFRaRFVvGvX": {
+        "_id": "6Y6tRRFRaRFVvGvX",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "spec"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "bXknUN9q": {
+        "name": "Against foes in your reach",
+        "to": "allies",
+        "feet": "10",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Against foes in your reach",
+          "img": "icons/skills/melee/maneuver-daggers-paired-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "changes": {
+              "CfNCBhzD": {
+                "_id": "CfNCBhzD",
+                "formula": "2",
+                "target": "ac",
+                "type": "competence"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "q1qdxgnY": {
+        "text": "Intercepting shield roll: [[1d20+@attributes.bab.total+@ac.shield.total]]",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": null
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "IJ7sFaEp": {
+          "weaponOnly": true,
+          "label": "Foe that targeted a protected ally (level 10)",
+          "dice": {
+            "count": "",
+            "size": "",
+            "bonus": "@initiator"
+          },
+          "damageTypes": [
+            "precision"
+          ],
+          "first": true
+        }
+      }
+    }
+  }
+}

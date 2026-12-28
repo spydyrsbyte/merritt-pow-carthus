@@ -1,0 +1,84 @@
+{
+  "_id": "F34Flvost4MfT3Y6",
+  "_key": "!items!F34Flvost4MfT3Y6",
+  "name": "Curative Enhancement (Stunned)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "GdcfGLv2ejCBkuiN",
+  "sort": 6023000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Thuvian Alchemist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "oul1DyI2xOgs31h3": {
+        "_id": "oul1DyI2xOgs31h3",
+        "name": "Remove Stunned",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "the creature that drinks the solution"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "nXYKZMss": {
+        "_id": "nXYKZMss",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "curativeEnhancementStunned",
+    "description": {
+      "value": "<p>Your healing solution can remove the condition stunned. The solution uses two extracts or spells and heals one step less.</p>"
+    },
+    "tags": [
+      "Curative Enhancement"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "oul1DyI2xOgs31h3": {
+          "to": "target",
+          "removeConditions": [
+            "stunned"
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 9,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

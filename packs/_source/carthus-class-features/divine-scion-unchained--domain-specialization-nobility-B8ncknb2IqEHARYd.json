@@ -1,0 +1,82 @@
+{
+  "_id": "B8ncknb2IqEHARYd",
+  "_key": "!items!B8ncknb2IqEHARYd",
+  "name": "Domain Specialization (Nobility)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kmkVWiqcTOm4Umcp",
+  "sort": 6026000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Divine Scion Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "UPfVXJRj": {
+        "_id": "UPfVXJRj",
+        "formula": "4",
+        "target": "skill.diplomacy",
+        "type": "sacred"
+      }
+    },
+    "actions": {
+      "HxHcrsayw6dfkkq7": {
+        "_id": "HxHcrsayw6dfkkq7",
+        "name": "Command",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "WVOFe7dB": {
+        "_id": "WVOFe7dB",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "domainSpecializationNobility",
+    "description": {
+      "value": "<p>command 1/day; +4 on Diplomacy checks</p>"
+    },
+    "tags": [
+      "Domain Specialization"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "HxHcrsayw6dfkkq7": {
+          "note": "Caster level [[@attributes.hd.total]]."
+        }
+      }
+    }
+  }
+}

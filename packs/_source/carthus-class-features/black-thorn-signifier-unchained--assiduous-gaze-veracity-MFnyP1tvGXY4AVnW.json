@@ -1,0 +1,87 @@
+{
+  "_id": "MFnyP1tvGXY4AVnW",
+  "_key": "!items!MFnyP1tvGXY4AVnW",
+  "name": "Veracity",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ClxP597ApuCXeAC6",
+  "sort": 6004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Black Thorn Signifier Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "AgEK7KXEcXFOnaxG": {
+        "_id": "AgEK7KXEcXFOnaxG",
+        "name": "Examine",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature, object or 5-foot square"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "c4BQ2vMs": {
+        "_id": "c4BQ2vMs",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>The Black Thorn signifer can observe the target as if using true seeing. A Black Thorn signifer must be 4th level to select this ability.</p>"
+    },
+    "tag": "assiduousGazeVeracity",
+    "tags": [
+      "Assiduous Gaze"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "AgEK7KXEcXFOnaxG": {
+          "spend": {
+            "tag": "assiduousGaze",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

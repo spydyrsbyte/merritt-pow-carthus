@@ -1,0 +1,122 @@
+{
+  "_id": "GEUzP56T0GJ6ubhF",
+  "_key": "!items!GEUzP56T0GJ6ubhF",
+  "name": "Brief Sanctuary",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "RRMUr5RTzpArVc2n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "silver-crane",
+    "level": 5,
+    "prerequisite": 1,
+    "descriptors": [
+      "Good"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Silver Crane (Counter) [Good]</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Prerequisites</strong> One Silver Crane Maneuver</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Personal or 30-ft</p>\n<p><strong>Target</strong> You or ally</p>\n<p><strong>Duration</strong> initiation modifier rounds</p>\n<hr>\n<p>Initiate this counter in response to being targeted by an attack or a harmful effect. The creature attacking or targeting you must make a will save. If they fail, they do not attack or create that effect, wasting their action, and cannot attack you during the duration of this maneuver. While this counter is active, any creature that tries to attack you or affect you with a harmful effect must also make a Will save and if they fail suffer the same effects. This counter remains active for a number of rounds equal to your initiator modifier, until you recover this maneuver or until you attack or create a harmful effect.</p>",
+      "summary": "Gain a sanctuary effect"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "6MgA8ZevUR9NONAu": {
+        "_id": "6MgA8ZevUR9NONAu",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "save",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You or ally"
+        },
+        "duration": {
+          "units": "seeText"
+        },
+        "save": {
+          "type": "will",
+          "dc": "@initiator.dc",
+          "description": "or the action is wasted"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "iTQ5lDZf": {
+        "name": "Brief Sanctuary, rounds",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Brief Sanctuary",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Creatures that attack you must save or waste their action.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "t0qbpb8a"
+    },
+    "merritt-pow": {}
+  }
+}

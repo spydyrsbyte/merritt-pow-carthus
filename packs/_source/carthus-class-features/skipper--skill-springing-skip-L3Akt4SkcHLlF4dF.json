@@ -1,0 +1,82 @@
+{
+  "_id": "L3Akt4SkcHLlF4dF",
+  "_key": "!items!L3Akt4SkcHLlF4dF",
+  "name": "Springing Skip",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7n8w61kJJVzslokp",
+  "sort": 6027000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skipper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "P2iFraqUFlVmc6he": {
+        "_id": "P2iFraqUFlVmc6he",
+        "name": "Skip, Attack, Skip",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "8nvvdI29": {
+        "_id": "8nvvdI29",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>A skipper with this ability may either use her entire skip distance at once or separate it into two teleportations. Using springing skip is a full-round action, and allows the skipper to teleport once, attack, and then teleport again. Each of these teleportations has a maximum skip distance of half her skip distance. The skipper must return to her original space on the second teleportation.</p><p>The skipper must teleport before the attack, and the total distance that she teleports cannot be greater than her skip distance. She cannot use this ability to attack a foe that is adjacent to her at the start of her turn. For all intents and purposes, this functions as the spring attack feat.</p>"
+    },
+    "tag": "skillSpringingSkip",
+    "tags": [
+      "Skipping Skills"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "P2iFraqUFlVmc6he": {
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Kux1vxRgSBKSIOlA"
+            }
+          ],
+          "note": "Skip distance: [[5 * (@classLevel + 1 - floor(@classLevel / 4))]] feet."
+        }
+      }
+    }
+  }
+}

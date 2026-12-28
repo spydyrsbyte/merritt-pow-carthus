@@ -1,0 +1,104 @@
+{
+  "_id": "hV40sdbFV3B1tX3v",
+  "_key": "!items!hV40sdbFV3B1tX3v",
+  "name": "Gusting Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6133000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "ccCZqMbgMixWYMrd": {
+        "target": "fort",
+        "text": "Gusting Infusion: Burn 1 Associated Blasts air, blizzard, sandstorm, thunderstorm Saving Throw Fortitude negates The wind from your infusion causes your blast to act as an instantaneous gust of wind."
+      }
+    },
+    "actions": {
+      "Kkv3GKxmBDn9dZCD": {
+        "_id": "Kkv3GKxmBDn9dZCD",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Fortitude negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ylKO9Qsa": {
+        "_id": "ylKO9Qsa",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> air; <strong>Type</strong> substance infusion; <strong>Level</strong> 1; <strong>Burn</strong> 1<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.2kdrfJXVvz499xKu]{air}, @UUID[Compendium.pf1.class-abilities.Item.oUfXiYRD49xjMyS4]{blizzard}, @UUID[Compendium.pf1.class-abilities.Item.PEJdja2ThXXArdbd]{sandstorm}, @UUID[Compendium.pf1.class-abilities.Item.uw3gyMEiEhG3rWqQ]{thunderstorm}<br><strong>Saving Throw</strong> Fortitude negates</p><hr><p>The wind from your infusion causes your blast to act as an instantaneous @UUID[Compendium.pf1.spells.Item.cnuin981hdq7ryit]{gust of wind}. If your blast has a clear path, you can accept 2 additional points of burn or reduce the damage to 0 in order to cause the gust of wind effect to persist for 1 round along that path.</p>"
+    },
+    "tag": "infusionGustingInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Kkv3GKxmBDn9dZCD": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Ea1EyJTPZ6U4dc9q"
+        ],
+        "not": []
+      }
+    }
+  }
+}

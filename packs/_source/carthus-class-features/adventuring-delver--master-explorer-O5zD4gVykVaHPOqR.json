@@ -1,0 +1,60 @@
+{
+  "_id": "O5zD4gVykVaHPOqR",
+  "_key": "!items!O5zD4gVykVaHPOqR",
+  "name": "Master Explorer",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "tWX0LR1RvhBI6Fec",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A Pathfinder delver adds half his class level (minimum 1) as a bonus on all Disable Device and Perception checks. A Pathfinder delver can disable intricate and complex traps in half the normal amount of time (minimum 1 round) and open a lock as a standard action instead of a full-round action. He can always take 10 on Disable Device and Stealth checks, even if distracted or endangered, and he can use Disable Device to disarm magical traps.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Adventuring Delver"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "rxe48psi": {
+        "_id": "rxe48psi",
+        "formula": "max(1, floor(@class.unlevel / 2))",
+        "target": "skill.disableDevice",
+        "type": "untyped"
+      },
+      "Fj9V0AEF": {
+        "_id": "Fj9V0AEF",
+        "formula": "max(1, floor(@class.unlevel / 2))",
+        "target": "skill.perception",
+        "type": "untyped"
+      }
+    },
+    "contextNotes": {
+      "o0TBpAWctjJDecQm": {
+        "target": "skill.disableDevice",
+        "text": "Can always take 10; disarms magical traps; open a lock as a standard action."
+      },
+      "63LSxreMt0Oq6BkI": {
+        "target": "skill.stealth",
+        "text": "Can always take 10."
+      }
+    },
+    "tag": "masterExplorer"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5oohv60dv43j6ikch77f8k"
+    }
+  }
+}

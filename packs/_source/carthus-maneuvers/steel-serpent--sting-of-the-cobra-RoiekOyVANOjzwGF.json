@@ -1,0 +1,72 @@
+{
+  "_id": "RoiekOyVANOjzwGF",
+  "_key": "!items!RoiekOyVANOjzwGF",
+  "name": "Sting of the Cobra",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "Cb5sAJnHWYFrx8Tq",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "steel-serpent",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Steel Serpent (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>By focusing destructive, life-destroying <em>ki </em>into his attack, the Steel Serpent disciple strikes at the very heart of his foe’s life force<em>. </em>By focusing this harmful energy into a single attack, the disciple may cause more grievous injuries than his opponent would register immediately. </p><p>The disciple makes an attack and if successful, inflicts an additional 1d6 damage, which increases by 1d6 for every 3 Initiator Levels you possess. </p><p>In addition the target must make a fortitude save. If they fail they take 1d3 constitution damage and the following round on the disciple’s turn, the enemy takes an additional 1d6 damage, which increases by 1d6 for every 3 Initiator Levels you possess, due to the venomous <em>ki </em>that has built up in the wound. This is a supernatural ability.</p><p>The ability damage inflicted on hit increases by one dice size for every 5 Initiator Levels you possess (1d4 at IL 5, 1d6 at IL 10, 2d4 at IL 15 and 2d6 at IL 20).</p>",
+      "summary": "Rattlers sting but con damage"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "(1+floor(@initiator.level/3))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "fort",
+        "dc": "",
+        "description": "negates"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "ltrnb72n": {
+        "text": "Failed save: [[(1+gte(@initiator.level,15))d(3+gte(@initiator.level,5)+2*gte(@initiator.level,10)-2*gte(@initiator.level,15)+2*gte(@initiator.level,20))]] Constitution damage and next round [[(1+floor(@initiator.level/3))d6]] damage.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6p9xlq010g03hcz4c2xuav"
+    },
+    "merritt-pow": {}
+  }
+}

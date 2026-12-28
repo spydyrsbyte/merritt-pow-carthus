@@ -1,0 +1,70 @@
+{
+  "_id": "nAceEqpMzFobAs5A",
+  "_key": "!items!nAceEqpMzFobAs5A",
+  "name": "Subsumed Spirit",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Swdek9ZSMSVbUdpt",
+  "sort": 6167000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Alchemist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "FHo5H9wJEUnysuM6": {
+        "_id": "FHo5H9wJEUnysuM6",
+        "name": "Subsumed Spirit",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "round"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @abilities.int.mod)"
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>As the alchemist grows in power, his parasitic twin laps up a portion of his soul, like a dog feeding on its master’s scraps. The alchemist’s parasitic twin can now manifest or hide within the alchemist’s torso as a move action. As a standard action, the alchemist can cause his manifested twin to babble, driving listeners insane. All creatures without the insanity special ability that are within 60 feet of the alchemist must succeed at a Will save or be affected by confusion for 1 round per alchemist level. The alchemist can urge his parasitic twin to babble a number of times per day equal to 3 + the alchemist’s Intelligence modifier. Creatures that successfully save can’t be affected by this effect for 24 hours. The alchemist is immune to its sibling’s babbling. This is a sonic, mind-affecting compulsion effect. The alchemist must have the parasitic twin discovery before selecting this discovery.</p>"
+    },
+    "tag": "discoveriesSubsumedSpirit",
+    "tags": [
+      "Discoveries"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

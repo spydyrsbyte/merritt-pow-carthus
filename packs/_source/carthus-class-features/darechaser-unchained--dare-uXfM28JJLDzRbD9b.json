@@ -1,0 +1,120 @@
+{
+  "_id": "uXfM28JJLDzRbD9b",
+  "_key": "!items!uXfM28JJLDzRbD9b",
+  "name": "Dare",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "8sEALkW7fl6ScsYq",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>As a swift action while using her adrenaline rush, a darechaser can expend a round of her adrenaline rush to dare herself to accomplish a great deed. Although many announce these dares aloud, the ability functions as long as she can coherently and mentally articulate her dare; she cannot use this ability while confused, dazed, stunned, or panicked. She can use it while using the rage class feature, but only if she loudly announces the dare (treat this as having audible components—it can be defeated by magical silence). Once she declares her dare, the darechaser can add 1d6 to the result of any two attack rolls, saving throws, or other checks that directly helps her fulfill the dare. If the result of the d6 roll is a natural 6, she can roll another 1d6 and add it to the check. She can continue to do this as long as she rolls natural 6s, up to a number of times equal to her Constitution modifier (minimum 1). At 3rd level, she can instead add 1d8 to the result of one check to fulfill a dare, rolling an additional die only if she rolls a natural 7 or 8. At 5th level, she can instead add 1d10 to the result of one check, rolling an additional die only if she rolls a natural 9 or 10.</p><p>A darechaser thrives on challenging herself to accomplish difficult goals, and she receives little satisfaction when fulfilling easy objectives. If her check succeeded only because of the additional die’s (or dice’s) result, she benefits from one of the following effects (chosen by her) immediately after fulfilling the dare. If she succeeds at the check despite the added die’s result, she gains no additional benefit.</p><ul><li><em>Daring Endurance</em>: The darechaser immediately gains temporary hit points equal to 1d8 + twice her class level. These temporary hit points last for the duration of her adrenaline rush and stack with any temporary hit points granted by the unstoppable adrenaline deed.</li><li><em>Daring Finish</em>: The darechaser doesn’t become fatigued if she ends her adrenaline rush before the end of her next turn.</li><li><em>Daring Persistence</em>: The darechaser immediately regains 1d2 rounds of her adrenaline rush ability.</li><li><em>Daring Follow up</em>: The darechaser gains benefits of dare on next roll in the same turn. It must fulfill all conditions required for dare to be used. He may use this ability once per turn.</li></ul>"
+    },
+    "associations": {
+      "classes": [
+        "Darechaser Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "S8JDqOyNlS3xTXIN": {
+        "_id": "S8JDqOyNlS3xTXIN",
+        "name": "Declare a Dare",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(1)d(6 + 2 * gte(@class.unlevel, 3) + 2 * gte(@class.unlevel, 5))",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      },
+      "TNhM8Yhr3ZhEI6rs": {
+        "_id": "TNhM8Yhr3ZhEI6rs",
+        "name": "Another Die",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(1)d(6 + 2 * gte(@class.unlevel, 3) + 2 * gte(@class.unlevel, 5))",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "KMnZonE3": {
+        "_id": "KMnZonE3",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "dare"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5a3h0j0bs73j6irlfpsrk0"
+    },
+    "merritt-pow": {
+      "use": {
+        "S8JDqOyNlS3xTXIN": {
+          "spend": {
+            "tag": "adrenalineRush",
+            "cost": 1
+          },
+          "needs": {
+            "tag": "adrenalineRushBuff",
+            "name": "Adrenaline Rush"
+          },
+          "note": "Added to the roll. Roll again on a 6 (1st), 7-8 (3rd) or 9-10 (5th), up to [[max(1, @abilities.con.mod)]] times."
+        }
+      }
+    }
+  }
+}

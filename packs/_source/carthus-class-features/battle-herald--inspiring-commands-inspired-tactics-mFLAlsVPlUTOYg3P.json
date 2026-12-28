@@ -1,0 +1,85 @@
+{
+  "_id": "mFLAlsVPlUTOYg3P",
+  "_key": "!items!mFLAlsVPlUTOYg3P",
+  "name": "Inspired Tactics",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "C3ojQE539TmdGt6Y",
+  "sort": 6019000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Battle Herald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "aPWPSPBmtBjFbsXc": {
+        "_id": "aPWPSPBmtBjFbsXc",
+        "name": "Issue the Command",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "allies within 60 ft."
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "rmEqg2UW": {
+        "_id": "rmEqg2UW",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Allies apply the battle herald's inspiring command bonus on critical hit confirmation rolls, on combat maneuver checks, and as a dodge bonus to AC against any attacks of opportunity provoked by combat maneuvers.</p>"
+    },
+    "tag": "inspiringCommandsInspiredTactics",
+    "tags": [
+      "Inspiring Commands"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "aPWPSPBmtBjFbsXc": {
+          "spend": {
+            "tag": "inspiringCommand",
+            "cost": 1
+          },
+          "to": "allies",
+          "feet": 60,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.3lGHirDFz90GLk7C",
+              "level": "1 + floor((@classLevel - 1) / 3)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

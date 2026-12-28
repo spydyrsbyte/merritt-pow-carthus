@@ -1,0 +1,73 @@
+{
+  "_id": "HuhyR8fDExyG529h",
+  "_key": "!items!HuhyR8fDExyG529h",
+  "name": "Scholiast",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1616OKySnFxrPcbw",
+  "sort": 203000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 2nd level, an Arclord of Nex can access the wizard school powers of another school of magic. He chooses a single arcane school spell-like ability that has a number of uses per day equal to 3 + his Intelligence modifier. Henceforth, he may use that ability (with a wizard level equal to his caster level) by expending two uses of his hand of the apprentice ability. A specialist wizard needs to expend two uses of his equivalent ability if using scholiast for hand of the apprentice, but still has to expend one additional daily use (for a total of three) to use it for a power of a different school.</p><p>At 4th level and again at 5th level, an Arclord of Nex can choose an additional arcane school spell-like ability to use with this ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Arclord of Nex Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "SmARKlf7p9vjuj2B": {
+        "_id": "SmARKlf7p9vjuj2B",
+        "name": "Use the Chosen School Power",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "qlKVKmEO": {
+        "_id": "qlKVKmEO",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "scholiast"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5m9h5n00n33j6ir1ilmo0l"
+    },
+    "merritt-pow": {
+      "use": {
+        "SmARKlf7p9vjuj2B": {
+          "spend": {
+            "tag": "handOfTheApprentice",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

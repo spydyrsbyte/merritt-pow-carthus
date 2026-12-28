@@ -1,0 +1,66 @@
+{
+  "_id": "Xwak0vIgwCjExK1Q",
+  "_key": "!items!Xwak0vIgwCjExK1Q",
+  "name": "Wings",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5273000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 8th level, when entering a bloodrage, you can choose to have a pair of feathery wings grow from your back, giving you a fly speed of 40 feet with average maneuverability. At 16th level, your fly speed increases to 60 feet with good maneuverability.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "changes": {
+      "w3JmBN2p": {
+        "_id": "w3JmBN2p",
+        "formula": "ifelse(gte(@class.unlevel, 16), 60, 40)",
+        "target": "flySpeed",
+        "type": "base"
+      },
+      "zBgm61Fi": {
+        "_id": "zBgm61Fi",
+        "formula": "max(ifelse(gte(@class.unlevel, 16), 1, 0), @movement.fly.maneuverability)",
+        "target": "flyManeuverability",
+        "type": "untyped",
+        "operator": "set",
+        "priority": -1
+      }
+    },
+    "tags": [
+      "8th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.FmbY7nMWUOTADsHd"
+        ],
+        "not": []
+      }
+    }
+  }
+}

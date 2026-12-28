@@ -1,0 +1,89 @@
+{
+  "_id": "Gulqyvt9mTi1m8WJ",
+  "_key": "!items!Gulqyvt9mTi1m8WJ",
+  "name": "Third Eye",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "l1PWdSbm0UMY1BtU",
+  "sort": 6011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "JPtHB5GebPW0I6L0": {
+        "_id": "JPtHB5GebPW0I6L0",
+        "name": "Third Eye",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "iiO4Z9ZX": {
+        "_id": "iiO4Z9ZX",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "thirdEye",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The scarred monk bores a hole in her brow and then implants a mummified or alchemically preserved third eye in this opening. The third eye must come from a creature of the same size and creature type as the scarred monk. The scarred monk can then spend 1 ki point to gain true seeing, as per the spell, for 1 round. A scarred monk must be at least 13th level to take this mortification.</p>"
+    },
+    "tags": [
+      "Mortification"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "JPtHB5GebPW0I6L0": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 13,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

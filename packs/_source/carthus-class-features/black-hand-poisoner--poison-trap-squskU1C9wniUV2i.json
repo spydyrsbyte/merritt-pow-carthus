@@ -1,0 +1,83 @@
+{
+  "_id": "squskU1C9wniUV2i",
+  "_key": "!items!squskU1C9wniUV2i",
+  "name": "Poison Trap",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "zLcRhE8q0qvDteuD",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Black Hand Poisoner"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "dhoNWh68FdsPFTiV": {
+        "_id": "dhoNWh68FdsPFTiV",
+        "name": "Set a Poison Trap",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + @class.unlevel + @abilities.int.mod",
+          "description": "poison"
+        }
+      }
+    },
+    "scriptCalls": {
+      "0Er3cdSo": {
+        "_id": "0Er3cdSo",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>As the ranger trap.</p>"
+    },
+    "tag": "poisonTrap",
+    "tags": [
+      "Quick Poisoning"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "dhoNWh68FdsPFTiV": {
+          "spend": {
+            "tag": "toxicTrick",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

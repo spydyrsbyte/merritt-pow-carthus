@@ -1,0 +1,86 @@
+{
+  "_id": "bPzsMG8UJZFGOdrI",
+  "_key": "!items!bPzsMG8UJZFGOdrI",
+  "name": "Aura of Inspiration",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YzP33doVxi0S7ZHD",
+  "sort": 309000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 3rd level a paladin may take aura of inspiration instead of aura of courage. As a swift action a paladin with this aura may grant all allies within 10 feet a +2 insight bonus to all skill checks for 1 round. This bonus increases to +4 at 12th level. She can do this a number of rounds per day equal to her Charisma modifier. These rounds need not be consecutive. This ability functions only while the paladin is conscious, not if she is unconscious or dead.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Paladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "QqYR5ut5v4RZdhVm": {
+        "_id": "QqYR5ut5v4RZdhVm",
+        "name": "Inspire",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "10"
+        },
+        "target": {
+          "value": "allies within 10 ft."
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "5FMbKfAG": {
+        "_id": "5FMbKfAG",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, @abilities.cha.mod)"
+    },
+    "tag": "auraOfInspiration"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clne4agsw002g03hc3qldv67j"
+    },
+    "merritt-pow": {
+      "use": {
+        "QqYR5ut5v4RZdhVm": {
+          "to": "allies",
+          "feet": 10,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.LF1YuXYDagqUYPFO"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

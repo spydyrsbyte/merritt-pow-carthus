@@ -1,0 +1,121 @@
+{
+  "_id": "qD2dAMzdZr0PTalL",
+  "_key": "!items!qD2dAMzdZr0PTalL",
+  "name": "Flying Dragon Leap",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-daggers-paired-orange.webp",
+  "folder": "4BV7xvwmF6uHdckQ",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "stance",
+    "discipline": "thrashing-dragon",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Thrashing Dragon (Stance)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Prerequisites</strong> Must be wielding two weapons and able to make a charge.</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Stance</p>\n<hr>\n<p><em>The dragon falls from the sky like a storm. No technique, no parry—just steel, speed, and screaming weight. You are not trying to reach your foe. You are trying to break them.</em></p><ul><li><strong>Effect (Level 1):</strong> When you charge a creature, you may make an Acrobatics check to jump as part of the charge movement. At the end of the charge, make a single melee attack as normal. If your Acrobatics check exceeds the target's CMD, the attack deals the combined weapon damage of both your wielded weapons (apply all relevant modifiers for each weapon, but precision damage and similar effects only once).</li><li><strong>Level 5:</strong> You may charge through difficult terrain by making an Acrobatics check as part of the charge. The DC is 5 x the number of squares of difficult terrain you move through. If you fail this check, you still move 5 feet for every 5 points of the check result (rounded down), but your movement ends immediately and you fall prone.</li><li><strong>Level 10:</strong> If your Acrobatics check exceeds the target's CMD, you may choose to take 1d6 points of falling damage as part of the attack. If you do, the attack deals an additional 2d6 points of precision damage. If you are already falling when the attack is made, the attack instead deals additional precision damage equal to the number of d6s of falling damage you would take.</li><li><strong>Level 15:</strong> If the stance's attack reduces a creature to 0 or fewer hit points, you may make a charge against a different target as an immediate action.  As part of this charge, you must make a new Acrobatics check to jump. If the check result is less than the total distance you attempt to move, your movement ends early and you fall prone in the last valid square. This charge benefits from this stance's effects.</li><li><strong>Level 20:</strong> Once per turn, if your Acrobatics check fails to provide enough movement to complete a charge, you may attempt to recover. Make a second Acrobatics check at a -15 penalty. If successful, you continue the remaining distance of your charge. If you fail, your movement ends and you fall prone.</li></ul><hr>",
+      "summary": ""
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "ERW4krYfChz1BY9m": {
+        "_id": "ERW4krYfChz1BY9m",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "spec"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "kfS6wyc4": {
+        "text": "Charge with a jump: @Skill[acr] against the CMD of the target.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": null
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "CJHd6Ept": {
+          "label": "Jump beat the CMD: weapon damage of the second weapon",
+          "damage": "@baseDamage",
+          "types": [
+            "mwak"
+          ],
+          "once": true
+        },
+        "xBCzDKiL": {
+          "label": "Jump beat the CMD: falling damage taken (level 10)",
+          "amount": "max(1,20*gte(@initiator, 10))",
+          "dice": {
+            "count": "(2*gte(@initiator, 10))",
+            "size": "6"
+          },
+          "damageTypes": [
+            "precision"
+          ],
+          "types": [
+            "mwak"
+          ],
+          "once": true
+        }
+      }
+    }
+  }
+}

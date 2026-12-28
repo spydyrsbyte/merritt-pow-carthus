@@ -1,0 +1,97 @@
+{
+  "_id": "x8VpReKcvr16sqxc",
+  "_key": "!items!x8VpReKcvr16sqxc",
+  "name": "Influence",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "JHK6vRHEVhpNGyFM",
+  "sort": 6064000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Medium"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "oRrl28qZUdYhYm0K": {
+        "_id": "oRrl28qZUdYhYm0K",
+        "name": "Gain 1 Point",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "6PVHDmPnJ3U2mG6E": {
+        "_id": "6PVHDmPnJ3U2mG6E",
+        "name": "Remove 1 Point",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "0ioRB4yr": {
+        "_id": "0ioRB4yr",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "5"
+    },
+    "tag": "influence",
+    "description": {
+      "value": "<p>Points of influence the channeled spirit holds over the medium. At 3 points the influence penalty applies; at 5 points the medium loses control.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "oRrl28qZUdYhYm0K": {
+          "refill": {
+            "tag": "influence",
+            "amount": "1"
+          }
+        }
+      }
+    }
+  }
+}

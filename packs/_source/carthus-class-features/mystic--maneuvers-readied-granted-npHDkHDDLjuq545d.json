@@ -1,0 +1,91 @@
+{
+  "_id": "npHDkHDDLjuq545d",
+  "_key": "!items!npHDkHDDLjuq545d",
+  "name": "Maneuvers Readied/Granted",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Rl2IzMpuyddIieDM",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A mystic can ready four of his six starting maneuvers, but as he advances in level and learns more maneuvers, he must choose which maneuvers to ready. He readies his maneuvers by channeling his ki for 10 minutes. The maneuvers he chooses remain readied until he decides to repeat this again and change them. Mystics do not need to sleep or rest for any long period of time to ready their maneuvers; any time he spends 10 minutes in practice, he can change his readied maneuvers. He may not ready any individual maneuver more than once. He begins an encounter with all readied maneuvers unexpended, regardless of how many times he may have already used them since he chose them. When the warlord initiates a maneuver, he expends it for the current encounter, so each of his readied maneuver can be used once per encounter (until they are recovered, see below).</p><p>For a mystic to recover expended maneuvers, he must perform one of two types of actions: the mystic may either center his awareness of the mana flowing around him as a standard action, spending any amount of animus to regain that many maneuvers.</p><p>Alternately, he may spend one animus and a full round action to regain all of his expended maneuvers.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "maneuversReadied",
+    "showInCombat": true,
+    "actions": {
+      "3H84oU3Eml0hpDNr": {
+        "_id": "3H84oU3Eml0hpDNr",
+        "sort": 0,
+        "name": "Center Awareness",
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "7eO2vkNo1UGNBxxY": {
+        "_id": "7eO2vkNo1UGNBxxY",
+        "sort": 100000,
+        "name": "Recover All Maneuvers",
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "EUeaHwxP": {
+        "_id": "EUeaHwxP",
+        "name": "Recover maneuvers",
+        "value": "const { animusPoints, setAnimusPoints } = game.modules.get(\"merritt-pow\").api;\nconst text = (key, data = {}) => game.i18n.format(`MERRITT_POW.Mystic.${key}`, data);\nconst stop = (message) => {\n  ui.notifications.warn(message);\n  shared.reject = true;\n};\nconst initiator = item.$meta.initiator;\nif (!initiator) return stop(text(\"NoInitiator\"));\nconst pool = animusPoints(actor);\nif (pool < 1) return stop(game.i18n.format(\"MERRITT_POW.Animus.TooFew\", { cost: 1, points: pool }));\nconst expended = initiator._source.system.maneuvers.expended.filter((id) => actor.items.has(id)).length;\nif (!expended) return stop(text(\"NoExpended\"));\nconst all = !!item.getFlag(\"merritt-pow\", \"requests\")?.[action.id]?.all;\nlet count = all ? expended : Math.min(pool, expended);\nif (!all && count > 1) {\n  const { createFormGroup, createSelectInput } = foundry.applications.fields;\n  const options = Array.from({ length: count }, (_, index) => ({ value: String(index + 1), label: String(index + 1) }));\n  count = Number(await foundry.applications.api.DialogV2.prompt({\n    window: { title: action.name },\n    classes: [\"merritt-pow\"],\n    content: createFormGroup({ label: text(\"Recover\"), input: createSelectInput({ name: \"count\", options, value: String(count) }) }).outerHTML,\n    ok: { label: text(\"Choose\"), callback: (event, button) => button.form.elements.count.value },\n    rejectClose: false\n  }));\n}\nconst recovered = count ? await initiator.system.recover(count) : [];\nif (!recovered.length) {\n  shared.reject = true;\n  return;\n}\nawait setAnimusPoints(actor, pool - (all ? 1 : recovered.length));\n(shared.templateData.footnotes ??= []).push({ text: text(\"Recovered\", { names: recovered.map((maneuver) => foundry.utils.escapeHTML(maneuver.name)).join(\", \") }) });",
+        "category": "use"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cly132pdb0ny43j6h9morug0y"
+    },
+    "merritt-pow": {
+      "requests": {
+        "7eO2vkNo1UGNBxxY": {
+          "all": true
+        }
+      }
+    }
+  }
+}

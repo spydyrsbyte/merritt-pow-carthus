@@ -1,0 +1,120 @@
+{
+  "_id": "uPYBDu8xxZeZlPFU",
+  "_key": "!items!uPYBDu8xxZeZlPFU",
+  "name": "Solar Invocation",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "WcCnrfnH0HMYt2WS",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A Dawnflower anchorite can harness the sun’s life-giving warmth to protect the innocent and smite the wicked. At 1st level, he can invoke the sun as a standard action, granting him a +1 competence bonus on attack rolls and damage rolls against evil creatures and adding 1 to the DC of his spells and domain powers (if any) against evil creatures. The bonus on attack rolls and damage rolls increases to +2 at 5th level and +3 at 9th level. If a Dawnflower anchorite has an animal companion, the companion also gains the competence bonus on attack and damage rolls while this ability is active.</p><p>A Dawnflower anchorite can invoke the sun for a number of rounds per day equal to twice his Dawnflower anchorite class level + his Charisma modifier. Maintaining this ability on subsequent rounds is a free action. These bonuses apply only when the Dawnflower anchorite is standing in an outdoor area of dim light, normal light, or bright light, and only while he is clearly presenting his holy symbol or any scimitar.</p><p>At 5th level, a Dawnflower anchorite can invoke the sun as a move action instead of a standard action. At 10th level, he can invoke the sun as a swift action.</p><p><strong>Credence</strong>: Each Dawnflower anchorite develops a personal credence that guides his worship of Aelia. He gains a credence at 2nd level and again every 2 class levels thereafter. Each credence can be chosen only once unless noted otherwise.</p><ul><li><em>Dervish Dance</em>: The Dawnflower anchorite gains Dervish Dance<sup>ISWG</sup> as a bonus feat.</li><li><em>Divine Light (Su)</em>: The Dawnflower anchorite can use solar invocation indoors or underground, provided he is in an area of dim light, normal light, or bright light. He can use solar invocation 2 additional rounds per day.</li><li><em>Extra Invocations (Ex)</em>: The Dawnflower anchorite can use solar invocation for twice as many rounds per day as normal.</li><li><em>Focused Class Feature</em>: Choose one of the following class features: animal companion, bane, bardic performance, blessings, channel energy, domain, favored enemy, favored terrain, sacred weapon, or wild shape. The character adds his Dawnflower anchorite class levels to his effective class level in one class of his choice for the purpose of determining the effects of the chosen class feature. This credence can be selected twice, but the Dawnflower anchorite must select a different class feature each time.</li><li><em>Shining Servants</em>: The Dawnflower anchorite gains Sunlight Summons as a bonus feat.</li><li><em>Solar Defense (Su)</em>: While using solar invocation, the Dawnflower anchorite adds his competence bonus on attack rolls to his Armor Class as a sacred bonus and to Ref lex saving throws as a dodge bonus. The Dawnflower anchorite can select this credence twice—the second time he does so, the bonus to Armor Class and on Ref lex saves also applies to any companions who gain bonuses from the Dawnflower anchorite’s solar invocation.</li><li><em>Solar Weapons (Su)</em>: While using solar invocation, the Dawnflower anchorite can select one weapon (natural or manufactured) wielded by a creature affected by his solar invocation. That weapon gains the <em>flaming</em> weapon special ability for as long as the Dawnflower anchorite’s solar invocation persists. A Dawnflower anchorite can select this credence twice—the second time he does so, the credence grants the <em>flaming burst</em> special ability instead of <em>flaming</em> to the selected weapon. At 5th level, the Dawnflower anchorite can grant two weapons this ability; at 10th level, he can grant up to three weapons this ability.</li><li><em>Sun Blade (Su)</em>: Any weapon wielded by the Dawnflower anchorite is treated having the <em>undead-bane</em> special ability against undead who are particularly harmed by sunlight. Ranged weapons impart this ability to any ammunition fired from the weapon. All weapons wielded by the Dawnflower anchorite shed light as per a sunrod, unless the Dawnflower anchorite chooses to suppress this light as a move action (the light activates again automatically the next time the anchorite draws the weapon).</li><li><em>Sun’s Mercy (Su)</em>: Any creature that gains a competence bonus on attack rolls from the Dawnflower anchorite’s solar invocation can deal nonlethal damage with a lethal weapon without taking the usual –4 penalty on attack rolls.</li></ul>"
+    },
+    "associations": {
+      "classes": [
+        "Dawnflower Anchorite"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "rKhf1zF3NJ5VC1c3": {
+        "_id": "rKhf1zF3NJ5VC1c3",
+        "name": "Invoke the Sun",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      },
+      "1JPCxDagydBhenPv": {
+        "_id": "1JPCxDagydBhenPv",
+        "name": "Maintain for Another Round",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "NGby02yK": {
+        "_id": "NGby02yK",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 2 * @class.unlevel + @abilities.cha.mod) * (1 + min(1, @dFlags.extraInvocations.on)) + 2 * min(1, @dFlags.divineLight.on)"
+    },
+    "tag": "solarInvocation",
+    "showInCombat": true
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5j5e6r094t3j6izr622t3l"
+    },
+    "merritt-pow": {
+      "use": {
+        "rKhf1zF3NJ5VC1c3": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.tHZUlUAXiGfhTXHp",
+              "level": "1 + gte(@classLevel, 5) + gte(@classLevel, 9)",
+              "values": {
+                "defense": "min(1, @dFlags.solarDefense.on)"
+              }
+            }
+          ]
+        },
+        "1JPCxDagydBhenPv": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.tHZUlUAXiGfhTXHp",
+              "level": "1 + gte(@classLevel, 5) + gte(@classLevel, 9)",
+              "values": {
+                "defense": "min(1, @dFlags.solarDefense.on)"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

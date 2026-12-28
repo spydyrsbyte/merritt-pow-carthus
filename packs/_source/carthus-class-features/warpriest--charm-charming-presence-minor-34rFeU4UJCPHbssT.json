@@ -1,0 +1,82 @@
+{
+  "_id": "34rFeU4UJCPHbssT",
+  "_key": "!items!34rFeU4UJCPHbssT",
+  "name": "Charming Presence (minor)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6015000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "WyVlNThyV8QwxScu": {
+        "target": "attack",
+        "text": "Charming Presence: This effect functions as sanctuary, except if the ally attacks an opponent, the effect ends with respect to only that opponent."
+      }
+    },
+    "actions": {
+      "68Tk1ytNTuihf4B9": {
+        "_id": "68Tk1ytNTuihf4B9",
+        "name": "Charming Presence",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "6IGeFhSa": {
+        "_id": "6IGeFhSa",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 1st level, you can touch an ally and grant an entrancing blessing. For 1 minute, the ally becomes mesmerizing to her opponents, filling them with either abject admiration or paralyzing fear. This effect functions as sanctuary, except if the ally attacks an opponent, the effect ends with respect to only that opponent. This is a mind-affecting effect.</p>"
+    },
+    "tag": "charmCharmingPresenceMinor",
+    "tags": [
+      "Charm"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "68Tk1ytNTuihf4B9": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

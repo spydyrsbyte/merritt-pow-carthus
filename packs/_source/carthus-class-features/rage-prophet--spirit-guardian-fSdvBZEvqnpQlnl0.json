@@ -1,0 +1,82 @@
+{
+  "_id": "fSdvBZEvqnpQlnl0",
+  "_key": "!items!fSdvBZEvqnpQlnl0",
+  "name": "Spirit Guardian",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "PD4oto3MelQ12uEv",
+  "sort": 504000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 5th level, the competence bonus provided by the spirit guide's <em>guidance </em>spell increases to half the rage prophet's class level when used while battling a fey, outsider, undead, or incorporeal creature. As a swift action, the rage prophet can spend 1 round of rage (whether he is raging or not) to give his armor and weapons the <em>ghost touch </em>property for 1 round; this effect ends if the item is no longer in his possession.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Rage Prophet"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "jiynUUg8aqVhH8Ol": {
+        "_id": "jiynUUg8aqVhH8Ol",
+        "name": "Ghost Touch",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "bBj0GnMD": {
+        "_id": "bBj0GnMD",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "spiritGuardian"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5hxp1201lj3j6ijxcgplvg"
+    },
+    "merritt-pow": {
+      "use": {
+        "jiynUUg8aqVhH8Ol": {
+          "spend": {
+            "tag": "rageRounds",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.YtDT2Kw3Q9Rnkscx"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

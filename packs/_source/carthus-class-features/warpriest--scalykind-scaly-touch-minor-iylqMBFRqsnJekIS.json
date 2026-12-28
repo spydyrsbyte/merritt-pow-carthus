@@ -1,0 +1,82 @@
+{
+  "_id": "iylqMBFRqsnJekIS",
+  "_key": "!items!iylqMBFRqsnJekIS",
+  "name": "Scaly Touch (minor)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6084000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "wX1PvKDcyHZdHShM": {
+        "target": "nac",
+        "text": "Scaly Touch: +[[1 + max(0, 1 + floor((@class.unlevel - 5) / 5))]] enhancement bonus"
+      }
+    },
+    "actions": {
+      "EBHZcBxPpvckQZ3h": {
+        "_id": "EBHZcBxPpvckQZ3h",
+        "name": "Scaly Touch",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ANBEUwJX": {
+        "_id": "ANBEUwJX",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 1st level, you can touch an ally as a standard action to grant it reptilian scales. For 1 minute, the ally gains a +1 enhancement bonus to its natural armor. At 5th level and every 5 levels thereafter, this bonus increases by 1 (to a maximum of +5 at 20th level).</p>"
+    },
+    "tag": "scalykindScalyTouchMinor",
+    "tags": [
+      "Scalykind"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "EBHZcBxPpvckQZ3h": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

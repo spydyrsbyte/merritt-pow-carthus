@@ -1,0 +1,82 @@
+{
+  "_id": "sbDuzhVJgKMdUHip",
+  "_key": "!items!sbDuzhVJgKMdUHip",
+  "name": "Grace of the Arcane",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "m6i24JvEk183hRMb",
+  "sort": 6018000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bladecaster"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "czRvi7E4hHKtR93e": {
+        "_id": "czRvi7E4hHKtR93e",
+        "name": "Grace of the Arcane",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1 + gte(@class.unlevel, 5) + gte(@class.unlevel, 9)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "qXTAh4eJ": {
+        "_id": "qXTAh4eJ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The bladecaster gains an insight bonus on Fortitude and Reflex saving throws equal to the spell's level.</p>"
+    },
+    "tag": "graceOfTheArcane"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "czRvi7E4hHKtR93e": {
+          "slot": {
+            "kinds": [
+              "arcane"
+            ]
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.1yJ7OkEkSc6RhS46",
+              "level": "@slot",
+              "duration": "1 + gte(@classLevel, 5) + gte(@classLevel, 9)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

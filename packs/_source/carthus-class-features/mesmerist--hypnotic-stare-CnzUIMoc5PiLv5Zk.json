@@ -1,0 +1,87 @@
+{
+  "_id": "CnzUIMoc5PiLv5Zk",
+  "_key": "!items!CnzUIMoc5PiLv5Zk",
+  "name": "Hypnotic Stare",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "3TvbikB5NP61038y",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A mesmerist can focus his stare on one creature within 30 feet as a swift action. That creature takes a –2 penalty on Will saving throws. This penalty changes to –3 at 8th level. A mesmerist can maintain his stare against only one opponent at a time; it remains in effect until the mesmerist stares at a new target, the opponent dies, the opponent moves farther than 30 feet away, or the mesmerist falls unconscious or dies. The mesmerist can remove the memory of his stare from the target’s mind; the creature doesn’t remember that it was affected (nor does it realize that it is currently being affected) unless the mesmerist allows it. The hypnotic stare is a psychic effect, and relies more on the mesmerist’s focus than the target’s perception of his stare. It can’t be avoided in the same ways a gaze attack can. The mesmerist can use this ability even while blinded, but must succeed at a DC 20 concentration check to do so. Staring at a creature requires the mesmerist’s focus, so if he uses a gaze attack or similar ability, he must target the subject of his hypnotic stare or voluntarily end the stare. The penalties from multiple mesmerists’ stares don’t stack, nor do they stack with penalties from witches’ evil eye hexes. This is a mind-affecting effect.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "wkKbvkF24roIxkey": {
+        "_id": "wkKbvkF24roIxkey",
+        "name": "Stare",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "GPPsQ6OV": {
+        "_id": "GPPsQ6OV",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "hypnoticStare"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kkinl0dly3j6i27uzwvv5"
+    },
+    "merritt-pow": {
+      "use": {
+        "wkKbvkF24roIxkey": {
+          "to": "target",
+          "feet": 30,
+          "limit": "1",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.EXRTTPB1gTDUwk8P",
+              "level": "@classLevel",
+              "values": {
+                "allure": "@dFlags.stareAllure.on",
+                "disorientation": "@dFlags.stareDisorientation.on",
+                "distracted": "@dFlags.stareDistracted.on",
+                "infiltration": "@dFlags.stareInfiltration.on",
+                "sluggishness": "@dFlags.stareSluggishness.on",
+                "timidity": "@dFlags.stareTimidity.on"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

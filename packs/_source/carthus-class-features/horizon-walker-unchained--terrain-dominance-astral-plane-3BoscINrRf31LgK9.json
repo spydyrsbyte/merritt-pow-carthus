@@ -1,0 +1,83 @@
+{
+  "_id": "3BoscINrRf31LgK9",
+  "_key": "!items!3BoscINrRf31LgK9",
+  "name": "Terrain Dominance (Astral Plane)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NJIZ8mCrdZiErziL",
+  "sort": 6015000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Horizon Walker Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "KRHyl4QGsl7DTsLs": {
+        "_id": "KRHyl4QGsl7DTsLs",
+        "name": "Dimension Door",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "max(1, 3 + @abilities.wis.mod)"
+    },
+    "description": {
+      "value": "<p>The Horizon Walker gains a +1 competence bonus on attack and damage rolls against outsiders. He gains dimension door as a spell-like ability a number of times per day equal to 3 + the character's Wisdom modifier (caster level equal to the character's level).</p>"
+    },
+    "tag": "terrainDominanceAstralPlane",
+    "tags": [
+      "Terrain Dominance",
+      "Terrain Dominance or Mastery"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "native": {
+          "label": "Terrain Dominance: native of the terrain (Astral Plane)",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "attack": "2 * @resources.favoredTerrainPlanes.value",
+          "damage": "2 * @resources.favoredTerrainPlanes.value"
+        },
+        "out": {
+          "label": "Terrain Dominance: outsider",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "attack": "1",
+          "damage": "1",
+          "type": "competence"
+        }
+      }
+    }
+  }
+}

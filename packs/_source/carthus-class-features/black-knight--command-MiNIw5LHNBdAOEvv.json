@@ -1,0 +1,83 @@
+{
+  "_id": "MiNIw5LHNBdAOEvv",
+  "_key": "!items!MiNIw5LHNBdAOEvv",
+  "name": "Command",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1iC2BP5wVruJLMw5",
+  "sort": 6021000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Black Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "mrJAzHCgFrMvYDWX": {
+        "_id": "mrJAzHCgFrMvYDWX",
+        "name": "Greater Command",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + @class.unlevel + @abilities.cha.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "1E3lt5zo": {
+        "_id": "1E3lt5zo",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "gte(@class.unlevel, 3) + gte(@class.unlevel, 6) + gte(@class.unlevel, 9)"
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>The Black Knight can use greater command as a spell-like ability, using her character level as her caster level.</p>"
+    },
+    "tag": "command",
+    "tags": [
+      "Black Knight Discipline",
+      "Discipline of any order",
+      "Discipline of all orders"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "mrJAzHCgFrMvYDWX": {
+          "note": "Caster level [[@attributes.hd.total]]."
+        }
+      }
+    }
+  }
+}

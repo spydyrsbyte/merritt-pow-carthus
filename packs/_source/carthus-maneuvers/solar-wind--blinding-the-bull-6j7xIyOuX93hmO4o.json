@@ -1,0 +1,165 @@
+{
+  "_id": "6j7xIyOuX93hmO4o",
+  "_key": "!items!6j7xIyOuX93hmO4o",
+  "name": "Blinding The Bull",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "GjNjrUysnldRtNfh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "solar-wind",
+    "level": 5,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Solar Wind (Boost)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Prerequisites</strong> Two Solar Wind maneuvers</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>When a Solar Wind disciple finds the perfect shot, he makes sure that the attack is as destructive as a tornado on the plains. While this boost is readied the first critical hit you score is automatically confirmed and inflicts an additional 5d6 fire damage which improves by 1d6 at 12th and every 2 levels after. In addition the target must make a fortitude save or be blinded for 1 round. This boost does not trigger if you threatened the critical automatically.</p>",
+      "summary": "Automatically confirm a critical threat on a missile weapon attack."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "JlfgrXplhRGLtk8Q": {
+        "_id": "JlfgrXplhRGLtk8Q",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "vSyfAI7C": {
+        "name": "Blinding The Bull, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Blinding The Bull",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "VFLhawoh": {
+                  "always": true,
+                  "first": true,
+                  "once": true,
+                  "dice": {
+                    "count": "((5 + max(0, 1 + floor((@initiator - 12) / 2))))",
+                    "size": "6"
+                  },
+                  "damageTypes": [
+                    "fire"
+                  ],
+                  "types": [
+                    "rwak",
+                    "twak"
+                  ],
+                  "note": "on a critical threat: confirmed",
+                  "save": {
+                    "type": "fort",
+                    "dc": "10+5+@initiation",
+                    "description": "negates blinded"
+                  },
+                  "label": "Blinding The Bull"
+                }
+              }
+            }
+          }
+        }
+      },
+      "hM554BVl": {
+        "name": "Blinded, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Blinded (Blinding The Bull)",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "blind"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnu39n4x00fk03hcxt415ahn"
+    },
+    "merritt-pow": {}
+  }
+}

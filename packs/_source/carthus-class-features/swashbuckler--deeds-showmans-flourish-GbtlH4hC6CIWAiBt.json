@@ -1,0 +1,73 @@
+{
+  "_id": "GbtlH4hC6CIWAiBt",
+  "_key": "!items!GbtlH4hC6CIWAiBt",
+  "name": "Showman's Flourish",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "MlFJLLBfXeBDu5j7",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "hYiCEyevD8bukHAF": {
+        "_id": "hYiCEyevD8bukHAF",
+        "name": "Showman's Flourish",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "L8sJAPky": {
+        "_id": "L8sJAPky",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Starting a 3rd level, a swashbuckler may spend 1 grit or panache point as a swift action to gain a competence bonus to their next Acrobatics, Climb, Perform, or Ride check or their next Bluff check to feint. This bonus is equal to the swashbuckler's initiation level.</p><p>7th-level Deeds</p>"
+    },
+    "tag": "deedsShowmansFlourish",
+    "tags": [
+      "Deeds"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "hYiCEyevD8bukHAF": {
+          "spend": {
+            "tag": "panache",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

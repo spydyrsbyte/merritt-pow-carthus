@@ -1,0 +1,74 @@
+{
+  "_id": "I4JMI6GD7JkBftFG",
+  "_key": "!items!I4JMI6GD7JkBftFG",
+  "name": "Mystic Ally",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "FxP2fDxYxzGPGKga",
+  "sort": 708000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 7th level, the Wiseman gains the ability to defend his allies when they are in danger, even if they aren't aware of it. When an ally within 30 feet who can see and hear the Wiseman would make a saving throw, the Wiseman can spend two points of Ki as an immediate action to roll that saving throw in place of the ally, using his own modifiers. This ability can be used after the ally has rolled, but must be used before the results of the saving throw have been revealed.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Wiseman"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "8QYTO4plRDBDO3Oc": {
+        "_id": "8QYTO4plRDBDO3Oc",
+        "name": "Save in Place of an Ally",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one ally within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Xqcygozg": {
+        "_id": "Xqcygozg",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "mysticAlly"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cm0hj2ufu001803hbttalb38v"
+    },
+    "merritt-pow": {
+      "use": {
+        "8QYTO4plRDBDO3Oc": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

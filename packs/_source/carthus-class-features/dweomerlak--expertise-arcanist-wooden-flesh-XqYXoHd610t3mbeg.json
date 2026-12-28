@@ -1,0 +1,75 @@
+{
+  "_id": "XqYXoHd610t3mbeg",
+  "_key": "!items!XqYXoHd610t3mbeg",
+  "name": "Wooden Flesh",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6072000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "OruS5AnM": {
+        "_id": "OruS5AnM",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The arcanist infuses herself with the toughness of the plant life that she studies. The arcanist can spend 1 point from her arcane reservoir to gain a +2 natural armor bonus and DR/slashing equal to her Charisma modifier (minimum 1) for 1 minute per arcanist level. While this ability is in effect, she counts as both her original creature type and a plant creature for the purpose of abilities and spells.</p>"
+    },
+    "actions": {
+      "0u800oroi4lmjump": {
+        "_id": "0u800oroi4lmjump",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "minute",
+          "value": "@class.level"
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "arcanistExploitsWoodenFlesh",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "0u800oroi4lmjump": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "_id": "EPW7b3QDI2eP3EhH",
+  "_key": "!items!EPW7b3QDI2eP3EhH",
+  "name": "Dastardly Gambit",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "jpEnNw6NM2vmvLhH",
+  "sort": 6050000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "VpCUP6D7HzRCDOY5": {
+        "_id": "VpCUP6D7HzRCDOY5",
+        "name": "Begin the Gambit",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "DQMP9o1J1zhp481S": {
+        "_id": "DQMP9o1J1zhp481S",
+        "name": "Success",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "MAqR03H1wimGi2Qm": {
+        "_id": "MAqR03H1wimGi2Qm",
+        "name": "Failure (Rake)",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "EKXN6OvP": {
+        "_id": "EKXN6OvP",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Risk:</strong> The swashbuckler makes a dirty trick attempt.</p><p><strong>Reward:</strong> The swashbuckler and each of his allies gain a morale bonus equal to the swashbuckler's initiation modifier on the damage roll of the next attack they make before the start of the swashbuckler's next turn.</p>"
+    },
+    "tag": "dastardlyGambit",
+    "tags": [
+      "Gambit"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "VpCUP6D7HzRCDOY5": {
+          "combat": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.UBiGBWoWjfTZMDFa",
+              "level": "max(0, floor(@initiation / 2))"
+            }
+          ]
+        },
+        "DQMP9o1J1zhp481S": {
+          "recover": "max(1, @initiation)",
+          "to": "allies",
+          "feet": 60,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.O05ql95KfGy3vnRV",
+              "level": "max(1, @initiation)"
+            }
+          ],
+          "note": "A maneuver initiated as part of the gambit cannot be recovered."
+        },
+        "MAqR03H1wimGi2Qm": {
+          "recover": 1,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.w0VZ3EEHHZz0mS6a"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "_id": "oThnf8CJ6ls1UkbG",
+  "_key": "!items!oThnf8CJ6ls1UkbG",
+  "name": "Heroic Speech",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DR09CRO5Az9mPlEK",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "changes": {
+      "SqnSUEgf": {
+        "_id": "SqnSUEgf",
+        "formula": "1 + gte(@item.level, 5) + gte(@item.level, 11) + gte(@item.level, 17)",
+        "target": "attack",
+        "type": "competence"
+      },
+      "g5H7CxS8": {
+        "_id": "g5H7CxS8",
+        "formula": "1 + gte(@item.level, 5) + gte(@item.level, 11) + gte(@item.level, 17)",
+        "target": "wdamage",
+        "type": "competence"
+      }
+    },
+    "contextNotes": {
+      "1j2ERt2f0BihTI3F": {
+        "target": "will",
+        "text": "+[[1 + gte(@item.level, 5) + gte(@item.level, 11) + gte(@item.level, 17)]] morale against charm and fear"
+      }
+    },
+    "tag": "heroicSpeechBuff",
+    "description": {
+      "value": "<p>Morale bonus on saves against charm and fear, competence bonus on attack and weapon damage rolls.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

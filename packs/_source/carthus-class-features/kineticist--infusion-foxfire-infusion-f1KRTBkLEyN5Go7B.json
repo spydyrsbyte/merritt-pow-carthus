@@ -1,0 +1,99 @@
+{
+  "_id": "f1KRTBkLEyN5Go7B",
+  "_key": "!items!f1KRTBkLEyN5Go7B",
+  "name": "Foxfire Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6105000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "jbx7rdFEgYNdl366": {
+        "_id": "jbx7rdFEgYNdl366",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Will partial"
+        }
+      }
+    },
+    "scriptCalls": {
+      "JGpadjMd": {
+        "_id": "JGpadjMd",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> fire, wood; <strong>Type</strong> substance infusion (Sp); <strong>Level</strong> 3; <strong>Burn</strong> 2<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.LLcfbms3WUT56Ke1]{foxfire} or @UUID[Compendium.pf1.class-abilities.Item.slnExrWBqj4EAvWg]{positive blast}<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.EigExN26IFgDVJgS]{blue flame}, @UUID[Compendium.pf1.class-abilities.Item.EE6S0y5Cv5hahL4V]{fire}, @UUID[Compendium.pf1.class-abilities.Item.slnExrWBqj4EAvWg]{positive}<br><strong>Saving Throw</strong> Will partial</p><hr><p>Your blast leaves behind flickering flames that reveal the target’s location as per @UUID[Compendium.pf1.spells.Item.bl71og1gklwncmt7]{faerie fire} for 1 minute (or until your next turn if the target succeeds at its save). This effect occurs even if the foe doesn’t take damage, as long as the attack overcomes spell resistance (if any). You can reduce the blast’s damage by half to increase the DC of this saving throw by 2.</p><p>A creature can remove the revealing flames early by taking a full-round action to extinguish them.</p>"
+    },
+    "tag": "infusionFoxfireInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "jbx7rdFEgYNdl366": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "2",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.vOoDFCJVAFrPmWDC",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3ZlEC46nM5VHbIyT"
+        ],
+        "not": []
+      }
+    }
+  }
+}

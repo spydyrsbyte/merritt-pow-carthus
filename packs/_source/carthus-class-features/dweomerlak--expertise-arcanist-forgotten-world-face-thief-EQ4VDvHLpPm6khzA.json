@@ -1,0 +1,76 @@
+{
+  "_id": "EQ4VDvHLpPm6khzA",
+  "_key": "!items!EQ4VDvHLpPm6khzA",
+  "name": "Forgotten-World Face Thief",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6043000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "uCj06yK8TxSHueAm": {
+        "_id": "uCj06yK8TxSHueAm",
+        "name": "Forgotten-World Face Thief",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "0XJgVWta": {
+        "_id": "0XJgVWta",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The arcanist can expend 1 point from her arcane reservoir to assume an illusory disguise as disguise self. If she expends 2 points from her arcane reservoir instead of 1, the duration of the effect increases to 10 minutes per level.</p>"
+    },
+    "tag": "arcanistExploitsForgottenWorldFaceThief",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "uCj06yK8TxSHueAm": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

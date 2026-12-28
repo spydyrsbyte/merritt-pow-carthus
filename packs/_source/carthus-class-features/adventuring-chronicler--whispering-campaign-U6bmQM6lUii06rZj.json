@@ -1,0 +1,125 @@
+{
+  "_id": "U6bmQM6lUii06rZj",
+  "_key": "!items!U6bmQM6lUii06rZj",
+  "name": "Whispering Campaign",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0lBz5cgJFj65DBlL",
+  "sort": 508000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Pathfinder chroniclers influence the world through their control of information and ability to shape public perception. At 5th level, as a special use of bardic performance, the Pathfinder chronicler can create the effect of a<em>doom</em>spell as cast by a sorcerer of her class level by denouncing a creature in person. This is a language-dependent effect.</p><p>Alternatively, the chronicler can denounce a particular target (an individual or a definable group of creatures) to others. This form of bardic music creates the effect of the<em>enthrall</em>spell, but at the end of the performance all creatures who failed to save shift their attitude toward the target of the oration by one step (in the direction of the Pathfinder chronicler's choice) for 1 day per class level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Adventuring Chronicler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "34ysb45ICwsaoyh1": {
+        "_id": "34ysb45ICwsaoyh1",
+        "name": "Denounce in Person (doom)",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "11 + @abilities.cha.mod",
+          "description": "negates"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "minute"
+        }
+      },
+      "EOLOgIXAgWWCUgIk": {
+        "_id": "EOLOgIXAgWWCUgIk",
+        "name": "Denounce to Others (enthrall)",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "medium"
+        },
+        "target": {
+          "value": "any number of creatures"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "12 + @abilities.cha.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "tOvazaGS": {
+        "_id": "tOvazaGS",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "whisperingCampaign"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5olz2o0dlp3j6inayntlcm"
+    },
+    "merritt-pow": {
+      "use": {
+        "34ysb45ICwsaoyh1": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.miy3sdBA3cnVKaDd",
+              "level": "@classLevel",
+              "duration": "@classLevel"
+            }
+          ]
+        },
+        "EOLOgIXAgWWCUgIk": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

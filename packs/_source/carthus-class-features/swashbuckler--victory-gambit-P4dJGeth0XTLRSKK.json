@@ -1,0 +1,130 @@
+{
+  "_id": "P4dJGeth0XTLRSKK",
+  "_key": "!items!P4dJGeth0XTLRSKK",
+  "name": "Victory Gambit",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "jpEnNw6NM2vmvLhH",
+  "sort": 6060000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "G7u56o6yqPE9jkhn": {
+        "_id": "G7u56o6yqPE9jkhn",
+        "name": "Begin the Gambit",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "aCGJG6fGDKkjJjGd": {
+        "_id": "aCGJG6fGDKkjJjGd",
+        "name": "Success",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "tYvjq99zNENTnlGO": {
+        "_id": "tYvjq99zNENTnlGO",
+        "name": "Failure (Rake)",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Cu1JtR2h": {
+        "_id": "Cu1JtR2h",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Risk:</strong> Unlike other gambits, the swashbuckler must activate this gambit at the start of his turn, before taking other actions. When he does so, he chooses an opponent. If he reduces that opponent to 0 or fewer hit points this turn, the gambit is a success. Otherwise, it is a failure. This gambit does not add the swashbuckler's initiation modifier as a luck bonus on any d20 rolls.</p><p><strong>Reward:</strong> The swashbuckler and each of his allies gain a morale bonus on their next attack roll during this encounter equal to the swashbuckler initiation modifier.</p>"
+    },
+    "tag": "victoryGambit",
+    "tags": [
+      "Gambit"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "G7u56o6yqPE9jkhn": {
+          "combat": true
+        },
+        "aCGJG6fGDKkjJjGd": {
+          "recover": "max(1, @initiation)",
+          "to": "allies",
+          "feet": 60,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.gmkrWEsRVDuVpFjy",
+              "level": "max(1, @initiation)"
+            }
+          ],
+          "note": "A maneuver initiated as part of the gambit cannot be recovered."
+        },
+        "tYvjq99zNENTnlGO": {
+          "recover": 1,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.w0VZ3EEHHZz0mS6a"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

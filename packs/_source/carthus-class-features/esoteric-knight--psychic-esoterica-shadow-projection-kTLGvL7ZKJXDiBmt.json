@@ -1,0 +1,76 @@
+{
+  "_id": "kTLGvL7ZKJXDiBmt",
+  "_key": "!items!kTLGvL7ZKJXDiBmt",
+  "name": "Shadow Projection",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0k5sKTdMJXI0gtdR",
+  "sort": 6015000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Esoteric Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "wrqqDErXV7FdGWgv": {
+        "_id": "wrqqDErXV7FdGWgv",
+        "name": "Summon the Phantom Ally",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "AoNJA8ek": {
+        "_id": "AoNJA8ek",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>By expending a 3rd-level spell slot as a standard action, the esoteric knight can summon a phantom ally resembling herself. This ability functions as the shadowdancer’s summon shadow ability except that the summoned creature remains for 1 minute per esoteric knight level, and there is no penalty for the creature’s death or dismissal.</p>"
+    },
+    "tag": "psychicEsotericaShadowProjection",
+    "tags": [
+      "Psychic Esoterica"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "wrqqDErXV7FdGWgv": {
+          "slot": {
+            "min": "3"
+          }
+        }
+      }
+    }
+  }
+}

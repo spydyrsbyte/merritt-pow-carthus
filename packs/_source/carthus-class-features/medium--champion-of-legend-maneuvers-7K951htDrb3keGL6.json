@@ -1,0 +1,108 @@
+{
+  "_id": "7K951htDrb3keGL6",
+  "_key": "!items!7K951htDrb3keGL6",
+  "name": "Maneuvers (Champion of Legend)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "K0SKFvNYfBCCMWUt",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Medium"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "8pBJFUjhTe3vE3Xk": {
+        "_id": "8pBJFUjhTe3vE3Xk",
+        "name": "Choose",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "J6MWE489GJgDFuGs": {
+        "_id": "J6MWE489GJgDFuGs",
+        "name": "Recover Maneuvers",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "l7tCUlGS": {
+        "_id": "l7tCUlGS",
+        "name": "Choose",
+        "value": "if (action.name !== \"Choose\") return;\nshared.reject = true;\ngame.modules.get(\"merritt-pow\").api.openChoices(item);",
+        "category": "use"
+      },
+      "rxnApQDs": {
+        "_id": "rxnApQDs",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "maneuvers",
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Maneuvers</strong></p><p>The champion of legend chooses any three disciplines to be available to him at first level, and always knows all maneuvers of these disciplines that he is capable of initiating, so long as they are at or below the maximum maneuver level listed on the table below and he otherwise meets the prerequisites to learn them. Other methods that add maneuvers to his maneuvers known, such as prestige classes or the Advanced Study feat, do not need to obey the level limits in the table, though he must qualify for them as normal.</p><p>Once the champion of legend knows a maneuver, he must ready it before he can use it (see Maneuvers Readied, below). A maneuver usable by champions of legend is considered an extraordinary ability unless otherwise noted in it or its discipline’s description. A champion of legend’s maneuvers are not affected by spell resistance, and he does not provoke attacks of opportunity when he initiates one.</p><p>A champion of legend’s initiation modifier is Charisma.</p><table><tr><th>Level</th><th>Maximum Maneuver Level</th><th>Maneuvers Known</th><th>Maneuvers Readied</th></tr><tr><td>1st</td><td>1</td><td>3</td><td>3</td></tr><tr><td>2nd</td><td>1</td><td>4</td><td>3</td></tr><tr><td>3rd</td><td>1</td><td>5</td><td>3</td></tr><tr><td>4th</td><td>2</td><td>6</td><td>4</td></tr><tr><td>5th</td><td>2</td><td>6</td><td>4</td></tr><tr><td>6th</td><td>2</td><td>6</td><td>4</td></tr><tr><td>7th</td><td>3</td><td>7</td><td>4</td></tr><tr><td>8th</td><td>3</td><td>7</td><td>4</td></tr><tr><td>9th</td><td>4</td><td>8</td><td>4</td></tr><tr><td>10th</td><td>4</td><td>8</td><td>5</td></tr><tr><td>11th</td><td>5</td><td>9</td><td>5</td></tr><tr><td>12th</td><td>5</td><td>9</td><td>5</td></tr><tr><td>13th</td><td>6</td><td>10</td><td>5</td></tr><tr><td>14th</td><td>6</td><td>11</td><td>5</td></tr><tr><td>15th</td><td>6</td><td>11</td><td>6</td></tr><tr><td>16th</td><td>6</td><td>12</td><td>6</td></tr><tr><td>17th</td><td>6</td><td>13</td><td>6</td></tr><tr><td>18th</td><td>7</td><td>14</td><td>6</td></tr><tr><td>19th</td><td>7</td><td>14</td><td>6</td></tr><tr><td>20th</td><td>7</td><td>15</td><td>7</td></tr></table><p><strong>Maneuvers Readied</strong></p><p>A champion of legend can ready three maneuvers from his chosen disciplines at 1st level, and as he advances in level and learns more maneuvers, he is able to ready more, but must still choose which maneuvers to ready. The number of maneuvers he may ready at any given time is given on table: Champion of Legend Maneuver Progression. A champion of legend must always ready his maximum number of maneuvers readied. He readies his maneuvers whenever he invokes a spirit or by meditating for ten minutes The maneuvers he chooses remain readied until he decides to change or expend them. The champion of legend does not need to sleep or rest for any long period of time in order to ready his maneuvers; any time he spends ten minutes in meditating, he can change his readied maneuvers.</p><p>A champion of legend begins an encounter with all his readied maneuvers unexpended, regardless of how many times he might have already used them since he chose them. When he initiates a maneuver, he expends it for the current encounter, so each of his readied maneuvers can be used once per encounter (unless he recovers them, as described below).</p><p>As a full-round action, the champion of legend may concentrate to tap the combat knowledge of his spirit. When he does, he regains a number of expended maneuvers equal to his charisma modifier (minimum 2) and gains a free use of spirit surge which must be used by the end of his next turn.</p><p><em>This ability replaces spellcasting, knacks, and martial path.</em></p><p><em>When channeling a spellcasting spirit that alters your spellcasting ability, you lose access to your maneuvers.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "disciplines": {
+        "list": [],
+        "choice": [
+          {
+            "count": 3,
+            "options": [],
+            "alignment": ""
+          }
+        ]
+      },
+      "use": {
+        "J6MWE489GJgDFuGs": {
+          "recover": "max(2, @initiation)",
+          "note": "You gain a free use of spirit surge until the end of your next turn."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "_id": "tRWrvtXYkJCoOVrn",
+  "_key": "!items!tRWrvtXYkJCoOVrn",
+  "name": "Finesse Training (Rogue)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Eup8viHwtGo0mpoh",
+  "sort": 104000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Whenever a rogue makes a successful melee attack with a finesse weapon, she may add her Dexterity modifier (to a maximum of double her rogue level) instead of her Strength modifier to the damage roll. If any effect would prevent the rogue from adding her Strength modifier to the damage roll, she does not add her Dexterity modifier. </p>"
+    },
+    "associations": {
+      "classes": [
+        "Rogue"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "finesseTraining"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clohy8ahj002303hcceq4ce35"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "finesse": {
+          "label": "Finesse Training",
+          "types": [
+            "mwak"
+          ],
+          "damage": "max(0, min(2 * @classLevel, @abilities.dex.mod) - max(0, @abilities.str.mod))",
+          "quiet": true
+        }
+      }
+    }
+  }
+}

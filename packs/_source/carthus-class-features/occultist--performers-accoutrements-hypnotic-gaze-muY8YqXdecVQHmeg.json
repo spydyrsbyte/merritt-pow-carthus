@@ -1,0 +1,95 @@
+{
+  "_id": "muY8YqXdecVQHmeg",
+  "_key": "!items!muY8YqXdecVQHmeg",
+  "name": "Hypnotic Gaze",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6097000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "WPRJ50ajBg273ts7": {
+        "_id": "WPRJ50ajBg273ts7",
+        "name": "Hypnotic Gaze",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "tVWt3ae9": {
+        "_id": "tVWt3ae9",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>By taking a standard action and expending 1 point of mental focus, you can hypnotize a single creature within 60 feet that can see you. The target must succeed at a Will save or become fascinated for as long as you maintain the effect (a move action), plus 1 additional round. Fascinated creatures take a –1 penalty on Will saving throws. For every 3 rounds that you maintain the effect, this penalty increases by 1 to a maximum penalty of –4. Anything that ends the fascination effect also ends the penalty. A creature that succeeds at its saving throw to resist this effect is immune to that occultist’s hypnotic gaze for 24 hours.</p>"
+    },
+    "tag": "performersAccoutrementsHypnoticGaze",
+    "tags": [
+      "Focus Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "WPRJ50ajBg273ts7": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ot3Y7yCSD7YeUeJE"
+        ],
+        "not": []
+      }
+    }
+  }
+}

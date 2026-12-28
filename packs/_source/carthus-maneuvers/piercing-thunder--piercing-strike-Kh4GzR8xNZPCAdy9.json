@@ -1,0 +1,72 @@
+{
+  "_id": "Kh4GzR8xNZPCAdy9",
+  "_key": "!items!Kh4GzR8xNZPCAdy9",
+  "name": "Piercing Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "9OVpFK4FxehgP3tG",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "piercing-thunder",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Piercing Thunder (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One or two creatures</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>You issue a potent impaling blow with your weapon, battering defenses aside and striking bloodily at your foe. During this strike, your weapon’s reach increases by 5 feet. Select two contiguous squares within reach, then make an attack roll. Compare it to the AC all creatures occupying each of these squares.</p><p>For each one you beat, you deal damage to that target as though you made a successful attack +1d6 damage, which increases by +1d6 for every 4 Initiator Levels you posess. For every 4 Initiator levels beyond 4, you increase the number of squares you may attack through by +1 (3 at 4, 4 at 8, 5 at 12, 6 at 16, 7 at 20) although all squares must be in a straight line.</p><p>At Initiator Level 10, the bonus reach from this strike increases to 10 feet and the damage from this strike increases to 5d6, +1d6 per 2 Initiator Levels beyond 10.</p>",
+      "summary": "Strike through two opponents that are adjacent to each other."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((1+floor(@initiator.level/4))*(1-gte(@initiator.level, 10))+(5+floor((@initiator.level-10)/2))*gte(@initiator.level, 10))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "z980wCcE": {
+        "text": "Reach +[[5+5*gte(@initiator.level,10)]] ft.: compare the attack roll with the creatures in [[2+floor(@initiator.level/4)]] squares in a line.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvmbn2u049f03hcndh8zioj"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "_id": "ZC8JO2kuJVcFezYy",
+  "_key": "!items!ZC8JO2kuJVcFezYy",
+  "name": "Compel Alacrity",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AWWWuHSaaTrW4SAq",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "hD1mwKIhH2XHThaJ": {
+        "target": "attack",
+        "text": "Compel Alacrity: The subject can move 10 feet as a free action without provoking attacks of opportunity."
+      }
+    },
+    "actions": {
+      "x6rBW9ivythvy6Iw": {
+        "_id": "x6rBW9ivythvy6Iw",
+        "name": "Implant",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "GwyUEShGbt1d67lU": {
+        "_id": "GwyUEShGbt1d67lU",
+        "name": "Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the subject of the trick"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "u7dxrV3S": {
+        "_id": "u7dxrV3S",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>A dash of mental speed lets the subject push past her physical limits to avoid an enemy. The mesmerist can trigger this trick when the subject begins her turn within an enemy’s reach. The subject can move 10 feet as a free action without provoking attacks of opportunity. The distance the subject can move increases by 5 feet for every 5 levels the mesmerist possesses, to a maximum of 30 feet at 20th level. The subject can’t move farther than her speed in this way. The movement from this trick doesn’t count against the subject’s movement speed for that round.</p>"
+    },
+    "tag": "mesmeristTricksCompelAlacrity",
+    "tags": [
+      "Mesmerist Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "x6rBW9ivythvy6Iw": {
+          "spend": {
+            "tag": "mesmeristTricks",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

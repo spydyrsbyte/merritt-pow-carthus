@@ -1,0 +1,33 @@
+{
+  "_id": "7MkN1DpYdeL8paur",
+  "_key": "!items!7MkN1DpYdeL8paur",
+  "name": "Reaping Strikes (Positive)",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5245000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "description": {
+      "value": "<p>Attacks deal 1d6 more points of positive energy damage for 1 round.</p>"
+    },
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "scriptCalls": {
+      "ct610sHz": {
+        "_id": "ct610sHz",
+        "name": "Extra damage",
+        "value": "if (!actionUse.action.hasAttack || rollData.critCount > 0) return;\nparts.push({ base: `1d6[${item.name}]`, extra: [], damageType: [\"positive\"], type: \"normal\" });",
+        "category": "merritt-qol-damage"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

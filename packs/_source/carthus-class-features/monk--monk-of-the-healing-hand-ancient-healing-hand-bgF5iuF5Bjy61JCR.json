@@ -1,0 +1,74 @@
+{
+  "_id": "bgF5iuF5Bjy61JCR",
+  "_key": "!items!bgF5iuF5Bjy61JCR",
+  "name": "Ancient Healing Hand",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "B8KBEgFGGSrVBqPq",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "gScD7sJzcz3ohd2i": {
+        "_id": "gScD7sJzcz3ohd2i",
+        "name": "Ancient Healing Hand",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "GvESw4zw": {
+        "_id": "GvESw4zw",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "ancientHealingHand",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 7th level, a monk of the healing hand can heal another creature’s wounds with a touch. As a full-round action, the monk can spend 2 ki points to heal a number of hit points equal to the monk’s level. He needs at least one hand free to use this ability, and cannot heal himself. If the action is interrupted, the subject heals no hit points, and the ki points are lost. This ability replaces wholeness of body.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "gScD7sJzcz3ohd2i": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

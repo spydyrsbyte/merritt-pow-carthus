@@ -1,0 +1,108 @@
+{
+  "_id": "U5Vf0EGKufyuDsD4",
+  "_key": "!items!U5Vf0EGKufyuDsD4",
+  "name": "Shadow Master",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "bDgHTBFBZAiopJFl",
+  "sort": 506000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, whenever a shadowdancer is in an area of dim light, she gains DR 5/— and a +2 luck bonus on all saving throws. In addition, whenever she successfully scores a critical hit against a foe who is in an area of dim light, that foe is blinded for 1d6 rounds.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Shadowdancer Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "KrJqntY8IktWHopV": {
+        "_id": "KrJqntY8IktWHopV",
+        "name": "Enter Dim Light",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "OX5B7AnYrvFRKTPJ": {
+        "_id": "OX5B7AnYrvFRKTPJ",
+        "name": "Blind a Critically Hit Foe",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "a foe in dim light you critically hit"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ggaFSOOt": {
+        "_id": "ggaFSOOt",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "shadowMaster"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5lxcue01763j6g6tgivy6d"
+    },
+    "merritt-pow": {
+      "use": {
+        "KrJqntY8IktWHopV": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.BevqS4mjGbkJqjxL",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "OX5B7AnYrvFRKTPJ": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.NL3cyAhsNgPzfJYi",
+              "level": "@classLevel",
+              "duration": "1d6"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

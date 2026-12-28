@@ -1,0 +1,101 @@
+{
+  "_id": "FliZjdSkVMF2T7GC",
+  "_key": "!items!FliZjdSkVMF2T7GC",
+  "name": "Lahlou",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6026000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "2tUCqiXUYQGAlFXc": {
+        "_id": "2tUCqiXUYQGAlFXc",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "N2Xy8URrZvN3KjRL": {
+        "_id": "N2Xy8URrZvN3KjRL",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "erOhwAEA": {
+        "_id": "erOhwAEA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtLahlou",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Good</p><p>1st—protection from evil, 2nd—align weapon (good only), 3rd—magic circle against evil, 4th—holy smite, 5th—dispel evil, 6th—blade barrier, 7th—holy word, 8th—holy aura, 9th—summon monster IX (good spell only).</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "2tUCqiXUYQGAlFXc": {
+          "refill": {
+            "tag": "debtLahlou",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

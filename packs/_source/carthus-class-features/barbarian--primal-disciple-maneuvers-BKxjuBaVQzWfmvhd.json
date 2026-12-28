@@ -1,0 +1,101 @@
+{
+  "_id": "BKxjuBaVQzWfmvhd",
+  "_key": "!items!BKxjuBaVQzWfmvhd",
+  "name": "Maneuvers (Primal Disciple)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "GzZXBFmjDuWQtJvb",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Barbarian"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "zvHNjRVC0SDajVr1": {
+        "_id": "zvHNjRVC0SDajVr1",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "wwuBoD6zShE3X5BV": {
+        "_id": "wwuBoD6zShE3X5BV",
+        "name": "Recover Maneuvers",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "trPPXdvl": {
+        "_id": "trPPXdvl",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "maneuvers",
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Maneuvers</strong></p><p>A primal disciple begins her career with knowledge of three martial maneuvers. The disciplines available to her are Golden Lion, Piercing Thunder, Primal Fury, and Thrashing Dragon. A primal disciple gains Diplomacy as a class skill.</p><p>Once the primal disciple knows a maneuver, she must ready it before she can use it (see Maneuvers Readied, below). A maneuver usable by primal disciples is considered an extraordinary ability unless otherwise noted in it or its discipline's description. A primal disciple's maneuvers are not affected by spell resistance, and she does not provoke attacks of opportunity when she initiates one.</p><p>The primal disciple learns additional maneuvers at higher levels, as indicated on Table: Archetype Maneuver Progression. The maximum level of maneuvers gained through primal disciple levels is limited by those listed in that table as well, although this restriction does not apply to maneuvers added to her maneuvers known through other methods, such as prestige classes or the Advanced Study feat. A primal disciple must meet a maneuver's prerequisite to learn it. See the Systems and Use chapter in Path of War for more details on how maneuvers are used.</p><table><tr><th>Level</th><th>Maximum Maneuver Level</th><th>Maneuvers Known</th><th>Maneuvers Readied</th></tr><tr><td>1st</td><td>1</td><td>3</td><td>3</td></tr><tr><td>2nd</td><td>1</td><td>4</td><td>3</td></tr><tr><td>3rd</td><td>1</td><td>5</td><td>3</td></tr><tr><td>4th</td><td>2</td><td>6</td><td>4</td></tr><tr><td>5th</td><td>2</td><td>6</td><td>4</td></tr><tr><td>6th</td><td>2</td><td>6</td><td>4</td></tr><tr><td>7th</td><td>3</td><td>7</td><td>4</td></tr><tr><td>8th</td><td>3</td><td>7</td><td>4</td></tr><tr><td>9th</td><td>4</td><td>8</td><td>4</td></tr><tr><td>10th</td><td>4</td><td>8</td><td>5</td></tr><tr><td>11th</td><td>5</td><td>9</td><td>5</td></tr><tr><td>12th</td><td>5</td><td>9</td><td>5</td></tr><tr><td>13th</td><td>6</td><td>10</td><td>5</td></tr><tr><td>14th</td><td>6</td><td>11</td><td>5</td></tr><tr><td>15th</td><td>6</td><td>11</td><td>6</td></tr><tr><td>16th</td><td>6</td><td>12</td><td>6</td></tr><tr><td>17th</td><td>6</td><td>13</td><td>6</td></tr><tr><td>18th</td><td>6</td><td>14</td><td>6</td></tr><tr><td>19th</td><td>7</td><td>14</td><td>6</td></tr><tr><td>20th</td><td>7</td><td>15</td><td>7</td></tr></table><p>Upon reaching 4th level, and at every even numbered initiator level thereafter (6th, 8th, 10th, and so on), the primal disciple can choose to learn a new maneuver in place of one she already knows. In effect, she loses the old maneuver in exchange for the new one. She can choose a new maneuver of any level she likes, as long as she observes the restriction on the highest-level maneuvers she knows; the primal disciple need not replace the old maneuver with a maneuver of the same level. She can swap only a single maneuver at any given level. A primal disciple's initiation modifier is Wisdom, and each primal disciple level is counted as a full initiator level.</p><p><strong>Maneuvers Readied</strong></p><p>A primal disciple can ready all three of her maneuvers known at 1st level, and as she advances in level and learns more maneuvers, she is able to ready more, but must still choose which maneuvers to ready. A primal disciple must always ready her maximum number of maneuvers readied. She readies her maneuvers by practicing weapon drills or communing with her ancestors for ten minutes. The maneuvers she chooses remain readied until she decides to meditate again and change them. The primal disciple does not need to sleep or rest for any long period of time in order to ready her maneuvers; any time she spends ten minutes in communion with her ancestors, she can change her readied maneuvers.</p><p>A primal disciple begins an encounter with all her readied maneuvers unexpended, regardless of how many times she might have already used them since she chose them. When she initiates a maneuver, she expends it for the current encounter, so each of her readied maneuvers can be used once per encounter (unless she recovers them, as described below).</p><p>In order for the primal disciple to recover maneuvers, she must draw on the strength of her ancestors as a full-round action. When she does so, she recovers a number of expended maneuvers equal to her primal disciple initiation modifier (minimum 2), regains one round of rage, and if she is fatigued as a result of her rage class feature, she can make a Fortitude save (DC 10 + the number of rounds the fatigue would last) to not become fatigued. Alternately, the primal disciple may focus inward and recover a single maneuver as a standard action.</p><p><em>This ability replaces martial path, danger sense, and the rage powers gained at 4th, 6th, 8th, 10th, 12th, 14th, 16th, 18th, and 20th levels.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "disciplines": {
+        "list": [
+          "steel-blade",
+          "golden-lion",
+          "piercing-thunder",
+          "primal-fury",
+          "thrashing-dragon"
+        ]
+      },
+      "use": {
+        "zvHNjRVC0SDajVr1": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "wwuBoD6zShE3X5BV": {
+          "recover": "max(2, @initiation)"
+        }
+      }
+    }
+  }
+}

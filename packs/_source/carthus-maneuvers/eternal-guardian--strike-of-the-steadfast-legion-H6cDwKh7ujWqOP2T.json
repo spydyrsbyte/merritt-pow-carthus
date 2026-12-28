@@ -1,0 +1,152 @@
+{
+  "_id": "H6cDwKh7ujWqOP2T",
+  "_key": "!items!H6cDwKh7ujWqOP2T",
+  "name": "Strike of the Steadfast Legion",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "OchKN6Lutrno5wTM",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "eternal-guardian",
+    "level": 4,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Eternal Guardian (Strike)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> One Eternal Guardian maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee or ranged attack and 60 ft. (see text)</p>\n<p><strong>Target</strong> One creature (see text)</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>When you bring your enemy low, your strength bolsters the will of your allies. Make an attack. If it hits, it deals weapon damage as normal plus additional 3d6 damage and all allies within close range gain DR/- equal to your initiation modifier. Additionally, any ally who gains DR from this strike can expend a number of hit points up to your initiator level to grant any other ally who gained DR from this strike 3x that amount in temporary hit points that last for 1 round. A creature can’t receive more than 3x your initiator level in temporary HP from this strike, and a creature can’t both sacrifice HP and gain temporary HP at the same time.</p><p>This strikes damage is increased by 1d6 at 12th level and every 3 levels after and the granted dr is increased by 1 for every 4 initiator levels you possess.</p><p>At Initiator Level 12, you may additionally choose to lower your AC by up to half your initiator level and grant all allies within close range an equal bonus to their AC as well, and the duration of the temporary HP and AC increases to a number of rounds equal to your initiator modifier.</p>",
+      "summary": "Your attack causes you and your allies gain damage reduction, and allies can sacrifice hit points to grant other allies temporary hit points for one round."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "((3 + max(0, 1 + floor((@initiator.level - 12) / 3))))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "tP1jHeE7": {
+        "name": "Damage reduction",
+        "to": "allies",
+        "feet": "25+5*floor(@initiator / 2)",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Damage reduction",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Damage reduction [[@initiation+floor(@initiator/4)]]/-.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "lzA3ego9": {
+        "name": "Level 12: lowered armor class",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Level 12: lowered armor class",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "changes": {
+              "RAEF0xTj": {
+                "_id": "RAEF0xTj",
+                "formula": "-floor(@initiator / 2)",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      },
+      "IR7H7xhP": {
+        "name": "Level 12: raised armor class",
+        "to": "allies",
+        "feet": "25+5*floor(@initiator / 2)",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Level 12: raised armor class",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "changes": {
+              "N1oubjUL": {
+                "_id": "N1oubjUL",
+                "formula": "floor(@initiator / 2)",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvd4m2v031p03hcqd4nu7tc"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "_id": "aKHvv9sFzyALTZ9M",
+  "_key": "!items!aKHvv9sFzyALTZ9M",
+  "name": "Animate Primal Forces",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6456000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, you can summon a single Small air, earth, fire, or water elemental to serve you. It remains for a number of rounds equal to your Charisma modifier. At 7th level, you can summon a Medium elemental. At 9th level, you can summon a Large elemental. You can use this ability once per day plus one additional time per day at 10th level. You must be at least 3rd level to select this revelation.</p>"
+    },
+    "actions": {
+      "8x294mrunw8m18m4": {
+        "_id": "8x294mrunw8m18m4",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "@abilities.cha.mod"
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "1 + if(gte(@class.unlevel, 10), 1)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "spellscarMysteryAnimatePrimalForces",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 3,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Z7sQ0ze2p6Tyk9gt"
+        ],
+        "not": []
+      }
+    }
+  }
+}

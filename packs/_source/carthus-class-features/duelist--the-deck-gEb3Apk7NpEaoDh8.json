@@ -1,0 +1,128 @@
+{
+  "_id": "gEb3Apk7NpEaoDh8",
+  "_key": "!items!gEb3Apk7NpEaoDh8",
+  "name": "The Deck",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "noNI8Ht0IhBkH9sg",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>Unlike other initiators a duelist does not have readied maneuvers. Instead they represent all of their maneuvers known with a deck of cards or similar medium. A duelist's deck contains one card for each maneuver he knows as well as any special cards he has acquired. When a duelist draws a card he adds it to his hand. Cards in his hand are available for initiation. When a maneuver is initiated, it is placed in the discard pile. A maneuver in the discard pile is considered expended. </p><p>At the beginning of combat, the duelist draws a number of cards equal to his initiation modifier (minimum 1), up to a maximum of his character level. At the beginning of each of his turns, he draws one additional card. If the duelist would draw a card from an empty deck, he shuffles his discard pile into his deck before drawing. If both his deck and discard pile are empty, he cannot draw a card.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "eC5HhXk2WNHCfqId": {
+        "target": "effect",
+        "text": "Ready every known maneuver: the readied maneuvers are the deck, the granted ones the hand, and the expended ones the discard pile."
+      }
+    },
+    "actions": {
+      "SehNotjaAu54dh6f": {
+        "_id": "SehNotjaAu54dh6f",
+        "name": "Draw a Card",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "QfCqYwLvWxZKhEZZ": {
+        "_id": "QfCqYwLvWxZKhEZZ",
+        "name": "Discard a Card",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "DiI1Larv": {
+        "_id": "DiI1Larv",
+        "name": "Deck size",
+        "value": "const [initiator, totals] = args;\nif (initiator !== item.$meta.initiator) return;\ntotals.push({ granted: { initial: 0, total: Math.max(1, item.actor.system.abilities.cha.mod) } });",
+        "category": "merritt-qol-custom"
+      },
+      "PwjrBVRz": {
+        "_id": "PwjrBVRz",
+        "name": "Draw at the end of the turn",
+        "value": "const [initiator, drawn] = args;\nif (initiator !== item.$meta.initiator) return;\ndrawn.push(item);\ngame.modules.get(\"merritt-pow\").api.drawManeuvers(initiator, 1);",
+        "category": "merritt-qol-custom"
+      },
+      "YlhqLdTZ": {
+        "_id": "YlhqLdTZ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "tag": "theDeck"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ql573f6h"
+    },
+    "merritt-qol": {
+      "scriptHooks": {
+        "DiI1Larv": {
+          "hook": "merritt-pow.maneuverTotals",
+          "runOn": "user"
+        },
+        "PwjrBVRz": {
+          "hook": "merritt-pow.drawManeuver",
+          "runOn": "user"
+        }
+      }
+    },
+    "merritt-pow": {
+      "use": {
+        "SehNotjaAu54dh6f": {
+          "draw": "1"
+        },
+        "QfCqYwLvWxZKhEZZ": {
+          "expend": {
+            "count": 1
+          }
+        }
+      }
+    }
+  }
+}

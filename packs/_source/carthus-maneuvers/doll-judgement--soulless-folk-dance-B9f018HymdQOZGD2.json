@@ -1,0 +1,130 @@
+{
+  "_id": "B9f018HymdQOZGD2",
+  "_key": "!items!B9f018HymdQOZGD2",
+  "name": "Soulless Folk Dance",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "YVHVW3SXtllHAAGf",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "doll-judgement",
+    "level": 4,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Doll Judgement (Boost)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Initiation Action</strong> Swift action</p>\n<p><strong>Range</strong> medium range</p>\n<p><strong>Target</strong> one creature.</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>You have your dolls find the enemy weak points. For 1 round they don't provoke attacks of opportunity for moving, may perform any number of attack of opportunity, and gain +1 enhancement bonus to attack and damage rolls for each 5 initiator levels. This bonus stacks with any existing enhancement bonus up to a max of +5.</p>",
+      "summary": ""
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "FKykjUsoRFVSxgIk": {
+        "_id": "FKykjUsoRFVSxgIk",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "medium"
+        },
+        "target": {
+          "value": "one creature."
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "vSIKEyDC": {
+        "name": "Doll",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Doll",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Does not provoke by moving; any number of attacks of opportunity.</p>"
+            },
+            "changes": {
+              "BLWF4cdu": {
+                "_id": "BLWF4cdu",
+                "formula": "min(5,1+floor(@initiator/5))",
+                "target": "attack",
+                "type": "enh"
+              },
+              "c6g1RbJ6": {
+                "_id": "c6g1RbJ6",
+                "formula": "min(5,1+floor(@initiator/5))",
+                "target": "damage",
+                "type": "enh"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "vyyzehiu"
+    },
+    "merritt-pow": {}
+  }
+}

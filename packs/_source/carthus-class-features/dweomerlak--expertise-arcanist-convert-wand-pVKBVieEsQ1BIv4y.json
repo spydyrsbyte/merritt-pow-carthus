@@ -1,0 +1,84 @@
+{
+  "_id": "pVKBVieEsQ1BIv4y",
+  "_key": "!items!pVKBVieEsQ1BIv4y",
+  "name": "Convert Wand",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6029000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "e3rKIAmW": {
+        "_id": "e3rKIAmW",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>An arcanist can spend 1 point from her arcane reservoir as a full-round action to convert one wand that is in her possession into a wand of a cure spell with the same spell level and caster level (a cure spell is any spell with \"cure\" in its name). For example, she could convert a <em>wand of stone shape</em> into a <em>wand of cure serious wounds</em>.</p><p>This alteration lasts for 1 minute, after which the wand reverts to its original function. Charges expended while the wand was altered are still expended when it reverts.</p>"
+    },
+    "actions": {
+      "8mcjadxho45he0mu": {
+        "_id": "8mcjadxho45he0mu",
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "minute",
+          "value": "1"
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "arcanistExploitsConvertWand",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "8mcjadxho45he0mu": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 11,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

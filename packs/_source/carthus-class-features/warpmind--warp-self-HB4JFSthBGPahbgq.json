@@ -1,0 +1,75 @@
+{
+  "_id": "HB4JFSthBGPahbgq",
+  "_key": "!items!HB4JFSthBGPahbgq",
+  "name": "Warp Self",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "TN1ewlSozXfCXIQg",
+  "sort": 706000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 7th level, the warpmind gains the ability to teleport herself with her warp. By expending her psychic focus, she can use her warp ability to teleport herself, as well as use teletechniques on herself. This teleportation functions identically to the warp ability, in that this ability is a standard action that allows the warpmind to teleport herself a distance equal to her warp distance. For the purposes of certain abilities, the warpmind counts as a willing creature.</p><hr>"
+    },
+    "associations": {
+      "classes": [
+        "Warpmind"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "pWibkGznbHeHHYWv": {
+        "_id": "pWibkGznbHeHHYWv",
+        "name": "Warp Yourself",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "2h4BQ6pi": {
+        "_id": "2h4BQ6pi",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "warpSelf"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "awene6m3"
+    },
+    "merritt-pow": {
+      "use": {
+        "pWibkGznbHeHHYWv": {
+          "ends": "psionicFocus",
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "note": "Warp distance: [[5 * (1 + floor(@classLevel / 2))]] feet."
+        }
+      }
+    }
+  }
+}

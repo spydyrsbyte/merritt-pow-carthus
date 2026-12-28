@@ -1,0 +1,58 @@
+{
+  "_id": "FL2VKd3t2wQijNvv",
+  "_key": "!items!FL2VKd3t2wQijNvv",
+  "name": "Aquatic Adaptation",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vprAhKHrtJcVy11S",
+  "sort": 6226000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Sorcerer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, you gain a swim speed of 30 feet. At 9th level, you gain the amphibious special quality and develop a fat layer that grants a +1 natural armor bonus and resist cold 5. When immersed in water, you gain blindsense 30 feet. At 15th level, you gain a swim speed of 60 feet and blindsense of 60 feet in water.</p>"
+    },
+    "changes": {
+      "uq8lnaor": {
+        "_id": "uq8lnaor",
+        "formula": "if(gte(@class.unlevel, 9), 1)",
+        "target": "nac",
+        "type": "untyped"
+      },
+      "vk3jemkk": {
+        "_id": "vk3jemkk",
+        "formula": "30 + if(gte(@class.unlevel, 15), 30)",
+        "operator": "set",
+        "target": "swimSpeed",
+        "type": "base"
+      }
+    },
+    "eres": [
+      {
+        "formula": "if(gte(@class.unlevel, 9), 5)",
+        "types": [
+          "cold"
+        ]
+      }
+    ],
+    "tag": "aquaticBloodlineAquaticAdaptation",
+    "tags": [
+      "Aquatic Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

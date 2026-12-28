@@ -1,0 +1,78 @@
+{
+  "_id": "x17bV7sVwDK6zCTZ",
+  "_key": "!items!x17bV7sVwDK6zCTZ",
+  "name": "The Cat-Step",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6253000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "wBqWfTcMPFqUXPn9": {
+        "_id": "wBqWfTcMPFqUXPn9",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "2ct9dxzr": {
+        "_id": "2ct9dxzr",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>The Cat-Step (Dance)</strong></p><p>Your agile dancing allows you and others to fall safely and land gracefully.</p><p>Prerequisite: Perform (dance) 5 ranks.</p><p>Cost: Feat or 2nd-level bard spell known.</p><p>Effect: This quick dance is a series of small steps culminating in a series of leaps. When you complete the performance, for the next 10 minutes you treat any distance fallen as if it were a number of feet shorter equal to half your bard level × 5. You may spend the first minute of this effect demonstrating the dance to up to one creature per two bard levels; if these students succeed at a DC 15 Perform (dance) check, they also gain the benefits of this masterpiece for the remainder of its duration.</p><p>Use: 4 bardic performance rounds.</p><p>Action: 4 full rounds.</p>"
+    },
+    "tag": "masterpieceTheCatStep",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "wBqWfTcMPFqUXPn9": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 4
+          },
+          "note": "Action: 4 full rounds."
+        }
+      }
+    }
+  }
+}

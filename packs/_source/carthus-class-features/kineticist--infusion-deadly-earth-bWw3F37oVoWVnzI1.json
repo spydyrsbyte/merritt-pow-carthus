@@ -1,0 +1,99 @@
+{
+  "_id": "bWw3F37oVoWVnzI1",
+  "_key": "!items!bWw3F37oVoWVnzI1",
+  "name": "Deadly Earth",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6068000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "U11i8N4sljhYt0wB": {
+        "target": "damage",
+        "text": "Deadly Earth: All creatures and objects in contact with the ground within the area when you create it automatically take 1/4 of the normal damage from your blast with no saving throw."
+      }
+    },
+    "actions": {
+      "umm8yMvZlymGnoje": {
+        "_id": "umm8yMvZlymGnoje",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "GRBD4UeE": {
+        "_id": "GRBD4UeE",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Element(s) earth or wood; Type form infusion; Level 6; Burn 4</p><p>Prerequisite(s) extended range</p><p>Associated Blasts autumn, bioluminescent, chlorophyll, earth, fossilized, great oak, magma, metal, meteor, mud, nightshade, quicksilver, ravaging nature, spring, summer, tundra, venus, verdant, winter, wood</p><p>Saving Throw none</p><p>You infuse the ground in a 20-foot radius anywhere within 120 feet of you on an earthen surface (if you are using a metal, meteor, or quicksilver blast, this infusion affects a metal surface instead). The ground roils and buckles beneath the affected area. All creatures and objects in contact with the ground within the area when you create it automatically take 1/4 of the normal damage from your blast with no saving throw. Any time a creature enters the area, it takes half the normal damage from your blast, as do creatures that end their turns in the area. The entire area counts as difficult terrain. This infusion lasts for a number of rounds equal to your Constitution modifier or until you use it again.</p>"
+    },
+    "tag": "infusionDeadlyEarth",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "umm8yMvZlymGnoje": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "4",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.9X9q7rSigakvfmxt",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3ZlEC46nM5VHbIyT"
+        ],
+        "not": []
+      }
+    }
+  }
+}

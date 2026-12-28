@@ -1,0 +1,76 @@
+{
+  "_id": "9QNW5eNmARvcA77l",
+  "_key": "!items!9QNW5eNmARvcA77l",
+  "name": "Scaled Toughness",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6176000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You can manifest the scaly toughness of dragonkind. Once per day as a swift action, you can harden your skin, giving it a scaly appearance and granting you DR 10/magic. During this time, you are also immune to paralysis and sleep effects. This effect lasts for a number of rounds equal to your oracle level. At 13th level, you can use this ability twice per day and it becomes DR 15/Adamantine. You must be at least 7th level to select this revelation.</p>"
+    },
+    "actions": {
+      "4pn5629ufg3ux250": {
+        "_id": "4pn5629ufg3ux250",
+        "activation": {
+          "type": "swift",
+          "unchained": {
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "@class.level"
+        },
+        "name": null,
+        "range": {
+          "units": "personal"
+        },
+        "sort": 0,
+        "target": {
+          "value": "self"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "1 + if(gte(@class.unlevel, 13), 1)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "dragonMysteryScaledToughness",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 7,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ru5GPvGF0HkmAioN"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "_id": "aPyczVI2j98qx5et",
+  "_key": "!items!aPyczVI2j98qx5et",
+  "name": "Freed by Blood",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "bbqiBGOtTISzqvdB",
+  "sort": 909000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 9th level, when an ally within 30 feet attempts a saving throw against a death, paralysis, or compulsion effect, the heritor knight can take up to 9 points of damage as an immediate action. The ally gains a sacred bonus on the saving throw equal to the damage taken. This ability must be used before the saving throw is rolled, and can be used three times per day.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Heritor Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "YJUEPnFI3d9NjAYs": {
+        "_id": "YJUEPnFI3d9NjAYs",
+        "name": "Take the Damage",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one ally"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "7HP8y0Wr": {
+        "_id": "7HP8y0Wr",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "3"
+    },
+    "tag": "freedByBlood"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "wv7wpe9f"
+    },
+    "merritt-pow": {
+      "use": {
+        "YJUEPnFI3d9NjAYs": {
+          "to": "target",
+          "amount": {
+            "min": 1,
+            "max": "9",
+            "label": "damage you take"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.NBosKTgh18uj8ATC",
+              "level": "@amount"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

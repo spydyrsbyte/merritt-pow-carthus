@@ -1,0 +1,440 @@
+{
+  "_id": "n3cvS9HA4vds2T3N",
+  "_key": "!items!n3cvS9HA4vds2T3N",
+  "name": "Stigmata",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "IMVMfKWPXETx56Pi",
+  "sort": 203000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A vindicator willingly gives his blood in service to his faith, and is marked by scarified wounds appropriate to his deity. He may stop or start the flow of blood by force of will as a standard action; at 6th level it becomes a move action, and at 10th level it becomes a swift action. Activating stigmata causes bleed damage equal to half the vindicator's class level, and this bleed damage is not halted by curative magic. While the stigmata are bleeding, the vindicator gains a sacred bonus (if he channels positive energy) or profane bonus (if he channels negative energy) equal to half his class level. Each time he activates his stigmata, the vindicator decides if the bonus applies to attack rolls, weapon damage rolls, Armor Class, caster level checks, or saving throws; to change what the bonus applies to, the vindicator must deactivate and reactivate his stigmata.</p><p>While his stigmata are bleeding, the vindicator ignores blood drain and bleed damage from any other source and can use <em>bleed </em>or <em>stabilize </em>at will as a standard action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Holy Vindicator"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "mm5Hy7MIxF5K2ijd": {
+        "_id": "mm5Hy7MIxF5K2ijd",
+        "name": "Open the Stigmata",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "Qvvaw9ySYlGDn9YA": {
+        "_id": "Qvvaw9ySYlGDn9YA",
+        "name": "Open the Stigmata (move)",
+        "sort": 100000,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "UT5E3T2WwW7zDu2V": {
+        "_id": "UT5E3T2WwW7zDu2V",
+        "name": "Open the Stigmata (swift)",
+        "sort": 200000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "qgdl2PBARUCZLVOG": {
+        "_id": "qgdl2PBARUCZLVOG",
+        "name": "Bleed",
+        "sort": 300000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one living creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "q1ILcgaykV9NRmtS": {
+        "_id": "q1ILcgaykV9NRmtS",
+        "name": "Stabilize",
+        "sort": 400000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one living creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "WkzR7yKO": {
+        "_id": "WkzR7yKO",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "stigmata"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5gxqqu111g3j6idqnqpp91"
+    },
+    "merritt-pow": {
+      "use": {
+        "mm5Hy7MIxF5K2ijd": {
+          "group": {
+            "name": "stigmata"
+          },
+          "choose": [
+            {
+              "name": "Attack Rolls (sacred)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.9f3YM3aF1boqo6ZN",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Weapon Damage Rolls (sacred)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.ah5y4H0XArSb6FkW",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Armor Class (sacred)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.ICV8qwMVbt6JNMl6",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Caster Level Checks (sacred)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pB2rbE1hK37zQk4m",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Saving Throws (sacred)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.dSG5eIncyjl5FoQb",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Attack Rolls (profane)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.R87KuLzOFwS25eTa",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Weapon Damage Rolls (profane)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcvpxwdFClShcsPE",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Armor Class (profane)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.DIRCzbF9tE5Xwf0f",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Caster Level Checks (profane)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.7jNQSbOrSHAmubfz",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Saving Throws (profane)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pyrEOh7ycS9ZGOAR",
+                  "level": "@classLevel"
+                }
+              ]
+            }
+          ]
+        },
+        "Qvvaw9ySYlGDn9YA": {
+          "level": 6,
+          "group": {
+            "name": "stigmata"
+          },
+          "choose": [
+            {
+              "name": "Attack Rolls (sacred)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.9f3YM3aF1boqo6ZN",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Weapon Damage Rolls (sacred)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.ah5y4H0XArSb6FkW",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Armor Class (sacred)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.ICV8qwMVbt6JNMl6",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Caster Level Checks (sacred)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pB2rbE1hK37zQk4m",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Saving Throws (sacred)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.dSG5eIncyjl5FoQb",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Attack Rolls (profane)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.R87KuLzOFwS25eTa",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Weapon Damage Rolls (profane)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcvpxwdFClShcsPE",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Armor Class (profane)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.DIRCzbF9tE5Xwf0f",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Caster Level Checks (profane)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.7jNQSbOrSHAmubfz",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Saving Throws (profane)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pyrEOh7ycS9ZGOAR",
+                  "level": "@classLevel"
+                }
+              ]
+            }
+          ]
+        },
+        "UT5E3T2WwW7zDu2V": {
+          "level": 10,
+          "group": {
+            "name": "stigmata"
+          },
+          "choose": [
+            {
+              "name": "Attack Rolls (sacred)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.9f3YM3aF1boqo6ZN",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Weapon Damage Rolls (sacred)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.ah5y4H0XArSb6FkW",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Armor Class (sacred)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.ICV8qwMVbt6JNMl6",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Caster Level Checks (sacred)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pB2rbE1hK37zQk4m",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Saving Throws (sacred)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.dSG5eIncyjl5FoQb",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Attack Rolls (profane)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.R87KuLzOFwS25eTa",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Weapon Damage Rolls (profane)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcvpxwdFClShcsPE",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Armor Class (profane)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.DIRCzbF9tE5Xwf0f",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Caster Level Checks (profane)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.7jNQSbOrSHAmubfz",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Saving Throws (profane)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pyrEOh7ycS9ZGOAR",
+                  "level": "@classLevel"
+                }
+              ]
+            }
+          ]
+        },
+        "qgdl2PBARUCZLVOG": {
+          "when": {
+            "formula": "@dFlags.stigmata.on",
+            "text": "The stigmata must be bleeding."
+          }
+        },
+        "q1ILcgaykV9NRmtS": {
+          "when": {
+            "formula": "@dFlags.stigmata.on",
+            "text": "The stigmata must be bleeding."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "_id": "pma8plJOG6ZFUUoS",
+  "_key": "!items!pma8plJOG6ZFUUoS",
+  "name": "Will Strike",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "nsSOHCPiYuL1AxaQ",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Brawler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "BzUMn8oyNBfS6v0r": {
+        "_id": "BzUMn8oyNBfS6v0r",
+        "name": "Will Strike",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.wis.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + gte(@class.unlevel, 10) + gte(@class.unlevel, 16)"
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 4th level, once per day, the brawler can perform a strike fueled by their willpower. They must announce their intent before making their attack roll. If the brawler hits and the target takes damage from the blow, the target must succeed at a Will saving throw (DC = 10 + ½ the brawler’s level + the brawler’s Wisdom modifier) or take additional damage equal to twice the brawler’s Wisdom modifier. This damage is multiplied if the attack is a critical hit. Creatures immune to critical hits are immune to this ability. At 10th level, the brawler can use this ability twice per day, and at 16th they can use it three times per day. This brawler art replaces knockout.</p>"
+    },
+    "tag": "willStrike",
+    "tags": [
+      "Brawler Art"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

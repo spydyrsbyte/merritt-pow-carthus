@@ -1,0 +1,103 @@
+{
+  "_id": "7XnWusDXBSToR5pN",
+  "_key": "!items!7XnWusDXBSToR5pN",
+  "name": "Improved Quickened Warp",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "aucYIc64aYkI3Fse",
+  "sort": 6012000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpmind"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "1ibaXruqBDH3eR6O": {
+        "_id": "1ibaXruqBDH3eR6O",
+        "name": "Warp a Creature",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one creature in sight"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(1 + floor(@class.unlevel / 3))d8 + (1 + floor(@class.unlevel / 3)) * @dFlags.warpMastery.on",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "sJnMjth8": {
+        "_id": "sJnMjth8",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>As quickened warp, except the warpmind’s warp distance is no longer reduced when using warp as a swift action. The warpmind must have the quickened warp teletechnique and be 14th level to select this teletechnique.</p>"
+    },
+    "tag": "techniqueImprovedQuickenedWarp",
+    "tags": [
+      "Teletechniques"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "1ibaXruqBDH3eR6O": {
+          "spend": {
+            "tag": "teletechniques",
+            "cost": 1
+          },
+          "note": "Warp distance: [[5 * (1 + floor(@classLevel / 2))]] feet.",
+          "ends": "psionicFocus",
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 14,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

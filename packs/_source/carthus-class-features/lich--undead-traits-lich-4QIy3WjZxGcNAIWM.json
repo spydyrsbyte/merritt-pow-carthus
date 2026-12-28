@@ -1,0 +1,71 @@
+{
+  "_id": "4QIy3WjZxGcNAIWM",
+  "_key": "!items!4QIy3WjZxGcNAIWM",
+  "name": "Undead Traits (Lich)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "LT0654m2FlKtq3m4",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A character who gains a level in lich becomes an Undead. Their type changes to Undead and they gain the following abilities;</p><ul><li>Undead have no Constitution score. Undead use their Charisma score in place of Constitution when calculating hit points, fortitude saves, and any other abilities that rely on Constitution.</li><li>Undead have Darkvision 60ft.</li><li>Undead are immune to bleed damage, death effects, disease, paralysis, poison, sleep effects, and stunning.</li><li>Undead are not subject to nonlethal damage, ability drain, or energy drain, and are immune to damage to physical ability scores (Constitution, Dexterity, and Strength), as well as to exhaustion and fatigue effects.</li><li>Undead are harmed by positive energy and healed by negative energy. An undead creature with the fast healing special quality still benefits from that quality.</li><li>Undead do not risk death from massive damage, but are immediately destroyed when reduced to 0 hit points or fewer.</li><li>Undead do not breathe, eat, or sleep, unless they want to gain some beneficial effect from one of these activities. This means that an undead creature can drink potions to benefit from their effects and can sleep in order to regain spells, but neither of these activities is required to survive or stay in good health.</li></ul>"
+    },
+    "associations": {
+      "classes": [
+        "Lich"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "J2vGLkzj": {
+        "_id": "J2vGLkzj",
+        "formula": "(@abilities.cha.mod - @abilities.con.mod) * @attributes.hd.total",
+        "target": "mhp",
+        "type": "untyped"
+      },
+      "liCOE8Dy": {
+        "_id": "liCOE8Dy",
+        "formula": "(@abilities.cha.mod - @abilities.con.mod)",
+        "target": "fort",
+        "type": "untyped"
+      },
+      "5KM1JtOr": {
+        "_id": "5KM1JtOr",
+        "formula": "max(60, @traits.senses.dv.total)",
+        "target": "sensedv",
+        "type": "untyped",
+        "operator": "set",
+        "priority": -1
+      }
+    },
+    "contextNotes": {
+      "5p4LyRg5Li8P3p5w": {
+        "target": "will",
+        "text": "Immune to sleep effects."
+      },
+      "cXKKVsJFoNM574Qz": {
+        "target": "fort",
+        "text": "Immune to bleed damage, death effects, disease, paralysis, poison, stunning, ability drain, energy drain and nonlethal damage."
+      },
+      "6UnvDJiZtVkNTwRJ": {
+        "target": "effect",
+        "text": "Healed by negative energy, harmed by positive energy. Destroyed at 0 hit points."
+      }
+    },
+    "tag": "undeadTraits"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ci2499gz"
+    }
+  }
+}

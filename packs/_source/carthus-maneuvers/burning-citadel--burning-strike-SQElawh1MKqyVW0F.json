@@ -1,0 +1,104 @@
+{
+  "_id": "SQElawh1MKqyVW0F",
+  "_key": "!items!SQElawh1MKqyVW0F",
+  "name": "Burning Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "eE2dSfXy5UKTRk98",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "burning-citadel",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Burning Citadel (Strike)</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>Make a melee attack against a target and apply 1 stack of immolation. If the target is already immolated you may choose to instead deal an additional 1d4 fire damage. </p><p>The damage of this strike improves by 1d4 and the stacks of immolation inflicted increases by 1 at 5th level and every 5 levels after. </p><p>After initiating this strike you may immediately re-prepare it.</p>",
+      "summary": "Strike a foe and immolate them"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "TmKq9RME": {
+        "name": "Immolation",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Immolation",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Immolation: [[1+floor(@initiator/5)]] stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "c5mzivte"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "7YzrHCvK": {
+          "any": true,
+          "label": "Target immolated, damage instead of stacks",
+          "dice": {
+            "count": "(1+floor(@initiator/5))",
+            "size": "4"
+          },
+          "damageTypes": [
+            "fire"
+          ]
+        }
+      }
+    }
+  }
+}

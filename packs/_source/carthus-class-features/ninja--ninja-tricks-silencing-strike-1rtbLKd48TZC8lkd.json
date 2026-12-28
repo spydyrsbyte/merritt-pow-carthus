@@ -1,0 +1,73 @@
+{
+  "_id": "1rtbLKd48TZC8lkd",
+  "_key": "!items!1rtbLKd48TZC8lkd",
+  "name": "Silencing Strike",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ROENyimHfoRnVkvl",
+  "sort": 6301000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "j1yHVlHtaQYACED9": {
+        "_id": "j1yHVlHtaQYACED9",
+        "name": "Silencing Strike",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, floor(@class.unlevel / 2))"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Using magic stolen from the Hellknights, Council agents can render foes silent. When a creature is damaged by the rogue’s sneak attack, the rogue magically renders the creature mute for 1 round unless it succeeds at a Will save (DC = 10 + half the character’s class level + the rogue’s Charisma modifier). Silencing strike can be used a number of times per day equal to half the character’s class level.</p>"
+    },
+    "tag": "ninjaTricksSilencingStrike",
+    "tags": [
+      "Ninja Tricks",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

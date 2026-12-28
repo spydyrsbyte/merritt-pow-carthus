@@ -1,0 +1,46 @@
+{
+  "_id": "iabzViDBDLFFxGS1",
+  "_key": "!items!iabzViDBDLFFxGS1",
+  "name": "Dark focus (supremacy)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "r1KqluEyJKlY97Oq",
+  "sort": 4000000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Harbinger"
+      ]
+    },
+    "description": {
+      "value": "<p>At 20th level, the harbinger treats all maneuvers from her dark focus disciplines as being readied at the beginning of each encounter, in addition to her normal pool of readied maneuvers.</p>"
+    },
+    "scriptCalls": {
+      "p2phav2t": {
+        "_id": "p2phav2t",
+        "name": "Ready dark focus maneuvers",
+        "value": "const [initiator, ready] = args;\nif (initiator !== item.$meta.initiator) return;\nconst level = item.$meta.class?.system.level ?? 0;\nconst focus = Object.values(item.$meta.choices.darkFocus ?? {}).slice(0, level >= 10 ? 2 : 1).filter(Boolean);\nif (level < 20) return;\nconst known = Object.values(initiator.system.maneuvers.known).flat();\nready.push(...known.filter((id) => focus.includes(actor.items.get(id)?.system.discipline)));",
+        "category": "merritt-qol-custom"
+      }
+    },
+    "tag": "darkFocusSupremacy",
+    "tags": [
+      "Capstone (Harbinger)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "scriptHooks": {
+        "p2phav2t": {
+          "hook": "merritt-pow.readyManeuvers",
+          "runOn": "user"
+        }
+      }
+    }
+  }
+}

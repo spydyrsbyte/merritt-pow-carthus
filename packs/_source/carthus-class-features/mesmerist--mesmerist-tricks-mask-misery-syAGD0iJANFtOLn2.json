@@ -1,0 +1,89 @@
+{
+  "_id": "syAGD0iJANFtOLn2",
+  "_key": "!items!syAGD0iJANFtOLn2",
+  "name": "Mask Misery",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AWWWuHSaaTrW4SAq",
+  "sort": 6014000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "J8FZ2LphDFkL47Dp": {
+        "_id": "J8FZ2LphDFkL47Dp",
+        "name": "Implant",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "FdIIk7clfu19WxeU": {
+        "_id": "FdIIk7clfu19WxeU",
+        "name": "Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the subject of the trick"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "3JmBRCNV": {
+        "_id": "3JmBRCNV",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The subject can shrug off a condition for a short time before succumbing to it. The mesmerist can trigger this trick when the subject becomes affected by a minor condition listed under the touch treatment ability. The subject can ignore the effect of that condition for 1d4 rounds, after which the subject takes the full effect. This has no effect on any conditions affecting the subject other than the triggering condition, even if those other effects are also listed under touch treatment. The rounds during which the subject ignores the triggering effect still count against that effect’s duration; if the duration of mask misery is longer than the effect lasts, the subject isn’t affected by the condition at all. If an effect that imposes more than one condition triggers this trick, the subject ignores all eligible conditions. If the mesmerist is 6th level or higher, he adds the moderate conditions to the conditions he can ignore with this trick, and this trick ends minor conditions entirely instead of suppressing them temporarily. The mesmerist doesn’t need to have touch treatment to choose or use this trick.</p>"
+    },
+    "tag": "mesmeristTricksMaskMisery",
+    "tags": [
+      "Mesmerist Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "J8FZ2LphDFkL47Dp": {
+          "spend": {
+            "tag": "mesmeristTricks",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

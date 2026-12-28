@@ -1,0 +1,62 @@
+{
+  "_id": "GITWktzk7vdZiDF8",
+  "_key": "!items!GITWktzk7vdZiDF8",
+  "name": "Send Senses",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ir2x86KzOY7FDTTf",
+  "sort": 6064000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Wizard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>As a standard action, you place a scrying sensor at a point within medium range (100 feet + 10 feet/wizard level) that you can see and have line of effect to. You can see or hear (not both) through this sensor for number of rounds equal to 1/2 your wizard level (minimum 1). The sensor otherwise functions as aclairaudience/clairovoyancespell with a caster level equal to your wizard level. You can use this ability a number of times per day equal to 3 + your Intelligence modifier.</p>"
+    },
+    "actions": {
+      "97snkkfreqrkh4zs": {
+        "_id": "97snkkfreqrkh4zs",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "max(1, floor(@class.unlevel / 2))"
+        },
+        "name": null,
+        "range": {
+          "units": "medium"
+        },
+        "sort": 0,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "3 + @abilities.int.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "scryerSchoolSendSenses",
+    "tags": [
+      "Scryer School"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

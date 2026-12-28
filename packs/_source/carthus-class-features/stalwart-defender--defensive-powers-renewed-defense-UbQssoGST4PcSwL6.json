@@ -1,0 +1,79 @@
+{
+  "_id": "UbQssoGST4PcSwL6",
+  "_key": "!items!UbQssoGST4PcSwL6",
+  "name": "Renewed Defense",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "52A97b1ukUTFeuIN",
+  "sort": 6012000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stalwart Defender"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "xflgK30By0QfQCtV": {
+        "_id": "xflgK30By0QfQCtV",
+        "name": "Heal",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Hf4q135M": {
+        "_id": "Hf4q135M",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>As a standard action, the stalwart defender heals 1d8 points of damage + his Constitution modifier. For every two levels the stalwart defender has attained above 2nd, this healing increases by 1d8, to a maximum of 5d8 at 10th level. This power can be used only once per day and only while in a defensive stance.</p>"
+    },
+    "tag": "defensivePowersRenewedDefense",
+    "tags": [
+      "Defensive Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "xflgK30By0QfQCtV": {
+          "needs": {
+            "tag": "defensiveStanceBuff",
+            "name": "Defensive Stance"
+          },
+          "healing": "(min(5, max(1, 1 + floor((@classLevel - 2) / 2))))d8 + @abilities.con.mod"
+        }
+      }
+    }
+  }
+}

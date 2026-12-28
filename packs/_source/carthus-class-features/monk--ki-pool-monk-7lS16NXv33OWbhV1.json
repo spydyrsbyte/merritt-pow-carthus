@@ -1,0 +1,143 @@
+{
+  "_id": "7lS16NXv33OWbhV1",
+  "_key": "!items!7lS16NXv33OWbhV1",
+  "name": "Ki Pool (Monk)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BTLN1DCltMW4iIMP",
+  "sort": 308000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 3rd level, a monk gains a pool of ki points, supernatural energy he can use to accomplish amazing feats. The number of points in a monk’s ki pool is equal to 1/2 his monk level + his Wisdom modifier. As long as he has at least 1 point in his ki pool, he can make a ki strike. At 3rd level, ki strike allows his unarmed attacks to be treated as magic weapons for the purpose of overcoming damage reduction. At 7th level, his unarmed attacks are also treated as cold iron and silver for the purpose of overcoming damage reduction. At 10th level, his unarmed attacks are also treated as lawful weapons for the purpose of overcoming damage reduction. At 16th level, his unarmed attacks are treated as adamantine weapons for the purpose of overcoming damage reduction and bypassing hardness.</p><p>By spending 1 point from his ki pool as a swift action, a monk can make one additional unarmed strike at his highest attack bonus when making a flurry of blows attack. This bonus attack stacks with all bonus attacks gained from flurry of blows, as well as those from haste and similar effects. A monk gains additional powers that consume points from his ki pool as he gains levels.</p><p>The ki pool is replenished each morning after 8 hours of rest or meditation; these hours do not need to be consecutive.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "v2zi8LFCwWpUjCXq": {
+        "_id": "v2zi8LFCwWpUjCXq",
+        "name": "Extra Unarmed Strike",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "6rKbFx2YWWHe3BIa": {
+        "_id": "6rKbFx2YWWHe3BIa",
+        "name": "Speed Burst",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      },
+      "ilVIhv14mUhYsgZJ": {
+        "_id": "ilVIhv14mUhYsgZJ",
+        "name": "Dodge",
+        "sort": 200000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "tfazeLpN": {
+        "_id": "tfazeLpN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, floor(@class.unlevel / 2) + @abilities.wis.mod)"
+    },
+    "tag": "kiPool"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kkwiy0dml3j6ixjhf1l7w"
+    },
+    "merritt-pow": {
+      "use": {
+        "v2zi8LFCwWpUjCXq": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          },
+          "note": "One more unarmed strike at the highest attack bonus with a flurry of blows."
+        },
+        "6rKbFx2YWWHe3BIa": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.JoYRXFW5YLozQWO8"
+            }
+          ]
+        },
+        "ilVIhv14mUhYsgZJ": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.uI9p3afVNFvm9hKm"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

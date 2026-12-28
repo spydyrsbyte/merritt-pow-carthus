@@ -1,0 +1,81 @@
+{
+  "_id": "JHsDqFHEtO088kpt",
+  "_key": "!items!JHsDqFHEtO088kpt",
+  "name": "Torture Touch",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "5pwG4jKlH7gGEQCa",
+  "sort": 6018000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Medic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "pLAb8dd13eFdB6Sc": {
+        "_id": "pLAb8dd13eFdB6Sc",
+        "name": "Torture Touch",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "msak",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.wis.mod",
+          "description": "negates"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "round"
+        },
+        "touch": true,
+        "ability": {
+          "attack": "str",
+          "critMult": 2
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "@class.unlevel",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + floor((@class.unlevel - 14) / 2)"
+    },
+    "tag": "tortureTouch",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 14th level, a vivisectionist gains the ability to use the torture ability in the middle of combat. Using this ability in this way is a standard action that requires a melee touch attack. If the attack hits, the target is treated as if he had been tortured for one minute, takes the normal amount of damage and must make a Will save to avoid answering a question as normal.</p><p>This also allows the vivisectionist to apply one of his conditions from lingering pain to the target, but the effects only last for 1 round per medic level (instead of the usual 1 minute per level). The vivisectionist can use this ability once per day at 14th level, plus one additional time per day for every two levels beyond 14th.</p><p><em>This ability replaces improved resuscitation.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

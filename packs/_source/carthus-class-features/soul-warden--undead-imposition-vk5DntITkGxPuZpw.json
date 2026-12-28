@@ -1,0 +1,84 @@
+{
+  "_id": "vk5DntITkGxPuZpw",
+  "_key": "!items!vk5DntITkGxPuZpw",
+  "name": "Undead Imposition",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "6SIvoxhVUv0Tif5Q",
+  "sort": 505000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, as a standard action a soul warden may expend one use of channel damage to control an undead creature within 30 feet. The target can negate this effect with a successful Will save (DC = 10 + 1/2 the soul warden’s level + the soul warden’s Cha modifier). Failure means the creature falls under the soul warden’s control, obeying his commands to the best of its ability for a number of rounds equal to the soul warden’s class level. This ability is otherwise identical to <em>control undead</em>.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Soul Warden"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "zcE4T4oVmHzXE1Nm": {
+        "_id": "zcE4T4oVmHzXE1Nm",
+        "name": "Control an Undead",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one undead creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "negates"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "gU77egvh": {
+        "_id": "gU77egvh",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "undeadImposition"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ieqhj035q3j6izjt7dd4v"
+    },
+    "merritt-pow": {
+      "use": {
+        "zcE4T4oVmHzXE1Nm": {
+          "spend": {
+            "tag": "channelDamage",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

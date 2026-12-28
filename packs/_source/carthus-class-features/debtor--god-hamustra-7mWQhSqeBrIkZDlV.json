@@ -1,0 +1,101 @@
+{
+  "_id": "7mWQhSqeBrIkZDlV",
+  "_key": "!items!7mWQhSqeBrIkZDlV",
+  "name": "Hamustra",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6015000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "KWo5XTSe5tHQHCpl": {
+        "_id": "KWo5XTSe5tHQHCpl",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "cP9PSOHEBnCaesO7": {
+        "_id": "cP9PSOHEBnCaesO7",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Zr2eLADA": {
+        "_id": "Zr2eLADA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtHamustra",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Knowledge</p><p>1st—comprehend languages, 2nd—detect thoughts, 3rd—speak with dead, 4th—divination, 5th—true seeing, 6th—find the path, 7th—legend lore, 8th—discern location, 9th—foresight.</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "KWo5XTSe5tHQHCpl": {
+          "refill": {
+            "tag": "debtHamustra",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

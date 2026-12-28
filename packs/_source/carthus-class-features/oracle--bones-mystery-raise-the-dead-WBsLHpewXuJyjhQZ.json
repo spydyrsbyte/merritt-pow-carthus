@@ -1,0 +1,71 @@
+{
+  "_id": "WBsLHpewXuJyjhQZ",
+  "_key": "!items!WBsLHpewXuJyjhQZ",
+  "name": "Raise the Dead",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6133000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, you can summon a single skeleton or zombie to serve you. The undead creature has a number of Hit Dice equal to your oracle level. It remains for a number of rounds equal to your Charisma modifier. At 7th level, you can summon a bloody skeleton or fast zombie. At 15th level, you can summon an advanced skeleton or zombie. You can use this ability once per day plus one additional time per day at 10th level.</p>"
+    },
+    "actions": {
+      "xayzjnlfk9i8n979": {
+        "_id": "xayzjnlfk9i8n979",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "@abilities.cha.mod"
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "1 + if(gte(@class.unlevel, 10), 1)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "bonesMysteryRaiseTheDead",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.wSDoZGw5zFmcTVy5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "_id": "ZQAe1nmopzV63K2D",
+  "_key": "!items!ZQAe1nmopzV63K2D",
+  "name": "Discern Lies (Black Thorn Signifier Unchained)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "os31PPBtiigE2oSS",
+  "sort": 303000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 4th level, a Black Thorn signifer can use <em>discern lies</em> as a spell-like ability a number of times per day equal to 3 + his spellcasting modifier. His caster level is equal to his total character level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Black Thorn Signifier Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Um5WSxJqdN8lpJZX": {
+        "_id": "Um5WSxJqdN8lpJZX",
+        "name": "Discern Lies",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "14 + max(@abilities.int.mod, @abilities.wis.mod, @abilities.cha.mod)",
+          "description": "negates"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + max(@abilities.int.mod, @abilities.wis.mod, @abilities.cha.mod))"
+    },
+    "tag": "discernLies"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5olfzr0dk83j6irksd9dnl"
+    }
+  }
+}

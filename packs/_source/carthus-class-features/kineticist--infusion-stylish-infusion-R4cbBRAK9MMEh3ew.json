@@ -1,0 +1,96 @@
+{
+  "_id": "R4cbBRAK9MMEh3ew",
+  "_key": "!items!R4cbBRAK9MMEh3ew",
+  "name": "Stylish Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6094000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "kcIQXiC96bN0kyPY": {
+        "target": "attack",
+        "text": "Stylish Infusion: If you select flying kick, the distance is equal to your elemental overflow bonus on attack rolls × 10 feet."
+      }
+    },
+    "actions": {
+      "zi6NDCiCi1UjIdf8": {
+        "_id": "zi6NDCiCi1UjIdf8",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "8j5a6uh7": {
+        "_id": "8j5a6uh7",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> universal; <strong>Type</strong> substance infusion; <strong>Level</strong> 3; <strong>Burn</strong> 2<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.UwcsrKHgN6mEo8Bd]{brawler's flurry} or @UUID[Compendium.pf1.class-abilities.Item.TaBxJdJQp5SFDPyn]{flurry of blows class feature}, @UUID[Compendium.pf1.class-abilities.Item.46k194zXN7eLBQ19]{kinetic fist}<strong>Associated Blasts</strong> any<br><strong>Saving Throw</strong> none</p><hr><p>When you learn this infusion, select an unchained monk @UUID[Compendium.pf1.class-abilities.Item.0eJ9MA8iVuOG8VJi]{style strike}. You can use that style strike during a flurry of blows with your infused blast, though you must still follow the limitation of one style strike per flurry of blows (or two if you are a 15th-level unchained monk). If you select flying kick, the distance is equal to your elemental overflow bonus on attack rolls × 10 feet. You can use this infusion only while also using the kinetic fist form infusion.</p><p><strong>Special:</strong> You can select this infusion multiple times. Each time, you must select a different style strike.</p>"
+    },
+    "tag": "infusionStylishInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "zi6NDCiCi1UjIdf8": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "2",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": true,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

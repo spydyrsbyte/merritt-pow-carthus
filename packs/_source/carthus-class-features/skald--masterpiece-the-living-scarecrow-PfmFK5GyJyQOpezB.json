@@ -1,0 +1,78 @@
+{
+  "_id": "PfmFK5GyJyQOpezB",
+  "_key": "!items!PfmFK5GyJyQOpezB",
+  "name": "The Living Scarecrow",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6276000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "6dOPjwJBFAy0x6O5": {
+        "_id": "6dOPjwJBFAy0x6O5",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "29uppt1X": {
+        "_id": "29uppt1X",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>The Living Scarecrow (Act, Oratory)</strong></p><p>Your acting imbues your skin with a life of its own, causing it to crawl off of your body.</p><p>Prerequisite: Perform (Act) 4 ranks or Perform (Oratory) 4 ranks.</p><p>Cost: Feat or 2nd-level bard spell known.</p><p>Effect: You perform a rousing monologue that sends chills down listeners' spines. Upon completing the performance, your skin peels off of your body and animates as a magical creature under your control, as skinsend, for up to 1 hour per bard level you possess. During that time, as the spell, you may project your consciousness into your animated skin or return it to your actual body as a standard action.</p><p>Use: 10 bardic performance rounds.</p><p>Action: 10 full rounds.</p>"
+    },
+    "tag": "masterpieceTheLivingScarecrow",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "6dOPjwJBFAy0x6O5": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 10
+          },
+          "note": "Action: 10 full rounds."
+        }
+      }
+    }
+  }
+}

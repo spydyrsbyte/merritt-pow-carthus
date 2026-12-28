@@ -1,0 +1,99 @@
+{
+  "_id": "aO7OEEnkys2g9iQU",
+  "_key": "!items!aO7OEEnkys2g9iQU",
+  "name": "Turning Blast Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6110000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "y8xRI3JFYTi3nd4h": {
+        "_id": "y8xRI3JFYTi3nd4h",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Will negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "cyEdAApY": {
+        "_id": "cyEdAApY",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> void, wood; <strong>Type</strong> substance infusion; <strong>Level</strong> 4; <strong>Burn</strong> 3<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.races.Item.HKRRq2tdZVEGlmHG]{duskwalker}, or Planar Infusion (Boneyard)<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.slnExrWBqj4EAvWg]{positive}, @UUID[Compendium.pf1.class-abilities.Item.5nsEctu8uFhluFt9]{negative}<br><strong>Saving Throw</strong> Will negates</p><hr><p>Undead that take damage from a turning blast must succeed at a Will save or flee for 1 round.</p><p>An undead creature that succeeds at its saving throw against a turning blast is immune to this effect for 24 hours.</p>"
+    },
+    "tag": "infusionTurningBlastInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "y8xRI3JFYTi3nd4h": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "3",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 8,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ICX83ovP7v4SG0HH",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3ZlEC46nM5VHbIyT"
+        ],
+        "not": []
+      }
+    }
+  }
+}

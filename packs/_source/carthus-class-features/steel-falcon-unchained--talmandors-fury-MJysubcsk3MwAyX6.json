@@ -1,0 +1,99 @@
+{
+  "_id": "MJysubcsk3MwAyX6",
+  "_key": "!items!MJysubcsk3MwAyX6",
+  "name": "Talmandor’s Fury",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DR09CRO5Az9mPlEK",
+  "sort": 509000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, once per day as a standard action, a Steel Falcon can channel her rage at the injustice in the world, transforming her countenance into a terrifying display of righteous fury, giving her a fear aura with a range of 30 feet. Enemies within this radius are affected by a <em>fear spell</em> (CL 10th, Will DC 18 + the Steel Falcon’s Charisma bonus). All other creatures in the area (including the Steel Falcon) are bolstered by the Steel Falcon’s wrath and can immediately attempt new saving throws against any charm, compulsion, or possession effects currently affecting them. The Steel Falcon can use this ability if she is conscious, even if paralyzed or under the effect of a charm, compulsion, or possession that affects her judgment.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Steel Falcon Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "zhsvmSbJ9H1OXg99": {
+        "_id": "zhsvmSbJ9H1OXg99",
+        "name": "Frighten Your Enemies",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "enemies within 30 ft."
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "18 + @abilities.cha.mod",
+          "description": "partial"
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "30"
+        },
+        "duration": {
+          "value": "10",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "PxnCjRIL": {
+        "_id": "PxnCjRIL",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "talmandorsFury"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ior6u050z3j6ipssikre3"
+    },
+    "merritt-pow": {
+      "use": {
+        "zhsvmSbJ9H1OXg99": {
+          "to": "targets",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.UEfESVWKQ1BEL9Cg",
+              "level": "@classLevel",
+              "duration": "10"
+            }
+          ],
+          "max": "99",
+          "note": "A creature that saves is shaken for 1 round. All others in the area can save again against charm, compulsion and possession."
+        }
+      }
+    }
+  }
+}

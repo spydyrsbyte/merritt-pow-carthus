@@ -1,0 +1,87 @@
+{
+  "_id": "omE4KtM21wEFl2Fh",
+  "_key": "!items!omE4KtM21wEFl2Fh",
+  "name": "Dirge of doom (Bard)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BQ6XjDqP8QSlFO5Y",
+  "sort": 816000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A bard of 8th level or higher can use his performance to foster a sense of growing dread in his enemies, causing them to become shaken. To be affected, an enemy must be within 30 feet and able to see and hear the bard's performance. The effect persists for as long as the enemy is within 30 feet and the bard continues his performance. This performance cannot cause a creature to become frightened or panicked, even if the targets are already shaken from another effect. Dirge of doom is a mind-affecting fear effect, and it relies on audible and visual components.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "mfaV4ML9ympZQYyZ": {
+        "_id": "mfaV4ML9ympZQYyZ",
+        "name": "Dirge of Doom",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "enemies within 30 ft. that hear the performance"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "D2RwOw4n": {
+        "_id": "D2RwOw4n",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "tag": "dirgeOfDoom"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv7movq20meo3j6g9h31xmrj"
+    },
+    "merritt-pow": {
+      "use": {
+        "mfaV4ML9ympZQYyZ": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "to": "targets",
+          "feet": 30,
+          "max": 99,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.BorGqbRQE4BtvvE9",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

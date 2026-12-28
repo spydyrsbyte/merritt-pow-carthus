@@ -1,0 +1,110 @@
+{
+  "_id": "V0N0lXBgKbKrAwa5",
+  "_key": "!items!V0N0lXBgKbKrAwa5",
+  "name": "Laughing Matter",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "elCS0F3HX6M6VBaJ",
+  "sort": 405000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>Beginning at 4th level, you can expend 2 Ki points as a standard action to cast <em>Grease </em>as a spell-like ability (CL = your Character level; DC is Charisma-based). At 8th level, you can instead spend 3 Ki points as a standard action to cast <em>Hideous Laughter</em> on all creatures within 10 feet of you, with the same conditions.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Harlequin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "F7jwX1e6ZsF8DcrO": {
+        "_id": "F7jwX1e6ZsF8DcrO",
+        "name": "Grease",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "11 + @abilities.cha.mod",
+          "description": "see text"
+        }
+      },
+      "CyIXMt1H0YsMjS7e": {
+        "_id": "CyIXMt1H0YsMjS7e",
+        "name": "Hideous Laughter on Every Creature Near You",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "10"
+        },
+        "target": {
+          "value": "all creatures within 10 ft."
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "11 + @abilities.cha.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "FA8Gb536": {
+        "_id": "FA8Gb536",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "laughingMatter"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "j45rzkud"
+    },
+    "merritt-pow": {
+      "use": {
+        "F7jwX1e6ZsF8DcrO": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 2
+          }
+        },
+        "CyIXMt1H0YsMjS7e": {
+          "level": 8,
+          "spend": {
+            "tag": "kiPool",
+            "cost": 3
+          }
+        }
+      }
+    }
+  }
+}

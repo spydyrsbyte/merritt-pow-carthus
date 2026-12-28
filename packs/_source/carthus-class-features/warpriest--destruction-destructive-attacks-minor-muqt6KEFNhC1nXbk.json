@@ -1,0 +1,82 @@
+{
+  "_id": "muqt6KEFNhC1nXbk",
+  "_key": "!items!muqt6KEFNhC1nXbk",
+  "name": "Destructive Attacks (minor)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6030000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "dDBNFMEQbYAoN1Ek": {
+        "target": "damage",
+        "text": "For 1 minute, the ally gains a morale bonus on weapon damage rolls equal to half your level (minimum 1)."
+      }
+    },
+    "actions": {
+      "ZEet910eVBV7gYTd": {
+        "_id": "ZEet910eVBV7gYTd",
+        "name": "Destructive Attacks",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "gBiZm9qC": {
+        "_id": "gBiZm9qC",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 1st level, you can touch an ally and bless it with the power of destruction. For 1 minute, the ally gains a morale bonus on weapon damage rolls equal to half your level (minimum 1).</p>"
+    },
+    "tag": "destructionDestructiveAttacksMinor",
+    "tags": [
+      "Destruction"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ZEet910eVBV7gYTd": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

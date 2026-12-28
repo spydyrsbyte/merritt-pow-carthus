@@ -1,0 +1,90 @@
+{
+  "_id": "NpDWg6UWQiiUnEvj",
+  "_key": "!items!NpDWg6UWQiiUnEvj",
+  "name": "Counterspell",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sGKPJwJyVlhybuAE",
+  "sort": 6037000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "QnkR0rCoJ92KwCdj": {
+        "_id": "QnkR0rCoJ92KwCdj",
+        "name": "Counter",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "a creature casting a spell"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d20 + @initiator",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "n3Gs89en": {
+        "_id": "n3Gs89en",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You may initiate this counter in response to a creature casting a spell within close range. Make an Initiator level check (1d20 + level) against DC 11 + the effect’s caster or manifester level. If you succeed the spell is countered. You must be 5th level to add this card to your deck.</p>"
+    },
+    "tag": "cardCounterspell",
+    "tags": [
+      "Professional Gambler",
+      "Special Card"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "QnkR0rCoJ92KwCdj": {
+          "note": "DC 11 + the caster or manifester level of the effect."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 5,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

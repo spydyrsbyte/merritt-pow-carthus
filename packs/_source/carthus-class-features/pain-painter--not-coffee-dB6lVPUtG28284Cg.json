@@ -1,0 +1,77 @@
+{
+  "_id": "dB6lVPUtG28284Cg",
+  "_key": "!items!dB6lVPUtG28284Cg",
+  "name": "Not Coffee",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "yFFsKY53XAQQhjsv",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>As a move action when drinking or administering a potion, a Pain Painter of 2nd level or higher can add a chaser of paint water to the drink. Doing so causes the drink to function at a caster level equal to her Character level for all variable purposes; however, the drinker of the potion is sickened for 1 round. This is a Poison effect.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pain Painter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ZZQPUPGaLKx4BB0a": {
+        "_id": "ZZQPUPGaLKx4BB0a",
+        "name": "Paint Water in a Potion",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "the drinker"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Ke1gCE0b": {
+        "_id": "Ke1gCE0b",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "notCoffee"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "t24m5lxw"
+    },
+    "merritt-pow": {
+      "use": {
+        "ZZQPUPGaLKx4BB0a": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.kY26wKLrWi6C6768",
+              "level": "@classLevel"
+            }
+          ],
+          "selfToo": true,
+          "note": "The potion works at caster level [[@attributes.hd.total]]."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "_id": "vEjUZqW3xk6iQYvJ",
+  "_key": "!items!vEjUZqW3xk6iQYvJ",
+  "name": "Armor Training (Armorist)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "p1TZ3CoAippRMFMW",
+  "sort": 305000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Starting at 3rd level, an armorist learns to be more maneuverable while wearing armor. Whenever she is wearing armor, she reduces the armor check penalty by 1 (minimum 0) and increases the maximum Dexterity bonus allowed by her armor by 1. Every four levels thereafter (7th, 11th, 15th, and 19th) these bonuses increase by +1, to a maximum –5 reduction of the armor check penalty and a +5 increase of the maximum Dexterity bonus allowed.</p><p>In addition, an armorist can also move at her normal speed while wearing medium armor. At 7th level, an armorist can move at her normal speed while wearing heavy armor.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Armorist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "uUvfZ1Tk": {
+        "_id": "uUvfZ1Tk",
+        "formula": "clamp(floor((@class.unlevel + 1) / 4), 0, 5)",
+        "target": "mDexA",
+        "type": "untyped"
+      },
+      "Il9Nl9hD": {
+        "_id": "Il9Nl9hD",
+        "formula": "-clamp(floor((@class.unlevel + 1) / 4), 0, 5)",
+        "target": "acpA",
+        "type": "untyped"
+      }
+    },
+    "contextNotes": {
+      "prsvqDyRVViLOdMb": {
+        "target": "landSpeed",
+        "text": "Normal speed in medium armor, from 7th level in heavy armor."
+      }
+    },
+    "tag": "armorTraining"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "l6f4r8a0"
+    }
+  }
+}

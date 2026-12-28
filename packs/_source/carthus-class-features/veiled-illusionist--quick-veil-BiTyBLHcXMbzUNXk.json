@@ -1,0 +1,130 @@
+{
+  "_id": "BiTyBLHcXMbzUNXk",
+  "_key": "!items!BiTyBLHcXMbzUNXk",
+  "name": "Quick veil",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "2ui7xKJEK9EyIriC",
+  "sort": 503000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 5th level, a veiled illusionist can assume or alter her disguise with her veil pool ability as a move action. At 7th level, the action is reduced to a swift action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Veiled Illusionist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "HI1HnH357jEYFy52": {
+        "_id": "HI1HnH357jEYFy52",
+        "name": "Assume a Disguise (move)",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "15 + @resources.veilPool.value",
+          "description": "disbelief"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "hour"
+        }
+      },
+      "cToR9Y0HkCHdINaH": {
+        "_id": "cToR9Y0HkCHdINaH",
+        "name": "Assume a Disguise (swift)",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "15 + @resources.veilPool.value",
+          "description": "disbelief"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "FJPeigUa": {
+        "_id": "FJPeigUa",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "quickVeil"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5iwh0207033j6iqh88tiuw"
+    },
+    "merritt-pow": {
+      "use": {
+        "HI1HnH357jEYFy52": {
+          "spend": {
+            "tag": "veilPool",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.9BU92sUl0mPFsmRz",
+              "level": "@classLevel",
+              "duration": "@classLevel"
+            }
+          ]
+        },
+        "cToR9Y0HkCHdINaH": {
+          "spend": {
+            "tag": "veilPool",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.9BU92sUl0mPFsmRz",
+              "level": "@classLevel",
+              "duration": "@classLevel"
+            }
+          ],
+          "level": 7
+        }
+      }
+    }
+  }
+}

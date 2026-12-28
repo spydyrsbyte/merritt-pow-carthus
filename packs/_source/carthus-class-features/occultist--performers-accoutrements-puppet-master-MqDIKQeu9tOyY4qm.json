@@ -1,0 +1,84 @@
+{
+  "_id": "MqDIKQeu9tOyY4qm",
+  "_key": "!items!MqDIKQeu9tOyY4qm",
+  "name": "Puppet Master",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6098000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "0OFT4OEa4gF39DYr": {
+        "_id": "0OFT4OEa4gF39DYr",
+        "name": "Puppet Master",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ZSHrpnDu": {
+        "_id": "ZSHrpnDu",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>By taking a standard action and expending 2 points of mental focus, you can implant a hypnotic suggestion in a creature. This functions as per suggestion (using your occultist level as the caster level), except that the saving throw DC is equal to 10 + half your occultist level + your Intelligence modifier, and if the target fails its saving throw, you can choose to have it forget everything that occurs while it is under the spell’s effects, as well as any recollection of you using this ability on it. Memories forgotten in this way can be recovered with restoration or spells or effects that can restore lost memories (such as modify memory).</p>"
+    },
+    "tag": "performersAccoutrementsPuppetMaster",
+    "tags": [
+      "Focus Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "0OFT4OEa4gF39DYr": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 2
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ot3Y7yCSD7YeUeJE"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "_id": "MCCq8CeVe8aqCaV6",
+  "_key": "!items!MCCq8CeVe8aqCaV6",
+  "name": "Symphony of Sylandurla’s Ascent",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6052000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "NTM7beiwMM9JBqHp": {
+        "_id": "NTM7beiwMM9JBqHp",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "adABwfHo": {
+        "_id": "adABwfHo",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Symphony of Sylandurla’s Ascent (Percussion, Wind)</strong></p><p>This elaborate arrangement for traditional elven instruments evokes Sylandurla’s heroic climb up the spire from the planar city of Axis to the Boneyard, where it’s said that she sang 8,008 tales to win elves their immunity to magical sleep.</p><p>Prerequisite: Perform (percussion or wind) 7 ranks.</p><p>Cost: Feat or 3rd-level bard spell known.</p><p>Effect: All allies within 30 feet become immune to one of the following (your choice) while they can hear your performance: charm effects, the dazed condition, fear effects, magical sleep, paralysis, the staggered condition, or the stunned condition. You must choose the condition before activating the performance and can’t change your choice during the performance. If any affected ally currently has the chosen condition, she can attempt a new saving throw against it each round she can hear your song. Success on this saving throw has its usual benefit, but failure has no effect at all. This performance relies on audible components.</p><p>Use: 1 bardic performance round per round.</p><p>Action: 1 full round.</p>"
+    },
+    "tag": "masterpieceSymphonyOfSylandurlasAscent",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "NTM7beiwMM9JBqHp": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "note": "Action: 1 full round."
+        }
+      }
+    }
+  }
+}

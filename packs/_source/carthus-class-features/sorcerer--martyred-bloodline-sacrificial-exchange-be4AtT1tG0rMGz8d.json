@@ -1,0 +1,58 @@
+{
+  "_id": "be4AtT1tG0rMGz8d",
+  "_key": "!items!be4AtT1tG0rMGz8d",
+  "name": "Sacrificial Exchange",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vprAhKHrtJcVy11S",
+  "sort": 6047000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Sorcerer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 15th level, as a swift action once per day, you can take 2 points of temporary ability damage to one of your ability scores and add a temporary +2 inherent bonus to any other ability score. This bonus lasts for a maximum of 1 hour per sorcerer level or until you choose to prematurely dismiss it (a free action), during which time the temporary ability damage cannot be healed by any means. After this effect ends, you can heal the ability damage normally. At 20th level, you can use this ability twice per day.</p>"
+    },
+    "actions": {
+      "3iabj0cr4m3jotyc": {
+        "_id": "3iabj0cr4m3jotyc",
+        "activation": {
+          "type": "swift",
+          "unchained": {
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "hour",
+          "value": "@class.level"
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "1 + if(gte(@class.unlevel, 20), 1)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "martyredBloodlineSacrificialExchange",
+    "tags": [
+      "Martyred Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

@@ -1,0 +1,109 @@
+{
+  "_id": "RiFX8prnF4B9RWrh",
+  "_key": "!items!RiFX8prnF4B9RWrh",
+  "name": "Inexorable Embrace of Sleep",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "IY8lKXXqGNltzc7H",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "sleeping-goddess",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [
+      "mind-affecting"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Sleeping Goddess (Strike) [mind-affecting]</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One Sleeping Goddess maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>With a devastating psychic strike, you can render a foe’s higher mind catatonic, reducing him to the state of a sleepwalker. Make an attack. If it hits, it deals non-lethal damage plus an additional 2d6 points of damage for every 3 initiator levels you possess, and the target must succeed at a Will save or be forced into a dreamlike trance for three rounds. They may make a new save as a free action at the end of each of their turns to end this effect early. While in this trance the target cannot spend non-free actions to activate spell-like or supernatural abilities, cast spells, manifest powers or initiate maneuvers, but may otherwise act normally such as moving and attacking.</p><p><strong>Augment: </strong>You can augment this maneuver in one or more of the following ways:</p><ul><li>For every power point you spend, this strike deals an additional 1d6 points of damage. For every 2d6 you increase the damage by, the save DC of this strike increases by +1.</li></ul>",
+      "summary": "Your attack deals +2d6 damage and puts victim into a trance."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "(2*max(1,floor(@initiator.level/3)))d6",
+      "damageTypes": [
+        "nonlethal"
+      ],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "negates"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "mqEXwZN7": {
+        "name": "Dreamlike trance",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Dreamlike trance",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "3",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>No spells, powers, maneuvers, spell-like or supernatural abilities that take an action. New save at the end of each of its turns.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "j9jegkmn"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "CixiGZot": {
+          "any": true,
+          "label": "Power points",
+          "amount": "@initiator",
+          "dice": {
+            "count": "(@amount)",
+            "size": "6"
+          },
+          "dc": "floor(@amount/2)"
+        }
+      }
+    }
+  }
+}

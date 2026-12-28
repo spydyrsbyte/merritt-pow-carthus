@@ -1,0 +1,78 @@
+{
+  "_id": "nWInT57gPkWFU2MF",
+  "_key": "!items!nWInT57gPkWFU2MF",
+  "name": "Machine’s Spirits",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6325000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "oUfM6IjknauIYQ4B": {
+        "_id": "oUfM6IjknauIYQ4B",
+        "name": "Machine’s Spirits",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "max(1, @class.unlevel)",
+          "units": "round"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + gte(@class.unlevel, 15)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Once per day at 11th level, you can imbue inanimate objects with life as animate objects for a number of rounds equal to your oracle level. These animated objects gain 1 additional CP. You can do this twice per day at 15th level. At 15th level, these animated objects gain 2 additional CPs. You must be 11th level to select this revelation.</p>"
+    },
+    "tag": "metalMysteryMachinesSpirits",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 11,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3HMFg4AquOUE4ETS"
+        ],
+        "not": []
+      }
+    }
+  }
+}

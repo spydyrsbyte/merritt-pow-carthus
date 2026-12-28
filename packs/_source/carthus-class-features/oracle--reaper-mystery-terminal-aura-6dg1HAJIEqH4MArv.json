@@ -1,0 +1,81 @@
+{
+  "_id": "6dg1HAJIEqH4MArv",
+  "_key": "!items!6dg1HAJIEqH4MArv",
+  "name": "Terminal Aura",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6414000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "kEthQDKL70fQixwD": {
+        "_id": "kEthQDKL70fQixwD",
+        "name": "Terminal Aura",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "ft",
+          "value": "10"
+        },
+        "target": {
+          "value": "creatures in the area"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "negates"
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "10"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You gain an aura with a 10-foot radius; any creature within that has fewer than 0 hit points but is stable must succeed at a Will save or be affected by the spell bleed. A dying creature within range of this aura does not receive a Constitution check to stabilize unless it succeeds at a Will save, but it can still be healed as normal. A creature with fast healing or regeneration must also succeed at a Will save every round or that ability does not function for 1 round. You can suppress and resume this aura as a free action. You must be at least 11th level to select this revelation.</p>"
+    },
+    "tag": "reaperMysteryTerminalAura",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 11,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.0MuZJLqKg4yvWr6v"
+        ],
+        "not": []
+      }
+    }
+  }
+}

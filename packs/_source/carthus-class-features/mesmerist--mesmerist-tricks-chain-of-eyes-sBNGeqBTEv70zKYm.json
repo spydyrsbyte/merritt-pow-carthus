@@ -1,0 +1,89 @@
+{
+  "_id": "sBNGeqBTEv70zKYm",
+  "_key": "!items!sBNGeqBTEv70zKYm",
+  "name": "Chain of Eyes",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AWWWuHSaaTrW4SAq",
+  "sort": 6004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "aKiB2BlTwBUq6HbJ": {
+        "_id": "aKiB2BlTwBUq6HbJ",
+        "name": "Implant",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "AGSOX66rcUDnLYns": {
+        "_id": "AGSOX66rcUDnLYns",
+        "name": "Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the subject of the trick"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "wj1oPOXI": {
+        "_id": "wj1oPOXI",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The subject can share her senses with the mesmerist. The mesmerist triggers chain of eyes by closing his eyes and concentrating on the implanted subject, allowing the mesmerist to see and hear everything the target experiences with her own senses of sight and hearing (including any special senses or magical effects). Once triggered, chain of eyes lasts for 1 minute per mesmerist level or until the mesmerist shifts his field of vision back to himself as a free action. While viewing events from the target’s perspective, the mesmerist is flat-footed, even if he can see himself from another perspective.</p>"
+    },
+    "tag": "mesmeristTricksChainOfEyes",
+    "tags": [
+      "Mesmerist Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "aKiB2BlTwBUq6HbJ": {
+          "spend": {
+            "tag": "mesmeristTricks",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

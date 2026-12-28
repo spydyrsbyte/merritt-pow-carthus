@@ -1,0 +1,81 @@
+{
+  "_id": "UMb1onZ4R80NGHKF",
+  "_key": "!items!UMb1onZ4R80NGHKF",
+  "name": "Pack Straps",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ohmt31Qwwd5nda3g",
+  "sort": 6021000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Blacksmith"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "3omIr42N81HJSbUa": {
+        "_id": "3omIr42N81HJSbUa",
+        "name": "Perform the Maintenance",
+        "sort": 0,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "you and [[max(1, 1 + @abilities.con.mod)]] allies"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "pJSap8vP": {
+        "_id": "pJSap8vP",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>By optimizing the straps and buckles of his allies packs and pouches, the blacksmith and his allies may treat their Strength score as though it were 2 points higher when determining their carrying capacity, plus an additional 2 points for every 5 class levels the blacksmith possesses.</p>"
+    },
+    "tag": "maintenancePackStraps",
+    "tags": [
+      "Maintenances"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "3omIr42N81HJSbUa": {
+          "to": "targets",
+          "selfToo": true,
+          "max": "max(1, 1 + @abilities.con.mod) + 1",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.JYhVFnCn9Hproh8E",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

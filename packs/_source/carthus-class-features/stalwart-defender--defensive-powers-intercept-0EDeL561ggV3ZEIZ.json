@@ -1,0 +1,73 @@
+{
+  "_id": "0EDeL561ggV3ZEIZ",
+  "_key": "!items!0EDeL561ggV3ZEIZ",
+  "name": "Intercept",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "52A97b1ukUTFeuIN",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stalwart Defender"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "JUTfyaeCRBXvsuda": {
+        "_id": "JUTfyaeCRBXvsuda",
+        "name": "Take the Hit",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "an adjacent ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "berlJx8r": {
+        "_id": "berlJx8r",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Once a round as an immediate action, when a melee or ranged weapon would successfully strike an adjacent ally, the stalwart defender can choose to have the weapon strike him instead of the intended target. The attack automatically hits the stalwart defender, regardless his AC or any miss chance in effect, and he suffers the normal consequences of the attack.</p>"
+    },
+    "tag": "defensivePowersIntercept",
+    "tags": [
+      "Defensive Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "JUTfyaeCRBXvsuda": {
+          "needs": {
+            "tag": "defensiveStanceBuff",
+            "name": "Defensive Stance"
+          }
+        }
+      }
+    }
+  }
+}

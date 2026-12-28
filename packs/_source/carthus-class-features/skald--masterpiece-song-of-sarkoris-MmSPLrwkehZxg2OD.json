@@ -1,0 +1,78 @@
+{
+  "_id": "MmSPLrwkehZxg2OD",
+  "_key": "!items!MmSPLrwkehZxg2OD",
+  "name": "Song of Sarkoris",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6242000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "begvv5Z3ayB65wdX": {
+        "_id": "begvv5Z3ayB65wdX",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "9KHCYGo6": {
+        "_id": "9KHCYGo6",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Song of Sarkoris (Oratory, Sing)</strong></p><p>You recite inspirational lines from this epic poem commemorating the final stand at Storasta, keeping defiance alive even in the face of certain death.</p><p>Prerequisite: Perform (oratory) or Perform (sing) 10 ranks.</p><p>Cost: Feat or 4th-level bard spell known.</p><p>Effect: When you complete the performance, all allies within 30 feet gain an attack of opportunity when reduced to negative hit points, or whenever a foe deals hit point damage equal to or greater than its Hit Dice, for the duration of the performance. The attack of opportunity can be made against any enemy within reach; it does not have to be against the source of the damage, and does not count toward your allies’ maximum attacks of opportunity per round. This attack of opportunity is resolved prior to the enemy’s attack, but the triggering attack is still resolved even if the enemy is killed or incapacitated.</p><p>Use: 2 bardic performance rounds per round.</p><p>Action: 1 full round.</p>"
+    },
+    "tag": "masterpieceSongOfSarkoris",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "begvv5Z3ayB65wdX": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 2
+          },
+          "note": "Action: 1 full round."
+        }
+      }
+    }
+  }
+}

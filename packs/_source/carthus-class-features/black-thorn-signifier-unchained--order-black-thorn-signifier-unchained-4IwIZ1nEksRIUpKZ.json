@@ -1,0 +1,118 @@
+{
+  "_id": "4IwIZ1nEksRIUpKZ",
+  "_key": "!items!4IwIZ1nEksRIUpKZ",
+  "name": "Order (Black Thorn Signifier Unchained)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "os31PPBtiigE2oSS",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "class": "blackThornSignifierUnchained",
+    "tag": "orderBlackThornSignifierUnchained",
+    "description": {
+      "value": "<p>The order the signifer belongs to, the signifer’s kind of spellcasting, and proficiency with the favored weapon of the order.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Black Thorn Signifier Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "B7God7J7qpTTo4Db": {
+        "_id": "B7God7J7qpTTo4Db",
+        "name": "Choose",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        }
+      }
+    },
+    "scriptCalls": {
+      "lmgEZDke": {
+        "_id": "lmgEZDke",
+        "name": "Choose",
+        "value": "if (action.name !== \"Choose\") return;\nshared.reject = true;\ngame.modules.get(\"merritt-pow\").api.openChoices(item);",
+        "category": "use"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5olfzr0dk83j6irksd9dnl"
+    },
+    "merritt-pow": {
+      "classChoices": {
+        "fields": [
+          {
+            "key": "favoredWeapon",
+            "kind": "weapon",
+            "label": "Order's favored weapon",
+            "proficient": true,
+            "options": [
+              "Dagger",
+              "Glaive",
+              "Halberd",
+              "Heavy Mace",
+              "Lance",
+              "Light Flail",
+              "Longsword",
+              "Morningstar",
+              "Whip"
+            ]
+          }
+        ]
+      }
+    },
+    "merritt-qol": {
+      "picks": [
+        {
+          "id": "7zMMQrGFVb529KLI",
+          "level": 1,
+          "name": "Order",
+          "filters": {
+            "tag": [
+              "Order"
+            ],
+            "class": [
+              "Black Thorn Signifier Unchained"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "fCrcO7JppO3T7VO7",
+          "level": 1,
+          "name": "Signifier Set",
+          "filters": {
+            "tag": [
+              "Signifier Set"
+            ],
+            "class": [
+              "Black Thorn Signifier Unchained"
+            ],
+            "pack": []
+          }
+        }
+      ]
+    }
+  }
+}

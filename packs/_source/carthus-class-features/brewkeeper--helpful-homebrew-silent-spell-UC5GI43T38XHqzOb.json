@@ -1,0 +1,81 @@
+{
+  "_id": "UC5GI43T38XHqzOb",
+  "_key": "!items!UC5GI43T38XHqzOb",
+  "name": "Helpful Homebrew (Silent Spell)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "oGcPChAnRYAdJKr8",
+  "sort": 6023000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Brewkeeper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "5joo4lw4YECvUEIS": {
+        "_id": "5joo4lw4YECvUEIS",
+        "name": "Add Silent Spell",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "2BqqCWC6": {
+        "_id": "2BqqCWC6",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "helpfulHomebrewSilentSpell",
+    "description": {
+      "value": "<p>Silent Spell can be added to a spell, extract or draught for 1 brew point.</p>"
+    },
+    "tags": [
+      "Helpful Homebrew"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "5joo4lw4YECvUEIS": {
+          "spend": {
+            "tag": "brewReservoir",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "_id": "F09ZBGaWmzNSfPxr",
+  "_key": "!items!F09ZBGaWmzNSfPxr",
+  "name": "Electric Blast",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1r9qp9D4MJBhrNXg",
+  "sort": 6024000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "JKJFEa9CiforlIXk": {
+        "_id": "JKJFEa9CiforlIXk",
+        "name": "Blast",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one target"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "rsak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2))d6 + max(0, floor(@abilities.con.mod / 2)) + 2 * min(@resources.burn.value, floor(@class.unlevel / 3))",
+              "types": [
+                "electric"
+              ]
+            }
+          ]
+        },
+        "touch": true,
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "attackBonus": "min(@resources.burn.value, floor(@class.unlevel / 3))"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> air; <strong>Type</strong> simple blast (Sp); <strong>Level</strong> -; <strong>Burn</strong> 0</p><p><strong>Blast Type</strong> energy; <strong>Damage</strong> electricity</p><hr><p>You shoot an arc of electricity to shock a single foe.</p>"
+    },
+    "tag": "blastElectricBlast",
+    "tags": [
+      "Simple Blasts"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Ea1EyJTPZ6U4dc9q"
+        ],
+        "not": []
+      }
+    }
+  }
+}

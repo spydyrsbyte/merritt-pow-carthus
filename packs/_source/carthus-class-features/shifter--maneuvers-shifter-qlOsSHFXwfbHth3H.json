@@ -1,0 +1,105 @@
+{
+  "_id": "qlOsSHFXwfbHth3H",
+  "_key": "!items!qlOsSHFXwfbHth3H",
+  "name": "Maneuvers (Shifter)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DESutHBBvQoE52E5",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A shifter begins her career with knowledge of six martial maneuvers. The disciplines available to her are Iron Blade, Broken Blade, Sleeping Goddess, Steel Serpent, Primal Fury, and Thrashing Dragon. The shifter's initiation modifier is wisdom. See Path of War for how maneuvers work.</p><p>In order for the shifter to recover maneuvers, she must open herself to the whispers of the beast as a full round action, regaining a number of maneuvers equal to her initiation modifier (minimum 2). During this time the shifter may change their shifters aspect as a free action, this shift continues the duration of the previous shift. Alternately they may only listen to the whispers as a standard action to regain a single maneuver.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "WhQHKiRjrMrUHrzv": {
+        "_id": "WhQHKiRjrMrUHrzv",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "LXhlT7DpbZce0X1Z": {
+        "_id": "LXhlT7DpbZce0X1Z",
+        "name": "Recover Maneuvers (full round)",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "BY2YSd09": {
+        "_id": "BY2YSd09",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "tag": "maneuvers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kmgvp0dr93j6if719jy2o"
+    },
+    "merritt-pow": {
+      "use": {
+        "WhQHKiRjrMrUHrzv": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "LXhlT7DpbZce0X1Z": {
+          "recover": "max(2, @initiation)",
+          "note": "You can change your shifter aspect as a free action; it goes on for the rest of the previous duration."
+        }
+      },
+      "disciplines": {
+        "list": [
+          "broken-blade",
+          "sleeping-goddess",
+          "steel-serpent",
+          "primal-fury",
+          "thrashing-dragon"
+        ]
+      }
+    }
+  }
+}

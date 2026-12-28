@@ -1,0 +1,99 @@
+{
+  "_id": "hK7SyMu5CgUSdFIV",
+  "_key": "!items!hK7SyMu5CgUSdFIV",
+  "name": "Nauseated",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "HtgKE1Mu1sBevDCa",
+  "sort": 6043000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Antipaladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Ik880MSwxU2iiDKu": {
+        "_id": "Ik880MSwxU2iiDKu",
+        "name": "Afflict the Touched Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "creature touched"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Fortitude negates"
+        },
+        "duration": {
+          "value": "max(1, floor(@class.unlevel / 3))",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "jVOf9fYx": {
+        "_id": "jVOf9fYx",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The target is no longer nauseated. The paladin must have the sickened mercy before selecting this mercy.</p>"
+    },
+    "tag": "crueltyNauseated",
+    "tags": [
+      "Cruelty"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Ik880MSwxU2iiDKu": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.cTGyKie187s09ELc",
+              "duration": "max(1, floor(@classLevel / 3))"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 9,
+        "repeat": false,
+        "requires": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.NL3HAjQxeNpy5vyE"
+        ],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

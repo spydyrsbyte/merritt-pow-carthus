@@ -1,0 +1,77 @@
+{
+  "_id": "8fgyHcBZkkmiPTOg",
+  "_key": "!items!8fgyHcBZkkmiPTOg",
+  "name": "Mercy: Sickened",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "nGNycFwKgQDKorBC",
+  "sort": 6023000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Paladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "zEPpsN1AVFA5zEZl": {
+        "_id": "zEPpsN1AVFA5zEZl",
+        "name": "Apply to the Healed Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "creature healed"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Bb2B12tA": {
+        "_id": "Bb2B12tA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The target is no longer sickened.</p>"
+    },
+    "tag": "mercySickened",
+    "tags": [
+      "Mercy"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "zEPpsN1AVFA5zEZl": {
+          "to": "target",
+          "selfToo": true,
+          "removeConditions": [
+            "sickened"
+          ]
+        }
+      }
+    }
+  }
+}

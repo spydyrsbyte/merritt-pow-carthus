@@ -1,0 +1,164 @@
+{
+  "_id": "fZRkIrCmQ0PyKCbs",
+  "_key": "!items!fZRkIrCmQ0PyKCbs",
+  "name": "Terrifying Blow",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "OchKN6Lutrno5wTM",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "eternal-guardian",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [
+      "fear"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Eternal Guardian (Strike) [fear]</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>With a bellowing cry, you deliver a fearsome wound to your opponent. Make an attack. If it hits, it deals +2d6 damage, +1d6 per 4 Initiator Levels beyond 4, curses the target, and the target must make a Will save or be shaken for 1 round. If the target was already cursed, they take +1d6 damage per 2 Initiator Levels instead and if they fail their save they gain 2 stacks of Frightened for 1 round in addition to being shaken.</p><p>At Initiator Level 12, the duration of the Shaken (but not Frightened) increases to a number of rounds equal to your initiator modifier if they fail their Will save and the bonus damage increases to 6d6, +1d6 per 2 Initiator Levels beyond 12. If the target was already cursed, the bonus damage increases to 9d6, +2d6 per 3 Initiator Levels beyond 12.</p>",
+      "summary": "Your attack may frighten the target and deals more damage if the target is cursed."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "negates"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "llzR5zKX": {
+        "name": "Cursed",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Cursed",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Cursed.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "Om5RNQyS": {
+        "name": "Shaken, rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Shaken (Terrifying Blow)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1+gte(@initiator, 12)*(@initiation-1)",
+              "end": "initiative"
+            },
+            "conditions": [
+              "shaken"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "b3FDnIJE": {
+        "name": "Frightened 2",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Frightened 2",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Frightened: 2 stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvd2ydm02zm03hckxwaafjj"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "c1pjzaOq": {
+          "any": true,
+          "label": "Target not cursed",
+          "dice": {
+            "count": "((2+max(0,floor((@initiator-4)/4)))*(1-gte(@initiator, 12))+(6+floor((@initiator-12)/2))*gte(@initiator, 12))",
+            "size": "6"
+          },
+          "checked": true
+        },
+        "MvmnNLqs": {
+          "any": true,
+          "label": "Target cursed",
+          "dice": {
+            "count": "(max(1,floor(@initiator / 2))*(1-gte(@initiator, 12))+(9+2*floor((@initiator-12)/3))*gte(@initiator, 12))",
+            "size": "6"
+          }
+        }
+      }
+    }
+  }
+}

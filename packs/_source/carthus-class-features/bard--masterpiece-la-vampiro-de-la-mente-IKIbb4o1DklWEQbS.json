@@ -1,0 +1,84 @@
+{
+  "_id": "IKIbb4o1DklWEQbS",
+  "_key": "!items!IKIbb4o1DklWEQbS",
+  "name": "La Vampiro de la Mente",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6080000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "60zSFTnyZtKkEeGV": {
+        "_id": "60zSFTnyZtKkEeGV",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "see text"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Will (see text)"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Yd3UAh4U": {
+        "_id": "Yd3UAh4U",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>La Vampiro de la Mente (Act, Sing)</strong></p><p>As you sing or monologue, your audience telepathically monologues their surface thoughts back to you.</p><p>Prerequisite: Perform (Act) 4 ranks or Perform (Sing) 4 ranks.</p><p>Cost: Feat or 2nd-level bard spell known.</p><p>Effect: You perform a rousing solo (if using Perform [Sing]) or a dramatic soliloquy (if using Perform [Act]) that causes your audience to telepathically monologue their surface thoughts to you. Upon completing the performance, you detect the surface thoughts of all creatures who share a language with you within 30 feet, as detect thoughts. Creatures within this area receive a Will save to prevent you from reading their thoughts. If a creature succeeds on its saving throw, you must start the performance anew in order to have another chance of affecting it with this performance. If a creature fails its Will save, you gain information about that creature as though you had been concentrating for 3 rounds. You can maintain this performance for up to 1 round per bard level you possess in order to gain additional information. This masterpiece is language-dependent.</p><p>Use: 5 bardic performance rounds plus 1 round per round.</p><p>Action: 5 full-rounds.</p>"
+    },
+    "tag": "masterpieceLaVampiroDeLaMente",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "60zSFTnyZtKkEeGV": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 5
+          },
+          "note": "Action: 5 full-rounds."
+        }
+      }
+    }
+  }
+}

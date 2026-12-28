@@ -1,0 +1,87 @@
+{
+  "_id": "nXp2tI4Ky6rBtZok",
+  "_key": "!items!nXp2tI4Ky6rBtZok",
+  "name": "Dirge of doom (Skald)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kHfK3DJCnD1GECuH",
+  "sort": 1019000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 10th level, a skald can create a sense of growing dread in his enemies, causing them to become shaken. This only affects enemies that are within 30 feet and able to hear the skald’s performance. The effect persists for as long as the enemy is within 30 feet and the skald continues his performance. This cannot cause a creature to become frightened or panicked, even if the targets are already shaken from another effect. This is a sonic mind-affecting fear effect, and relies on audible components.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "QBpHrt6ObgfQqKgF": {
+        "_id": "QBpHrt6ObgfQqKgF",
+        "name": "Dirge of Doom",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "enemies within 30 ft. that hear the performance"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Y1pE31eS": {
+        "_id": "Y1pE31eS",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "tag": "dirgeOfDoom"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kmn1y0drv3j6izf64devu"
+    },
+    "merritt-pow": {
+      "use": {
+        "QBpHrt6ObgfQqKgF": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 1
+          },
+          "to": "targets",
+          "feet": 30,
+          "max": 99,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.QsuAxmxibGtzlN7N",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

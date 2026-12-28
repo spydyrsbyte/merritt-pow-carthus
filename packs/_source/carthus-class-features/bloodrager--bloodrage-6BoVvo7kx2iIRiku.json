@@ -1,0 +1,134 @@
+{
+  "_id": "6BoVvo7kx2iIRiku",
+  "_key": "!items!6BoVvo7kx2iIRiku",
+  "name": "Bloodrage",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "R4DYm0KYEOvk0q3U",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A bloodrager can call upon inner reserves of strength and ferocity, granting her additional combat prowess. At 1st level, a bloodrager can rage for a number of rounds per day equal to 4 + her Constitution modifier. For each level after 1st she possesses, the bloodrager can rage for 2 additional rounds per day. Temporary increases to Constitution, such as that gained from bear’s endurance, do not increase the total number of rounds that a bloodrager can rage per day. A bloodrager can enter a rage as a free action. The total number of rounds of rage per day is renewed after resting for 8 hours, although these hours need not be consecutive.</p><p>While in a rage, a bloodrager gains a +2 bonus on melee attack rolls, melee damage rolls, thrown weapon damage rolls, Foritude, and Will saving throws. In addition, she takes a –2 penalty to Armor Class. She also gains 2 temporary hit points per Hit Die. These temporary hit points are lost first when a character takes damage, disappear when the rage ends, and are not replenished if the bloodrager  enters a rage again within 1 minute of her previous rage. While in a rage, a bloodrager cannot use any Charisma-, Dexterity-, or Intelligence-based skill (except Acrobatics, Fly, Intimidate, and Ride) or any ability that requires patience or concentration (such as spellcasting).</p><p>A bloodrager can end her rage as a free action, and is fatigued for 1 minute after a rage ends. A bloodrager can’t enter a new rage while fatigued or exhausted, but can otherwise enter a rage multiple times per day. If a bloodrager falls unconscious, her rage immediately ends.</p><p>Bloodrage counts as the barbarian’s rage class feature for the purpose of feat prerequisites, feat abilities, magic item abilities, and spell effects.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Bloodrager"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "O47VpfS8xO103SBK": {
+        "_id": "O47VpfS8xO103SBK",
+        "name": "Start Bloodraging",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "BHmHTatA8NhZrK5N": {
+        "_id": "BHmHTatA8NhZrK5N",
+        "name": "Bloodrage for Another Round",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "LvMt8Ah6EbYIOPoU": {
+        "_id": "LvMt8Ah6EbYIOPoU",
+        "name": "End the Bloodrage",
+        "sort": 200000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "xiOzWTjr": {
+        "_id": "xiOzWTjr",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "4 + @abilities.con.mod + 2 * (@class.unlevel - 1)"
+    },
+    "tag": "bloodrageRounds",
+    "showInCombat": true
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv7n0qum0qha3j6gqqn89xtd"
+    },
+    "merritt-pow": {
+      "use": {
+        "O47VpfS8xO103SBK": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.8gWLjipWoDGJ7CBh",
+              "values": {
+                "raging": "1",
+                "mighty": "@dFlags.mightyBloodrage.on"
+              }
+            }
+          ],
+          "temporary": {
+            "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.BINsaEbtMm5tdGR7",
+            "amount": "(2 + gte(@classLevel, 11) + @dFlags.mightyBloodrage.on) * @attributes.hd.total"
+          }
+        },
+        "LvMt8Ah6EbYIOPoU": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.8gWLjipWoDGJ7CBh",
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.BINsaEbtMm5tdGR7"
+          ],
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.fhn1VNDHa29SmtgW",
+              "belowLevel": 17
+            }
+          ]
+        }
+      }
+    }
+  }
+}

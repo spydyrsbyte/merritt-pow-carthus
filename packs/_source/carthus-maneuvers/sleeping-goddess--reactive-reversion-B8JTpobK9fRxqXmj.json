@@ -1,0 +1,153 @@
+{
+  "_id": "B8JTpobK9fRxqXmj",
+  "_key": "!items!B8JTpobK9fRxqXmj",
+  "name": "Reactive Reversion",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "IY8lKXXqGNltzc7H",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "sleeping-goddess",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [
+      "teleportation"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Sleeping Goddess (Boost) [teleportation]</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> 1 round (see text)</p>\n<hr>\n<p>You create a spiritual waypoint tied to your mind and body, allowing you to return to it in an instant for a short time. When you initiate this boost, mark your current location. At any time during the next round, you may teleport back to the marked space as a free action (even if it isn’t your turn). Using this ability ends this boost. If your former space is occupied, you are instead teleported to the nearest unoccupied space. If you use this ability to move out of the reach or range of an attack (used before the attack is rolled) or effect, you gain a +4 bonus to AC and saving throws against that effect.</p><p><strong>Augment: </strong>You can augment this maneuver in one or more of the following ways:</p><ul><li>For every 2 power points you spend, the effect of this boost lasts an additional round.</li><li>For every 2 power points you spend, you can teleport to the marked space one additional time before ending this boost.</li></ul>",
+      "summary": "You mark your location and can teleport back to it until the start of your next turn."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "qEPNHa3R8zYzm5yX": {
+        "_id": "qEPNHa3R8zYzm5yX",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "1FubGCah": {
+        "name": "Waypoint",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Waypoint",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>May teleport back to the marked space.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "D6Zhco4V": {
+        "name": "Out of the reach of an attack or effect",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Out of the reach of an attack or effect",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "EXzJ2jMU": {
+                "_id": "EXzJ2jMU",
+                "formula": "4",
+                "target": "ac",
+                "type": "untyped"
+              },
+              "h0mvdKNs": {
+                "_id": "h0mvdKNs",
+                "formula": "4",
+                "target": "allSavingThrows",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ybpseb34"
+    },
+    "merritt-pow": {}
+  }
+}

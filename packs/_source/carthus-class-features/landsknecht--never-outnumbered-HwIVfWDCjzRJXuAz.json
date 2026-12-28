@@ -1,0 +1,50 @@
+{
+  "_id": "HwIVfWDCjzRJXuAz",
+  "_key": "!items!HwIVfWDCjzRJXuAz",
+  "name": "Never Outnumbered",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "888hKBm1bZ9t9J4f",
+  "sort": 203000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p> The landsknecht’s elite training makes them ideally suited for fighting against the odds. Starting at 2nd level, a landsknecht gains a +1 bonus on attack and damage rolls whenever he threatens two or more opponents. This bonus increases by +1 at 5th level and again at 8th level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Landsknecht"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "neverOutnumbered"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "kj79jelx"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "outnumbered": {
+          "label": "Never Outnumbered",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "attack": "1 + gte(@classLevel, 5) + gte(@classLevel, 8)",
+          "damage": "1 + gte(@classLevel, 5) + gte(@classLevel, 8)",
+          "note": "threatening two or more opponents"
+        }
+      }
+    }
+  }
+}

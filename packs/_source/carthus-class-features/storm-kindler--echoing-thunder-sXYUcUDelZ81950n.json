@@ -1,0 +1,114 @@
+{
+  "_id": "sXYUcUDelZ81950n",
+  "_key": "!items!sXYUcUDelZ81950n",
+  "name": "Echoing Thunder",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "cNNfTZeOYQuUcnsP",
+  "sort": 910000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 9th level, anytime a Storm Kindler resists electricity or sonic damage with her oceanic spirit ability, she can spend an immediate action to redirect the damage to another creature within 30 feet. The creature must succeed at a Reflex save (DC = 10 + the Storm Kindler’s class level + the Storm Kindler’s Wisdom or half of Constitution modifier, whichever is higher) or take an amount of electricity or sonic damage equal to the amount the Storm Kindler resisted.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Storm Kindler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ngSEp1rc31ViQUsA": {
+        "_id": "ngSEp1rc31ViQUsA",
+        "name": "Redirect Electricity Damage",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + @class.unlevel + max(@abilities.wis.mod, floor(@abilities.con.mod / 2))",
+          "description": "negates"
+        }
+      },
+      "TTw9R1zdX4iQO8KM": {
+        "_id": "TTw9R1zdX4iQO8KM",
+        "name": "Redirect Sonic Damage",
+        "sort": 100000,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + @class.unlevel + max(@abilities.wis.mod, floor(@abilities.con.mod / 2))",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "gVqXYMtj": {
+        "_id": "gVqXYMtj",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "echoingThunder"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "d7cdupop"
+    },
+    "merritt-pow": {
+      "use": {
+        "ngSEp1rc31ViQUsA": {
+          "amount": {
+            "min": 1,
+            "max": "20",
+            "label": "damage you resisted"
+          },
+          "note": "[[@amount]] electricity damage."
+        },
+        "TTw9R1zdX4iQO8KM": {
+          "amount": {
+            "min": 1,
+            "max": "20",
+            "label": "damage you resisted"
+          },
+          "note": "[[@amount]] sonic damage."
+        }
+      }
+    }
+  }
+}

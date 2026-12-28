@@ -1,0 +1,83 @@
+{
+  "_id": "4gU7HxkYPBNgqXsD",
+  "_key": "!items!4gU7HxkYPBNgqXsD",
+  "name": "Soothing performance (Bard)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BQ6XjDqP8QSlFO5Y",
+  "sort": 1218000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A bard of 12th level or higher can use his performance to create an effect equivalent to a mass cure serious wounds, using the bard's level as the caster level. In addition, this performance removes the fatigued, sickened, and shaken conditions from all those affected. Using this ability requires 4 rounds of continuous performance, and the targets must be able to see and hear the bard throughout the performance. Soothing performance affects all targets that remain within 30 feet throughout the performance. Soothing performance relies on audible and visual components.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "xqwm3BYUvaemlsmV": {
+        "_id": "xqwm3BYUvaemlsmV",
+        "name": "Soothing Performance",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "13og9heJ": {
+        "_id": "13og9heJ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "tag": "soothingPerformance"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv7movq20meo3j6g9h31xmrj"
+    },
+    "merritt-pow": {
+      "use": {
+        "xqwm3BYUvaemlsmV": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 4
+          },
+          "to": "allies",
+          "feet": 30,
+          "healing": "3d8 + min(20, @classLevel)",
+          "removeConditions": [
+            "fatigued",
+            "sickened",
+            "shaken"
+          ],
+          "note": "4 rounds of continuous performance (mass cure serious wounds)."
+        }
+      }
+    }
+  }
+}

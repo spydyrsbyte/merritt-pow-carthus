@@ -1,0 +1,73 @@
+{
+  "_id": "1PAqbWHxuUjZ58Xb",
+  "_key": "!items!1PAqbWHxuUjZ58Xb",
+  "name": "Broken Mind",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RVTsOlg9YCljrhWU",
+  "sort": 6090000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "rGSoKxy7UNJEJUVG": {
+        "_id": "rGSoKxy7UNJEJUVG",
+        "name": "Broken Mind",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.wis.mod",
+          "description": "negates"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, floor(@class.unlevel / 4)))d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 2nd level, whenever you are a subject to a divination, telepathic or mind reading effect, the creature attempting to contact your mind must succeed at a Will saving throw (DC 10 + 1⁄2 of cleric level + your wisdom modifier) or suffer 1d6 points of non-lethal damage for every 4 cleric levels you possess.</p>"
+    },
+    "tag": "madnessBrokenMind",
+    "tags": [
+      "Madness"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

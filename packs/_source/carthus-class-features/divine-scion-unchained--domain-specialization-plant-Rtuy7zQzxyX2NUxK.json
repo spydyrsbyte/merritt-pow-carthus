@@ -1,0 +1,82 @@
+{
+  "_id": "Rtuy7zQzxyX2NUxK",
+  "_key": "!items!Rtuy7zQzxyX2NUxK",
+  "name": "Domain Specialization (Plant)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kmkVWiqcTOm4Umcp",
+  "sort": 6027000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Divine Scion Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "KUEOaYQg": {
+        "_id": "KUEOaYQg",
+        "formula": "2",
+        "target": "fort",
+        "type": "sacred"
+      }
+    },
+    "actions": {
+      "jq8y86j0StOGTckB": {
+        "_id": "jq8y86j0StOGTckB",
+        "name": "Speak With Plants",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "AqRTWrgg": {
+        "_id": "AqRTWrgg",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "domainSpecializationPlant",
+    "description": {
+      "value": "<p>speak with plants 1/day; +2 on Fortitude saves</p>"
+    },
+    "tags": [
+      "Domain Specialization"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "jq8y86j0StOGTckB": {
+          "note": "Caster level [[@attributes.hd.total]]."
+        }
+      }
+    }
+  }
+}

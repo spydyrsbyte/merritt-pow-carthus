@@ -1,0 +1,70 @@
+{
+  "_id": "87mXVOp4WjGqV1ja",
+  "_key": "!items!87mXVOp4WjGqV1ja",
+  "name": "Tight Follower",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "mCg4EcAnknyrUORL",
+  "sort": 604000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 6th level, if the Ulfen Guard is within 10 feet of her chosen ally and the ally moves more than 10 feet away from her, the Ulfen Guard can move up to her speed as an immediate action so long as she ends the movement within 10 feet of her chosen ally.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Ulfen Guard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "U7VUYV2lrwBME5Yw": {
+        "_id": "U7VUYV2lrwBME5Yw",
+        "name": "Follow the Ally",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "zVrN3qXa": {
+        "_id": "zVrN3qXa",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "tightFollower"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5nuual09vi3j6intxspytg"
+    },
+    "merritt-pow": {
+      "use": {
+        "U7VUYV2lrwBME5Yw": {
+          "note": "Move up to your speed, ending within 10 ft. of the chosen ally."
+        }
+      }
+    }
+  }
+}

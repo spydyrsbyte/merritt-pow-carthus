@@ -1,0 +1,97 @@
+{
+  "_id": "BKUhLXanXsndonpd",
+  "_key": "!items!BKUhLXanXsndonpd",
+  "name": "Parting Shot",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ntt2GWFFlY6nHUAl",
+  "sort": 507000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 5th level, a Low Templar can use the withdraw action as a move action, although if he does so, he can only move at his speed (not double his speed).Once per turn, when using withdraw action, as a free action a Low Templar may strike one foe within his reach with his melee weapon - if he hits then enemy takes damage as normal and has his movement reduced by 10 feet (this may not bring their movement below 5 feet). </p>"
+    },
+    "associations": {
+      "classes": [
+        "Low Templar Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "nM5XLu2gZq1wLDkC": {
+        "_id": "nM5XLu2gZq1wLDkC",
+        "name": "Withdraw",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "AUE4yvqIX9nzV3aj": {
+        "_id": "AUE4yvqIX9nzV3aj",
+        "name": "Strike while Withdrawing",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one foe within reach"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "eNqibY6o": {
+        "_id": "eNqibY6o",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "partingShot"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5oljr70dkm3j6ibixg99pm"
+    },
+    "merritt-pow": {
+      "use": {
+        "nM5XLu2gZq1wLDkC": {
+          "note": "Movement: your speed, not double."
+        },
+        "AUE4yvqIX9nzV3aj": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.uhu1hdz9lWiYyD0m",
+              "level": "@classLevel"
+            }
+          ],
+          "note": "After a hit; once a turn."
+        }
+      }
+    }
+  }
+}

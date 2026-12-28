@@ -1,0 +1,96 @@
+{
+  "_id": "eTGr7mfLivhCDxMv",
+  "_key": "!items!eTGr7mfLivhCDxMv",
+  "name": "Powerful Hooves",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5256000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 1st level, your feet change into a pair of powerful hooves. Your footwear melds into your hooves and is nonfunctional unless it provides a constant bonus and does not need to be activated. Your speed increases by 10 and you gain two secondary hoof attacks that each deal 1d4 damage (1d3 if you are Small). At 4th level, your hooves are considered magic weapons for the purpose of overcoming damage reduction. At 8th level, you gain the benefits of the water walk spell as a constant spell-like ability.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "actions": {
+      "DDTOWNIuyKKpNB4P": {
+        "_id": "DDTOWNIuyKKpNB4P",
+        "sort": 0,
+        "name": "Hooves",
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": ""
+        },
+        "actionType": "mwak",
+        "ability": {
+          "attack": "str",
+          "damage": "str",
+          "critMult": 2,
+          "damageMult": 0.5
+        },
+        "attackBonus": "-5",
+        "damage": {
+          "parts": [
+            {
+              "formula": "sizeRoll(1, 4, @size)",
+              "types": [
+                "bludgeoning"
+              ]
+            }
+          ]
+        },
+        "extraAttacks": {
+          "type": "custom",
+          "manual": [
+            {
+              "formula": "0",
+              "name": "Hooves 2"
+            }
+          ]
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "notes": {
+          "effect": [
+            "From 4th level these count as magic weapons for overcoming damage reduction.",
+            "From 8th level you walk on water."
+          ]
+        }
+      }
+    },
+    "changes": {
+      "rfQkBf9H": {
+        "_id": "rfQkBf9H",
+        "formula": "10",
+        "target": "landSpeed",
+        "type": "untyped"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    }
+  }
+}

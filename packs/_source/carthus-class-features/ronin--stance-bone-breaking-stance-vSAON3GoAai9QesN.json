@@ -1,0 +1,84 @@
+{
+  "_id": "vSAON3GoAai9QesN",
+  "_key": "!items!vSAON3GoAai9QesN",
+  "name": "Bone-Breaking Stance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "3nZqpGrlwy13sRUj",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ronin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "nW2cb1hEnQeBtHDi": {
+        "_id": "nW2cb1hEnQeBtHDi",
+        "name": "Bone-Breaking Strike",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the creature struck"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "5vAnDvnf": {
+        "_id": "5vAnDvnf",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The Ronin targets a spot on his enemy to cause something to snap- something brittle and inflexible and very painful. If the attack hits and deals damage, the target takes a penalty on Will saves and Concentration checks equal to the number of dice in the Ronin’s Sudden Strike, and the Sudden Strike damage is considered ongoing damage until the Ronin’s next turn for the purposes of forcing Concentration checks to maintain or cast a spell. If the attack is a critical hit, the penalties last for a number of rounds equal to the Ronin’s critical modifier (2 rounds for a x2 weapon, 3 rounds for a x3 weapon, etc.)</p>"
+    },
+    "tag": "stanceBoneBreakingStance",
+    "tags": [
+      "Stance"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "nW2cb1hEnQeBtHDi": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.MDY051QdJqpXFO2T",
+              "level": "ceil(@classLevel / 2)",
+              "duration": "@amount"
+            }
+          ],
+          "amount": {
+            "min": 1,
+            "max": "6",
+            "label": "rounds (critical hit: the critical multiplier)"
+          }
+        }
+      }
+    }
+  }
+}

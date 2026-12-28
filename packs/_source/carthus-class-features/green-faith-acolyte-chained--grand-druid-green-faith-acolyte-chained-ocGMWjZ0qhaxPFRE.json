@@ -1,0 +1,78 @@
+{
+  "_id": "ocGMWjZ0qhaxPFRE",
+  "_key": "!items!ocGMWjZ0qhaxPFRE",
+  "name": "Grand Druid (Green Faith Acolyte Chained)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "TD8xySIaUxgt2ZAN",
+  "sort": 1008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 10th level, a Green Faith acolyte can gain or lose the title of Grand Druid in a manner similar to the way a Green Faith acolyte can gain or lose the title of Archdruid. Each day, the Grand Druid can prepare a total of 10 additional spell levels of divine spells, or cast up to 10 additional levels of divine spells if she is a spontaneous spellcaster, chosen from spell levels she is already capable of casting. She loses this ability if she loses the title of Grand Druid.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Green Faith Acolyte Chained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "DHB6wMgZLOMprFju": {
+        "_id": "DHB6wMgZLOMprFju",
+        "name": "Cast an Additional Spell",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "hlvfbYnN": {
+        "_id": "hlvfbYnN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "10"
+    },
+    "tag": "grandDruid"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cm1x1jkhr000903hbytvis7a5"
+    },
+    "merritt-pow": {
+      "use": {
+        "DHB6wMgZLOMprFju": {
+          "note": "Take the spell level from the uses."
+        }
+      }
+    }
+  }
+}

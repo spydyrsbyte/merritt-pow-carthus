@@ -1,0 +1,56 @@
+{
+  "_id": "5HTW9dpOHRFbydiB",
+  "_key": "!items!5HTW9dpOHRFbydiB",
+  "name": "Sneak Attack (Lion Blade)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "t5ok615EX1vCag9V",
+  "sort": 203000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 2nd level, a Lion Blade gains sneak attack +1d6, as the rogue ability. This extra damage increases by 1d6 at both 6th level and 10th level. These increases stack with sneak attack damage granted by other sources.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Lion Blade"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "sneakAttack"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5joyfb0ggp3j6ixw0kdt60"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "sneak": {
+          "label": "Sneak Attack",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "dice": {
+            "count": "gte(@classLevel, 2) + gte(@classLevel, 6) + gte(@classLevel, 10)",
+            "size": "6"
+          },
+          "damageTypes": [
+            "precision"
+          ]
+        }
+      }
+    }
+  }
+}

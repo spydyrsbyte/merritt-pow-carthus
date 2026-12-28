@@ -1,0 +1,129 @@
+{
+  "_id": "xUXkwsUgtvuFR3hN",
+  "_key": "!items!xUXkwsUgtvuFR3hN",
+  "name": "Iron Rush",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "YDn0a1BPHkQrU4wz",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "steel-blade",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Steel Blade (Rush)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>Your next attack until the start of your next turn deals +1d6 damage which increases by +1d6 damage for every 3 initiator levels you possess. </p><p>At Initiator Level 10 this damage becomes 1d6 per 2 Initiator Levels instead</p>",
+      "summary": "Your next attack until the start of your next turn deals +1d6 damage, +1d6 damage per 3 Initiator Levels. At Initiator Level 10 this damage becomes 1d6 per 2 Initiator Levels instead"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "xi68nJ6UXDPHQFMN": {
+        "_id": "xi68nJ6UXDPHQFMN",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": ""
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "3fOkEPh1": {
+        "name": "Iron Rush, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Iron Rush",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "e7cLMmgi": {
+                  "weaponOnly": true,
+                  "always": true,
+                  "first": true,
+                  "once": true,
+                  "dice": {
+                    "count": "((1+floor(@initiator/3))*(1-gte(@initiator, 10))+floor(@initiator / 2)*gte(@initiator, 10))",
+                    "size": "6"
+                  },
+                  "label": "Iron Rush"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "yyo9mp0y"
+    },
+    "merritt-pow": {}
+  }
+}

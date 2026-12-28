@@ -1,0 +1,88 @@
+{
+  "_id": "p3lqMJVIYlzSCpOU",
+  "_key": "!items!p3lqMJVIYlzSCpOU",
+  "name": "Joined Skip",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7n8w61kJJVzslokp",
+  "sort": 6023000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skipper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "jN7JQjltK602pvWd": {
+        "_id": "jN7JQjltK602pvWd",
+        "name": "Skip with Allies",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "willing allies who touch you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "DvFrADjK": {
+        "_id": "DvFrADjK",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>By expending her psychic focus, a skipper with this ability can use her skip to bring a number of willing allies with her equal to her Wisdom modifier. These allies must not only be physically adjacent to the skipper, but they must be touching her as well. The skipper must be 10th level to select this skipping skill.</p>"
+    },
+    "tag": "skillJoinedSkip",
+    "tags": [
+      "Skipping Skills"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "jN7JQjltK602pvWd": {
+          "ends": "psionicFocus",
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Kux1vxRgSBKSIOlA"
+            }
+          ],
+          "note": "Up to [[max(1, @abilities.wis.mod)]] allies. Skip distance: [[5 * (@classLevel + 1 - floor(@classLevel / 4))]] feet."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

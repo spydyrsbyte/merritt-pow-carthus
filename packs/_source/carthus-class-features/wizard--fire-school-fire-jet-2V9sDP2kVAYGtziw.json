@@ -1,0 +1,81 @@
+{
+  "_id": "2V9sDP2kVAYGtziw",
+  "_key": "!items!2V9sDP2kVAYGtziw",
+  "name": "Fire Jet",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ir2x86KzOY7FDTTf",
+  "sort": 6152000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Wizard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, you can send forth a 20-foot line of fire. Anyone in this line takes 1d6 points of fire damage + 1 point for every two wizard levels you possess. A successful Reflex save halves this damage. The DC of this save is equal to 10 + 1/2 your wizard level + your Intelligence modifier. Creatures that fail their saving throw catch fire and take 1d6 points of fire damage on the following round. Creatures that catch fire can avoid this damage by taking a full-round action to extinguish the flames by making a DC 15 Reflex save. Rolling on the ground gives a +2 circumstance bonus on the save. Dousing the creature with water automatically extinguishes the flame. You can use this ability a number of times per day equal to 3 + your Intelligence modifier.</p>"
+    },
+    "actions": {
+      "LYc8L8vkh6gaXgYC": {
+        "_id": "LYc8L8vkh6gaXgYC",
+        "actionType": "save",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "area": "20 ft. Line",
+        "areaTemplate": {
+          "size": "20",
+          "type": "line"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6 + floor(@class.unlevel / 2)",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "name": "Line of Fire",
+        "notes": {
+          "effect": [
+            "Creatures that fail their saving throw catch fire and take 1d6 points of fire damage on the following round."
+          ]
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Reflex half and negates ignition",
+          "type": "ref"
+        },
+        "sort": 0,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "3 + @class.unlevel",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "fireSchoolFireJet",
+    "tags": [
+      "Fire School"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

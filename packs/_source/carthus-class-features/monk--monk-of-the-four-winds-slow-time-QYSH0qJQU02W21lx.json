@@ -1,0 +1,70 @@
+{
+  "_id": "QYSH0qJQU02W21lx",
+  "_key": "!items!QYSH0qJQU02W21lx",
+  "name": "Slow Time",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hl5XH6vFrXrlwEnL",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "uVbLdcM8EtjTAvGZ": {
+        "_id": "uVbLdcM8EtjTAvGZ",
+        "name": "Slow Time",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "O3rYABkA": {
+        "_id": "O3rYABkA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "slowTime",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 12th level, a monk of the four winds can use his ki to slow time or quicken his movements, depending on the observer. As a swift action, the monk can expend 6 ki points to gain three standard actions during his turn instead of just one. The monk can use these actions to do the following: take a melee attack action, use a skill, use an extraordinary ability, or take a move action. The monk cannot use these actions to cast spells or use spell-like abilities, and cannot combine them to take full-attack actions. Any move actions the monk makes this turn do not provoke attacks of opportunity.</p><p><em>This ability replaces the 12th level ki power. A monk of the four winds may never take abundant step.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "uVbLdcM8EtjTAvGZ": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 6
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "_id": "yKyN615tbZJmbTFx",
+  "_key": "!items!yKyN615tbZJmbTFx",
+  "name": "Explosive Smoke Bomb",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ROENyimHfoRnVkvl",
+  "sort": 6010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "4W1tbNvgYJ1i4zto": {
+        "_id": "4W1tbNvgYJ1i4zto",
+        "name": "Explosive Smoke Bomb",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>When throwing a smoke bomb, you may choose to add a small amount of explosive as a swift action. If you do add explosives, all those within the bomb’s area of effect are dealt fire damage during the initial explosion. These bombs deal 1d6 fire damage at level four, and the amount of fire damage increases by +1d6 for every 4th level after level four. Those caught in the splash damage can attempt a Reflex save for half damage. The DC of this save is equal to 10 + 1/2 your ninja level + your Charisma modifier. This doesn’t activate other ninja tricks which require fire damage to be dealt to creatures covered in smoke bomb.</p>"
+    },
+    "tag": "ninjaTricksExplosiveSmokeBomb",
+    "tags": [
+      "Ninja Tricks",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

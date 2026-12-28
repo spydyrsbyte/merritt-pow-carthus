@@ -1,0 +1,113 @@
+{
+  "_id": "mFQE7QlXMAJQfaiR",
+  "_key": "!items!mFQE7QlXMAJQfaiR",
+  "name": "Dandelion Burst",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "75zDbLZ702mUJTJ7",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "intoxicating-petal",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Intoxicating Petal (Boost)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Melee or ranged attack</p>\n<p><strong>Target</strong> 10ft burst</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Like an exploding seed pod, your sprouts spread on the wind. The next successful strike you make before the beginning of your next turn that inflicts sprout also inflicts [sprout 1] on every opponent within 10 feet of the target, other than the initial target. For every 6 Initiator levels beyond 4 the sprout inflicted increases by 1 and the area’s radius increases by 5 feet.</p><p>If the strike has multiple targets, only one creates a burst and none of its additional targets are affected by this boost beyond the first.</p>",
+      "summary": "Create an explosive burst that inflicts sprout"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "PO7VBOsLib4DzoTW": {
+        "_id": "PO7VBOsLib4DzoTW",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "10ft burst"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "st4QowVo": {
+        "name": "Sprout 1+max(0,fl((L-4)/6))",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Sprout 1+max(0,fl((L-4)/6))",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Sprout: [[1+max(0,floor((@initiator-4)/6))]] stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "q48yqka8"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "_id": "F1rzQaQknjspTflq",
+  "_key": "!items!F1rzQaQknjspTflq",
+  "name": "Keep to the Corners",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6497000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Once per day when you fail a Reflex saving throw, you can reroll the saving throw with a +4 insight bonus. You must take the second result, even if it is worse. At 7th level and 15th level, you can use this ability one additional time per day.</p>"
+    },
+    "actions": {
+      "ofxb6z7uicrwyx7x": {
+        "_id": "ofxb6z7uicrwyx7x",
+        "activation": {
+          "type": "immediate",
+          "unchained": {
+            "type": "reaction"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "1 + if(gt(@class.unlevel, 6), 1) + if(gte(@class.unlevel, 15), 1)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "streetsMysteryKeepToTheCorners",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.kbSuUYHYaxHyat27"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "_id": "Dp3OYUDa8YEBoeJf",
+  "_key": "!items!Dp3OYUDa8YEBoeJf",
+  "name": "Retrieval",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "yL6MIdk8jICxD5mF",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpmind"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "1u0sFg3UB7AWqd1c": {
+        "_id": "1u0sFg3UB7AWqd1c",
+        "name": "Retrieval",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + gte(@class.unlevel, 16) * (max(1, @abilities.int.mod) - 1)"
+    },
+    "tag": "retrieval",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 10th level, the retriever gains the ability to pull objects from the grasp of their opponents. Once per day by expending her psychic focus, the retriever can automatically teleport an item she can hold with one or two hands that is in an opponent's possession to her grasp. The retriever must have the appropriate number of hands free to use this ability, as well as a line of effect to the item, and the opponent must be within her warp distance. If the opponent fails a Will save (DC 10 + ½ the retriever's level + the retriever's Intelligence modifier) the item teleports into her hand.</p><p>At 16th level, the retriever can use this ability a number of times per day equal to her Intelligence modifier, and the target item must be within her line of sight rather than line of effect.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

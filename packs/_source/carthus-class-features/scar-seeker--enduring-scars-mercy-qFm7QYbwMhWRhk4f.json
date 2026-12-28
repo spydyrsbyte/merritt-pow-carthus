@@ -1,0 +1,85 @@
+{
+  "_id": "qFm7QYbwMhWRhk4f",
+  "_key": "!items!qFm7QYbwMhWRhk4f",
+  "name": "Mercy",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "3rbNjMxBA5E3wo1u",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Scar Seeker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "6y33WG9nwLd2OHFU": {
+        "_id": "6y33WG9nwLd2OHFU",
+        "name": "Add a Mercy to Lay on Hands",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "8S2eD0NN": {
+        "_id": "8S2eD0NN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When the scar seeker uses his lay on hands ability, he can use this scar to apply the benefits of a paladin mercy he doesn’t have but for which he qualifies. A scar seeker’s class levels stack with levels in any other class that grants the mercy ability. The scar seeker must be 3rd level to select this scar.</p>"
+    },
+    "tag": "enduringScarsMercy",
+    "tags": [
+      "Enduring Scars"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "6y33WG9nwLd2OHFU": {
+          "spend": {
+            "tag": "enduringScar",
+            "cost": 1
+          },
+          "note": "Mercies of a paladin of level [[@class.unlevel + @classes.paladin.level]]."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 3,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

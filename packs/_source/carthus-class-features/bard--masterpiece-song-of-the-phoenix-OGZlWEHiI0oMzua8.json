@@ -1,0 +1,74 @@
+{
+  "_id": "OGZlWEHiI0oMzua8",
+  "_key": "!items!OGZlWEHiI0oMzua8",
+  "name": "Song of the Phoenix",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6077000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "lj8U1xAKvAFFKUTM": {
+        "_id": "lj8U1xAKvAFFKUTM",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "sH5MwFpy": {
+        "_id": "sH5MwFpy",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Song of the Phoenix</strong></p><p>This unearthly melody's perfection is such that it can stop time.</p><p>Prerequisite: Perform (sing) 18 ranks.</p><p>Cost: Feat or 6th-level bard spell known.</p><p>Effect: This fascinating song in Oriental base style tells the story of an ancient sage who stayed unmoving for months without food and water, listening to a phoenix's voice. Another version tells of the Goddess of the Sun herself stopping in the sky to hear the firebird's song. All those who can hear the bard singing are under an effect similar to time stop.</p><p>Time ceases to flow for everyone but you. In fact, you speed up so greatly that all other creatures seem frozen, though they are actually still moving at their normal speeds. You are free to act as long as you continue your performance. Normal and magical fire, cold, gas, and the like can still harm you. While the time stop is in effect, other creatures are invulnerable to your attacks and spells; you cannot target such creatures with any attack or spell. A spell that affects an area and has a duration longer than the remaining duration of the time stop has its normal effects on other creatures once the time stop ends. Most spellcasters use the additional time to improve their defenses, summon allies, or flee from combat.</p><p>You cannot move or harm items held, carried, or worn by a creature stuck in normal time, but you can affect any item that is not in another creature's possession.</p><p>You are undetectable while the time stop lasts. You cannot enter an area protected by an antimagic field while under the effect of the time stop.</p><p>Use: 3 rounds of bardic performance per round.</p><p>Action: 1 standard action.</p>"
+    },
+    "tag": "masterpieceSongOfThePhoenix",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "lj8U1xAKvAFFKUTM": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 3
+          },
+          "note": "Action: 1 standard action."
+        }
+      }
+    }
+  }
+}

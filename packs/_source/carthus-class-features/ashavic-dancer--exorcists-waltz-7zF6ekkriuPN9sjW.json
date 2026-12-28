@@ -1,0 +1,75 @@
+{
+  "_id": "7zF6ekkriuPN9sjW",
+  "_key": "!items!7zF6ekkriuPN9sjW",
+  "name": "Exorcist's waltz",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XCg3w3QoHwy2bNo9",
+  "sort": 707000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 7th level, an Ashavic dancer can use his Ashavic performance to attempt to end an ongoing compulsion or possession effect. Using this ability requires 4 rounds of consecutive performance, and the target must be able to see the dancer perform and be within 30 feet. If the target is possessed, the target gains a new saving throw to end the possession effect; otherwise, this functions as break enchantment, using the Ashavic dancer’s caster level for the effect. Any possessing entity cast out in this manner cannot attempt to possess that target again for 24 hours.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Ashavic Dancer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "OET4K23ElAxzsG5P": {
+        "_id": "OET4K23ElAxzsG5P",
+        "name": "Exorcist's Waltz",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature that sees the dance"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "iJJVWeKS": {
+        "_id": "iJJVWeKS",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "tag": "exorcistsWaltz"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5b2ini0fa73j6iebu0uum6"
+    },
+    "merritt-pow": {
+      "use": {
+        "OET4K23ElAxzsG5P": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 4
+          },
+          "note": "4 rounds of consecutive performance. Possessed: a new save. Otherwise break enchantment: [[1d20 + @classLevel]]."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "_id": "eiSFI7IzdCPqZqEz",
+  "_key": "!items!eiSFI7IzdCPqZqEz",
+  "name": "Taskmaster's Presence",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EG0NKAc0GVe7Vyz3",
+  "sort": 6033000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warlord"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "BZ3nQybvlyASWdEV": {
+        "_id": "BZ3nQybvlyASWdEV",
+        "name": "Adopt",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "QJQXqenp": {
+        "_id": "QJQXqenp",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The warlord is a driving master, be it cruelly with a whip or kindly with encouragement. Allies within 30 feet of the warlord gain the benefits of the Endurance feat and gain a morale bonus on saving throws against fatigue, disease, compulsion effects, and sleep effects equal to the warlord’s initiation modifier. If the warlord is participating in a Craft or Profession check made by one of his allies, he can add his warlord initiation modifier as a morale bonus on that check.</p>"
+    },
+    "tag": "taskmastersPresence",
+    "tags": [
+      "Tactical Presence"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "BZ3nQybvlyASWdEV": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.kBR6xZhuLpj0bgEX",
+              "level": "max(0, @initiation)"
+            }
+          ],
+          "group": {
+            "name": "tacticalPresence",
+            "max": "1 + gte(@classLevel, 11) + gte(@classLevel, 15)"
+          }
+        }
+      }
+    }
+  }
+}

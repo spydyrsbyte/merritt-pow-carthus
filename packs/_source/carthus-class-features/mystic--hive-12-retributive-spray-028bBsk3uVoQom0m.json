@@ -1,0 +1,91 @@
+{
+  "_id": "028bBsk3uVoQom0m",
+  "_key": "!items!028bBsk3uVoQom0m",
+  "name": "Retributive Spray",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5241000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 12th level, whenever you’re hit by an attack or spell that deals slashing or piercing damage, your acidic blood sprays up to 10 feet toward the opponent who attacked you, striking the first creature along its path. That creature takes 1d8 points of acid damage + 1 point of acid damage for every 2 bloodrager levels you possess. A successful Reflex save (DC = 10 + 1/2 your bloodrager level + your Constitution modifier) halves the damage.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "actions": {
+      "6pvDjb5wG8v0mS8C": {
+        "_id": "6pvDjb5wG8v0mS8C",
+        "sort": 0,
+        "name": "Retributive Spray",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "first creature within 10 feet toward the attacker"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d8 + floor(@class.unlevel / 2)",
+              "types": [
+                "acid"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "contextNotes": {
+      "nf4VmQEhL5rWT6mc": {
+        "target": "ac",
+        "text": "Slashing or piercing damage triggers Retributive Spray."
+      }
+    },
+    "tags": [
+      "12th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.MkkjKzcr5YxBxlo8"
+        ],
+        "not": []
+      }
+    }
+  }
+}

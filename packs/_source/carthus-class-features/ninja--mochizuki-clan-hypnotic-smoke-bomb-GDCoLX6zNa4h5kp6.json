@@ -1,0 +1,92 @@
+{
+  "_id": "GDCoLX6zNa4h5kp6",
+  "_key": "!items!GDCoLX6zNa4h5kp6",
+  "name": "Hypnotic Smoke Bomb",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6393000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "SteJlS3yQ7ktZrWE": {
+        "_id": "SteJlS3yQ7ktZrWE",
+        "name": "Hypnotic Smoke Bomb",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "3Fr9MqkP": {
+        "_id": "3Fr9MqkP",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>By spending an additional Ki point, a Mochizuki ninja laces her smoke bombs with a mind-altering drug to keep her foes fascinated unless they make a successful fortitude save. This is a poison effect. Creatures who make their save are immune to this effect for 24 hours. The ninja must be at least 10th level and have Intoxicating Smoke Bomb trick to select this trick.</p>"
+    },
+    "tag": "mochizukiClanHypnoticSmokeBomb",
+    "tags": [
+      "Clan",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "SteJlS3yQ7ktZrWE": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.eEFCfIbScwHHnGl2"
+        ],
+        "not": []
+      }
+    }
+  }
+}

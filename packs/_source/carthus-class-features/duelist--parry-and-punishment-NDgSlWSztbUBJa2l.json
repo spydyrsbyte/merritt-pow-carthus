@@ -1,0 +1,70 @@
+{
+  "_id": "NDgSlWSztbUBJa2l",
+  "_key": "!items!NDgSlWSztbUBJa2l",
+  "name": "Parry and Punishment",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "HuuuaDeVxsaMBf34",
+  "sort": 202000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 2nd level, a Duelist learns to parry the attacks of other creatures with an elegant flourish, and deliver a decisive counterattack. She may once spend an attack of opportunity in an attempt to parry an attack against her, or an adjacent ally as an immediate action even outside of her turn. The Duelist must declare the use of this ability after the attack is announced, but before the opponent’s attack roll is made; she makes an attack roll to oppose the attacker’s roll. This roll applies the special size modifier for combat maneuvers for both the Duelist and her target, as well as a –4 penalty when attempting to parry an attack made against an adjacent ally. The Duelist may forgo any of her iterative attacks on the round preceding the parry to be able to use parry one additional time (without having to use an immediate action), but with -5 penalty.</p><p>If the attack is successfully parried, the Duelist gets to resolve her parry roll as an attack against the opponent.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "AKrlc4bPbjbnZU61": {
+        "_id": "AKrlc4bPbjbnZU61",
+        "name": "Parry",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "8k6c5L29": {
+        "_id": "8k6c5L29",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "parryAndPunishment"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls6ecpq30kf13j6ijwl42l1r"
+    },
+    "merritt-pow": {
+      "use": {
+        "AKrlc4bPbjbnZU61": {
+          "note": "Attack roll against the attack roll of the opponent; -4 for an adjacent ally. A success is resolved as an attack."
+        }
+      }
+    }
+  }
+}

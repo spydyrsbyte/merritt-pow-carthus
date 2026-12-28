@@ -1,0 +1,129 @@
+{
+  "_id": "fS9hHyRNokxnQqad",
+  "_key": "!items!fS9hHyRNokxnQqad",
+  "name": "Immovable Bulwark",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "w7fz5y40mfcFhs2F",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "iron-tortoise",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Iron Tortoise (Rush)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Personal.</p>\n<p><strong>Duration</strong> up to 1 minute</p>\n<hr>\n<p>Until the start of your next turn you may not willingly move, gain a +10 bonus to CMD and to saving throws against effects that would move you, gain DR/- equal to your initiator level or add half your initiator level to a DR you already have and provide improved cover to allies of your size or smaller from attacks coming from the other side of you or normal cover to creatures up to 1 size larger than you.</p><p>At the start of each of your turns you may choose to extend its duration by 1 round, but if you do you continue to be unable to willingly move.</p>",
+      "summary": "Gain a bonus to cmd and dr"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "BQWPYBtpHFDaaCr8": {
+        "_id": "BQWPYBtpHFDaaCr8",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": ""
+        },
+        "duration": {
+          "units": "seeText"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "B7MWSeqX": {
+        "name": "Immovable Bulwark, until the start of your turn",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Immovable Bulwark",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "description": {
+              "value": "<p>Damage reduction [[@initiator]]/-, or +[[floor(@initiator / 2)]] to damage reduction you already have. Cannot move willingly. Improved cover for allies behind you.</p>"
+            },
+            "changes": {
+              "tj5B1ojZ": {
+                "_id": "tj5B1ojZ",
+                "formula": "10",
+                "target": "cmd",
+                "type": "untyped"
+              }
+            },
+            "contextNotes": {
+              "bWACCqis": {
+                "target": "allSavingThrows",
+                "text": "+10 against effects that would move you"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "rik3av2u"
+    },
+    "merritt-pow": {}
+  }
+}

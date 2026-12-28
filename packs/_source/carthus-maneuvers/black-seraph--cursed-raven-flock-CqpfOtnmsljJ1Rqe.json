@@ -1,0 +1,123 @@
+{
+  "_id": "CqpfOtnmsljJ1Rqe",
+  "_key": "!items!CqpfOtnmsljJ1Rqe",
+  "name": "Cursed Raven Flock",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "rSwAKTQQmUH4ERlz",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "black-seraph",
+    "level": 7,
+    "prerequisite": 2,
+    "descriptors": [
+      "curse"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Black Seraph (Strike) [curse]</p>\n<p><strong>Level</strong> 7</p>\n<p><strong>Prerequisites</strong> two Black Seraph maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> close range</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>Make a ranged touch attack against a target within close range. On a hit the target is swarmed by abyssal ravens and takes 7d6 profane damage at the start of each of theri turns for a number of rounds equal to your initiator modifier. This damage increases by +1d6 at 16th level and every 2 levels after. While surrounded by ravens in this way the target has a 50% miss chance on all attacks they make. The target may spend a Standard action to make a Reflex save each turn. If they succeed, they end this effect early.</p>",
+      "summary": "Swarm a target with abyssal ravens to blind and damage them."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "sSZYwd4KTvXXwJp5": {
+        "_id": "sSZYwd4KTvXXwJp5",
+        "name": "Initiate",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "rsak",
+        "touch": true,
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "ref",
+          "dc": "@initiator.dc",
+          "description": "standard action each turn: ends the ravens"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "35IZUhq9": {
+        "name": "Abyssal ravens",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Abyssal ravens",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Takes [[/r ((7 + max(0, 1 + floor((@initiator - 16) / 2))))d6]] profane damage at the start of each turn. 50% miss chance on its attacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "yaj6m7l2"
+    },
+    "merritt-pow": {}
+  }
+}

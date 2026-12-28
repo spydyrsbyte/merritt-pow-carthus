@@ -1,0 +1,87 @@
+{
+  "_id": "MCFBYErbgfqosBFd",
+  "_key": "!items!MCFBYErbgfqosBFd",
+  "name": "Counterport",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YDs0UTE17BRyFBFW",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Rift Warden Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "M8Qpj55DxHYyry0I": {
+        "_id": "M8Qpj55DxHYyry0I",
+        "name": "Counter a Teleportation",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "vEh3BqDl": {
+        "_id": "vEh3BqDl",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The Riftwarden can ready an action to counterspell a teleportation effect that allows a creature to enter or exit an area within 30 feet of her. She can use Spellcraft to identify a teleportation effect immediately as creatures arrive and can counter the teleportation effect with an identical spell or with any conjuration spell of at least 1 spell level higher; a successful counter returns teleporting creatures to their point of origin. At 5th level, she can use this ability as an immediate action without having to ready beforehand, The Riftwarden must be at least 3rd level and have the Counter-Summon talent to select this talent.</p>"
+    },
+    "tag": "planarTalentsCounterport",
+    "tags": [
+      "Planar Talents",
+      "Planar Talent"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "M8Qpj55DxHYyry0I": {
+          "slot": {
+            "min": "1"
+          },
+          "note": "Readied; from 5th level as an immediate action. An identical spell, or a conjuration at least 1 level higher."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 3,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

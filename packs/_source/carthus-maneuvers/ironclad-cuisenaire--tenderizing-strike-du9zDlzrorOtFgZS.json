@@ -1,0 +1,95 @@
+{
+  "_id": "du9zDlzrorOtFgZS",
+  "_key": "!items!du9zDlzrorOtFgZS",
+  "name": "Tenderizing Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "tpDiEhbcKNVrwD27",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "ironclad-cuisenaire",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Ironclad Cuisenaire (Strike)</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>Make a melee attack that deals +1d4 damage which increases by +1d4 for every 5 initiator levels you possess. In addition a foe that takes damage from this maneuver suffers a -1 penalty to ac against the next attack against it. This penalty increases by -1 for every 5 initiator levels you possess</p><p>After initiating this strike you may immediately re-prepare it.</p>",
+      "summary": "Damage a foe and reduce their ac"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(1+floor(@initiator.level/5))d4",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "MFxeumjH": {
+        "name": "Tenderizing Strike, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Tenderizing Strike",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "contextNotes": {
+              "H56DW2xE": {
+                "target": "ac",
+                "text": "-[[1+floor(@initiator/5)]] against the next attack"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ajr12is6"
+    },
+    "merritt-pow": {}
+  }
+}

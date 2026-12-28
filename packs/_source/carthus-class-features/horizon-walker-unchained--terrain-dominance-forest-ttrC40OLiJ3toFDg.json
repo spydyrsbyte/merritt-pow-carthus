@@ -1,0 +1,87 @@
+{
+  "_id": "ttrC40OLiJ3toFDg",
+  "_key": "!items!ttrC40OLiJ3toFDg",
+  "name": "Terrain Dominance (Forest)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NJIZ8mCrdZiErziL",
+  "sort": 6019000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Horizon Walker Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "RUDHz1AfiLmFcM2A": {
+        "_id": "RUDHz1AfiLmFcM2A",
+        "name": "Hallucinatory Terrain",
+        "sort": 0,
+        "activation": {
+          "type": "minute",
+          "cost": 10
+        },
+        "range": {
+          "units": "long"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "FVEMIbWS": {
+        "_id": "FVEMIbWS",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "max(1, 3 + @abilities.wis.mod)"
+    },
+    "description": {
+      "value": "<p>The Horizon Walker gains hallucinatory terrain as a spell-like ability a number of times per day equal to 3 + the character's Wisdom modifier (caster level equal to the character's level). The Horizon Walker can only use this ability to create illusory forests.</p>"
+    },
+    "tag": "terrainDominanceForest",
+    "tags": [
+      "Terrain Dominance",
+      "Terrain Dominance or Mastery"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "RUDHz1AfiLmFcM2A": {
+          "note": "Illusory forests alone."
+        }
+      },
+      "attackOptions": {
+        "native": {
+          "label": "Terrain Dominance: native of the terrain (Forest)",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "attack": "2 * @resources.favoredTerrainForest.value",
+          "damage": "2 * @resources.favoredTerrainForest.value"
+        }
+      }
+    }
+  }
+}

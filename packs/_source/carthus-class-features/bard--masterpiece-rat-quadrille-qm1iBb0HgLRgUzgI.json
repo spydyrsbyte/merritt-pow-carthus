@@ -1,0 +1,80 @@
+{
+  "_id": "qm1iBb0HgLRgUzgI",
+  "_key": "!items!qm1iBb0HgLRgUzgI",
+  "name": "Rat Quadrille",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6043000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Pq7Zb381BOabtxJP": {
+        "_id": "Pq7Zb381BOabtxJP",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "see text"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Will (see text)"
+        }
+      }
+    },
+    "scriptCalls": {
+      "avhq86wy": {
+        "_id": "avhq86wy",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Rat Quadrille (Percussion, Sing)</strong></p><p>This repetitive, distracting melody wears down foes.</p><p>Prerequisite: Perform (percussion) or Perform (sing) 4 ranks.</p><p>Cost: Feat or 2nd-level bard spell known.</p><p>Effect: You tap out or sing a diverting tune that sticks in the mind of the target, causing the target to take a –2 penalty on attack rolls and a –4 penalty on concentration checks for 10 minutes. A successful Will save halves the penalties and reduces the duration to 1 minute. This ability is a mind-affecting compulsion effect and relies on audible components.</p><p>Use: 3 bardic performance rounds.</p><p>Action: 1 standard action</p>"
+    },
+    "tag": "masterpieceRatQuadrille",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Pq7Zb381BOabtxJP": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 3
+          },
+          "note": "Action: 1 standard action."
+        }
+      }
+    }
+  }
+}

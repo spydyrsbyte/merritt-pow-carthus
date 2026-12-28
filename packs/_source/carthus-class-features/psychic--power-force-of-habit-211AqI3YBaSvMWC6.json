@@ -1,0 +1,70 @@
+{
+  "_id": "211AqI3YBaSvMWC6",
+  "_key": "!items!211AqI3YBaSvMWC6",
+  "name": "Force of Habit",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "dWFAG9Wx6A57Y7t7",
+  "sort": 6034000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Psychic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "OyXAbO4r": {
+        "_id": "OyXAbO4r",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, you are so accustomed to complex tasks that you can maintain focus on multiple mental foci simultaneously. If you spend 1 point from your phrenic pool as you cast a psychic spell that requires concentration, you can maintain concentration on that spell as a swift action. In addition, you can cast other psychic spells while concentrating on that spell.</p>"
+    },
+    "actions": {
+      "ifwn87sibdx1x5ns": {
+        "_id": "ifwn87sibdx1x5ns",
+        "activation": {
+          "type": "special",
+          "unchained": {
+            "type": "special"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "powerForceOfHabit",
+    "tags": [
+      "Discipline Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ifwn87sibdx1x5ns": {
+          "spend": {
+            "tag": "phrenicPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "_id": "3FcZBpfIBbKS7UvH",
+  "_key": "!items!3FcZBpfIBbKS7UvH",
+  "name": "Annihilating Warp",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "aucYIc64aYkI3Fse",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpmind"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "32GSwCGAmQ9qKL5L": {
+        "_id": "32GSwCGAmQ9qKL5L",
+        "name": "Destroy the Target",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one creature with 150 hit points or fewer"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "q8rXBaMN": {
+        "_id": "q8rXBaMN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>By expending her psychic focus, the warpmind can attempt to use her warp ability to destroy a target outright instead of teleporting it. The target must have 150 or fewer current hit points or this ability has no effect. Creatures killed in this manner leave behind no trace of their body. This is considered a death effect. The warpmind must be 17th level to select this teletechnique.</p>"
+    },
+    "tag": "techniqueAnnihilatingWarp",
+    "tags": [
+      "Teletechniques"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "32GSwCGAmQ9qKL5L": {
+          "spend": {
+            "tag": "teletechniques",
+            "cost": 1
+          },
+          "note": "Death effect.",
+          "ends": "psionicFocus",
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 17,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

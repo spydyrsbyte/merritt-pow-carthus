@@ -1,0 +1,116 @@
+{
+  "_id": "EYuf9lDXUOitaa5a",
+  "_key": "!items!EYuf9lDXUOitaa5a",
+  "name": "Vindicator's Shield",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "IMVMfKWPXETx56Pi",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A vindicator can channel energy into his shield as a standard action; when worn, the shield gives the vindicator a sacred bonus (if positive energy) or profane bonus (if negative energy) to his Armor Class equal to the number of dice of the vindicator's channel energy. This bonus lasts for 24 hours or until the vindicator is struck in combat, whichever comes first. The shield does not provide this bonus to any other wielder, but the vindicator does not need to be holding the shield for it to retain this power.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Holy Vindicator"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "AA7yLgpnh7i5L1ZV": {
+        "_id": "AA7yLgpnh7i5L1ZV",
+        "name": "Channel into the Shield (sacred)",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      },
+      "8k2pnjG000CfwAMk": {
+        "_id": "8k2pnjG000CfwAMk",
+        "name": "Channel into the Shield (profane)",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "OV82eKyX": {
+        "_id": "OV82eKyX",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "vindicatorsShield"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5gxqqu111g3j6idqnqpp91"
+    },
+    "merritt-pow": {
+      "use": {
+        "AA7yLgpnh7i5L1ZV": {
+          "spend": {
+            "tag": "channelEnergy",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.xU6sqYPFillEBJ3e",
+              "level": "ceil((@class.unlevel + max(@classes.cleric.level, @classes.paladin.level)) / 2)"
+            }
+          ]
+        },
+        "8k2pnjG000CfwAMk": {
+          "spend": {
+            "tag": "channelEnergy",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.L6wYQ9zOOsgVsoe3",
+              "level": "ceil((@class.unlevel + max(@classes.cleric.level, @classes.paladin.level)) / 2)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

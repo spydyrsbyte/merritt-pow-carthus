@@ -1,0 +1,83 @@
+{
+  "_id": "7Xqx4nRX3HaX5XfM",
+  "_key": "!items!7Xqx4nRX3HaX5XfM",
+  "name": "Oblivion (Contagion)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ru11rdOXga4uBqCg",
+  "sort": 6013000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Soul Drinker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "NHXlNhC9VW1pOsFG": {
+        "_id": "NHXlNhC9VW1pOsFG",
+        "name": "Contagion",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "D088HkWk": {
+        "_id": "D088HkWk",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "oblivionContagion",
+    "description": {
+      "value": "<p>Contagion at will as a spell-like ability for 1 soul point.</p>"
+    },
+    "tags": [
+      "Oblivion"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "NHXlNhC9VW1pOsFG": {
+          "spend": {
+            "tag": "soulPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ZDM6D8uvrgTgd4I5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

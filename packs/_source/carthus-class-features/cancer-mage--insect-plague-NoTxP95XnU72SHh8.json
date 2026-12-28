@@ -1,0 +1,75 @@
+{
+  "_id": "NoTxP95XnU72SHh8",
+  "_key": "!items!NoTxP95XnU72SHh8",
+  "name": "Insect Plague",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "z97canfh0qXFCi4V",
+  "sort": 707000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 7th level, a cancer mage invokes <u><em><a href=\"https://www.aonprd.com/SpellDisplay.aspx?ItemName=Insect%20Plague\" target=\"_blank\" rel=\"nofollow noopener\">insect plague</a></em></u> once per day as a cleric of his class level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Cancer Mage"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "IEZvpDmMMeputhmt": {
+        "_id": "IEZvpDmMMeputhmt",
+        "name": "Insect Plague",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "long"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "K9cVSs7s": {
+        "_id": "K9cVSs7s",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "insectPlague"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clxi4hajc026x3j6iqvx3t5cv"
+    },
+    "merritt-pow": {
+      "use": {
+        "IEZvpDmMMeputhmt": {
+          "note": "Caster level [[@classLevel]]."
+        }
+      }
+    }
+  }
+}

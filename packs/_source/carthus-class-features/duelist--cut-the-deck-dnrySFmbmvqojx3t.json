@@ -1,0 +1,74 @@
+{
+  "_id": "dnrySFmbmvqojx3t",
+  "_key": "!items!dnrySFmbmvqojx3t",
+  "name": "Cut the Deck",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "noNI8Ht0IhBkH9sg",
+  "sort": 408000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 4th level, once per turn, as a move action, the duelist can shuffle his deck then draw a card.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "mNGIBI5TjphJO9BN": {
+        "_id": "mNGIBI5TjphJO9BN",
+        "name": "Shuffle and Draw",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0",
+          "self": {
+            "value": 1,
+            "maxFormula": "1",
+            "per": "round"
+          }
+        }
+      }
+    },
+    "scriptCalls": {
+      "mPaM1tEb": {
+        "_id": "mPaM1tEb",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "cutTheDeck"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ql573f6h"
+    },
+    "merritt-pow": {
+      "use": {
+        "mNGIBI5TjphJO9BN": {
+          "draw": "1"
+        }
+      }
+    }
+  }
+}

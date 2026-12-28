@@ -1,0 +1,97 @@
+{
+  "_id": "q4M728Z732EAOobB",
+  "_key": "!items!q4M728Z732EAOobB",
+  "name": "Hurl Through Planes",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "R9gj512tt4EGtdWK",
+  "sort": 6134000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Witch"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "DrN7hxnl2ZRARh7h": {
+        "_id": "DrN7hxnl2ZRARh7h",
+        "name": "Hurl Through Planes",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "rsak",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(@class.unlevel)d10",
+              "types": [
+                "force"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "value": "max(1, @abilities.int.mod)",
+          "units": "round"
+        },
+        "touch": true,
+        "ability": {
+          "attack": "dex",
+          "critMult": 2
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Once per day when you hit a creature with an attack, you can instantly transport the target through a horrifying realm. You must declare this attack before it’s done. You must succeed at a ranged touch attack and the target must do a Fortitude save (DC = 10 + 1/2 your witch level + your intelligence modifier). If the creature fails, it disappears and hurtles through the plane of your patron. At the end of your next round, the target returns to the space it previously occupied, or the nearest unoccupied space. If the target is not an outsider with the evil subtype, it takes 1d10 of force damage per witch level as it reels from its horrific experience, and for a number of rounds equal to your intelligence modifier, it takes -4 on all Dexterity-, Strength- and Constitution-based checks. This is a teleport, evil and force effect.</p>"
+    },
+    "tag": "hexesHurlThroughPlanes",
+    "tags": [
+      "Hexes"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 18,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

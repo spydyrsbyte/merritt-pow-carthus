@@ -1,0 +1,95 @@
+{
+  "_id": "vwXsAhh9Ac5G9heM",
+  "_key": "!items!vwXsAhh9Ac5G9heM",
+  "name": "Pestilence's Boon",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6078000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "nSM8jN4G9MehcQHB": {
+        "_id": "nSM8jN4G9MehcQHB",
+        "name": "Pestilence's Boon",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "creatures in the area"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(1 + floor((@class.unlevel) / 3))d6",
+              "types": [
+                "piercing"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "cone",
+          "size": "30"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + floor((@class.unlevel - 5) / 5)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You exhale a cloud of rot and pestilence, granting you a breath weapon of flies, maggots, and other insectile scavengers that deals 1d6 + 1d6 points of piercing damage per three oracle levels and that sickens enemies for 1d4 rounds in a 30 foot cone (Reflex halves damage and negates sicken). You can use this ability once per day at 1st level, plus one additional time at 5th level and one additional time per day for every 5 levels beyond 5th.</p>"
+    },
+    "tag": "apocalypseMysteryPestilencesBoon",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.35GRb43xSTD9WhhE"
+        ],
+        "not": []
+      }
+    }
+  }
+}

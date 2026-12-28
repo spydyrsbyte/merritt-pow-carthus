@@ -1,0 +1,131 @@
+{
+  "_id": "36Nv61zqtFWJ80L8",
+  "_key": "!items!36Nv61zqtFWJ80L8",
+  "name": "Burning Venom Prana",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "Cb5sAJnHWYFrx8Tq",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "steel-serpent",
+    "level": 5,
+    "prerequisite": 2,
+    "descriptors": [
+      "Poison"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Steel Serpent (Boost) [Poison]</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Prerequisites</strong> Two Steel Serpent Maneuvers</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> One melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>By focusing his <em>ki </em>along the edge of a close combat weapon, the disciple readies his energies to disrupt his foe’s mind with burning mental fire. The next attack that the disciple forces the target to make a fortitude save. If they fail, they take 4 ability damage to an ability of your choice or 2 ability damage to two abilities of your choice. If they succeed, they still take half that ability damage </p><p>At Initiator Level 15 you may choose to deal 6 ability damage to one score, 4 ability damage to 2 different scores or 2 ability damage to up to 4 different scores instead.</p>",
+      "summary": "Next attack inflicts an additional ability damage"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "TjmdPnBYgjTwGNeX": {
+        "_id": "TjmdPnBYgjTwGNeX",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "PerBD4cy": {
+        "name": "Burning Venom Prana, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Burning Venom Prana",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "8BM6mJFN": {
+                  "weaponOnly": true,
+                  "always": true,
+                  "first": true,
+                  "once": true,
+                  "save": {
+                    "type": "fort",
+                    "dc": "10+5+@initiation",
+                    "description": "half ability damage: 4 to one or 2 to two abilities; level 15: 6 to one, 4 to two or 2 to four abilities"
+                  },
+                  "label": "Burning Venom Prana"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6p914e00y803hcwnnjq5wa"
+    },
+    "merritt-pow": {}
+  }
+}

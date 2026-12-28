@@ -1,0 +1,103 @@
+{
+  "_id": "T0yTobW5hkWRmDdg",
+  "_key": "!items!T0yTobW5hkWRmDdg",
+  "name": "Shatter Sanctuary",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "AzG5FvS4KKRlZR55",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "abjurant-champion",
+    "level": 7,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Abjurant Champion (Strike)</p>\n<p><strong>Level</strong> 7</p>\n<p><strong>Prerequisites</strong> None</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee</p>\n<p><strong>Target</strong> One Creature</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>You make a single melee attack. If that attack hits, and the struck foe possesses Damage Reduction or Energy Resistance, it deals 10d6 extra damage and the foe must succeed on a Fort save (dc 17 + initiation modifier) or lose any DR or ER it has for 1 round. If the enemy possesses neither it instead deals an extra 5d6 damage.</p>",
+      "summary": "Make an attack that deals 10d6 extra damage to foes with DR"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "5d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "fort",
+        "dc": "",
+        "description": "negates"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "DkkQC9ds": {
+        "name": "Defenses lost",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Defenses lost",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>No damage reduction or energy resistance.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "bqhkeqmk"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "AZb68qtl": {
+          "any": true,
+          "label": "Target has damage reduction or energy resistance",
+          "dice": {
+            "count": "5",
+            "size": "6"
+          }
+        }
+      }
+    }
+  }
+}

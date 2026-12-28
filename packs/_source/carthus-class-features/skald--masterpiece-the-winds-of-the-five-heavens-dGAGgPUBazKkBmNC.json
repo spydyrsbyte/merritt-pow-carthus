@@ -1,0 +1,78 @@
+{
+  "_id": "dGAGgPUBazKkBmNC",
+  "_key": "!items!dGAGgPUBazKkBmNC",
+  "name": "The Winds of the Five Heavens",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6266000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "j4DDxfc7Qf3CwrnF": {
+        "_id": "j4DDxfc7Qf3CwrnF",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "FOik9s7C": {
+        "_id": "FOik9s7C",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>The Winds of the Five Heavens (Act, Oratory)</strong></p><p>You control the wind by telling a tale demonstrating the hubris of mortals.</p><p>Prerequisite: Perform (act) or Perform (oratory) 10 ranks.</p><p>Cost: Feat or 4th-level bard spell known.</p><p>Effect: This short monologue tells the story of a village priest who thought to command the gods. This so annoyed the gods of the weather that they gave him exactly what he wished for, and the priest’s long-winded sermons tore apart his temple and scattered his parishioners. When you complete the performance, you conjure a great wind as if you had cast control winds.</p><p>Use: 3 bardic performance rounds.</p><p>Action: 3 full rounds.</p>"
+    },
+    "tag": "masterpieceTheWindsOfTheFiveHeavens",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "j4DDxfc7Qf3CwrnF": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 3
+          },
+          "note": "Action: 3 full rounds."
+        }
+      }
+    }
+  }
+}

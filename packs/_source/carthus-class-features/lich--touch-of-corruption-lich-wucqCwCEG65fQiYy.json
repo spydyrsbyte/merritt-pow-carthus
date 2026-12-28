@@ -1,0 +1,85 @@
+{
+  "_id": "wucqCwCEG65fQiYy",
+  "_key": "!items!wucqCwCEG65fQiYy",
+  "name": "Touch of Corruption (Lich)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "LT0654m2FlKtq3m4",
+  "sort": 206000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 2<sup>nd</sup> level, you gain a touch attack that deals an amount of negative energy damage equal to 1d6 x your number of levels in Lich. Any creature damaged by this attack also takes 1d4 Dexterity damage. A successful Fortitude save (DC 10 + half your character level + your Charisma modifier) applies for half damage in both cases. A paralyzed victim (Dex 0) appears to be dead (DC 15 Heal check to realize he or she is still alive).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Lich"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "kZkVnyXTiYI67sBC": {
+        "_id": "kZkVnyXTiYI67sBC",
+        "name": "Touch",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(@class.unlevel)d6",
+              "types": [
+                "negative"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "OdDiIZkQ": {
+        "_id": "OdDiIZkQ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "touchOfCorruption"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ci2499gz"
+    },
+    "merritt-pow": {
+      "use": {
+        "kZkVnyXTiYI67sBC": {
+          "note": "Also [[1d4]] Dexterity damage; the save halves both."
+        }
+      }
+    }
+  }
+}

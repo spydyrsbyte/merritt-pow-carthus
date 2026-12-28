@@ -1,0 +1,64 @@
+{
+  "_id": "bEoKxKgycpi3y4Xc",
+  "_key": "!items!bEoKxKgycpi3y4Xc",
+  "name": "Gift of the Ancients",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 4th level, you gain a +2 resistance bonus on saving throws against gaze attacks and to resist poison. You also gain a +2 competence bonus on Perception checks. At 8th level, these bonuses increase by 2.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "changes": {
+      "uig84NG9": {
+        "_id": "uig84NG9",
+        "formula": "ifelse(gte(@class.unlevel, 8), 4, 2)",
+        "target": "skill.perception",
+        "type": "competence"
+      }
+    },
+    "contextNotes": {
+      "v0PuD8kX4XoBWDhq": {
+        "target": "allSavingThrows",
+        "text": "+[[ifelse(gte(@class.unlevel, 8), 4, 2)]] resistance bonus against gaze attacks and poison."
+      }
+    },
+    "tags": [
+      "4th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.A7g43EI7qvWp0Bh6"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "_id": "nGrPSdtg2pusiXww",
+  "_key": "!items!nGrPSdtg2pusiXww",
+  "name": "Rushing Wake",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "dfBTfzAPdxUxdrFh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "mithral-current",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Mithral Current (Boost)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One Mithral Current maneuver</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>With a sudden burst of speed, you charge towards a foe, skillfully knocking aside any others in your path. Until the end of your turn, you may make up to 3 Trip attempts as a free action against up to three creatures who you are adjacent to at any point in your movement. You may use your ranks in Perform(Dance) instead of your base attack bonus to calculate your CMB, this trip attempt does not provoke attacks of opportunity (though your movement still may). You can only attempt to trip a single creature once with these Trip attempts.  At 9th initiator level and every 3 levels after you may make an additional trip attempt</p>",
+      "summary": "When you charge this round, you can trip each opponent adjacent to you during your movement."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "fVyu66EZBsnylW4U": {
+        "_id": "fVyu66EZBsnylW4U",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "7280oXch": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Rushing Wake)",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "GZsLq9Ue": {
+        "text": "Up to [[(3 + max(0, 1 + floor((@initiator.level - 9) / 3)))]] free trips: [[1d20+@skills.perform.rank+@abilities.str.mod]].",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvlmw3f041g03hccx22josz"
+    },
+    "merritt-pow": {}
+  }
+}

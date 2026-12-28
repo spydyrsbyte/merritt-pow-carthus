@@ -1,0 +1,140 @@
+{
+  "_id": "1nQWZUBc5353YH53",
+  "_key": "!items!1nQWZUBc5353YH53",
+  "name": "Perfect Puppet",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "YVHVW3SXtllHAAGf",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "doll-judgement",
+    "level": 8,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Doll Judgement (Strike)</p>\n<p><strong>Level</strong> 8</p>\n<p><strong>Initiation Action</strong> Standard action</p>\n<p><strong>Range</strong> medium range</p>\n<p><strong>Target</strong> one animated doll.</p>\n<p><strong>Duration</strong> Until end of turn.</p>\n<hr>\n<p>Your posture slackens and your head droops as your consciousness slips from your body and into one of your dolls. The chosen puppet jerks upright with uncanny vitality, animated by your will alone.</p><p>When you initiate this boost, you transfer your consciousness into one of your dolls, creating a Perfect Puppet. While this boost lasts:</p><ul><li>The Perfect Puppet may move beyond its normal range without penalty and may use any of your abilities (such as manuevers or spells).</li><li>The Perfect Puppet is immune to all damage and all harmful effects.</li><li>It gains a bonus on attack rolls, CMB, and damage rolls equal to your ranks in Craft (carpenter).</li><li>It gains a perfect flight speed equal to 10 × your ranks in Craft (carpenter).</li><li>Your body becomes inert and cannot take actions.</li></ul><p>When the boost ends your consciousness returns to your body and the doll falls inert if it is outside its normal range.</p>",
+      "summary": "Cast your consciousness into a doll and empower it."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "9RzTFkLFEU2XBkDH": {
+        "_id": "9RzTFkLFEU2XBkDH",
+        "name": "Initiate",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "medium"
+        },
+        "target": {
+          "value": "one animated doll."
+        },
+        "duration": {
+          "units": "seeText"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "ucAVGeAM": {
+        "name": "Perfect Puppet",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Perfect Puppet",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "description": {
+              "value": "<p>Immune to all damage and harmful effects.</p>"
+            },
+            "changes": {
+              "wFSlVoCw": {
+                "_id": "wFSlVoCw",
+                "formula": "@initiator",
+                "target": "attack",
+                "type": "untyped"
+              },
+              "K6M7EuBv": {
+                "_id": "K6M7EuBv",
+                "formula": "@initiator",
+                "target": "cmb",
+                "type": "untyped"
+              },
+              "O1FmALJy": {
+                "_id": "O1FmALJy",
+                "formula": "@initiator",
+                "target": "damage",
+                "type": "untyped"
+              },
+              "lcC6kEti": {
+                "_id": "lcC6kEti",
+                "formula": "10*@initiator",
+                "target": "flySpeed",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "kwi7ep53"
+    },
+    "merritt-pow": {}
+  }
+}

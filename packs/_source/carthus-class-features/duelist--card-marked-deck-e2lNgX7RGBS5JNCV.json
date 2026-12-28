@@ -1,0 +1,70 @@
+{
+  "_id": "e2lNgX7RGBS5JNCV",
+  "_key": "!items!e2lNgX7RGBS5JNCV",
+  "name": "Marked Deck",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sGKPJwJyVlhybuAE",
+  "sort": 6016000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "hPDFB62r8SMvxY1o": {
+        "_id": "hPDFB62r8SMvxY1o",
+        "name": "Boost",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "6YLhbvoQ": {
+        "_id": "6YLhbvoQ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When you initiate this boost, you may look at the top three cards of your deck and rearrange them in any order, then draw a card.</p><p>Card Destruction* When you initiate this boost, discard your entire hand and draw that many cards.</p>"
+    },
+    "tag": "cardMarkedDeck",
+    "tags": [
+      "Professional Gambler",
+      "Special Card"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "hPDFB62r8SMvxY1o": {
+          "draw": "1"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "_id": "qIshPyuBsJOkGzAh",
+  "_key": "!items!qIshPyuBsJOkGzAh",
+  "name": "Redeemer of Undeath",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "bbqiBGOtTISzqvdB",
+  "sort": 808000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 8th level, as a standard action, a heritor knight can make a melee attack with a longsword against an undead creature. Resolve the attack normally, but if the attack hits and the undead was good-aligned in life, it must succeed at a Will save (DC = 10 + the heritor knight’s class level + her Charisma modifier) or be destroyed and redeemed of the evils of undeath, allowing the soul to reach a righteous afterlife. If the creature succeeds, it is immune to this ability for 24 hours.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Heritor Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "He22iz1ASpp8KEzz": {
+        "_id": "He22iz1ASpp8KEzz",
+        "name": "Redeem an Undead",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one undead creature that was good in life"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + @class.unlevel + @abilities.cha.mod",
+          "description": "negates destruction"
+        }
+      }
+    },
+    "tag": "redeemerOfUndeath"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "wv7wpe9f"
+    }
+  }
+}

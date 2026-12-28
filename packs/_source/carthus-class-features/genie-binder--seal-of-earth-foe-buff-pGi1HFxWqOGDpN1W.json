@@ -1,0 +1,42 @@
+{
+  "_id": "pGi1HFxWqOGDpN1W",
+  "_key": "!items!pGi1HFxWqOGDpN1W",
+  "name": "Seal of Earth",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "tB8Emx0X585zNbAn",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "hour",
+      "value": "24",
+      "end": "initiative"
+    },
+    "changes": {
+      "EaU7Uqo4": {
+        "_id": "EaU7Uqo4",
+        "formula": "2 + max(0, floor((@item.level - 3) / 3))",
+        "target": "nac",
+        "type": "enh"
+      }
+    },
+    "eres": [
+      {
+        "formula": "10 + 10 * gte(@item.level, 5)",
+        "types": [
+          "acid"
+        ]
+      }
+    ],
+    "tag": "sealOfEarthFoeBuff",
+    "description": {
+      "value": "<p>Barkskin.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

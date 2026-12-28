@@ -1,0 +1,50 @@
+{
+  "_id": "b0QVTQKCqkdC1yLb",
+  "_key": "!items!b0QVTQKCqkdC1yLb",
+  "name": "Tactical Acumen",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "lldWqVXQnkUuaUzA",
+  "sort": 406000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 4th level, the combat training that the warder has received hones her reflexes. Through her knowledge of tactics, training manuals, and lessons in the histories of war, her wits aid her when her agility may be impaired by her heavy armor. The warder may add her warder initiation modifier to her Reflex saves and to her initiative in place of her Dexterity modifier (using the higher of the two bonuses).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Warder"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "A5v9MFOE": {
+        "_id": "A5v9MFOE",
+        "formula": "max(0, @abilities.int.mod - @abilities.dex.mod)",
+        "target": "ref",
+        "type": "untyped"
+      },
+      "xb5Glaxv": {
+        "_id": "xb5Glaxv",
+        "formula": "max(0, @abilities.int.mod - @abilities.dex.mod)",
+        "target": "init",
+        "type": "untyped"
+      }
+    },
+    "tag": "tacticalAcumen"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cly126k6a0dfu3j6hrb84tdzs"
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "_id": "aF2EcIhsOzvECC4x",
+  "_key": "!items!aF2EcIhsOzvECC4x",
+  "name": "Lay on Hands (Scar Seeker)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "zohw40pbEUpmm6Iv",
+  "sort": 202000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 2nd level, a scar seeker gains the ability to lay on hands. This ability functions as the paladin ability of the same name. For the purpose of this ability, a scar seeker’s class levels stack with levels in any other class that grants the lay on hands ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Scar Seeker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "RIcjpcOVbE95CgMZ": {
+        "_id": "RIcjpcOVbE95CgMZ",
+        "name": "Heal Yourself",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "EPRT7QLDqUhNjQLI": {
+        "_id": "EPRT7QLDqUhNjQLI",
+        "name": "Heal by Touch",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one living creature"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "DXLclS8d6LGO4wN6": {
+        "_id": "DXLclS8d6LGO4wN6",
+        "name": "Harm Undead",
+        "sort": 200000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one undead"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "msak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, floor((@class.unlevel + @classes.paladin.level) / 2)))d6",
+              "types": [
+                "positive"
+              ]
+            }
+          ]
+        },
+        "touch": true,
+        "ability": {
+          "attack": "str",
+          "critMult": 2
+        }
+      }
+    },
+    "scriptCalls": {
+      "0GPMYLie": {
+        "_id": "0GPMYLie",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, floor((@class.unlevel + @classes.paladin.level) / 2) - floor(@classes.paladin.level / 2) + @abilities.cha.mod * (1 - min(1, @classes.paladin.level)))"
+    },
+    "tag": "layOnHands"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5kztr10my63j6i2a4xuqkx"
+    },
+    "merritt-pow": {
+      "use": {
+        "RIcjpcOVbE95CgMZ": {
+          "healing": "(max(1, floor((@classLevel + @classes.paladin.level) / 2)))d6"
+        },
+        "EPRT7QLDqUhNjQLI": {
+          "to": "target",
+          "healing": "(max(1, floor((@classLevel + @classes.paladin.level) / 2)))d6"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "_id": "RCwSkrKeHQNYKLrz",
+  "_key": "!items!RCwSkrKeHQNYKLrz",
+  "name": "Counter-Summon",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YDs0UTE17BRyFBFW",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Rift Warden Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "muTzJ9xU6b800XJv": {
+        "_id": "muTzJ9xU6b800XJv",
+        "name": "Counter a Summoning",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "LxFDz3xf": {
+        "_id": "LxFDz3xf",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The Riftwarden can ready an action to counter any conjuration (summoning) spell or spell-like ability, including an outsider’s summon ability. She must expend a prepared conjuration (summoning) spell (or spell slot) of an equal level to the effective level of the summon countered. At 5th level, this ability can be used as an immediate action, without the need to ready an action beforehand.</p>"
+    },
+    "tag": "planarTalentsCounterSummon",
+    "tags": [
+      "Planar Talents",
+      "Planar Talent"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "muTzJ9xU6b800XJv": {
+          "slot": {
+            "min": "1"
+          },
+          "note": "Readied; from 5th level as an immediate action. The slot has the level of the summoning."
+        }
+      }
+    }
+  }
+}

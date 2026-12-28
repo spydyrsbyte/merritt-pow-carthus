@@ -1,0 +1,293 @@
+{
+  "_id": "DeP3oUZK8eboSWm9",
+  "_key": "!items!DeP3oUZK8eboSWm9",
+  "name": "Elemental Shield",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "SLyLf9ZaEuq7MVGc",
+  "sort": 6034000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Animus Adept"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "kuuQhNdlo86Y0Dma": {
+        "_id": "kuuQhNdlo86Y0Dma",
+        "name": "Cast",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "max(1, 1 + @initiation)",
+          "units": "round"
+        }
+      },
+      "hZPCQ2WBCAr5jJmv": {
+        "_id": "hZPCQ2WBCAr5jJmv",
+        "name": "Cast on a Strike",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0",
+          "self": {
+            "value": 1,
+            "maxFormula": "1",
+            "per": "round"
+          }
+        },
+        "duration": {
+          "value": "max(1, 1 + @initiation)",
+          "units": "round"
+        }
+      },
+      "bAmFM5E1UibcFUSg": {
+        "_id": "bAmFM5E1UibcFUSg",
+        "name": "Cast on Allies",
+        "sort": 200000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "max(1, 1 + @initiation)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "pcFtblHT": {
+        "_id": "pcFtblHT",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The affected ally gains energy resistance to the animus adept’s active element’s associated energy type equal to the animus adept’s initiator level.</p>"
+    },
+    "tag": "elementalShield",
+    "tags": [
+      "Martial Glyph"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "kuuQhNdlo86Y0Dma": {
+          "animus": 1,
+          "to": "target",
+          "feet": "25 + 5 * floor(@initiator / 2)",
+          "selfToo": true,
+          "choose": [
+            {
+              "name": "Acid",
+              "element": "earth",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.UMDEXCF72vI613vx",
+                  "level": "@initiator",
+                  "duration": "max(1, 1 + @initiation)",
+                  "unique": true
+                }
+              ]
+            },
+            {
+              "name": "Cold",
+              "element": "water",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.N65toifIO5xwHBZu",
+                  "level": "@initiator",
+                  "duration": "max(1, 1 + @initiation)",
+                  "unique": true
+                }
+              ]
+            },
+            {
+              "name": "Electricity",
+              "element": "air",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.xTNcLRg65pJ55tw3",
+                  "level": "@initiator",
+                  "duration": "max(1, 1 + @initiation)",
+                  "unique": true
+                }
+              ]
+            },
+            {
+              "name": "Fire",
+              "element": "fire",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.95miA9uif46TTUpL",
+                  "level": "@initiator",
+                  "duration": "max(1, 1 + @initiation)",
+                  "unique": true
+                }
+              ]
+            }
+          ]
+        },
+        "hZPCQ2WBCAr5jJmv": {
+          "animus": 1,
+          "to": "target",
+          "feet": "25 + 5 * floor(@initiator / 2)",
+          "selfToo": true,
+          "choose": [
+            {
+              "name": "Acid",
+              "element": "earth",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.UMDEXCF72vI613vx",
+                  "level": "@initiator",
+                  "duration": "max(1, 1 + @initiation)",
+                  "unique": true
+                }
+              ]
+            },
+            {
+              "name": "Cold",
+              "element": "water",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.N65toifIO5xwHBZu",
+                  "level": "@initiator",
+                  "duration": "max(1, 1 + @initiation)",
+                  "unique": true
+                }
+              ]
+            },
+            {
+              "name": "Electricity",
+              "element": "air",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.xTNcLRg65pJ55tw3",
+                  "level": "@initiator",
+                  "duration": "max(1, 1 + @initiation)",
+                  "unique": true
+                }
+              ]
+            },
+            {
+              "name": "Fire",
+              "element": "fire",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.95miA9uif46TTUpL",
+                  "level": "@initiator",
+                  "duration": "max(1, 1 + @initiation)",
+                  "unique": true
+                }
+              ]
+            }
+          ]
+        },
+        "bAmFM5E1UibcFUSg": {
+          "animus": 1,
+          "to": "targets",
+          "feet": "30",
+          "selfToo": true,
+          "choose": [
+            {
+              "name": "Acid",
+              "element": "earth",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.UMDEXCF72vI613vx",
+                  "level": "@initiator",
+                  "duration": "max(1, 1 + @initiation)",
+                  "unique": true
+                }
+              ]
+            },
+            {
+              "name": "Cold",
+              "element": "water",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.N65toifIO5xwHBZu",
+                  "level": "@initiator",
+                  "duration": "max(1, 1 + @initiation)",
+                  "unique": true
+                }
+              ]
+            },
+            {
+              "name": "Electricity",
+              "element": "air",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.xTNcLRg65pJ55tw3",
+                  "level": "@initiator",
+                  "duration": "max(1, 1 + @initiation)",
+                  "unique": true
+                }
+              ]
+            },
+            {
+              "name": "Fire",
+              "element": "fire",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.95miA9uif46TTUpL",
+                  "level": "@initiator",
+                  "duration": "max(1, 1 + @initiation)",
+                  "unique": true
+                }
+              ]
+            }
+          ],
+          "level": 4,
+          "max": "max(1, @initiation)"
+        }
+      }
+    }
+  }
+}

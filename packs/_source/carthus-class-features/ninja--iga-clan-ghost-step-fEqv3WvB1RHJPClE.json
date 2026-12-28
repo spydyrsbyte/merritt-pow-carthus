@@ -1,0 +1,85 @@
+{
+  "_id": "fEqv3WvB1RHJPClE",
+  "_key": "!items!fEqv3WvB1RHJPClE",
+  "name": "Ghost Step",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6364000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "gYaMTtroOCfKJ7bH": {
+        "_id": "gYaMTtroOCfKJ7bH",
+        "name": "Ghost Step",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "SrHM2Xne": {
+        "_id": "SrHM2Xne",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>By spending a point of Ki as a swift action, an Iga ninja becomes incorporeal until the end of her movement. She can use this ninja trick while grappled or entangled to escape from these conditions. The ninja must be at least 12th level to select this trick.</p>"
+    },
+    "tag": "igaClanGhostStep",
+    "tags": [
+      "Clan",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "gYaMTtroOCfKJ7bH": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.lqJ9qiEiixjjWlie"
+        ],
+        "not": []
+      }
+    }
+  }
+}

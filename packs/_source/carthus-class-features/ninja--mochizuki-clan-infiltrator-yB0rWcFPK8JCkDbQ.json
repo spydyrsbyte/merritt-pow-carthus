@@ -1,0 +1,85 @@
+{
+  "_id": "yB0rWcFPK8JCkDbQ",
+  "_key": "!items!yB0rWcFPK8JCkDbQ",
+  "name": "Infiltrator",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6390000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "VHutOXOVFaHdFwvo": {
+        "_id": "VHutOXOVFaHdFwvo",
+        "name": "Infiltrator",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "2CnHesIe": {
+        "_id": "2CnHesIe",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Whenever a Mochizuki ninja succeeds at a saving throw to negate a divination, she becomes completely aware of the spell that was used and can spend a Ki point as an immediate action to cause the divination to return appropriate false information that would fit with her cover identity.</p>"
+    },
+    "tag": "mochizukiClanInfiltrator",
+    "tags": [
+      "Clan",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "VHutOXOVFaHdFwvo": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.eEFCfIbScwHHnGl2"
+        ],
+        "not": []
+      }
+    }
+  }
+}

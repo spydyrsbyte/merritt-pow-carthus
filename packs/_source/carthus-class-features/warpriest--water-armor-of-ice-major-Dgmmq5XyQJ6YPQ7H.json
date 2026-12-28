@@ -1,0 +1,72 @@
+{
+  "_id": "Dgmmq5XyQJ6YPQ7H",
+  "_key": "!items!Dgmmq5XyQJ6YPQ7H",
+  "name": "Armor of Ice (major)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6107000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "i140gGtTm0cOUWZN": {
+        "_id": "i140gGtTm0cOUWZN",
+        "name": "Armor of Ice",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "eyAUIJTC": {
+        "_id": "eyAUIJTC",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 10th level, you can touch any one ally and wreath it in freezing mist. This works as fire shield (chill shield only) with a duration 1 minute.</p>"
+    },
+    "tag": "waterArmorOfIceMajor",
+    "tags": [
+      "Water"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "i140gGtTm0cOUWZN": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

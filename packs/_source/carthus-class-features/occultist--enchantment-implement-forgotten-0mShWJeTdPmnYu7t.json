@@ -1,0 +1,85 @@
+{
+  "_id": "0mShWJeTdPmnYu7t",
+  "_key": "!items!0mShWJeTdPmnYu7t",
+  "name": "Forgotten",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6041000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "oGoxBuIfClj2adFF": {
+        "_id": "oGoxBuIfClj2adFF",
+        "name": "Forgotten",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "LYFCdeuO": {
+        "_id": "LYFCdeuO",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>As a standard action, you can expend 3 points of mental focus to target a single creature within 30 feet using modify memory. This ability can be used only to cause the target to forget the last 5 minutes of interaction with you.</p>"
+    },
+    "tag": "enchantmentImplementForgotten",
+    "tags": [
+      "Focus Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "oGoxBuIfClj2adFF": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 3
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.MrBknflg6JDInx8E"
+        ],
+        "not": []
+      }
+    }
+  }
+}

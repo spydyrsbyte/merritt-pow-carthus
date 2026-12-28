@@ -1,0 +1,106 @@
+{
+  "_id": "4MkzpihfH6qwMvHE",
+  "_key": "!items!4MkzpihfH6qwMvHE",
+  "name": "Morning Light",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "HH8YEctGO0djdlW1",
+  "sort": 405000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, a Dawnflower Dissident can spend a full-round action reciting the litany of Aelia renewing wisdom while expending two uses of channel energy or one use of his judgment ability. This grants each ally within 15 feet of him a new saving throw against any one ongoing condition or effect that allows a save. This does not affect instantaneous or permanent effects or effects that do not allow a saving throw. Allies that worship Aelia (including the Dawnflower Dissident) can instead attempt a new saving throw against every ongoing condition or effect that allows a save.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Dawnflower Dissident Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "8pqYC8eqADaGs96z": {
+        "_id": "8pqYC8eqADaGs96z",
+        "name": "Recite the Litany (channel energy)",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "15"
+        },
+        "target": {
+          "value": "allies within 15 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "s77YrEOkxIIUG8Gl": {
+        "_id": "s77YrEOkxIIUG8Gl",
+        "name": "Recite the Litany (judgment)",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "15"
+        },
+        "target": {
+          "value": "allies within 15 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "CUDbBSAb": {
+        "_id": "CUDbBSAb",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "morningLight"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "aa70ejpp"
+    },
+    "merritt-pow": {
+      "use": {
+        "8pqYC8eqADaGs96z": {
+          "spend": {
+            "tag": "channelEnergy",
+            "cost": 2
+          }
+        },
+        "s77YrEOkxIIUG8Gl": {
+          "spend": {
+            "tag": "judgment",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

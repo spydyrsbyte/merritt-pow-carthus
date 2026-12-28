@@ -1,0 +1,75 @@
+{
+  "_id": "fg69BtLErpIyFgW8",
+  "_key": "!items!fg69BtLErpIyFgW8",
+  "name": "Magical supremacy",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "SalBWEwytjxlWqNl",
+  "sort": 2009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 20th level, the arcanist learns how to convert her arcane reservoir into spells and back again. She can cast any spell she has prepared by expending a number of points from her arcane reservoir equal to 1 + the level of the spell to be cast instead of expending a spell slot. When she casts a spell in this fashion, she treats her caster level as 2 higher than normal, and the DCs of any saving throws associated with the spell increase by 2. She cannot further expend points from her arcane reservoir to enhance a spell cast in this way.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Arcanist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "magicalSupremacy",
+    "actions": {
+      "5EoteEdCUOj8CN2Z": {
+        "_id": "5EoteEdCUOj8CN2Z",
+        "name": "Magical supremacy",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "b3S092jM": {
+        "_id": "b3S092jM",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cly190svp0uoj3j6i462nhcnd"
+    },
+    "merritt-pow": {
+      "use": {
+        "5EoteEdCUOj8CN2Z": {
+          "spend": {
+            "tag": "arcaneReservoir",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

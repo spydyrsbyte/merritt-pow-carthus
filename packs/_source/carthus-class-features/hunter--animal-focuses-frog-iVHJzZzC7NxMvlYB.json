@@ -1,0 +1,104 @@
+{
+  "_id": "iVHJzZzC7NxMvlYB",
+  "_key": "!items!iVHJzZzC7NxMvlYB",
+  "name": "Frog",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "02pAc4hTyX6iBVW8",
+  "sort": 6010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Hunter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "wyDcV3ESN5aAafd8": {
+        "_id": "wyDcV3ESN5aAafd8",
+        "name": "Take the Focus",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "pAakAGgGzTH0TUBE": {
+        "_id": "pAakAGgGzTH0TUBE",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "yQGzAfpT": {
+        "_id": "yQGzAfpT",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The creature gains a +4 competence bonus on Swim checks and on Acrobatics checks to jump. These bonuses increase to +6 at 8th level and +8 at 15th level.</p>"
+    },
+    "tag": "animalFocusesFrog",
+    "tags": [
+      "Animal Focuses"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "wyDcV3ESN5aAafd8": {
+          "spend": {
+            "tag": "animalFocus",
+            "cost": 1
+          },
+          "group": {
+            "name": "animalFocus",
+            "max": "1 + gte(@classLevel, 8)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.iftr5Gsjlw2Lbl8Z",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "pAakAGgGzTH0TUBE": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.iftr5Gsjlw2Lbl8Z"
+          ]
+        }
+      }
+    }
+  }
+}

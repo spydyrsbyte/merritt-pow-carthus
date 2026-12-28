@@ -1,0 +1,94 @@
+{
+  "_id": "1x4GQEJA851qPQ7Z",
+  "_key": "!items!1x4GQEJA851qPQ7Z",
+  "name": "Sudden Strike",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "WDZCYsm0DEBUTTct",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A Ronin is adept at striking only when the moment is perfect: when his opponent’s guard is down, when the strike will do the most damage. As a standard action, a Ronin may study an opponent within 30 feet, and set up his Sudden Strike. If the Ronin attacks that creature with a weapon with which he has Weapon Focus by the end of his next turn, he may spend a swift action to add his Sudden Strike damage to that creature in addition to normal weapon damage.  This additional damage can never be applied more than once per round. This damage is not precision damage, and is multiplied on a critical hit. This damage stacks with Vital Strike and similar feats. A creature immune to critical hits is immune to Sudden Strike.</p><p>Sudden Strike damage is +1d6 at 1<sup>st</sup> level and increases by +1d6 at every odd level thereafter.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Ronin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "H69TOM2XOEBF9HlQ": {
+        "_id": "H69TOM2XOEBF9HlQ",
+        "name": "Study an Opponent",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one opponent within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "KTZMZxls": {
+        "_id": "KTZMZxls",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "suddenStrike"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "tbp1isox"
+    },
+    "merritt-pow": {
+      "use": {
+        "H69TOM2XOEBF9HlQ": {
+          "to": "target",
+          "feet": 30,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.zyfgY85SPOonAtzC",
+              "unique": true
+            }
+          ]
+        }
+      },
+      "attackOptions": {
+        "sudden": {
+          "label": "Sudden Strike (swift action)",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "target": "suddenStrikeTarget",
+          "first": true,
+          "multiplied": true,
+          "dice": {
+            "count": "ceil(@classLevel / 2)",
+            "size": "6"
+          }
+        }
+      }
+    }
+  }
+}

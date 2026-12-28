@@ -1,0 +1,70 @@
+{
+  "_id": "VfJJwDxc5qJnS3N7",
+  "_key": "!items!VfJJwDxc5qJnS3N7",
+  "name": "Sudden Insight",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6024000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "bmHN3fr8": {
+        "_id": "bmHN3fr8",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>As a swift action, you can expend 1 point of mental focus to gain an insight into your immediate future. You can use this foreknowledge as a free action before you roll any ability check, attack roll, or skill check to gain an insight bonus on that roll equal to 1/2 your occultist level (minimum +1). You can use your foreknowledge only once per turn, and if it’s not used by the end of your turn, the insight fades and you gain no benefit.</p>"
+    },
+    "actions": {
+      "m7p1t3t9w6r97g2b": {
+        "_id": "m7p1t3t9w6r97g2b",
+        "activation": {
+          "type": "swift",
+          "unchained": {
+            "type": "action"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "divinationImplementSuddenInsight",
+    "tags": [
+      "Divination Implement"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "m7p1t3t9w6r97g2b": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

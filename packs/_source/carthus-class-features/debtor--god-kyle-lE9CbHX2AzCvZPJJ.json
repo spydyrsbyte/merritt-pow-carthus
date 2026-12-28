@@ -1,0 +1,101 @@
+{
+  "_id": "lE9CbHX2AzCvZPJJ",
+  "_key": "!items!lE9CbHX2AzCvZPJJ",
+  "name": "Kyle",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6016000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "115oIkyBMrwULXtp": {
+        "_id": "115oIkyBMrwULXtp",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "Z5UccMRVpM43jFUd": {
+        "_id": "Z5UccMRVpM43jFUd",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "qURX7qku": {
+        "_id": "qURX7qku",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtKyle",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Art</p><p>1st–play instrument, 2nd–minor image, 3rd–major image, 4th-majestic image, 5th–joyful rapture, 6th–irresistible dance, 7th–waves of ecstasy, 8th–scintillating pattern, 9th-resplendent mansion</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "115oIkyBMrwULXtp": {
+          "refill": {
+            "tag": "debtKyle",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

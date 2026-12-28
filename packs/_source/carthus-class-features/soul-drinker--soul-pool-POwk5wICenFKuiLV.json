@@ -1,0 +1,81 @@
+{
+  "_id": "POwk5wICenFKuiLV",
+  "_key": "!items!POwk5wICenFKuiLV",
+  "name": "Soul Pool",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "2gE9DTguHTpIe7dh",
+  "sort": 204000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 2nd level, a souldrinker can store stolen life energy to use thereafter to accomplish unnatural feats. Her soul pool starts at 0, and at any one time, it can contain a maximum number of soul points equal to her souldrinker level. Every time a souldrinker inflicts a negative level on a creature other than herself, she gains 1 soul point. A souldrinker can expend soul points for the following.</p><ul><li><em>Create Item</em>: A souldrinker can expend points from her soul pool to provide energy for the creation of magic items. Each point expended provides 500 gp worth of raw materials for the item.</li></ul><ul><li><em>Recover Spell Slot</em>: As a full-round action, a souldrinker can expend a number of points from her soul pool equal to double the spell level of a cast spell or expended spell slot in order to regain that spell or slot as if it had not been used.</li></ul><ul><li><em>Protect Soul</em>: A souldrinker can spend soul points to avoid gaining a negative level, at a rate of 1 soul point per negative level negated.</li></ul><p><strong>Daemonic Boon (Ex, Sp, or Su)</strong>: As a souldrinker gains levels, she gains boons from her patron as her body and soul become increasingly infused with daemonic energies. The nature of the boons granted varies, depending on the souldrinker’s chosen patron and which category of boon she elects to embody. Each Horseman or harbinger grants three boons, each more powerful than the last. At 3rd level, the souldrinker gains the first boon. At 6th level, she gains the second boon, and at 9th level, she gains the third and final boon. Consult the Fiendish Obedience feat on page 178 and the Horseman and harbinger descriptions in Chapter 1 for details on these boons. When a souldrinker boon grants a spell-like ability, her caster level for the spell-like ability is equal to her total character level. This ability allows a souldrinker to access these boons earlier than normal; it does not grant additional uses of the boons once the character reaches the necessary Hit Dice to earn the boons normally.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Soul Drinker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ucn4hVMX7xnuOTFz": {
+        "_id": "ucn4hVMX7xnuOTFz",
+        "name": "Gain a Soul Point",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "after a creature gained a negative level from you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "E5rNAOrp": {
+        "_id": "E5rNAOrp",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "@class.unlevel"
+    },
+    "tag": "soulPool"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ik0hx04963j6ivug93615"
+    },
+    "merritt-pow": {
+      "use": {
+        "ucn4hVMX7xnuOTFz": {
+          "refill": {
+            "tag": "soulPool",
+            "amount": "1"
+          }
+        }
+      }
+    }
+  }
+}

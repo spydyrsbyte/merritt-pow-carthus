@@ -1,0 +1,81 @@
+{
+  "_id": "hSTYPxovEmpAOAZL",
+  "_key": "!items!hSTYPxovEmpAOAZL",
+  "name": "Helpful Homebrew (Maximize Spell)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "oGcPChAnRYAdJKr8",
+  "sort": 6022000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Brewkeeper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "mZW8l1DdiW2Y6N9Z": {
+        "_id": "mZW8l1DdiW2Y6N9Z",
+        "name": "Add Maximize Spell",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "YWZ8wL26": {
+        "_id": "YWZ8wL26",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "helpfulHomebrewMaximizeSpell",
+    "description": {
+      "value": "<p>Maximize Spell can be added to a spell, extract or draught for 3 brew points.</p>"
+    },
+    "tags": [
+      "Helpful Homebrew"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "mZW8l1DdiW2Y6N9Z": {
+          "spend": {
+            "tag": "brewReservoir",
+            "cost": 3
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

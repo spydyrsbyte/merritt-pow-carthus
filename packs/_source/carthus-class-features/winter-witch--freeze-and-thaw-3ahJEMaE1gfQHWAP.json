@@ -1,0 +1,77 @@
+{
+  "_id": "3ahJEMaE1gfQHWAP",
+  "_key": "!items!3ahJEMaE1gfQHWAP",
+  "name": "Freeze and Thaw",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "PCHCI9YyQlFTYtzi",
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 2nd level, a winter witch can freeze water or melt ice and snow with a touch. As a standard action, a winter witch can melt an adjacent 5-foot cube of ice or a 10-foot cube of snow. Melting snow produces a volume of water equal to 10% of the snow’s volume. Alternatively, a winter witch can freeze 5 cubic feet of water into solid ice. This freezing takes place gradually over 1 round, making it almost impossible to trap a creature unless it’s helpless. This ability cannot affect water that is within a creature. One cubic foot of ice contains roughly 8 gallons of water and weighs about 60 pounds.</p><p>This ability works on fresh water and saltwater, but has no affect on water creatures; on liquids (frozen or otherwise) other than water; or on magical water, ice, or snow. A winter witch can use this ability a number of times per day equal to 1/2 her class level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Winter Witch"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "VslKXnHdX8CtMizd": {
+        "_id": "VslKXnHdX8CtMizd",
+        "name": "Freeze Water",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "5 cubic feet of water"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "96DsVo0EDmxz6j43": {
+        "_id": "96DsVo0EDmxz6j43",
+        "name": "Melt Ice or Snow",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "a 5-foot cube of ice or 10-foot cube of snow"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "floor(@class.unlevel / 2)"
+    },
+    "tag": "freezeAndThaw"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5nkw9d078f3j6ia6ezqtoi"
+    }
+  }
+}

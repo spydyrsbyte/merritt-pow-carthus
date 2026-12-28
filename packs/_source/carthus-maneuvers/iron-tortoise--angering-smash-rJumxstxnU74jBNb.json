@@ -1,0 +1,95 @@
+{
+  "_id": "rJumxstxnU74jBNb",
+  "_key": "!items!rJumxstxnU74jBNb",
+  "name": "Angering Smash",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "w7fz5y40mfcFhs2F",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "iron-tortoise",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Iron Tortoise (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> One round</p>\n<hr>\n<p>By making a quick shield bash, the disciple taunts and aggravates his foes into striking at him solely. The initiator makes a melee shield bash attempt upon a creature. This attack deals an additional 1d8 damage for every 3 initiator levels you possess and if successful, the target suffer a -4 penalty on attack rolls to attack any other target but the initiator. This penalty increases by -1 per 6 Initiator Levels you have</p>",
+      "summary": "Melee attack that causes opponent to suffer -4 to hit any target but you."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(max(1,floor(@initiator.level/3)))d8",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "nbJ7Pm4Q": {
+        "name": "Angering Smash, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Angering Smash",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "contextNotes": {
+              "aOfuBrCQ": {
+                "target": "attack",
+                "text": "-[[4+floor(@initiator/6)]] against anyone but the initiator"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvj852t03ha03hcb7dnlo44"
+    },
+    "merritt-pow": {}
+  }
+}

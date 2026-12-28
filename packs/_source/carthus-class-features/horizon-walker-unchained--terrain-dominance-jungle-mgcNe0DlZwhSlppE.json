@@ -1,0 +1,79 @@
+{
+  "_id": "mgcNe0DlZwhSlppE",
+  "_key": "!items!mgcNe0DlZwhSlppE",
+  "name": "Terrain Dominance (Jungle)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NJIZ8mCrdZiErziL",
+  "sort": 6020000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Horizon Walker Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ORHvz9rN4nzHeaJ5": {
+        "_id": "ORHvz9rN4nzHeaJ5",
+        "name": "Charm Monster",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one animal, magical beast or creature of the jungle"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "14 + @abilities.cha.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "max(1, 3 + @abilities.wis.mod)"
+    },
+    "description": {
+      "value": "<p>The Horizon Walker gains charm monster as a spell-like ability a number of times per day equal to 3 + the character's Wisdom modifier (caster level equal to the character's level). This charm only affects animals, magical beasts, and creatures primarily found in the jungle.</p>"
+    },
+    "tag": "terrainDominanceJungle",
+    "tags": [
+      "Terrain Dominance",
+      "Terrain Dominance or Mastery"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "native": {
+          "label": "Terrain Dominance: native of the terrain (Jungle)",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "attack": "2 * @resources.favoredTerrainJungle.value",
+          "damage": "2 * @resources.favoredTerrainJungle.value"
+        }
+      }
+    }
+  }
+}

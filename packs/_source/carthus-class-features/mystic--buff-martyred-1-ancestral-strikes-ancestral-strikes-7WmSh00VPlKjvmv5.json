@@ -1,0 +1,33 @@
+{
+  "_id": "7WmSh00VPlKjvmv5",
+  "_key": "!items!7WmSh00VPlKjvmv5",
+  "name": "Ancestral Strikes",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5142000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "description": {
+      "value": "<p>Melee attacks deal more aligned damage for 1 round.</p>"
+    },
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "scriptCalls": {
+      "Ee5BaNvN": {
+        "_id": "Ee5BaNvN",
+        "name": "Aligned damage",
+        "value": "const source = fromUuidSync(item.getFlag(\"merritt-pow\", \"placed\")?.by ?? \"\");\nif (!source || item.system.level >= 20 || ![\"mwak\", \"msak\"].includes(actionUse.action.actionType) || rollData.critCount > 0) return;\nparts.push({ base: `1d6[${item.name} (${source.getFlag(\"merritt-pow\", \"alignment\")})]`, extra: [], damageType: [\"untyped\"], type: \"normal\" });",
+        "category": "merritt-qol-damage"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

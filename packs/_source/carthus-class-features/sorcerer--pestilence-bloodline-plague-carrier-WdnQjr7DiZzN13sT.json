@@ -1,0 +1,88 @@
+{
+  "_id": "WdnQjr7DiZzN13sT",
+  "_key": "!items!WdnQjr7DiZzN13sT",
+  "name": "Plague Carrier",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vprAhKHrtJcVy11S",
+  "sort": 6240000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Sorcerer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 20th level, your touch inflicts mummy rot on those you strike. You can choose to suppress this ability for 1 round as a swift action. You can make a touch attack to inflict this disease on a target, or transfer it as part of an attack with any melee weapon or touch-based spell. The creature touched can resist contracting mummy rot by making a Fortitude save – the DC is equal to 10 + 1/2 your sorcerer level + your Charisma modifier.</p>"
+    },
+    "actions": {
+      "CroLorHFMhVlsJXH": {
+        "_id": "CroLorHFMhVlsJXH",
+        "ability": {
+          "attack": "str",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "actionType": "mwak",
+        "activation": {
+          "type": "attack",
+          "unchained": {
+            "type": "attack"
+          }
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": "Attack",
+        "range": {
+          "units": "touch"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Fortitude negates",
+          "type": "fort"
+        },
+        "sort": 0,
+        "target": {
+          "value": "One target"
+        },
+        "touch": true,
+        "uses": {}
+      },
+      "JUezfJb6ajdZPm6f": {
+        "_id": "JUezfJb6ajdZPm6f",
+        "activation": {
+          "type": "swift",
+          "unchained": {
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": "Surpess",
+        "range": {
+          "units": "personal"
+        },
+        "sort": 100000,
+        "uses": {}
+      }
+    },
+    "tag": "pestilenceBloodlinePlagueCarrier",
+    "tags": [
+      "Pestilence Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

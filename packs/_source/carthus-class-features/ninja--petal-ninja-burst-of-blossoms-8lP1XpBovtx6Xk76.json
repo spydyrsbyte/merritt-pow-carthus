@@ -1,0 +1,79 @@
+{
+  "_id": "8lP1XpBovtx6Xk76",
+  "_key": "!items!8lP1XpBovtx6Xk76",
+  "name": "Burst of Blossoms",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "GKFZsztYZBrgIrX4",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ZbMhlMksexQsVRA3": {
+        "_id": "ZbMhlMksexQsVRA3",
+        "name": "Burst of Blossoms",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "6sXTnUNn": {
+        "_id": "6sXTnUNn",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "burstOfBlossoms",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, a petal ninja gains the ability to transform into a cloud of blossoms as a standard action. By spending 1 point from her ki pool, a petal ninja can take the form of a cloud of blossoms, becoming insubstantial for 1 round, as gaseous form. While insubstantial she also gains a +4 circumstance bonus on Stealth checks. At 8th level, the duration increases to a number of rounds equal to 1 plus the petal ninja’s Charisma modifier.</p><p><em>This replaces no trace, uncanny dodge, and improved uncanny dodge.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ZbMhlMksexQsVRA3": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.R9wRm9DFbaGspCpS"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

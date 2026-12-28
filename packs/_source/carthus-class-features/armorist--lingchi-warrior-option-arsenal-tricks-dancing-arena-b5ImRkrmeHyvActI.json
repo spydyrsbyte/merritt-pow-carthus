@@ -1,0 +1,81 @@
+{
+  "_id": "b5ImRkrmeHyvActI",
+  "_key": "!items!b5ImRkrmeHyvActI",
+  "name": "Dancing Arena",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "CvZYkcDoUTQ0LNi0",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Armorist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Y5gxwWJRzzbPmy7B": {
+        "_id": "Y5gxwWJRzzbPmy7B",
+        "name": "Dancing Arena",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d8 + @abilities.int.mod",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "tag": "dancingArena",
+    "description": {
+      "value": "<p>When creating an armory arena, the lingchi warrior may choose to reduce the total enhancement bonus available by enhanced armory (and bound armory) by 4 in order to animate every weapon summoned by the arena. All creatures in the arena except for the ones chosen on its creation to not take damage take 1d8 + casting ability modifier damage per turn plus the effect of any remaining enhancement bonus, which may be traded for weapon special abilities as usual. This damage is of the same type chosen by the lingchi warrior when creating the armory arena. Creatures within the area may attempt a Reflex save as like for armory arena every round to negate this damage. Dancing arena weapons may still be drawn and wielded, but it requires one step longer than normal.</p><p>Example: A 15th level lingchi warrior with the friendly arena and bound armory arsenal tricks selects 1 ally to not take damage from the arena when she creates the dancing arena. The lingchi warrior may draw a weapon with a total +3 bonus as a swift action from the arena and anyone else in the arena may draw a +1 weapon as a standard action. Everyone inside the arena except for the lingchi warrior and her ally take 1d8+1 + her casting ability modifier in damage every round they remain in the arena. At 18th level, she may opt to have the dancing weapon all deal damage as if they were +1 flaming weapons.</p>"
+    },
+    "tags": [
+      "Arsenal Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 14,
+        "repeat": false,
+        "requires": [
+          "Compendium.merritt-pow-carthus.carthus-archetypes.Item.nEn043v3HdMKwEJK"
+        ],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

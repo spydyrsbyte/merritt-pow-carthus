@@ -1,0 +1,31 @@
+{
+  "_id": "B4tSa971mmaCn0i8",
+  "_key": "!items!B4tSa971mmaCn0i8",
+  "name": "Lasting Reaping Strikes (Negative)",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5248000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "description": {
+      "value": "<p>Attacks deal 1d6 more points of negative energy damage.</p>"
+    },
+    "duration": {
+      "units": "perm"
+    },
+    "scriptCalls": {
+      "5CA9Dw9d": {
+        "_id": "5CA9Dw9d",
+        "name": "Extra damage",
+        "value": "if (!actionUse.action.hasAttack || rollData.critCount > 0) return;\nparts.push({ base: `1d6[${item.name}]`, extra: [], damageType: [\"negative\"], type: \"normal\" });",
+        "category": "merritt-qol-damage"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

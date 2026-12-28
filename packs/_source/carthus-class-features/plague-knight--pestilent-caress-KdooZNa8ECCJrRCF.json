@@ -1,0 +1,111 @@
+{
+  "_id": "KdooZNa8ECCJrRCF",
+  "_key": "!items!KdooZNa8ECCJrRCF",
+  "name": "Pestilent Caress",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "OGrkoaoC4qqqPWL7",
+  "sort": 406000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, a creature struck by your Rot Strike ability becomes sickened for a number of rounds equal to your Constitution modifier. If the attack is a confirmed critical hit, they are nauseated for the first round, and then sickened for the rest.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Plague Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "UknCos85sKg1Sdsr": {
+        "_id": "UknCos85sKg1Sdsr",
+        "name": "After a Rot Strike: Sickened",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the creature you hit"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "cb3ZK3k5s9SHMnUf": {
+        "_id": "cb3ZK3k5s9SHMnUf",
+        "name": "After a Critical Rot Strike: Nauseated, Then Sickened",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the creature you hit"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "oD5MplPU": {
+        "_id": "oD5MplPU",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "pestilentCaress"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "kyipaofb"
+    },
+    "merritt-pow": {
+      "use": {
+        "UknCos85sKg1Sdsr": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.OFD59e5b7tTYu6l9",
+              "duration": "max(1, @abilities.con.mod)"
+            }
+          ]
+        },
+        "cb3ZK3k5s9SHMnUf": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.dTgCFRTTjdSMTsvE"
+            },
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.OFD59e5b7tTYu6l9",
+              "duration": "max(1, @abilities.con.mod)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

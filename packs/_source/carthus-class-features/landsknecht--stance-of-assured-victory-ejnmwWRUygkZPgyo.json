@@ -1,0 +1,102 @@
+{
+  "_id": "ejnmwWRUygkZPgyo",
+  "_key": "!items!ejnmwWRUygkZPgyo",
+  "name": "Stance of Assured Victory",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "888hKBm1bZ9t9J4f",
+  "sort": 1011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p> At 10th level, a landsknecht learns the ultimate stance of military combat. As a swift action, he can abandon his current style to assume the stance of assured victory stance. While the landsknecht maintains this style, he and his allies within 30 feet gain a circumstance bonus on melee attack rolls equal to his highest initiation modifier. In addition, whenever an opponent within 30 feet of the landsknecht attacks an ally, they provoke an attack of opportunity from any ally other than the target who is also within 30 feet of the landsknecht. This attack of opportunity can be made even if the opponent is not within that ally’s melee reach. An attack can only provoke one such attack of opportunity in this way</p>"
+    },
+    "associations": {
+      "classes": [
+        "Landsknecht"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "6neA5W00MfKJtWcH": {
+        "_id": "6neA5W00MfKJtWcH",
+        "name": "Enter the Stance",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "5nZ5LMiyJaRdYl0R": {
+        "_id": "5nZ5LMiyJaRdYl0R",
+        "name": "Leave the Stance",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "S6SKizWV": {
+        "_id": "S6SKizWV",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "stanceOfAssuredVictory"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "kj79jelx"
+    },
+    "merritt-pow": {
+      "use": {
+        "6neA5W00MfKJtWcH": {
+          "stance": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.hZm1d9kVuBMqYao5",
+              "level": "@classLevel",
+              "values": {
+                "initiation": "@initiation",
+                "initiator": "@initiator"
+              }
+            }
+          ]
+        },
+        "5nZ5LMiyJaRdYl0R": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.hZm1d9kVuBMqYao5"
+          ]
+        }
+      }
+    }
+  }
+}

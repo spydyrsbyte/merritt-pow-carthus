@@ -1,0 +1,66 @@
+{
+  "_id": "tO3TSebLUlBW1bcI",
+  "_key": "!items!tO3TSebLUlBW1bcI",
+  "name": "Injections (Vivisectionist)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "5pwG4jKlH7gGEQCa",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Medic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Ml3VUHVkIepL0MZ7": {
+        "_id": "Ml3VUHVkIepL0MZ7",
+        "name": "Injections",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "other",
+        "duration": {
+          "value": "max(1, floor(@class.unlevel / 2))",
+          "units": "minute"
+        },
+        "touch": true,
+        "ability": {
+          "attack": "str",
+          "critMult": 2
+        }
+      }
+    },
+    "tag": "injections",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 1st level, a vivisectionist uses his skill to create injections. Each day, a vivisectionist can create a number of injections equal to his medic level + his Wisdom modifier. It takes 1 hour to create the injections. An injection is inert until the vivisectionist attempts to use it.</p><p>Using an injection is a standard action that requires a melee touch attack. If the attack hits, the target of an injection takes a –2 penalty on its Will saving throws for a number of minutes equal to half the vivisectionist’s medic level (minimum 1). If the vivisectionist is also using a serum with this injection, the penalty on Will saves applies to any save against the serum.</p><p>If the melee touch attack fails, the injection isn’t delivered but can still be used again—once activated, it remains potent for 1 day. An injection that hasn’t been administered becomes inert if it leaves the vivisectionist’s possession, reactivating as soon as it returns to his possession. The penalties from multiple injections don’t stack.</p><p>Injections are mind-affecting poison effects.</p><p><em>This ability replaces medical specialist.</em></p>"
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, @class.unlevel + @abilities.wis.mod)"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

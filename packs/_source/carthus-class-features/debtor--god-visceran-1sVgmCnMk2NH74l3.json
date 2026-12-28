@@ -1,0 +1,101 @@
+{
+  "_id": "1sVgmCnMk2NH74l3",
+  "_key": "!items!1sVgmCnMk2NH74l3",
+  "name": "Visceran",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6032000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "AkEG18xJhPcGT0MP": {
+        "_id": "AkEG18xJhPcGT0MP",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "0vWDh6vHtSQu9Dh5": {
+        "_id": "0vWDh6vHtSQu9Dh5",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "NrEI8jD3": {
+        "_id": "NrEI8jD3",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtVisceran",
+    "description": {
+      "value": "<p><strong>Domain:</strong> War (Blood subdomain)</p><p>1st—magic weapon, 2nd—spiritual weapon, 3rd—vampiric touch, 4th—divine power, 5th—wall of thorns, 6th—blade barrier, 7th—inflict serious wounds (mass), 8th—power word stun, 9th—power word kill.</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "AkEG18xJhPcGT0MP": {
+          "refill": {
+            "tag": "debtVisceran",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

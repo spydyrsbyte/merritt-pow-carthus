@@ -1,0 +1,84 @@
+{
+  "_id": "oXB9yiKbWMkTu6Ug",
+  "_key": "!items!oXB9yiKbWMkTu6Ug",
+  "name": "Invisible Thief",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "gpNrieCPpY8hwrrg",
+  "sort": 903000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 9th level, an arcane trickster can become <em>invisible</em>, as if under the effects of <em>greater invisibility</em>, as a free action. She can remain invisible for a number of rounds per day equal to her arcane trickster level. Her caster level for this effect is equal to her caster level. These rounds need not be consecutive.</p><p><strong>Surprise Spells</strong>: At 10th level, an arcane trickster can add her sneak attack damage to any spell that deals damage, if the targets are flat-footed. This additional damage only applies to spells that deal hit point damage, and the additional damage is of the same type as the spell. If the spell allows a saving throw to negate or halve the damage, it also negates or halves the sneak attack damage.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Arcane Trickster"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "urALlSVzAik1J7tn": {
+        "_id": "urALlSVzAik1J7tn",
+        "name": "Turn Invisible for a Round",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "AhPAetw4": {
+        "_id": "AhPAetw4",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "@class.unlevel"
+    },
+    "tag": "invisibleThief"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls58ztkh07kb3j6i8o68yr7f"
+    },
+    "merritt-pow": {
+      "use": {
+        "urALlSVzAik1J7tn": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.hHjBES0twPzADvca",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

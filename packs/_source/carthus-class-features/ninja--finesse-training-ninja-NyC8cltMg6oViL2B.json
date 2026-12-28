@@ -1,0 +1,48 @@
+{
+  "_id": "NyC8cltMg6oViL2B",
+  "_key": "!items!NyC8cltMg6oViL2B",
+  "name": "Finesse Training (Ninja)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "4jJbLgBpSPJbYIsI",
+  "sort": 103000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Whenever a ninja  makes a successful melee attack with a finesse weapon, she adds her Dexterity modifier (to a maximum of double her ninja level) instead of her Strength modifier to the damage roll. If any effect would prevent the rogue from adding her Strength modifier to the damage roll, she does not add her Dexterity modifier. </p>"
+    },
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "finesseTraining"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kl4te0dnk3j6ihtdbhlrd"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "finesse": {
+          "label": "Finesse Training",
+          "types": [
+            "mwak"
+          ],
+          "damage": "max(0, min(2 * @classLevel, @abilities.dex.mod) - max(0, @abilities.str.mod))",
+          "quiet": true
+        }
+      }
+    }
+  }
+}

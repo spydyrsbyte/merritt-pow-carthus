@@ -1,0 +1,113 @@
+{
+  "_id": "Kjq6kaFiuKeYQ0qs",
+  "_key": "!items!Kjq6kaFiuKeYQ0qs",
+  "name": "Elemental Stance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "wqED5moVvDEcdOdO",
+  "sort": 6010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Barbarian"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "9FYLEs9v04LCXUF3": {
+        "_id": "9FYLEs9v04LCXUF3",
+        "name": "Enter the Stance",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "3StlrQ13nYdidRcw": {
+        "_id": "3StlrQ13nYdidRcw",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Sezx4NF0": {
+        "_id": "Sezx4NF0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When the barbarian adopts this stance, she chooses an energy type (acid, cold, electricity, or fire). Her melee attacks deal 1 additional point of damage of the chosen type. This damage increases to 1d6 points at 8th level. At 12th level, the barbarian’s critical hits deal an additional 1d10 points of energy damage of the same type (2d10 if the weapon deals ×3 damage on a critical hit, 3d10 if the weapon deals ×4 damage on a critical hit). This is a stance rage power. A barbarian must be at least 4th level to select this rage power.</p>"
+    },
+    "tag": "ragePowersElementalStance",
+    "tags": [
+      "Rage Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "9FYLEs9v04LCXUF3": {
+          "needs": {
+            "tag": "rage",
+            "name": "Rage"
+          },
+          "group": {
+            "name": "rageStance"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.0dXcbILVDFxngWtS",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "3StlrQ13nYdidRcw": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.0dXcbILVDFxngWtS"
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "_id": "v1IPBybJK9PlYZvA",
+  "_key": "!items!v1IPBybJK9PlYZvA",
+  "name": "True Petrification",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 20th level, you can use your gaze bloodline ability to permanently turn a creature to stone, as flesh to stone. You can still use the less powerful versions of your gaze if you do not wish to turn the target to stone, but you must declare this at the time of the attack.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "actions": {
+      "uOBPbMMjuqATvFAD": {
+        "_id": "uOBPbMMjuqATvFAD",
+        "sort": 0,
+        "name": "Petrifying Gaze",
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature in line of sight"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "negates; petrified permanently"
+        }
+      }
+    },
+    "tags": [
+      "Capstone (Mystic)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.A7g43EI7qvWp0Bh6"
+        ],
+        "not": []
+      }
+    }
+  }
+}

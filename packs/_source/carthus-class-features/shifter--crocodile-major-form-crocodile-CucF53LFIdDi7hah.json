@@ -1,0 +1,77 @@
+{
+  "_id": "CucF53LFIdDi7hah",
+  "_key": "!items!CucF53LFIdDi7hah",
+  "name": "Major Form (Crocodile)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6019000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "IuqdaBlggTAMlZIu": {
+        "_id": "IuqdaBlggTAMlZIu",
+        "name": "Take the Major Form",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "CVZwDGH2": {
+        "_id": "CVZwDGH2",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Your shape changes to that of a crocodile. While in this form, you gain a swim speed of 30 feet, low-light vision, a bite attack (1d8) with the grab ability, and a tail slap attack (a secondary natural attack that deals 1d12 points of damage). At 8th level, once per minute as a free action, you can increase your land speed by 20 feet for 1 round. At 15th level, you gain Improved Natural Attack with your bite attack, and when you successfully grapple a foe, you can knock your grappled foe prone.</p>"
+    },
+    "tag": "crocodileMajorFormCrocodile",
+    "tags": [
+      "Crocodile"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "IuqdaBlggTAMlZIu": {
+          "level": 4,
+          "spend": {
+            "tag": "wildShape",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

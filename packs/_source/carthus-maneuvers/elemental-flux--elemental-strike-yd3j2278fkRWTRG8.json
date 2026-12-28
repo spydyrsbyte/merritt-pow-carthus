@@ -1,0 +1,293 @@
+{
+  "_id": "yd3j2278fkRWTRG8",
+  "_key": "!items!yd3j2278fkRWTRG8",
+  "name": "Elemental Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "vriO8eMaOg4CTgmd",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "elemental-flux",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Elemental Flux (Strike)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>You channel the fluctuating power of the elements to land an empowered blow. Make an attack. If it hits, it deals an additional 1d6 damage for every 4 initiator levels you possess, plus one of the following effects, based on your active element:</p><ul><li><strong>Air </strong>If your attack hits, the target must succeed at a Reflex save or be knocked prone from the force of the blow. For each Animus you've spent augmenting this strike, if the target failed their reflex save, you may also move them 5 feet in any direction, though if you move them to hazardous terrain the target may make another saving throw to stop it.</li><li><strong>Earth </strong>If your attack hits, the target must succeed at a Reflex save or take an additional 2d6 points of acid damage at the start of your next turn and they are Corroded until the start of your next turn. For each Animus you've spent augmenting this strike, if the target failed their reflex save, they take an additional 2d6 acid damage and their AC is lowered by a further -1 until the start of your next turn.</li><li>Fire: The target must make a Reflex save. If they fail, they are Partially Blinded until the start of your next turn. If at least 1 Animus was spent augmenting this strike, if the target failed their reflex save, they are blinded instead of partially blinded, for a number of rounds equal to the amount of Animus spent augmenting this strike. If the target passed their reflex save, they are still dazzled for a number of rounds equal to the amount of Animus spent augmenting this strike.</li><li>Water: The target must make a Fortitude Save. If they fail, they are sickened for a number of rounds equal to your Initiator Level. If at least 1 Animus was spent augmenting this strike, if the target failed their Fortitude save, they are Nauseated for a number of rounds equal to half the amount of Animus spent augmenting this strike rounded up. If the target passed their Fortitude save, they are still sickened for a number of rounds equal to the amount of Animus spent augmenting this strike. </li></ul><p>Saving throws against this strike are DC 12 + your initiation modifier.</p>",
+      "summary": "Your attack has an additional effect based on your active element, and can be augmented for extra damage."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "(floor(@initiator.level/4))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "@animusCap",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "zdNz8dyL": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Elemental Strike)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "CZNH7TH8": {
+        "name": "Fire: partially blinded",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Fire: partially blinded",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "description": {
+              "value": "<p>Partially blinded.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "tKEYDcet": {
+        "name": "Blinded, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Blinded (Elemental Strike)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "blind"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "Lx6boUCL": {
+        "name": "Dazzled, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Dazzled (Elemental Strike)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "dazzled"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "xnx83OSH": {
+        "name": "Sickened, rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Sickened (Elemental Strike)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiator",
+              "end": "initiative"
+            },
+            "conditions": [
+              "sickened"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "DAZ9xpot": {
+        "name": "Nauseated, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Nauseated (Elemental Strike)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "nauseated"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "ORRhevT7": {
+        "name": "Earth: corroded",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Earth: corroded",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "description": {
+              "value": "<p>Corroded.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "7AZI9Owf": {
+        "text": "Earth: @Damage[2d6;types=acid]{2d6 acid}.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvbmncx02rd03hc8rqyns50"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "jZFyWdzk": {
+          "always": true,
+          "any": true,
+          "label": "Air",
+          "element": "air",
+          "save": {
+            "type": "ref",
+            "dc": "10+2+@initiation",
+            "description": "negates prone"
+          }
+        },
+        "gGVsw2G0": {
+          "always": true,
+          "any": true,
+          "label": "Earth",
+          "element": "earth",
+          "save": {
+            "type": "ref",
+            "dc": "10+2+@initiation",
+            "description": "negates 2d6 acid damage at the start of your next turn and corroded"
+          }
+        },
+        "5291Vhcl": {
+          "always": true,
+          "any": true,
+          "label": "Fire",
+          "element": "fire",
+          "save": {
+            "type": "ref",
+            "dc": "10+2+@initiation",
+            "description": "negates partially blinded"
+          }
+        },
+        "Z8wDOvPN": {
+          "always": true,
+          "any": true,
+          "label": "Water",
+          "element": "water",
+          "save": {
+            "type": "fort",
+            "dc": "10+2+@initiation",
+            "description": "negates sickened"
+          }
+        }
+      }
+    }
+  }
+}

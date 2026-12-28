@@ -1,0 +1,129 @@
+{
+  "_id": "nFyUWHGF18WecPH8",
+  "_key": "!items!nFyUWHGF18WecPH8",
+  "name": "Lay On Hands (Paladin)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YzP33doVxi0S7ZHD",
+  "sort": 207000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Beginning at 2nd level, a paladin can heal wounds (her own or those of others) by touch. Each day she can use this ability a number of times equal to 1/2 her paladin level plus her Charisma modifier. With one use of this ability, a paladin can heal 1d6 hit points of damage for every two paladin levels she possesses. Using this ability is a standard action, unless the paladin targets herself, in which case it is a swift action. Despite the name of this ability, a paladin only needs one free hand to use this ability.</p><p>Alternatively, a paladin can use this healing power to deal damage to undead creatures, dealing 1d6 points of damage for every two levels the paladin possesses. Using lay on hands in this way requires a successful melee touch attack and doesn't provoke an attack of opportunity. Undead do not receive a saving throw against this damage.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Paladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "fwhiw3DVZuHfhuAe": {
+        "_id": "fwhiw3DVZuHfhuAe",
+        "name": "Heal Yourself",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "hs2d8e2L3I2yPrRR": {
+        "_id": "hs2d8e2L3I2yPrRR",
+        "name": "Heal by Touch",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one living creature"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "UKstdVmWCkJWqxfV": {
+        "_id": "UKstdVmWCkJWqxfV",
+        "name": "Harm Undead",
+        "sort": 200000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one undead"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "msak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, floor(@class.unlevel / 2)))d6",
+              "types": [
+                "positive"
+              ]
+            }
+          ]
+        },
+        "touch": true,
+        "ability": {
+          "attack": "str",
+          "critMult": 2
+        }
+      }
+    },
+    "scriptCalls": {
+      "e39sWVc2": {
+        "_id": "e39sWVc2",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, floor(@class.unlevel / 2) + @abilities.cha.mod)"
+    },
+    "tag": "layOnHands"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clne4agsw002g03hc3qldv67j"
+    },
+    "merritt-pow": {
+      "use": {
+        "fwhiw3DVZuHfhuAe": {
+          "healing": "(max(1, floor(@classLevel / 2)))d6"
+        },
+        "hs2d8e2L3I2yPrRR": {
+          "to": "target",
+          "healing": "(max(1, floor(@classLevel / 2)))d6"
+        }
+      }
+    }
+  }
+}

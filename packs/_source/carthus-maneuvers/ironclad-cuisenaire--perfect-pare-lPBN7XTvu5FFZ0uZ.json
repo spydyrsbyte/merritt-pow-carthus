@@ -1,0 +1,97 @@
+{
+  "_id": "lPBN7XTvu5FFZ0uZ",
+  "_key": "!items!lPBN7XTvu5FFZ0uZ",
+  "name": "Perfect Pare",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "tpDiEhbcKNVrwD27",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "ironclad-cuisenaire",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Ironclad Cuisenaire (Strike)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One Ironclad Cuisenaire Maneuver</p>\n<p><strong>Initiation Action</strong> Standard</p>\n<p><strong>Range</strong> Melee Attack</p>\n<p><strong>Target</strong> One Creature</p>\n<p><strong>Duration</strong> 1 round per level</p>\n<hr>\n<p><em>Remove the tough outer shell to reach the tender flesh on the inside. Discard the shell, or use it for stock…</em></p><p>Make a melee attack that deals an additional 1d6 damage for every 4 initiator levels you possess. If you hit you may roll a a profession (Chef) check. If your check exceeds the targets AC you reduce their armor or natural armor AC by 1 for the duration of this maneuver. This reduction is improved by 1 for every 5 you beat their AC by.</p>",
+      "summary": "Strip armor away from foes"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(floor(@initiator.level/4))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "profession",
+      "bonus": ""
+    },
+    "effects": {
+      "dPPha2VB": {
+        "name": "Armor reduced (1 more per 5 above)",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Armor reduced (1 more per 5 above)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiator",
+              "end": "initiative"
+            },
+            "changes": {
+              "CIPJn1bk": {
+                "_id": "CIPJn1bk",
+                "formula": "-1",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ci3f5y8l"
+    },
+    "merritt-pow": {}
+  }
+}

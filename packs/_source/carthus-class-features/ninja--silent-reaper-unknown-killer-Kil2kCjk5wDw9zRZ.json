@@ -1,0 +1,73 @@
+{
+  "_id": "Kil2kCjk5wDw9zRZ",
+  "_key": "!items!Kil2kCjk5wDw9zRZ",
+  "name": "Unknown Killer",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "gE44CFPVxOQN3P6F",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "GR1yUVCj8jCuHQi6": {
+        "_id": "GR1yUVCj8jCuHQi6",
+        "name": "Unknown Killer",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Iu0syGvu": {
+        "_id": "Iu0syGvu",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "unknownKiller",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, the Silent Reaper becomes an expert at delivering subtle, inconspicuous deaths, warping the laws of the universe to inhibit awareness of their intervention. At 5th level, the Silent Reaper constantly benefits from a nondetection spell with a caster level equal to their initiator level. At 8th level, the Silent Reaper can spend a single ki point to affect themself as per the silence spell, and leaves no visible injuries when they attack or even kills a creature (the injuries are covered up as per a permanent alter self spell).</p><p><em>This ability replaces uncanny dodge and improved uncanny dodge.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "GR1yUVCj8jCuHQi6": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

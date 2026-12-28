@@ -1,0 +1,57 @@
+{
+  "_id": "GLSC24SipdBom5U1",
+  "_key": "!items!GLSC24SipdBom5U1",
+  "name": "Ancestral Weapon",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kjopeJOrZmEvHxga",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>By inscribing ancient dwarven runes upon his weapon, a Skyseeker forges it into a reflection of the legendary weapons his ancestors bore during the Quest for Sky. When wielded by the Skyseeker against a creature with the giant, goblin, or orc subtype, the weapon deals an additional 1d6 points of damage on a successful hit. As a free action, the Skyseeker may also identify the weapon by name when making an Intimidate check against such creatures, granting him a competence bonus on his Intimidate check equal to his class level.</p><p>At 3rd and 5th level the extra damage dealt by the ancestral weapon increases by 1d6. Forging a link between a weapon and the legendary weapons of old requires a 24-hour-long ritual, and only one weapon can be designated as an ancestral weapon at a time.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Skyseeker Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "2GVTiVxF1aRgDFwm": {
+        "target": "skill.intimidate",
+        "text": "+[[@class.unlevel]] competence against giants, goblins and orcs when naming the weapon"
+      }
+    },
+    "tag": "ancestralWeapon"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "si66ietd"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "anc": {
+          "label": "Ancestral Weapon: giant, goblin or orc",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "dice": {
+            "count": "1 + gte(@classLevel, 3) + gte(@classLevel, 5)",
+            "size": "6"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "_id": "0JH8qHrEV2XVv96E",
+  "_key": "!items!0JH8qHrEV2XVv96E",
+  "name": "Slipstream Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "ArXdOsaPxZJzTvW9",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "tempest-gale",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Tempest Gale (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>The most basic protection against an arrow is some form of cover, but you know many ways to negate this defense. Make a ranged attack, which deals an additional 1d8 damage for every 3 initiator levels you possess and ignores any cover bonuses to the target’s AC. </p><p>At Initiator Level 10, you may also ignore improved cover when making this attack and the bonus damage of this attack increases to 5d8 fire damage, + 1d8 per 2 Initiator Levels beyond 10.</p>",
+      "summary": "Your ranged attack ignores cover less than total cover."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "ranged",
+      "attackBonus": "",
+      "damage": "(max(1,floor(@initiator.level/3))*(1-gte(@initiator.level, 10))+(5+floor((@initiator.level-10)/2))*gte(@initiator.level, 10))d8",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "bKUURikZ": {
+        "text": "Ignores cover, from level 10 also improved cover.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6pyb7r012003hcp0pzg0o9"
+    },
+    "merritt-pow": {}
+  }
+}

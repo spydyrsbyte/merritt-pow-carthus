@@ -1,0 +1,74 @@
+{
+  "_id": "YPDPVj0IowlmhlID",
+  "_key": "!items!YPDPVj0IowlmhlID",
+  "name": "Sirocco Fury",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "oyWOygZP1Hx6Sa9M",
+  "sort": 6004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "EjK1GKoSHY8GOoIQ": {
+        "_id": "EjK1GKoSHY8GOoIQ",
+        "name": "Sirocco Fury",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "MDObEgq9": {
+        "_id": "MDObEgq9",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "siroccoFury",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 11th level, a monk of the seven forms can spend 2 ki points as a full-round action to enter a meditative trance that replicates the spell dance of a hundred cuts, using his monk level as his caster level. Unlike the spell, a monk of the seven forms must both move 10 feet and make a melee attack each round after he begins this trance to prevent the effect from ending. At 15th level, he can instead spend 3 ki points when using this ability to make his trance replicate dance of a thousand cuts (Ultimate Magic 216) with the same limitations.</p><p><em>This ability replaces the ki power gained at 12th and 16th level.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "EjK1GKoSHY8GOoIQ": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

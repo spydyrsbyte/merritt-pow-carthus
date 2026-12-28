@@ -1,0 +1,95 @@
+{
+  "_id": "1EU1BMalBKwv1qbr",
+  "_key": "!items!1EU1BMalBKwv1qbr",
+  "name": "Gift of Will",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AWWWuHSaaTrW4SAq",
+  "sort": 6010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "v8YxqS8KmDtwNybi": {
+        "target": "skill.intimidate",
+        "text": "Gift of Will: The mesmerist can trigger this trick when the subject attempts a Will saving throw or a Sense Motive check, or is targeted by an Intimidate check to demoralize her."
+      }
+    },
+    "actions": {
+      "P4WiivEoR2ojKhjT": {
+        "_id": "P4WiivEoR2ojKhjT",
+        "name": "Implant",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "NGT7Sfpt7OaaQ048": {
+        "_id": "NGT7Sfpt7OaaQ048",
+        "name": "Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the subject of the trick"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "kFtSeMNk": {
+        "_id": "kFtSeMNk",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>A small portion of the mesmerist’s vast mental power buttresses his ally’s mind. The mesmerist can trigger this trick when the subject attempts a Will saving throw or a Sense Motive check, or is targeted by an Intimidate check to demoralize her. For a saving throw, the subject uses the mesmerist’s Will saving throw bonus instead of her own. For a Sense Motive check or Intimidate check, she adds the mesmerist’s Charisma bonus as a morale bonus on the check or to the DC. The mesmerist can’t implant this trick on himself.</p>"
+    },
+    "tag": "mesmeristTricksGiftOfWill",
+    "tags": [
+      "Mesmerist Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "P4WiivEoR2ojKhjT": {
+          "spend": {
+            "tag": "mesmeristTricks",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "_id": "yk6t3yV6pBNloHYI",
+  "_key": "!items!yk6t3yV6pBNloHYI",
+  "name": "Arcane Strike (shocking burst)",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "leBNIOlYCFx9eE4m",
+  "sort": 6021000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "changes": {
+      "0aDMgAib": {
+        "_id": "0aDMgAib",
+        "formula": "1 + min(4, floor(@item.level / 5))",
+        "target": "wdamage",
+        "type": "untyped"
+      }
+    },
+    "tag": "arcaneStrikeBuff",
+    "description": {
+      "value": "<p>Weapons deal more damage and count as magic.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "group": "arcaneStrike",
+      "attackOptions": {
+        "ability": {
+          "label": "Arcane Striker: shocking burst",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "always": true,
+          "dice": {
+            "count": "1",
+            "size": "6"
+          },
+          "damageTypes": [
+            "electric"
+          ],
+          "note": "critical hit: +1d10 electricity damage (2d10 with a multiplier of 3, 3d10 with 4)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "_id": "5MoaNUZBhcCUl8RP",
+  "_key": "!items!5MoaNUZBhcCUl8RP",
+  "name": "Eye of the Storm (Bloodstorm Blade)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YVUh9d7vtTMVN3H7",
+  "sort": 708000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 7th level, you learn to center your being and adopt a mindset of calm readiness despite the furor of battle raging about you. Entering the Eye of the Storm is treated in all ways as though it were a style. When you use this ability, you gain a +4 dodge bonus to Armor Class against ranged attacks and a +2 competence bonus on Reflex saves. In addition, when a foe makes an attack of opportunity against you when you make a ranged attack while threatened, you can make a single melee attack against that foe as a swift action (assuming you're not unarmed and you threaten the foe). Such an attack does not count as an attack of opportunity. To retain this defensive posture, you can move no more than 10 feet on your turn. If you switch from Startoss Style to the Eye of the Storm, you may continue benefiting from its bonus to damage.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Bloodstorm Blade"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "jrOdx6K9Z5kIlZNB": {
+        "_id": "jrOdx6K9Z5kIlZNB",
+        "name": "Enter the Style",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "NX5lG0ZhWYVCH0XB": {
+        "_id": "NX5lG0ZhWYVCH0XB",
+        "name": "Leave the Style",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "gJAJcjn0": {
+        "_id": "gJAJcjn0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "eyeOfTheStorm"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "qsu3otqw"
+    },
+    "merritt-pow": {
+      "use": {
+        "jrOdx6K9Z5kIlZNB": {
+          "group": {
+            "name": "style"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Hrd3PHHddavRK9uQ",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "NX5lG0ZhWYVCH0XB": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.Hrd3PHHddavRK9uQ"
+          ]
+        }
+      }
+    }
+  }
+}

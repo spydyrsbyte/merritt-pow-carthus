@@ -1,0 +1,104 @@
+{
+  "_id": "sTY20CLEjfxcoQf5",
+  "_key": "!items!sTY20CLEjfxcoQf5",
+  "name": "Minor Form (Bull)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6014000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Cn7stLd63rOYL2xR": {
+        "_id": "Cn7stLd63rOYL2xR",
+        "name": "Take the Minor Form",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "vy1C84HZWTQMcETh": {
+        "_id": "vy1C84HZWTQMcETh",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "nLpJtaW4": {
+        "_id": "nLpJtaW4",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You gain a +2 enhancement bonus to your Strength score. At 8th level, the bonus increases to +4, and at 15th level it increases to +6.</p>"
+    },
+    "tag": "bullMinorFormBull",
+    "tags": [
+      "Bull"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Cn7stLd63rOYL2xR": {
+          "spend": {
+            "tag": "shifterAspect",
+            "cost": 1
+          },
+          "group": {
+            "name": "minorForm",
+            "max": "1 + gte(@classLevel, 9) + gte(@classLevel, 14)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.IdY2d1l95iLaurAT",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "vy1C84HZWTQMcETh": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.IdY2d1l95iLaurAT"
+          ]
+        }
+      }
+    }
+  }
+}

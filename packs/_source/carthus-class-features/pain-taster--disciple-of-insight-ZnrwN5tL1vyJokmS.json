@@ -1,0 +1,111 @@
+{
+  "_id": "ZnrwN5tL1vyJokmS",
+  "_key": "!items!ZnrwN5tL1vyJokmS",
+  "name": "Disciple of Insight",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BZCAbL8cUPY7KqOX",
+  "sort": 6012000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Pain Taster"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "HxxDHOYkQsyOWFog": {
+        "_id": "HxxDHOYkQsyOWFog",
+        "name": "Perform the Routine",
+        "sort": 0,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      },
+      "oMFqYukfRJwjlqRP": {
+        "_id": "oMFqYukfRJwjlqRP",
+        "name": "Perform as the Second Routine",
+        "sort": 100000,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "2gbx4ffP": {
+        "_id": "2gbx4ffP",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>By spending an hour whipping or bludgeoning herself while meditating on her failures and regrets, a pain taster gains a +2 enhancement bonus to Wisdom for 24 hours. The initial torture session for this routine involves inserting a long needle directly into the heart, causing massive internal hemorrhaging.</p>"
+    },
+    "tag": "discipleOfInsight"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "HxxDHOYkQsyOWFog": {
+          "group": {
+            "name": "painRoutine"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.9dGzzCa5N2FTAvin",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "oMFqYukfRJwjlqRP": {
+          "level": 5,
+          "group": {
+            "name": "painRoutineSecond"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.uCxsUNQyjqdfJbD5",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

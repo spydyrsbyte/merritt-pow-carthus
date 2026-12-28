@@ -1,0 +1,81 @@
+{
+  "_id": "AbnZha4lFNoPRxUU",
+  "_key": "!items!AbnZha4lFNoPRxUU",
+  "name": "Fortifying Reinforcements",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ohmt31Qwwd5nda3g",
+  "sort": 6019000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Blacksmith"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "vzkFpPOep2q0I3Hu": {
+        "_id": "vzkFpPOep2q0I3Hu",
+        "name": "Perform the Maintenance",
+        "sort": 0,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "you and [[max(1, 1 + @abilities.con.mod)]] allies"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "2KuGycPB": {
+        "_id": "2KuGycPB",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The blacksmith adds special herbal packets and additional temporary reinforcements to his and his allies armor making them heartier and more resistant; all creatures affected by this maintenance gain a +1 competence bonus to Fortitude saves, plus an additional +1 for every 5 class levels the blacksmith possesses.</p>"
+    },
+    "tag": "maintenanceFortifyingReinforcements",
+    "tags": [
+      "Maintenances"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "vzkFpPOep2q0I3Hu": {
+          "to": "targets",
+          "selfToo": true,
+          "max": "max(1, 1 + @abilities.con.mod) + 1",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.jlOfkc8RTbJrAQ3z",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

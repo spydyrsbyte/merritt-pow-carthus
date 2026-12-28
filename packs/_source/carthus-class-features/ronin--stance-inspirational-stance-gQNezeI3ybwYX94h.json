@@ -1,0 +1,86 @@
+{
+  "_id": "gQNezeI3ybwYX94h",
+  "_key": "!items!gQNezeI3ybwYX94h",
+  "name": "Inspirational Stance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "3nZqpGrlwy13sRUj",
+  "sort": 6013000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ronin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "LZGmko92SouDl3lG": {
+        "_id": "LZGmko92SouDl3lG",
+        "name": "Proclaim Honor and Glory",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "DBnqEB4a": {
+        "_id": "DBnqEB4a",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The Ronin loudly and proudly proclaims honor and glory to all those who follow him into battle. If the attack hits and deals damage, allies (including the Ronin) within 30 feet gain a competence bonus on attack rolls and weapon damage rolls until the end of the Ronin’s next turn. This bonus is equal to the number of dice in the Ronin’s Sudden Strike. If the attack was a critical hit, the bonuses last for a number of rounds equal to the Ronin’s critical modifier (2 rounds for a x2 weapon, 3 rounds for a x3 weapon, etc.)</p>"
+    },
+    "tag": "stanceInspirationalStance",
+    "tags": [
+      "Stance"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "LZGmko92SouDl3lG": {
+          "to": "allies",
+          "feet": 30,
+          "amount": {
+            "min": 1,
+            "max": "6",
+            "label": "rounds (critical hit: the critical multiplier)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.LO4kACn4BLWBSVRl",
+              "level": "ceil(@classLevel / 2)",
+              "duration": "@amount"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

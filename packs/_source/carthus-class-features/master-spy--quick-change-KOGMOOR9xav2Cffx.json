@@ -1,0 +1,84 @@
+{
+  "_id": "KOGMOOR9xav2Cffx",
+  "_key": "!items!KOGMOOR9xav2Cffx",
+  "name": "Quick Change",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "8X5K0MzHKEI0b93P",
+  "sort": 410000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Starting at 4th level, a master spy can assume a disguise in only 2d4 rounds by taking a –5 penalty on her Disguise check. This penalty drops to –2 at 8th level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Master Spy"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "nxgijeSKLgdQpUGC": {
+        "_id": "nxgijeSKLgdQpUGC",
+        "name": "Assume a Disguise (2d4 rounds)",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "2d4",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "k9dBR7N7": {
+        "_id": "k9dBR7N7",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "quickChange"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5o7fjm0bja3j6io2kc2fii"
+    },
+    "merritt-pow": {
+      "use": {
+        "nxgijeSKLgdQpUGC": {
+          "note": "Disguise penalty: [[-5 + 3 * gte(@classLevel, 8)]]."
+        }
+      }
+    }
+  }
+}

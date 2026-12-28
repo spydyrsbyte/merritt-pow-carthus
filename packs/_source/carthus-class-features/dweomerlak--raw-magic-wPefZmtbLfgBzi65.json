@@ -1,0 +1,75 @@
+{
+  "_id": "wPefZmtbLfgBzi65",
+  "_key": "!items!wPefZmtbLfgBzi65",
+  "name": "Raw Magic",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kC4DKKCTdD3EqkS0",
+  "sort": 1407000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 14th level, once per day a dweomerlak can channel raw magic into a spell-like effect. This is treated as a 7th-level spell with verbal and somatic components and a casting time of 1 round. Manipulating raw magic lets you create nearly any type of effect. For example, raw magic can do any of the following things.</p><ul><li>Duplicate any spell of 6th level or lower, provided the spell belongs to a class you have selected a blessing, bloodline, domain, hex inquisition, or school from using the magic art class feature (or from the druid spell list, if you have selected the wild shape magic art).</li></ul><ul><li>Duplicate any other spell of 4th level or lower</li></ul><ul><li>Undo the harmful effects of many spells, such as <em>insanity</em> (raw magic is treated as a <em>limited wish</em> for this purpose).</li></ul><ul><li>Produce any other effect whose power level is in line with the above effects.</li></ul><p>A duplicated spell allows saving throws and spell resistance as normal, but the save DC is for a 7th-level spell. When raw magic duplicates a spell with a material component, you must provide that component and an additional 1,500sp diamond material component.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "WhG8S5OngBGxYErs": {
+        "_id": "WhG8S5OngBGxYErs",
+        "name": "Duplicate a Spell",
+        "sort": 0,
+        "activation": {
+          "type": "round"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Q1H7J4QL": {
+        "_id": "Q1H7J4QL",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "rawMagic"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "n94z14vq"
+    },
+    "merritt-pow": {
+      "use": {
+        "WhG8S5OngBGxYErs": {
+          "note": "Save DC 17 + [[@abilities.int.mod]]"
+        }
+      }
+    }
+  }
+}

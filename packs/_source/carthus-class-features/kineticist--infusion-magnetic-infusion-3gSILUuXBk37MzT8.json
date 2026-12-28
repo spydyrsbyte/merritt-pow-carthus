@@ -1,0 +1,99 @@
+{
+  "_id": "3gSILUuXBk37MzT8",
+  "_key": "!items!3gSILUuXBk37MzT8",
+  "name": "Magnetic Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6064000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "Ld2lIAoVieYwDZpt": {
+        "target": "attack",
+        "text": "Magnetic Infusion: Whenever an infused blast deals damage to a foe, attacks made with metal weapons (including metal kinetic blasts) against that foe receive a +4 bonus until the end of your next turn, and the foe takes a -4 penalty on Reflex saving throws to avoid metallic obje"
+      }
+    },
+    "actions": {
+      "CAIaNuz1kw1FK4Tw": {
+        "_id": "CAIaNuz1kw1FK4Tw",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "61g8ytFX": {
+        "_id": "61g8ytFX",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Element(s) air or earth; Type substance infusion; Level 3; Burn 2</p><p>Associated Blasts acidic bolt, bioelectric, charged water, electric, lightning, metal, meteor,  plasma, quicksilver, thunder flash, thunderstorm</p><p>Saving Throw none</p><p>Your kinetic blast causes your foes to become mildly magnetic. Whenever an infused blast deals damage to a foe, attacks made with metal weapons (including metal kinetic blasts) against that foe receive a +4 bonus until the end of your next turn, and the foe takes a -4 penalty on Reflex saving throws to avoid metallic objects.</p>"
+    },
+    "tag": "infusionMagneticInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "CAIaNuz1kw1FK4Tw": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "2",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Ea1EyJTPZ6U4dc9q",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.9X9q7rSigakvfmxt"
+        ],
+        "not": []
+      }
+    }
+  }
+}

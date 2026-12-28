@@ -1,0 +1,86 @@
+{
+  "_id": "svH0tzdqRX5depG7",
+  "_key": "!items!svH0tzdqRX5depG7",
+  "name": "Song of strength",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kHfK3DJCnD1GECuH",
+  "sort": 617000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 6th level, a skald can use raging song to inspire his allies to superhuman feats of strength. Once each round while the skald uses this performance, allies within 60 feet who can hear the skald may add 1/2 the skald’s level to a Strength check or Strength-based skill check.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "baApcbj1g3Z2lRtN": {
+        "_id": "baApcbj1g3Z2lRtN",
+        "name": "Song of Strength",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "allies within 60 ft."
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "4f7iAJmM": {
+        "_id": "4f7iAJmM",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "tag": "songOfStrength"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kmn1y0drv3j6izf64devu"
+    },
+    "merritt-pow": {
+      "use": {
+        "baApcbj1g3Z2lRtN": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 1
+          },
+          "to": "allies",
+          "feet": 60,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.kd6Jt7lYLU2gQCFF",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

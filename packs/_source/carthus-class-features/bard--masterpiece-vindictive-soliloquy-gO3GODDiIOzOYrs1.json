@@ -1,0 +1,78 @@
+{
+  "_id": "gO3GODDiIOzOYrs1",
+  "_key": "!items!gO3GODDiIOzOYrs1",
+  "name": "Vindictive Soliloquy",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6074000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "BX8GxNO5JTiOvZkJ": {
+        "_id": "BX8GxNO5JTiOvZkJ",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "FoAP8fJm": {
+        "_id": "FoAP8fJm",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Vindictive Soliloquy (Act, Oratory, Sing)</strong></p><p>Your bombastic speech creates booming reverberations of sound.</p><p>Prerequisite: Perform (act), Perform (oratory), or Perform (sing) 10 ranks.</p><p>Cost: Feat or 4th-level bard spell known.</p><p>Effect: You provide an impassioned monologue from the point of view of a noble queen, voicing her inner turmoil at being betrayed by her own sister and calling for justice to strike from the heavens. If you perform this masterpiece with the Perform (sing) skill, it is a tempestuous aria instead of a rousing soliloquy.</p><p>Upon completing the performance, you may conjure bolts of lightning as though you had cast call lightning storm, except the bolts are made of elemental thunder and deal sonic damage rather than electricity damage. The bolts do not increase in damage if outdoors in a stormy area. Instead, in any environment, you may attempt a DC 25 Perform check as part of the standard action to call a bolt. If your Perform check is successful, that bolt deals 5d10 points of sonic damage instead of 5d6.</p><p>Use: 5 bardic performance rounds.</p><p>Action: 5 full rounds.</p>"
+    },
+    "tag": "masterpieceVindictiveSoliloquy",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "BX8GxNO5JTiOvZkJ": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 5
+          },
+          "note": "Action: 5 full rounds."
+        }
+      }
+    }
+  }
+}

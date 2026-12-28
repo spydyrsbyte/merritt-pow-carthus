@@ -1,0 +1,88 @@
+{
+  "_id": "qDquc6briv2ecBtj",
+  "_key": "!items!qDquc6briv2ecBtj",
+  "name": "Bloodrain",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "IMVMfKWPXETx56Pi",
+  "sort": 910000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 9th level, while his stigmata are bleeding, the vindicator's harmful channeled energy is accompanied by a burst of sacred or profane liquid energy, increasing the damage by 1d6. Creatures failing their saves against the channeled energy become sickened and take 1d6 points of bleed damage each round. Affected creatures can attempt a new save every round to end the sickened and bleed effects.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Holy Vindicator"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "8ZKGvIs7wSutO0zG": {
+        "_id": "8ZKGvIs7wSutO0zG",
+        "name": "Additional Channel Damage",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "FX6tc7Fk": {
+        "_id": "FX6tc7Fk",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "bloodrain"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5gxqqu111g3j6idqnqpp91"
+    },
+    "merritt-pow": {
+      "use": {
+        "8ZKGvIs7wSutO0zG": {
+          "when": {
+            "formula": "@dFlags.stigmata.on",
+            "text": "The stigmata must be bleeding."
+          },
+          "note": "Creatures that fail their save are sickened and take 1d6 bleed damage each round; a new save each round ends both."
+        }
+      }
+    }
+  }
+}

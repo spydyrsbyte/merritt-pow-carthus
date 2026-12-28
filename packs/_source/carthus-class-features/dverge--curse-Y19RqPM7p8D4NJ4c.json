@@ -1,0 +1,81 @@
+{
+  "_id": "Y19RqPM7p8D4NJ4c",
+  "_key": "!items!Y19RqPM7p8D4NJ4c",
+  "name": "Curse",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "bKLsmQnFr81gU83N",
+  "sort": 505000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Starting at 5th level, once per year as a standard action you can lay a powerful curse on someone who has wronged you (usually by stealing from you, injuring you, or killing a close relation). This functions like bestow curse (DC 15 + your Hit Dice + your Charisma modifier), except that the range is unlimited, and the spell is dismissible. You must be able to see or describe his target (for example, “the thief who took my gold, wherever he is” or “the one who killed Snorri”) and the target must be guilty of the injury you specify. Dwarves on the brink of falling in battle have been known to forego an attack in order to curse the enemy who is about to defeat them. Instead of targeting a person, you can choose to curse any item you personally have crafted; the curse then affects anyone possessing the item.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Dverge"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Q3PueSwDM1BsecLK": {
+        "_id": "Q3PueSwDM1BsecLK",
+        "name": "Lay a Curse",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "unlimited"
+        },
+        "target": {
+          "value": "one creature that wronged you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "15 + @attributes.hd.total + @abilities.cha.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "uhnFWgzf": {
+        "_id": "uhnFWgzf",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "curse"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clwietemh017k3j6fgvtp7yk7"
+    },
+    "merritt-pow": {
+      "use": {
+        "Q3PueSwDM1BsecLK": {
+          "note": "As bestow curse. Once per year."
+        }
+      }
+    }
+  }
+}

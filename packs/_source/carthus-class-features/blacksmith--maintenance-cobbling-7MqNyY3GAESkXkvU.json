@@ -1,0 +1,81 @@
+{
+  "_id": "7MqNyY3GAESkXkvU",
+  "_key": "!items!7MqNyY3GAESkXkvU",
+  "name": "Cobbling",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ohmt31Qwwd5nda3g",
+  "sort": 6018000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Blacksmith"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "FgSJ5K7Jr8lhHTDu": {
+        "_id": "FgSJ5K7Jr8lhHTDu",
+        "name": "Perform the Maintenance",
+        "sort": 0,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "you and [[max(1, 1 + @abilities.con.mod)]] allies"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ALhfDgTH": {
+        "_id": "ALhfDgTH",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The blacksmith reinforces his allies’ footwear, giving them a firmer tread and providing sturdier protection; the blacksmith and his allies ignore the first square of difficult terrain they enter each round; at 5th level and every five levels thereafter, they may ignore one additional square of difficult terrain each round.</p>"
+    },
+    "tag": "maintenanceCobbling",
+    "tags": [
+      "Maintenances"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "FgSJ5K7Jr8lhHTDu": {
+          "to": "targets",
+          "selfToo": true,
+          "max": "max(1, 1 + @abilities.con.mod) + 1",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Zp03lvd2ZGDrOjhU",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

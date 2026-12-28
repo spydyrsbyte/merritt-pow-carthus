@@ -1,0 +1,133 @@
+{
+  "_id": "kGEAnAd5vXEjh2sK",
+  "_key": "!items!kGEAnAd5vXEjh2sK",
+  "name": "Storm Shape",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "cNNfTZeOYQuUcnsP",
+  "sort": 203000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 2nd level, a Storm Kindler becomes a physical embodiment of the fury of the storm. As a standard action, she can transform herself into a whirlwind (as per the universal monster rule, <em>Pathfinder RPG Bestiary 306</em>) for a number of minutes per day equal to her Storm Kindler level. These minutes need not be consecutive, but must be spent in 1-minute increments. If the Storm Kindler is underwater when she uses this ability, she instead transforms into a vortex of the same size (this functions identically to the whirlwind ability, but can form only underwater and can’t leave the water). The Storm Kindler can breathe water while in vortex form. If the Storm Kindler does not have a fly or swim speed, she gains one (as appropriate to her new form) equal to her base land speed while in storm shape. With a fly speed, she has average maneuverability.</p><p>As a swift action, the Storm Kindler can change the height of her whirlwind form from a minimum of 10 feet tall to a maximum of 20 feet tall. At 4th level and every 2 levels thereafter, the maximum height of the whirlwind increases by 10 feet, to a maximum of 60 feet tall at 10th level.</p><p>The Storm Kindler can damage and trap Small or smaller creatures caught in her whirlwind, dealing lethal damage equal to her unarmed strike or any energy blast damage to each such creature that fails a Reflex save (DC = 10 + the Storm Kindler’s class level + the Storm Kindler’s Strength or half of Constitution modifier, whichever is higher) and lifting it into the air if it fails a second Reflex save. At 4th level and every 2 levels thereafter, the size of creatures the Storm Kindler can affect increases by one step, to a maximum of Huge at 8th level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Storm Kindler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Ct3IYB2FHHiiV0Fu": {
+        "_id": "Ct3IYB2FHHiiV0Fu",
+        "name": "Transform for a Minute",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      },
+      "ZMrdzCHdp47kWShc": {
+        "_id": "ZMrdzCHdp47kWShc",
+        "name": "Another Minute",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "aNUvo2P42EDSsbay": {
+        "_id": "aNUvo2P42EDSsbay",
+        "name": "Catch a Creature",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "a creature in the whirlwind"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + @class.unlevel + max(@abilities.str.mod, floor(@abilities.con.mod / 2))",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "DTy1LRPQ": {
+        "_id": "DTy1LRPQ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "@class.unlevel"
+    },
+    "tag": "stormShape"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "d7cdupop"
+    },
+    "merritt-pow": {
+      "use": {
+        "Ct3IYB2FHHiiV0Fu": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.664801cKQivueavb",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "aNUvo2P42EDSsbay": {
+          "note": "Failed save: damage of your unarmed strike or energy blast; a second failed save lifts it into the air."
+        }
+      }
+    }
+  }
+}

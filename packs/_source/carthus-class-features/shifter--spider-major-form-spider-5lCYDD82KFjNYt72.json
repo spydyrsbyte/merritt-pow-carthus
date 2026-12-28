@@ -1,0 +1,77 @@
+{
+  "_id": "5lCYDD82KFjNYt72",
+  "_key": "!items!5lCYDD82KFjNYt72",
+  "name": "Major Form (Spider)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6108000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "FnbXNHFpEkWJocWE": {
+        "_id": "FnbXNHFpEkWJocWE",
+        "name": "Take the Major Form",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "U2kepZGS": {
+        "_id": "U2kepZGS",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Your shape changes to that of a giant spider. While in this form, you gain darkvision with a range of 60 feet, tremorsense with a range of 10 feet, a climb speed of 30 feet, the web special attack, and a bite attack (1d6). At 8th level, you gain a +4 racial bonus on Perception checks, and the range of your tremorsense increases to 20 feet. At 15th level, you gain Improved Natural Attack (bite), and the range of your tremorsense increases to 30 feet.</p>"
+    },
+    "tag": "spiderMajorFormSpider",
+    "tags": [
+      "Spider"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "FnbXNHFpEkWJocWE": {
+          "level": 4,
+          "spend": {
+            "tag": "wildShape",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

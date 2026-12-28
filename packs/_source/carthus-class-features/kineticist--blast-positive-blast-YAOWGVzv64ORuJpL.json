@@ -1,0 +1,84 @@
+{
+  "_id": "YAOWGVzv64ORuJpL",
+  "_key": "!items!YAOWGVzv64ORuJpL",
+  "name": "Positive Blast",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1r9qp9D4MJBhrNXg",
+  "sort": 6023000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "IAmQqmqfnNNHhIkP": {
+        "_id": "IAmQqmqfnNNHhIkP",
+        "name": "Blast",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one target"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "rsak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2))d6 + max(0, floor(@abilities.con.mod / 2)) + 2 * min(@resources.burn.value, floor(@class.unlevel / 3))",
+              "types": [
+                "positive"
+              ]
+            }
+          ]
+        },
+        "touch": true,
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "attackBonus": "min(@resources.burn.value, floor(@class.unlevel / 3))"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> wood; <strong>Type</strong> simple blast (Sp); <strong>Level</strong> -; <strong>Burn</strong> 0</p><p><strong>Blast Type</strong> energy; <strong>Damage</strong> positive energy</p><hr><p>You blast your foe with positive energy. The positive energy damage from positive blast and its composites harms only undead and other creatures harmed by positive energy. It never heals creatures, even if they would be healed by positive energy, but it damages haunts and deals full damage to incorporeal undead.</p>"
+    },
+    "tag": "blastPositiveBlast",
+    "tags": [
+      "Simple Blasts"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3ZlEC46nM5VHbIyT"
+        ],
+        "not": []
+      }
+    }
+  }
+}

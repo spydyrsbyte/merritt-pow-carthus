@@ -1,0 +1,101 @@
+{
+  "_id": "u3L7KBnuXTHXswsS",
+  "_key": "!items!u3L7KBnuXTHXswsS",
+  "name": "Sen'ichi",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6031000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "aXuHCoOC8AmL0fa1": {
+        "_id": "aXuHCoOC8AmL0fa1",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "ocna2xwZb1ynW9to": {
+        "_id": "ocna2xwZb1ynW9to",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "8PfkkX95": {
+        "_id": "8PfkkX95",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtSenichi",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Scalykind</p><p>1st—magic fang, 2nd—animal trance, 3rd—greater magic fang, 4th—poison, 5th—animal growth, 6th—eyebite, 7th—creeping doom (takes the form of Diminutive-sized reptiles), 8th—animal shapes, 9th—shapechange</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "aXuHCoOC8AmL0fa1": {
+          "refill": {
+            "tag": "debtSenichi",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

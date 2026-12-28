@@ -1,0 +1,50 @@
+{
+  "_id": "HPO3w0UpUL6DlDU4",
+  "_key": "!items!HPO3w0UpUL6DlDU4",
+  "name": "AC Bonus (Monk)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BTLN1DCltMW4iIMP",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>When unarmored and unencumbered, the monk adds his Wisdom bonus (if any) to his AC and CMD. In addition, a monk gains a +1 bonus to AC and CMD at 4th level. This bonus increases by 1 for every four monk levels thereafter, up to a maximum of +5 at 20th level.</p><p>These bonuses to AC apply even against touch attacks or when the monk is flat-footed. He loses these bonuses when he is immobilized or helpless, when he wears any armor, when he carries a shield, or when he carries a medium or heavy load.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "3n8ckhwe": {
+        "_id": "3n8ckhwe",
+        "formula": "if(and(and(lt(@shield.type, 1), lt(@armor.type, 1)), lt(@attributes.encumbrance.level, 1)), 1) * (@abilities.wis.mod + floor(@class.unlevel / 4))",
+        "target": "cmd",
+        "type": "untyped"
+      },
+      "c1v782dm": {
+        "_id": "c1v782dm",
+        "formula": "if(and(and(lt(@shield.type, 1), lt(@armor.type, 1)), lt(@attributes.encumbrance.level, 1)), 1) * (@abilities.wis.mod + floor(@class.unlevel / 4))",
+        "target": "ac",
+        "type": "untyped"
+      }
+    },
+    "tag": "acBonus"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kkwiy0dml3j6ixjhf1l7w"
+    }
+  }
+}

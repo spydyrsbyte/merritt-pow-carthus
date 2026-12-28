@@ -1,0 +1,101 @@
+{
+  "_id": "TyKwSicUHOT2AD2j",
+  "_key": "!items!TyKwSicUHOT2AD2j",
+  "name": "Elymas",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6022000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "L6dCDmodmXkWqA49": {
+        "_id": "L6dCDmodmXkWqA49",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "oj85zSeYJUfGTngA": {
+        "_id": "oj85zSeYJUfGTngA",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "CgDLFrtw": {
+        "_id": "CgDLFrtw",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtElymas",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Trickery</p><p>1st—disguise self, 2nd—invisibility, 3rd—nondetection, 4th—confusion, 5th—false vision, 6th—mislead, 7th—screen, 8th—mass invisibility, 9th—time stop</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "L6dCDmodmXkWqA49": {
+          "refill": {
+            "tag": "debtElymas",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

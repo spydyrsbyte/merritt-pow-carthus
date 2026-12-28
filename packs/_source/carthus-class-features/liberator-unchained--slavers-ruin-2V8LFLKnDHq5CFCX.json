@@ -1,0 +1,49 @@
+{
+  "_id": "2V8LFLKnDHq5CFCX",
+  "_key": "!items!2V8LFLKnDHq5CFCX",
+  "name": "Slaver’s Ruin",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "GYkFRSx8kTKqwbcT",
+  "sort": 305000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The sight of imprisonment and slavery can drive a liberator into a righteous frenzy. At 3rd level, a Liberator gains a +2 bonus on weapon attack and damage rolls against targets he knows to be slavers or to own slaves. This bonus increases to +4 at 5th level. </p>"
+    },
+    "associations": {
+      "classes": [
+        "Liberator Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "slaversRuin"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "mvxpkhls"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "slaver": {
+          "label": "Slaver's Ruin: slaver or slave owner",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "attack": "2 + 2 * gte(@classLevel, 5)",
+          "damage": "2 + 2 * gte(@classLevel, 5)"
+        }
+      }
+    }
+  }
+}

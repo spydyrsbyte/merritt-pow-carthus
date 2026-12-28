@@ -1,0 +1,42 @@
+{
+  "_id": "mXGGPmQF5h9sT0uJ",
+  "_key": "!items!mXGGPmQF5h9sT0uJ",
+  "name": "Fierce Command",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "9ffVSYlnHBAR1rpT",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "tag": "fierceCommandBuff",
+    "description": {
+      "value": "<p>Extra weapon damage against the creature the flagbearer struck.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "fierce": {
+          "label": "Fierce Command: the struck creature",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "dice": {
+            "count": "min(5, floor(@item.level / 2))",
+            "size": "6"
+          }
+        }
+      }
+    }
+  }
+}

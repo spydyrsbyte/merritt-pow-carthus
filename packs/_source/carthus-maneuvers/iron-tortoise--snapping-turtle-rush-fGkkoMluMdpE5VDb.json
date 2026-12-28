@@ -1,0 +1,129 @@
+{
+  "_id": "fGkkoMluMdpE5VDb",
+  "_key": "!items!fGkkoMluMdpE5VDb",
+  "name": "Snapping Turtle Rush",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "w7fz5y40mfcFhs2F",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "iron-tortoise",
+    "level": 6,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Iron Tortoise (Strike)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> 2 Iron Tortoise Maneuvers</p>\n<p><strong>Initiation Action</strong> 1 full round action</p>\n<p><strong>Range</strong> One melee charge attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Saving Throw</strong> Reflex partial</p>\n<hr>\n<p>By charging forward to gain momentum, the martial disciple may make a powerful shield bash that may knock his foes to the ground, crippled with injuries. </p><p>The martial disciple must make a charge attack with a shield bash which if successful inflicts an additional 8d8 points of damage and knocks his foe prone on a failed Reflex save. The damage from this maneuver increases by 2d8 at 15th and 18th level. You do not provoke attacks of opportunity from the target of your charge. Additionally, instead of taking a -2 penalty to AC, you gain a +2 bonus to AC until the start of your next turn.</p>",
+      "summary": "Make a charge attack with your shield, strike inflicts additional damage and may knock opponent prone."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(8+2*gte(@initiator.level, 15)+2*gte(@initiator.level, 18))d8",
+      "damageTypes": [],
+      "activation": "full",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "ref",
+        "dc": "",
+        "description": "negates prone"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "tkFTuFBH": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Snapping Turtle Rush)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "1DXdV56J": {
+        "name": "Snapping Turtle Rush, until the start of your turn",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Snapping Turtle Rush",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "changes": {
+              "XOlOx2Cg": {
+                "_id": "XOlOx2Cg",
+                "formula": "2",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvj9di603kg03hcz3hm4ifp"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "ajdWcGwz": {
+          "any": true,
+          "label": "Charge",
+          "attack": "2",
+          "checked": true
+        }
+      }
+    }
+  }
+}

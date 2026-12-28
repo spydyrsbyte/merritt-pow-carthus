@@ -1,0 +1,76 @@
+{
+  "_id": "C86tBp8nYXE1vrgh",
+  "_key": "!items!C86tBp8nYXE1vrgh",
+  "name": "Altruistic Guardian",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "B2IGZtK75TcMQj2S",
+  "sort": 1011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 10th level, once per day when a spell or supernatural effect that allows spell resistance targets a Magaambyan arcanist’s allies or if they are within its area of effect, as an immediate action she can redirect the effects to herself. She can do this for a number of allies up to her Intelligence modifier, provided they are within 30 feet of her. The Magaambyan arcanist must attempt the appropriate saving throws for each ally, possibly attempting multiple saving throws against the same spell or effect. She takes all damage and suffers all conditions and other effects that her allies would have taken, possibly taking these multiple times. This protects allies only from damage and conditions they’d take at the time she spends the immediate action, not from any they might later suffer from a noninstantaneous spell or effect.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Magaambyan Arcanist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "5s9uzc2ntE58zT2o": {
+        "_id": "5s9uzc2ntE58zT2o",
+        "name": "Take the Effect for Your Allies",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "[[max(1, @abilities.int.mod)]] allies"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "9Tj3b2Ap": {
+        "_id": "9Tj3b2Ap",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "altruisticGuardian"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ols530dld3j6i4mhf8752"
+    },
+    "merritt-pow": {
+      "use": {
+        "5s9uzc2ntE58zT2o": {
+          "note": "Make the saving throws for each ally and take all damage and conditions."
+        }
+      }
+    }
+  }
+}

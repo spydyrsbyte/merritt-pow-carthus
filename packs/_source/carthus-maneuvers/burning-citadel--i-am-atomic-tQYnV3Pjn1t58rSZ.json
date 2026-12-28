@@ -1,0 +1,121 @@
+{
+  "_id": "tQYnV3Pjn1t58rSZ",
+  "_key": "!items!tQYnV3Pjn1t58rSZ",
+  "name": "I Am Atomic",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "eE2dSfXy5UKTRk98",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "burning-citadel",
+    "level": 8,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Burning Citadel (Strike)</p>\n<p><strong>Level</strong> 8</p>\n<p><strong>Initiation Action</strong> 1 full round action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>You unleash a massive blast of extreme heat and force in a large radius. Consume all stacks of immolate from yourself. </p><ul><li>The range of this blast is 10ft for every stack of immolate consumed</li><li>All creatures in the blast range take 2d6 fire damage for every stack consumed (max of 1.5x your initiator level d6) and gain one stack of immolate for every stack consumed.</li><li>All creatures damaged by this blast are subject to a bull rush from you with a +2 circumstance bonus for every stack consumed. This ignores the normal size limitations to bull rushes and does not provoke.</li></ul>",
+      "summary": "Unleash your immolation as a large explosion"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "full",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "oAJJp8OVfB80cWsS": {
+        "_id": "oAJJp8OVfB80cWsS",
+        "name": "Initiate",
+        "activation": {
+          "type": "full",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 3
+          }
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "0",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "zj7NDjXO": {
+        "text": "Radius 10 ft. per stack. Bull rush: [[1d20+@attributes.cmb.total]] +2 per stack.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ngfjdokh"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "JSiPcg3m": {
+          "any": true,
+          "label": "Stacks of immolation consumed",
+          "amount": "min(60,floor(1.5*@initiator))",
+          "dice": {
+            "count": "(2*@amount)",
+            "size": "6"
+          },
+          "damageTypes": [
+            "fire"
+          ],
+          "checked": true
+        }
+      }
+    }
+  }
+}

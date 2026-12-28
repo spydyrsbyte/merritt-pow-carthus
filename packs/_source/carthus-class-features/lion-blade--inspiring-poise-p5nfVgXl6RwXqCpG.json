@@ -1,0 +1,521 @@
+{
+  "_id": "p5nfVgXl6RwXqCpG",
+  "_key": "!items!p5nfVgXl6RwXqCpG",
+  "name": "Inspiring poise",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "t5ok615EX1vCag9V",
+  "sort": 115000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A Lion Blade gains a +2 competence bonus on checks with a skill of her choice for as long as she maintains the performance. The bonus increases to +4 at 5th level and +6 at 9th level. The performance is ended by any condition that imposes a penalty to her Dexterity score or immobilizes her.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Lion Blade"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "0L9laSJGiVGDKZSp": {
+        "_id": "0L9laSJGiVGDKZSp",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      },
+      "sfwx1lXtF4HldEvk": {
+        "_id": "sfwx1lXtF4HldEvk",
+        "name": "Maintain for Another Round",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "c0Eiq3kO": {
+        "_id": "c0Eiq3kO",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "inspiringPoise"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5joyfb0ggp3j6ixw0kdt60"
+    },
+    "merritt-pow": {
+      "use": {
+        "0L9laSJGiVGDKZSp": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "choose": [
+            {
+              "name": "Acrobatics",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "acr": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Appraise",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "apr": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Bluff",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "blf": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Climb",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "clm": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Craft",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "crf": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Diplomacy",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "dip": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Disable Device",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "dev": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Disguise",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "dis": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Escape Artist",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "esc": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Fly",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "fly": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Handle Animal",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "han": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Heal",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "hea": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Intimidate",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "int": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Knowledge (Arcana)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "kar": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Knowledge (Dungeoneering)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "kdu": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Knowledge (Engineering)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "ken": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Knowledge (Geography)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "kge": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Knowledge (History)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "khi": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Knowledge (Local)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "klo": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Knowledge (Nature)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "kna": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Knowledge (Nobility)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "kno": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Knowledge (Planes)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "kpl": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Knowledge (Religion)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "kre": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Linguistics",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "lin": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Perception",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "per": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Perform",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "prf": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Profession",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "pro": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Ride",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "rid": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Sense Motive",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "sen": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Sleight of Hand",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "slt": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Spellcraft",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "spl": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Stealth",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "ste": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Survival",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "sur": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Swim",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "swm": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Use Magic Device",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6IdKFSGih6lZq5IK",
+                  "level": "@classLevel",
+                  "values": {
+                    "umd": "1"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "sfwx1lXtF4HldEvk": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

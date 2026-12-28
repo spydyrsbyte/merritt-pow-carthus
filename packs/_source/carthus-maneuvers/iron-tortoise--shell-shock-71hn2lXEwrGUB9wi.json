@@ -1,0 +1,96 @@
+{
+  "_id": "71hn2lXEwrGUB9wi",
+  "_key": "!items!71hn2lXEwrGUB9wi",
+  "name": "Shell Shock",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "w7fz5y40mfcFhs2F",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "iron-tortoise",
+    "level": 5,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Iron Tortoise (Strike)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Prerequisites</strong> 2 Iron Tortoise Maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Saving Throw</strong> Reflex partial</p>\n<hr>\n<p>The Iron Tortoise disciple has in his arsenal a stout shield and strong arms, and a will to decisively win a battle. By bringing all of his strength to bear, the Iron Tortoise disciple steps up to his foe with a devastating shield bash that sends him flying. </p><p>Make a shield bash attempt which if successful inflicts an additional 5d8 damage which increases by 1d8 at 12th level and every 2 levels after and the target must make a reflex save. If they fail they are knocked 20 feet away in a horizontal direction of your choice, taking 1d6 damage per 5 feet they fail to move for being knocked into an obstacle, and land prone. If they succeed they are still pushed back 5 feet in a direction of your choice. </p><p>The target is pushed an additional 5 feet for every 3 Initiator Levels beyond 9 if they fail their save, or 5 feet for every 5 initiator levels beyond 10 if they succeed.</p>",
+      "summary": "Make a powerful shield bash that inflicts additional damage and may knock an opponent 20-ft. away"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((5 + max(0, 1 + floor((@initiator.level - 12) / 2))))d8",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "ref",
+        "dc": "",
+        "description": "reduces the push to 5 ft. and negates prone"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "4GjSAyLL": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Shell Shock)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "HDFLVXlq": {
+        "text": "Pushed [[20+5*max(0,floor((@initiator.level-9)/3))]] ft., [[5+5*max(0,floor((@initiator.level-10)/5))]] ft. on a save. Obstacle: [[1d6]] per 5 ft. not moved.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvj98of03k403hcci3tq0ke"
+    },
+    "merritt-pow": {}
+  }
+}

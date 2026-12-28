@@ -1,0 +1,111 @@
+{
+  "_id": "sTBOc9I0eeZaMId4",
+  "_key": "!items!sTBOc9I0eeZaMId4",
+  "name": "Maneuvers (Bloodrager)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "R4DYm0KYEOvk0q3U",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A bloodrager begins her career with knowledge of six martial maneuvers. The disciplines available to her are Steel Blade, Broken Blade, Elemental Flux, Piercing Thunder, Primal Fury, Shattered Mirror, and Thrashing Dragon. The bloodragers initiation modifier is charisma. See Path of War for how maneuvers work.</p><p>In order for the bloodrager to recover maneuvers, she must draw on the strength of her ancestors as a full-round action. When she does so, she recovers a number of expended maneuvers equal to her initiation modifier (minimum 2), and if she is fatigued as a result of her rage class feature, she can make a Fortitude save (DC 10 + the number of rounds the fatigue would last) to not become fatigued. If the bloodrager recovers at least 2 maneuvers from this they also recover 1 round of rage. Alternately, the bloodrager may focus inward and recover a single maneuver as a standard action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Bloodrager"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "fOrc2BTJJw9bISQB": {
+        "_id": "fOrc2BTJJw9bISQB",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "lDC0cA2s2sVYGyMu": {
+        "_id": "lDC0cA2s2sVYGyMu",
+        "name": "Recover Maneuvers (full round)",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "MEaGIBYE": {
+        "_id": "MEaGIBYE",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "tag": "maneuvers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv7n0qum0qha3j6gqqn89xtd"
+    },
+    "merritt-pow": {
+      "use": {
+        "fOrc2BTJJw9bISQB": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "lDC0cA2s2sVYGyMu": {
+          "recover": "max(2, @initiation)",
+          "refill": {
+            "tag": "bloodrageRounds",
+            "amount": 1
+          },
+          "note": "If you are fatigued from raging: Fortitude save, DC 10 + the rounds the fatigue would last, ends it."
+        }
+      },
+      "disciplines": {
+        "list": [
+          "steel-blade",
+          "broken-blade",
+          "elemental-flux",
+          "piercing-thunder",
+          "primal-fury",
+          "shattered-mirror",
+          "thrashing-dragon"
+        ]
+      }
+    }
+  }
+}

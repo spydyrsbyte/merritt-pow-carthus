@@ -1,0 +1,83 @@
+{
+  "_id": "fTp6xgGkDjsUjlgm",
+  "_key": "!items!fTp6xgGkDjsUjlgm",
+  "name": "Greater Oblivion (Quickened Feast of Ashes)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "5U2zP96oSHciO9tA",
+  "sort": 6020000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Soul Drinker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "otvXHM4el1UqoMEb": {
+        "_id": "otvXHM4el1UqoMEb",
+        "name": "Quickened Feast of Ashes",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "t5qmXYUD": {
+        "_id": "t5qmXYUD",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "greaterOblivionQuickenedFeastOfAshes",
+    "description": {
+      "value": "<p>Quickened Feast of Ashes at will as a spell-like ability for 3 soul points.</p>"
+    },
+    "tags": [
+      "Greater Oblivion"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "otvXHM4el1UqoMEb": {
+          "spend": {
+            "tag": "soulPool",
+            "cost": 3
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.NPZxLfF4RHTE5zSH"
+        ],
+        "not": []
+      }
+    }
+  }
+}

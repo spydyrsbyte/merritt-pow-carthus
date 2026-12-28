@@ -1,0 +1,114 @@
+{
+  "_id": "uEpt11caeIo54LCb",
+  "_key": "!items!uEpt11caeIo54LCb",
+  "name": "Maneuvers (Fighter)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "eGvqrotb2SV8432j",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A fighter begins her career with knowledge of six martial maneuvers. The disciplines available to her are Steel Blade, Golden Lion, Primal Fury, Scarlet Throne, Solar Wind, Thrashing Dragon, and either Piercing Thunder or Tempest Gale. The fighter's initiation modifier is intelligence. See Path of War for how maneuvers work.</p><p>For a fighter to recover expended maneuvers, he must perform one of two types of actions: a gambit action in which he gambles on his performance in battle (see Gambit below), or he may spend a standard action to recover a single readied maneuver of his choosing.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Fighter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "fBD0tOCUWeZafxlR": {
+        "_id": "fBD0tOCUWeZafxlR",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "oUe6lpBcop4aJPT6": {
+        "_id": "oUe6lpBcop4aJPT6",
+        "name": "Choose",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        }
+      }
+    },
+    "scriptCalls": {
+      "afy4EYFQ": {
+        "_id": "afy4EYFQ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      },
+      "oBPlIZTT": {
+        "_id": "oBPlIZTT",
+        "name": "Choose",
+        "value": "if (action.name !== \"Choose\") return;\nshared.reject = true;\ngame.modules.get(\"merritt-pow\").api.openChoices(item);",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "tag": "maneuvers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo3x4y0t000m03hc9aok9dta"
+    },
+    "merritt-pow": {
+      "use": {
+        "fBD0tOCUWeZafxlR": {
+          "recover": 1,
+          "recoverOnly": true
+        }
+      },
+      "disciplines": {
+        "list": [
+          "steel-blade",
+          "golden-lion",
+          "primal-fury",
+          "scarlet-throne",
+          "solar-wind",
+          "thrashing-dragon"
+        ],
+        "choice": [
+          {
+            "count": 1,
+            "options": [
+              "piercing-thunder",
+              "tempest-gale"
+            ],
+            "alignment": ""
+          }
+        ]
+      }
+    }
+  }
+}

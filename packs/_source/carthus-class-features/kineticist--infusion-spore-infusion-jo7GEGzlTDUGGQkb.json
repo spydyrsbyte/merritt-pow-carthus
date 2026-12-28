@@ -1,0 +1,108 @@
+{
+  "_id": "jo7GEGzlTDUGGQkb",
+  "_key": "!items!jo7GEGzlTDUGGQkb",
+  "name": "Spore Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6107000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "0xbI8cpEYukUBsGL": {
+        "target": "attack",
+        "text": "When using a wood kinetic blast against a creature infected by this infusion, you gain a +2 bonus on attack rolls, to saving throw DCs, and on caster level checks to overcome spell resistance."
+      },
+      "nogXiaQqFsuC8GEC": {
+        "target": "cl",
+        "text": "When using a wood kinetic blast against a creature infected by this infusion, you gain a +2 bonus on attack rolls, to saving throw DCs, and on caster level checks to overcome spell resistance."
+      }
+    },
+    "actions": {
+      "jCl5tr1WBQUP33nt": {
+        "_id": "jCl5tr1WBQUP33nt",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Fortitude negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "bPdXKIrK": {
+        "_id": "bPdXKIrK",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> wood; <strong>Type</strong> substance infusion; <strong>Level</strong> 5; <strong>Burn</strong> 3<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.nI1EC4e6FSmllJzj]{autumn}, @UUID[Compendium.pf1.class-abilities.Item.EPhQUeumcajhM96w]{spring}, @UUID[Compendium.pf1.class-abilities.Item.FBNw1GmX4x4L0KLs]{summer}, @UUID[Compendium.pf1.class-abilities.Item.NmJtPUtpCehLUcQh]{verdant}, @UUID[Compendium.pf1.class-abilities.Item.RPpRx5PCFJqHJgr2]{winter}, @UUID[Compendium.pf1.class-abilities.Item.EhVGGmeNtPvYXGbh]{wood}<br><strong>Saving Throw</strong> Fortitude negates</p><hr><p>Creatures that take piercing or slashing damage from your blast are infected with spores. If a target fails its Fortitude save, it takes 1d6 points of damage per round for 10 rounds as plants and fungi grow out of its body. At the end of that time, the target is exposed to the pulsing puffs disease. This infusion is a disease effect. When using a wood kinetic blast against a creature infected by this infusion, you gain a +2 bonus on attack rolls, to saving throw DCs, and on caster level checks to overcome spell resistance.</p><p><strong>Pulsing Puffs:</strong> Blast—injury; <em>save </em>Fort DC 18; <em>onset </em>1 minute; <em>frequency </em>1/day; <em>effect </em>1d6 Dex damage; <em>cure </em>2 consecutive saving throws.</p>"
+    },
+    "tag": "infusionSporeInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "jCl5tr1WBQUP33nt": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "3",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3ZlEC46nM5VHbIyT"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "_id": "FdctNyVaPJxf5hwA",
+  "_key": "!items!FdctNyVaPJxf5hwA",
+  "name": "Armored Marauder",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "zLmmXucAnN0raIIf",
+  "sort": 6028000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Slayer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Some elite slayers exchange leather and chain for plate when stalking prey. A slayer with this talent gains proficiency with heavy armor. In addition, the armor check penalty of any heavy armor the slayer wears is reduced by 1 for every 6 class levels he has.</p>"
+    },
+    "changes": {
+      "50bNxFUo": {
+        "_id": "50bNxFUo",
+        "formula": "if(eq(@armor.type, 3), -floor(@class.unlevel / 6))",
+        "target": "acpA",
+        "type": "untyped"
+      }
+    },
+    "tag": "slayerTalentsArmoredMarauder",
+    "tags": [
+      "Slayer Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

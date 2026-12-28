@@ -1,0 +1,118 @@
+{
+  "_id": "DTRMbA1CZ9g8TVdH",
+  "_key": "!items!DTRMbA1CZ9g8TVdH",
+  "name": "Whirlwind Fury",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "primal-fury",
+    "level": 4,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Strike)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> One Primal Fury maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Make an attack roll and compare it to the AC of any number of creatures within your reach. Each creature hit takes an extra 1d6 damage for every 4 initiator levels you possess. You may apply Vital Strike and similar abilities to the first creature you strike. At 12th level and every 4 levels after you may treat your reach as 5 higher for the purpose of this strike. If you make this strike with a two handed weapon you can improve the damage dice to d8.</p><p>When you initiate this strike you are Off-Guard until the start of your next turn.</p>",
+      "summary": "Strike all creatures in your reach"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "aUo3HmQa": {
+        "name": "Off-Guard",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Off-Guard",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "description": {
+              "value": "<p>Off-Guard.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "JrVAn5P2": {
+        "text": "Compare the attack roll with each creature within reach (+[[5*max(0,1+floor((@initiator.level-12)/4))]] ft.).",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "dp6hv024"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "T71m0bdg": {
+          "any": true,
+          "label": "Wielded in one hand",
+          "dice": {
+            "count": "(floor(@initiator/4))",
+            "size": "6"
+          },
+          "checked": true
+        },
+        "q0lbmlP5": {
+          "any": true,
+          "label": "Wielded in two hands",
+          "dice": {
+            "count": "(floor(@initiator/4))",
+            "size": "8"
+          }
+        }
+      }
+    }
+  }
+}

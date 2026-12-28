@@ -1,0 +1,70 @@
+{
+  "_id": "WxttDLDWCYNq4Ra7",
+  "_key": "!items!WxttDLDWCYNq4Ra7",
+  "name": "Philanthropic Magic",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6057000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "wtt9GjdF": {
+        "_id": "wtt9GjdF",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Whenever the arcanist targets one or more allies (excluding herself ) with a spell, she can expend 1 arcane point from her arcane reservoir in order to grant those allies a number of temporary hit points equal to the spell’s level. These temporary hit points stack with temporary hit points from other sources, but temporary hit points from multiple uses of this exploit don’t stack with each other. The temporary hit points last 1 minute per caster level or until expended.</p>"
+    },
+    "actions": {
+      "7tdyrc3u45qo50ej": {
+        "_id": "7tdyrc3u45qo50ej",
+        "activation": {
+          "type": "free",
+          "unchained": {
+            "type": "free"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "arcanistExploitsPhilanthropicMagic",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "7tdyrc3u45qo50ej": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

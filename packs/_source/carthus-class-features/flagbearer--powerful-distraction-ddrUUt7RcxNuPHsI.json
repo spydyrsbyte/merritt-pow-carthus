@@ -1,0 +1,78 @@
+{
+  "_id": "ddrUUt7RcxNuPHsI",
+  "_key": "!items!ddrUUt7RcxNuPHsI",
+  "name": "Powerful Distraction",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "9ffVSYlnHBAR1rpT",
+  "sort": 304000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3<sup>rd</sup> level, a Flagbearer can spend a move action waving his flag around distractingly. Creatures within the threatened area of the weapon the flag is affixed to take a penalty to Concentration checks equal to half the Flagbearer’s class level, which stacks with the Disruptive feat and similar effects. Additionally, a creature who takes any damage while suffering from this penalty suffer a spell failure chance of 5% x the Flagbearer’s class level. These penalties last until the Flagbearer’s next turn.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Flagbearer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "JIWTlk2LlkvUDG9p": {
+        "_id": "JIWTlk2LlkvUDG9p",
+        "name": "Wave the Flag",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "creatures in the threatened area"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "N6oN9xQL": {
+        "_id": "N6oN9xQL",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "powerfulDistraction"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clwbotpa0028p3j6ivsj9tedf"
+    },
+    "merritt-pow": {
+      "use": {
+        "JIWTlk2LlkvUDG9p": {
+          "to": "targets",
+          "max": 99,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Py09l6BA8FITVNZF",
+              "level": "@classLevel"
+            }
+          ],
+          "note": "Spell failure of [[5 * @classLevel]]% for a creature that takes damage."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "_id": "4l5i9mxXH2PYJTGf",
+  "_key": "!items!4l5i9mxXH2PYJTGf",
+  "name": "Cautious Rituals",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "thbszeUrgJBTVbth",
+  "sort": 404000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, once per day when beginning to cast a ritual as the primary caster, a ritualist can decide to cast the ritual as a cautious ritual. The DCs of a cautious ritual’s skill checks increase by half the ritual’s level (rounded down, minimum 1). However, if the ritual fails, there is a cumulative 10% chance per ritualist level (40% at 4th level, 50% at 5th level, and so on) that the ritual causes none of its usual failure or backlash effects. The ritual still causes backlash if it succeeds.</p><p>At 6th level, the ritualist’s successful cautious rituals do not cause any backlash to any of their secondary casters.</p><p>At 8th level, a ritualist can cast a cautious ritual without increasing the ritual’s skill check DCs.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Ritualist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "syNp62vsf5UgORxI": {
+        "_id": "syNp62vsf5UgORxI",
+        "name": "Cast as a Cautious Ritual",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "EysgXEv5": {
+        "_id": "EysgXEv5",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "cautiousRituals"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5nemry06bc3j6iosffdiwc"
+    },
+    "merritt-pow": {
+      "use": {
+        "syNp62vsf5UgORxI": {
+          "note": "Chance that a failure has no effect: [[10 * @classLevel]]%."
+        }
+      }
+    }
+  }
+}

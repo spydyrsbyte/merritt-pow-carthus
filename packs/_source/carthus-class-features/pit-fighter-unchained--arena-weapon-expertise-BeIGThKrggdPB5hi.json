@@ -1,0 +1,49 @@
+{
+  "_id": "BeIGThKrggdPB5hi",
+  "_key": "!items!BeIGThKrggdPB5hi",
+  "name": "Arena Weapon Expertise",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "FoFi3gJUaGHplRpO",
+  "sort": 202000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 2nd level, when using a weapon with the performance quality, a pit fighter gains a +1 bonus on damage rolls and on attack rolls made to confirm critical hits. This bonus increases to +2 at 4th level and to +3 at 6th level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pit Fighter Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "arenaWeaponExpertise"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "e6j8vi4d"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "arena": {
+          "label": "Arena Weapon Expertise: weapon with the performance quality",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "damage": "1 + gte(@classLevel, 4) + gte(@classLevel, 6)",
+          "confirm": "1 + gte(@classLevel, 4) + gte(@classLevel, 6)"
+        }
+      }
+    }
+  }
+}

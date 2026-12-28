@@ -1,0 +1,137 @@
+{
+  "_id": "OV9FgNbleqDl6yCz",
+  "_key": "!items!OV9FgNbleqDl6yCz",
+  "name": "Black Wind",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "ArXdOsaPxZJzTvW9",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "tempest-gale",
+    "level": 8,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Tempest Gale (Strike)</p>\n<p><strong>Level</strong> 8</p>\n<p><strong>Prerequisites</strong> Two Tempest Gale maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> medium range</p>\n<p><strong>Target</strong> medium range line</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>You unleash a mighty shot that thunders through enemy lines, knocking aside any in its path. When you initiate this maneuver, you create a medium range line that deals 16d8 points of damage which increases by 1d8 every level after 16th. Creatures caught in the line can make a Reflex save to take half damage. Any creature that fails its Reflex save must also succeed at a Fortitude save with the same DC or become dazed for one round.</p>",
+      "summary": "Shoot your weapon in a line, dealing extra damage. Creatures that fail their saves must also make a Fortitude save or become dazed for one round."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "n6weNUrEtQA2fncc": {
+        "_id": "n6weNUrEtQA2fncc",
+        "name": "Initiate",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(16+max(0,@initiator.level-16))d8",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "line",
+          "size": "100+10*@initiator.level",
+          "origin": {
+            "self": true
+          }
+        },
+        "range": {
+          "units": "medium"
+        },
+        "target": {
+          "value": "medium range line"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "ref",
+          "dc": "@initiator.dc",
+          "description": "half; on a failure also @Save[fort;dc=@initiator.dc] negates dazed"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "7YBBPMTv": {
+        "name": "Dazed, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Dazed (Black Wind)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "dazed"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6q0e8g015x03hc8y2p4f54"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "_id": "lbYZwf3KfYvpxOil",
+  "_key": "!items!lbYZwf3KfYvpxOil",
+  "name": "Wood Soldiers",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EmhExrN5fVC6lq5a",
+  "sort": 6194000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "JYGTzPFyUaEFs3GS": {
+        "target": "attack",
+        "text": "Wood Soldiers: If you have summer blast, one of your golems is healed by fire damage, is vulnerable to cold, and deals 1d6 extra points of fire damage on slam attacks and when splintering."
+      }
+    },
+    "actions": {
+      "4S74dfCQqh724m4X": {
+        "_id": "4S74dfCQqh724m4X",
+        "name": "Use",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "xt0jtj0o": {
+        "_id": "xt0jtj0o",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> wood; <strong>Type</strong> utility (Su); <strong>Level</strong> 8; <strong>Burn</strong> 1</p><hr><p>Your presence animates surrounding plant life and causes it to fight by your side. Each time you recover burn, you automatically use this ability once and ignore the burn cost. This functions as @UUID[Compendium.pf1.spells.9fd7mcoint902oyb]{Wooden Phalanx}, except you always animate four golems, and the duration lasts until the next time you recover burn.</p><p>If you have @UUID[Compendium.pf1.class-abilities.Item.EPhQUeumcajhM96w]{spring blast}, one of your golems gains a 30-foot fly speed (average maneuverability).</p><p>If you have @UUID[Compendium.pf1.class-abilities.Item.FBNw1GmX4x4L0KLs]{summer blast}, one of your golems is healed by fire damage, is vulnerable to cold, and deals 1d6 extra points of fire damage on slam attacks and when splintering.</p><p>If you have @UUID[Compendium.pf1.class-abilities.Item.nI1EC4e6FSmllJzj]{autumn blast}, one of your golems gains a 20-foot burrow speed.</p><p>If you have @UUID[Compendium.pf1.class-abilities.Item.RPpRx5PCFJqHJgr2]{winter blast}, one of your golems deals 1d6 extra points of cold damage on its slam attacks and when splintering. Each of the above modifications must apply to a different golem.</p>"
+    },
+    "tag": "utilityWoodSoldiers",
+    "tags": [
+      "Utility Wild Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "4S74dfCQqh724m4X": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 16,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3ZlEC46nM5VHbIyT"
+        ],
+        "not": []
+      }
+    }
+  }
+}

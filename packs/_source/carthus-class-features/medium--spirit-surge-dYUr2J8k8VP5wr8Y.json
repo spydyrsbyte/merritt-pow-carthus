@@ -1,0 +1,125 @@
+{
+  "_id": "dYUr2J8k8VP5wr8Y",
+  "_key": "!items!dYUr2J8k8VP5wr8Y",
+  "name": "Spirit Surge",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "c4K6ivlzFKCZ3ta2",
+  "sort": 104000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>After failing a d20 roll that was modified by his spirit bonus, a medium can allow his spirit to gain 1 additional point of influence over him in order to add 1d6 to the check’s result without taking an action. This can cause the check to succeed instead of fail. The medium must be conscious and aware to use this ability, and he can use this ability at most once per round. At 10th level, the medium’s spirit surge die increases to 1d8, and at 20th level it increases to 1d10.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Medium"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "KaIxeL0K2DAVvrPA": {
+        "_id": "KaIxeL0K2DAVvrPA",
+        "name": "Surge",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d(6 + 2 * gte(@class.unlevel, 10) + 2 * gte(@class.unlevel, 20))",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      },
+      "EPM1uOp1naAAKLVg": {
+        "_id": "EPM1uOp1naAAKLVg",
+        "name": "Surge without Influence (Taboo)",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d(6 + 2 * gte(@class.unlevel, 10) + 2 * gte(@class.unlevel, 20))",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "IVTj8Qnh": {
+        "_id": "IVTj8Qnh",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "spiritSurge"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kkatd0dl13j6ixuvw820q"
+    },
+    "merritt-pow": {
+      "use": {
+        "KaIxeL0K2DAVvrPA": {
+          "refill": {
+            "tag": "influence",
+            "amount": "1"
+          },
+          "note": "Add the die to the failed d20 roll. The spirit gains 1 point of influence."
+        },
+        "EPM1uOp1naAAKLVg": {
+          "spend": {
+            "tag": "taboo",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

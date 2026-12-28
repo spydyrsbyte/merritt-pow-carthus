@@ -1,0 +1,96 @@
+{
+  "_id": "etl9ebKqbkt28P4H",
+  "_key": "!items!etl9ebKqbkt28P4H",
+  "name": "Baleful Orb",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6307000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "wDxzFwJIjt2u8gko": {
+        "_id": "wDxzFwJIjt2u8gko",
+        "name": "Baleful Orb",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, floor(@class.unlevel / 2)))d6",
+              "types": [
+                "cold",
+                "electric"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + gte(@class.unlevel, 10)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The maddening glow of the nocturnal orb is yours to control. You call down a 10-ft. burst of moonlight within 60 feet. Creatures caught in the burst take 1d6 cold and electricity damage per two oracle levels. A successful Reflex save halves the damage. You may use this ability once per day plus one additional time per day at 10th level.</p><p>At 10th level, the light is so bright that creatures in the burst are confused for 1 round.</p><p>At 15th level, creatures that fail their saving throw are stunned for 1 round.</p>"
+    },
+    "tag": "lunarMysteryBalefulOrb",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.BaGqZdeMasezyD5c"
+        ],
+        "not": []
+      }
+    }
+  }
+}

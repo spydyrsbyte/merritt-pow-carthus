@@ -1,0 +1,112 @@
+{
+  "_id": "xUhprXmblfCuCwvy",
+  "_key": "!items!xUhprXmblfCuCwvy",
+  "name": "Black Dog’s Due",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "yA29ROidH7wBuhzr",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "cursed-razor",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [
+      "curse"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Cursed Razor (Strike) [curse]</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One cursed razor maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>This vicious strike preys upon the weak and persecuted. Make a melee attack. If it hits, it deals weapon damage as normal plus an additional 2d6 points of damage, +1d6 for every 3 initiator levels you possess past 6th, and the target must succeed at a Reflex save (DC 13 + your initiation modifier) or be knocked prone. </p><p>If the target is flanked (either by you or by other creatures), this strike’s additional damage increases to 4d6 +2d6 damage for every 3 initiator levels you possess past 6th.</p>",
+      "summary": "Your melee attack deals bonus damage and may knock the target prone. This strike deals an additional bonus damage against flanked creatures."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "ref",
+        "dc": "",
+        "description": "negates prone"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "8y3lTz2n": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Black Dog’s Due)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvardny02k103hc52d8g9df"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "F2hncedL": {
+          "any": true,
+          "label": "Target not flanked",
+          "dice": {
+            "count": "(2+max(0,floor((@initiator-6)/3)))",
+            "size": "6"
+          },
+          "checked": true
+        },
+        "kHMTYaNd": {
+          "any": true,
+          "label": "Target flanked",
+          "dice": {
+            "count": "(4+2*max(0,floor((@initiator-6)/3)))",
+            "size": "6"
+          }
+        }
+      }
+    }
+  }
+}

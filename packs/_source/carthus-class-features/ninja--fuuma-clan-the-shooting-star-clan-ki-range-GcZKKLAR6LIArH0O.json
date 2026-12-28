@@ -1,0 +1,77 @@
+{
+  "_id": "GcZKKLAR6LIArH0O",
+  "_key": "!items!GcZKKLAR6LIArH0O",
+  "name": "Ki Range",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6341000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "6dQ0lhdHD4tlZUN1": {
+        "_id": "6dQ0lhdHD4tlZUN1",
+        "name": "Ki Range",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "max(1, @class.unlevel)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "DopBS28A": {
+        "_id": "DopBS28A",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Fuuma ninja increases the range at which she can apply her sneak attack damage to the first range increment of a weapon she is using if it's higher than 30 ft. By spending a point of Ki as a swift action, a Fuuma ninja improves the range increment of her ranged and thrown weapons by an additional 20 ft. for a number of rounds equal to her ninja level.</p>"
+    },
+    "tag": "fuumaClanTheShootingStarClanKiRange",
+    "tags": [
+      "Fuuma Clan -The Shooting Star Clan"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "6dQ0lhdHD4tlZUN1": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

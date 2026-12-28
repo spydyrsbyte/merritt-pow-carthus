@@ -1,0 +1,100 @@
+{
+  "_id": "EtP3GGtA9DfAg16m",
+  "_key": "!items!EtP3GGtA9DfAg16m",
+  "name": "Strike of the Royal Guardian",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "OchKN6Lutrno5wTM",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "eternal-guardian",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [
+      "curse"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Eternal Guardian (Strike) [curse]</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p><em>Some foes may slip past your guard, but as a disciple of the Eternal Guardian, you have other ways to minimize their threat, afflicting your enemies with an agonizing curse that cripples their attacks. </em></p><p>Make an attack. It deals +2d6 damage, +1d6 per 4 Initiator Levels beyond 4, curses the target, and the target takes a -2 penalty, -1 per 4 Initiator Levels you have beyond 4, on damage rolls with weapon attacks for as long as they’re cursed. </p><p>If an affected target does not make an attack during its turn, it can make a Will save (DC 12 + your initiation modifier) to end this effect. If the target prostrates itself (treated as dropping prone) and grovels for a full round, the curse is automatically removed.</p>",
+      "summary": "Your attack reduces your opponent’s damage and curses them."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "(2+max(0,floor((@initiator.level-4)/4)))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "after a turn without an attack: ends the effect"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "dFDRCheU": {
+        "name": "Cursed, weapon damage penalty",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Cursed, weapon damage penalty",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Cursed.</p>"
+            },
+            "changes": {
+              "D7yiq4ID": {
+                "_id": "D7yiq4ID",
+                "formula": "-(2+max(0,floor((@initiator-4)/4)))",
+                "target": "wdamage",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvd3ecb030j03hcfv3rzujq"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "_id": "jqqgF4E8FaSoNzVj",
+  "_key": "!items!jqqgF4E8FaSoNzVj",
+  "name": "Domain Specialization (Fire)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kmkVWiqcTOm4Umcp",
+  "sort": 6016000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Divine Scion Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "rjwXfy6J": {
+        "_id": "rjwXfy6J",
+        "formula": "4",
+        "target": "skill.acrobatics",
+        "type": "sacred"
+      }
+    },
+    "actions": {
+      "nr701OJjDfSPCCwK": {
+        "_id": "nr701OJjDfSPCCwK",
+        "name": "Flame Arrow",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "4hPixzBW": {
+        "_id": "4hPixzBW",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "domainSpecializationFire",
+    "description": {
+      "value": "<p>flame arrow 1/day; +4 on Acrobatics checks</p>"
+    },
+    "tags": [
+      "Domain Specialization"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "nr701OJjDfSPCCwK": {
+          "note": "Caster level [[@attributes.hd.total]]."
+        }
+      }
+    }
+  }
+}

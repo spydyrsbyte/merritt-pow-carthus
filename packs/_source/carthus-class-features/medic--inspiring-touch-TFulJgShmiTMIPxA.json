@@ -1,0 +1,42 @@
+{
+  "_id": "TFulJgShmiTMIPxA",
+  "_key": "!items!TFulJgShmiTMIPxA",
+  "name": "Inspiring Touch",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sYzrDcL8wWTSrZqb",
+  "sort": 4028000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "tag": "inspiringTouch",
+    "tags": [
+      "Medical Practice"
+    ],
+    "description": {
+      "value": "<p><strong>Prerequisites:</strong> Triage class feature</p><p>As a free action, the medic adds temporary hit points (temp HP) to their triage class feature when using it to heal damage. Affected targets gain 1 temporary hit point per medic level for a duration of 1 round + her initiation modifier. The medic can use this ability a number of times per day equal to 3 + her initiation modifier.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Medic"
+      ]
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "max(1, 3 + @abilities.int.mod)"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "expertise": "inspiringTouch",
+      "triageOption": {
+        "scope": "use"
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "_id": "BuarBlOjlyQa2yCR",
+  "_key": "!items!BuarBlOjlyQa2yCR",
+  "name": "From the Grave (minor)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6027000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "YuFU0HqjpcCZAGUA": {
+        "target": "skill.disguise",
+        "text": "From the Grave: +4 bonus"
+      },
+      "JRbg4k33NTMQixqh": {
+        "target": "skill.intimidate",
+        "text": "From the Grave: +4 bonus"
+      }
+    },
+    "actions": {
+      "7lhVGNqwkCLC5YFT": {
+        "_id": "7lhVGNqwkCLC5YFT",
+        "name": "From the Grave",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "fsiLFGAd": {
+        "_id": "fsiLFGAd",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 1st level, you can take on a corpse-like visage for 1 minute, making you more intimidating and giving you undead-like protection from harm. You gain a +4 bonus on Disguise checks to resemble an undead creature and on Intimidate checks, as well as a +2 profane bonus on saving throws against disease, mind-affecting effects, paralysis, poison, and stun.</p>"
+    },
+    "tag": "deathFromTheGraveMinor",
+    "tags": [
+      "Death"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "7lhVGNqwkCLC5YFT": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

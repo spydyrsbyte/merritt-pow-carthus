@@ -1,0 +1,104 @@
+{
+  "_id": "Y4dwTpklqOVxxGyp",
+  "_key": "!items!Y4dwTpklqOVxxGyp",
+  "name": "Toxic Infusion, Greater",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6137000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "OZwsxPYG0qNY2l9k": {
+        "target": "damage",
+        "text": "Toxic Infusion, Greater: Creatures that take piercing or slashing damage from your blast are exposed to your poison."
+      }
+    },
+    "actions": {
+      "PCkBPSgkrwZs03yK": {
+        "_id": "PCkBPSgkrwZs03yK",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Fortitude negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "AjDEP7H3": {
+        "_id": "AjDEP7H3",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> wood; <strong>Type</strong> substance infusion; <strong>Level</strong> 7; <strong>Burn</strong> 4<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.0zuagyf9TpR2OlyB]{toxic infusion}<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.nI1EC4e6FSmllJzj]{autumn}, @UUID[Compendium.pf1.class-abilities.Item.EPhQUeumcajhM96w]{spring}, @UUID[Compendium.pf1.class-abilities.Item.FBNw1GmX4x4L0KLs]{summer}, @UUID[Compendium.pf1.class-abilities.Item.NmJtPUtpCehLUcQh]{verdant}, @UUID[Compendium.pf1.class-abilities.Item.RPpRx5PCFJqHJgr2]{winter}, @UUID[Compendium.pf1.class-abilities.Item.EhVGGmeNtPvYXGbh]{wood}<br><strong>Saving Throw</strong> Fortitude negates</p><hr><p>Your plant toxin is more virulent. Each time you use this infusion, choose a physical ability score. Creatures that take piercing or slashing damage from your blast are exposed to your poison.</p><p><strong>Blast</strong>—injury; <em>save </em>Fort; <em>frequency </em>1/round for 6 rounds; <em>effect </em>1d2 damage to the chosen ability score; <em>cure </em>2 consecutive saves.</p>"
+    },
+    "tag": "infusionToxicInfusionGreater",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "PCkBPSgkrwZs03yK": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "4",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 14,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3ZlEC46nM5VHbIyT"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "_id": "JqwKDeZmINpohTOi",
+  "_key": "!items!JqwKDeZmINpohTOi",
+  "name": "Infernal Resistance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5128000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 4th level, you gain fire resistance 5, as well as a +2 bonus on saving throws against poison. At 8th level, your fire resistance increases to 10, and the bonus on saving throws against poison increases to +4.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "contextNotes": {
+      "uBdV7DYCFNsmy83A": {
+        "target": "fort",
+        "text": "+[[ifelse(gte(@class.unlevel, 8), 4, 2)]] against poison."
+      }
+    },
+    "eres": [
+      {
+        "formula": "ifelse(gte(@class.unlevel, 8), 10, 5)",
+        "types": [
+          "fire"
+        ]
+      }
+    ],
+    "tags": [
+      "4th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.VfmY5X7LhfwYeP6I"
+        ],
+        "not": []
+      }
+    }
+  }
+}

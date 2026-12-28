@@ -1,0 +1,77 @@
+{
+  "_id": "LWbIfhYZpzjfGysK",
+  "_key": "!items!LWbIfhYZpzjfGysK",
+  "name": "Weakened",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xz4ermcQZGwBQSLT",
+  "sort": 6011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Rogue"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "4EBsVKK6OTeHBnJZ": {
+        "_id": "4EBsVKK6OTeHBnJZ",
+        "name": "Debilitate the Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "creature that took sneak attack damage"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "uD7P6vhN": {
+        "_id": "uD7P6vhN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The target takes a –1 penalty on saving throws. In addition, the target takes an additional –1 penalty on saving throws provoked by rogue. At 10th level and 16th level, the penalty on saving throws provoked by the rogue increases by –1 (to a total maximum of –4).</p>"
+    },
+    "tag": "weakened"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "4EBsVKK6OTeHBnJZ": {
+          "to": "target",
+          "replaces": [],
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.SlLISJOwzlXm4mPP",
+              "unique": true
+            }
+          ],
+          "note": "A creature has one of these penalties at a time; more sneak attacks add 1 round."
+        }
+      }
+    }
+  }
+}

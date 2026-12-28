@@ -1,0 +1,127 @@
+{
+  "_id": "OK9AU1XjVDhjLJWa",
+  "_key": "!items!OK9AU1XjVDhjLJWa",
+  "name": "Feel The Wind",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "GjNjrUysnldRtNfh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "solar-wind",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Solar Wind (Boost)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> One round</p>\n<hr>\n<p>By studying the wind and air around him, the Solar Wind disciple learns to overcome his surrounding’s difficulties when using ranged weapons and may fire true. For the duration of this maneuver you reduce all environmental penalties for ranged attacks (such as high winds, storm and rain, natural or magically created) by your initiator modifier + half your initiator level. Any such attack that’d make ranged attacks impossible is instead treated as a -10 penalty (and reduced by this boost as appropriate). This is a supernatural ability.</p>",
+      "summary": "Overcome environmental difficulties for ranged combat."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "Wfs3QEA07g32hS4G": {
+        "_id": "Wfs3QEA07g32hS4G",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "ypjwh6Tz": {
+        "name": "Feel The Wind, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Feel The Wind",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "0DXR2Pif": {
+                  "label": "Offsets penalties from wind and weather",
+                  "amount": "@initiation+floor(@initiator / 2)",
+                  "attack": "@amount",
+                  "types": [
+                    "rwak",
+                    "twak"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnu33j1m00ck03hc89m8zj7x"
+    },
+    "merritt-pow": {}
+  }
+}

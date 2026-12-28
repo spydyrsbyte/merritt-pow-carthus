@@ -1,0 +1,74 @@
+{
+  "_id": "yeJ34ACc8G2EaW6e",
+  "_key": "!items!yeJ34ACc8G2EaW6e",
+  "name": "Tales of Twisting Steel",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6055000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "u7buXcLs61aZGr1Y": {
+        "_id": "u7buXcLs61aZGr1Y",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "CewtiId9": {
+        "_id": "CewtiId9",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Tales of Twisting Steel (Act, Oratory)</strong></p><p>This medley of tales inspires listeners to new heights of bravery and self sacrifice.</p><p>Prerequisite: Perform (act) 3 ranks or Perform (oratory) 3 ranks.</p><p>Cost: Feat or 2nd-level bard spell known.</p><p>Effect: This collection includes the stories of The Big Sky, The Rabbit Prince, and The Sickness, among others. When you complete the performance, choose one adjacent creature. You and that creature are affected as if you had cast shield other.</p><p>Use: 3 bardic performance rounds.</p><p>Action: 3 rounds.</p>"
+    },
+    "tag": "masterpieceTalesOfTwistingSteel",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "u7buXcLs61aZGr1Y": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 3
+          },
+          "note": "Action: 3 rounds."
+        }
+      }
+    }
+  }
+}

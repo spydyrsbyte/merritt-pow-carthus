@@ -1,0 +1,141 @@
+{
+  "_id": "FzmAP8bYRaIiC2qp",
+  "_key": "!items!FzmAP8bYRaIiC2qp",
+  "name": "Blood Pool",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0hmGW7K68THN69MP",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 1st level, a bloatmage gains a pool of blood points, representing an overload of her system with excess blood to extend her arcane abilities beyond their normal level. A bloatmage’s normal pool of blood points is equal to her bloatmage level. Blood points can be spent at the time of casting to cast a spell without using that spell’s spell slot. The spell slot remains unused (for spontaneous casters), or the spell is recalled as if it had not been cast (for spellcasters who prepare spells). Retaining a spell or spell slot in this manner costs a number of blood points equal to the spell’s level, and these points must be spent at the time of casting. Blood points do not give spellcasters access to spells they don’t already know or have prepared.</p><p>In addition, the bloatmage may push herself via her bloat ability in order to gain a number of extra blood points, but such exertion is a dangerous gamble. If the bloatmage’s current number of blood points is greater than her class level but less than or equal to twice her class level, she gains the sickened condition. If her exertions push her beyond twice her normal blood point level, she immediately flies into a homicidal rage, striking out randomly with her most damaging attacks and abilities at friends and foes alike for 1d6 rounds or until her blood pool is reduced to 0 (whichever comes first). At the end of the rage, her blood points drop to 0, her hit points drop to –1, and she begins dying.</p><p>Each day, when the bloatmage rests to regain spells, she regains blood points up to her class level but not beyond (so if her bloatmage level is 5 but she currently has 8 points, she remains at 8 until she spends the extra points).</p><p>Some bloatmages conduct constant rituals involving leeches or exsanguination in an attempt to regulate their systems. These rituals, which must be undertaken daily during spell preparation, give the bloatmage the option of subtracting 1 point from any bloating rolls (see below) after the results are known, but at the price of a non-cumulative –2 penalty to Constitution. This penalty cannot be removed, save by the bloatmage abandoning the rituals for a day (also during spell preparation), which removes it immediately. <br>🎲 At 5th and 10th Level, a Bloatmage can take an additional -2 penalty to Constitution to subtract an additional point from a bloating roll(To a maximum of -6 to Constitution to subtract 3 points from a bloating roll at level 10).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Bloatmage"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "kaJz0V98UzWnHwY5": {
+        "target": "effect",
+        "text": "Sickened while you have more than [[@class.unlevel]] blood points."
+      }
+    },
+    "actions": {
+      "98MZksSfFdHg1Ip0": {
+        "_id": "98MZksSfFdHg1Ip0",
+        "name": "Cast without Spending the Slot",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "FbHphd57eUAfZS9b": {
+        "_id": "FbHphd57eUAfZS9b",
+        "name": "Rest: Fill to Your Level",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "INr16cnLow0DZZHL": {
+        "_id": "INr16cnLow0DZZHL",
+        "name": "Homicidal Rage Ends",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Ta6jIBRF": {
+        "_id": "Ta6jIBRF",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 1,
+      "maxFormula": "2 * @class.unlevel"
+    },
+    "tag": "bloodPool",
+    "showInCombat": true
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5j3rn409263j6i5udqtoau"
+    },
+    "merritt-pow": {
+      "use": {
+        "98MZksSfFdHg1Ip0": {
+          "amount": {
+            "min": 1,
+            "max": "@item.uses.value",
+            "label": "spell level (blood points)"
+          },
+          "spend": {
+            "tag": "bloodPool",
+            "cost": "@amount"
+          }
+        },
+        "FbHphd57eUAfZS9b": {
+          "refill": {
+            "tag": "bloodPool",
+            "amount": "max(0, @classLevel - @item.uses.value)"
+          }
+        },
+        "INr16cnLow0DZZHL": {
+          "note": "Blood points drop to 0, hit points to -1, and you are dying. The rage lasts [[1d6]] rounds."
+        }
+      }
+    }
+  }
+}

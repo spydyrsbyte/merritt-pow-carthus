@@ -1,0 +1,88 @@
+{
+  "_id": "zknu8dPio3nV18zA",
+  "_key": "!items!zknu8dPio3nV18zA",
+  "name": "Purifying Ki",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6336000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "DBRFyTj1XwcvxRa3": {
+        "_id": "DBRFyTj1XwcvxRa3",
+        "name": "Purifying Ki",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "CG2bq05t": {
+        "_id": "CG2bq05t",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>An Abe ninja can spend two points of Ki to cast Dispel Magic or Remove Curse on herself as a spell-like ability, using her ninja level as her effective caster level. The ninja must be at least 8th level to select this trick.</p>"
+    },
+    "tag": "abeClanPurifyingKi",
+    "tags": [
+      "Clan",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "DBRFyTj1XwcvxRa3": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 2
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 8,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.sRsEOW8rCOaWK4sJ"
+        ],
+        "not": []
+      }
+    }
+  }
+}

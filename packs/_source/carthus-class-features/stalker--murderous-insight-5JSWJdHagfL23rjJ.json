@@ -1,0 +1,83 @@
+{
+  "_id": "5JSWJdHagfL23rjJ",
+  "_key": "!items!5JSWJdHagfL23rjJ",
+  "name": "Murderous Insight",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ANqKBuXHSG80EYrN",
+  "sort": 6027000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stalker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "QI4bPyEB1qssbFJe": {
+        "_id": "QI4bPyEB1qssbFJe",
+        "name": "Murderous Insight",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "max(1, 1 + @abilities.wis.mod)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ZdyNcwHL": {
+        "_id": "ZdyNcwHL",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The stalker designates his combat senses towards ending the lives of his opponents and gains momentary flashes of insight in how to best accomplish this. The stalker can activate this ability by spending one point of ki as a swift action; for a number of rounds equal to 1 + his stalker initiation modifier, he can roll twice on a single attack roll each round and take the higher value.</p>"
+    },
+    "tag": "murderousInsight",
+    "tags": [
+      "Stalker Art"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "QI4bPyEB1qssbFJe": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.1HXTIo9tydZFCaJy",
+              "duration": "1 + @initiation"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

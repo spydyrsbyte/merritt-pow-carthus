@@ -1,0 +1,74 @@
+{
+  "_id": "sREonrSBLONnrCYD",
+  "_key": "!items!sREonrSBLONnrCYD",
+  "name": "The Canticle of Joy",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6057000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "L6bhqaa1QIZ4hwyo": {
+        "_id": "L6bhqaa1QIZ4hwyo",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "HqzN1Aex": {
+        "_id": "HqzN1Aex",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>The Canticle of Joy (Sing)</strong></p><p>Your haunting melody is capable of shattering the very minds of those who hear it.</p><p>Prerequisite: Perform (sing) 7 ranks.</p><p>Cost: Feat or 3rd-level bard spell known.</p><p>Effect: This agonizing eulogy gets into a listener’s blood, and bestows on him the phantom sensation of all the agonies suffered by Zon-Kuthon’s most pious worshipers. One target within range is cursed as though affected by bestow curse as long as the bard maintains the performance. Although this lullaby does have words, it is not a language-dependent effect.</p><p>Use: 1 bardic performance round per round.</p><p>Action: 1 round.</p>"
+    },
+    "tag": "masterpieceTheCanticleOfJoy",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "L6bhqaa1QIZ4hwyo": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "note": "Action: 1 round."
+        }
+      }
+    }
+  }
+}

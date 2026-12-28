@@ -1,0 +1,60 @@
+{
+  "_id": "wQXOFEUOigp8Vqar",
+  "_key": "!items!wQXOFEUOigp8Vqar",
+  "name": "Counter-Summon",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "M3zcov4ci59tY5iy",
+  "sort": 608000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 6th level, a summoner can attempt to counter a summoning spell cast by another creature. He must identify the spell being cast as normal for counterspelling. If he does so, he can attempt to counter the spell as a swift or immediate action. To counter the spell, the summoner must attempt a dispel check as if using <em>dispel magic</em>. If the spell being countered is a summon monster or summon nature’s ally spell, the summoner gains a +5 bonus on the dispel check. The summoner can use this ability a number of times per day equal to 3 + his Charisma modifier.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Summoner"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "JEJuAtytwsE6kqse": {
+        "_id": "JEJuAtytwsE6kqse",
+        "name": "Counter-Summon",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @abilities.cha.mod)"
+    },
+    "tag": "counterSummon"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8koeus0dv73j6i0wluyxb5"
+    }
+  }
+}

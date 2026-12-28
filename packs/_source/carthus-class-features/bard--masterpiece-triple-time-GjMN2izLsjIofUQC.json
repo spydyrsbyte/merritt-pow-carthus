@@ -1,0 +1,74 @@
+{
+  "_id": "GjMN2izLsjIofUQC",
+  "_key": "!items!GjMN2izLsjIofUQC",
+  "name": "Triple Time",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6073000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "D2Cn3hZaNdbOFJB3": {
+        "_id": "D2Cn3hZaNdbOFJB3",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "hV1xEOVR": {
+        "_id": "hV1xEOVR",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Triple Time (Percussion, String, Wind)</strong></p><p>Your lively cadence puts a spring in the step of weary marchers.</p><p>Prerequisite: Perform (percussion) 3 ranks, Perform (string) 3 ranks, or Perform (wind) 3 ranks.</p><p>Cost: Feat or 1st-level bard spell known.</p><p>Effect: This bright and spritely tune mimics the sound of human feet, slowly building to a steady, ground-eating pace. When you complete this performance, you affect one ally in hearing range per bard level. This masterpiece increases the affected target’s base land speed by 10 feet for 1 hour. This adjustment is treated as an enhancement bonus. There is no effect on other modes of movement, such as burrow, climb, fly, or swim. As with any effect that increases your speed, this spell affects your jumping distance (see the Acrobatics skill).</p><p>Use: 1 bardic performance round.</p><p>Action: 1 minute.</p>"
+    },
+    "tag": "masterpieceTripleTime",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "D2Cn3hZaNdbOFJB3": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "note": "Action: 1 minute."
+        }
+      }
+    }
+  }
+}

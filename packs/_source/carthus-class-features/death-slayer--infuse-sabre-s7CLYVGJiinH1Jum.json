@@ -1,0 +1,84 @@
+{
+  "_id": "s7CLYVGJiinH1Jum",
+  "_key": "!items!s7CLYVGJiinH1Jum",
+  "name": "Infuse Sabre",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7FTBTq6tELpRimOx",
+  "sort": 403000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Once per day at 4th level, a death slayer can infuse a wielded sawtooth sabre with positive energy as a swift action. This infusion of energy lasts for 3 rounds. When brandishing an infused sabre, a death slayer’s channeled energy damage increases by half (+50%), and undead take a –2 penalty on all saving throws against her channeled energy and against any spell she casts. At 7th level, she can infuse a sabre twice per day, and at 10th level she can do so three times a day, but she can have only one infused sabre at a time.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Death Slayer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "FhGK0CXv2RHjqzFL": {
+        "_id": "FhGK0CXv2RHjqzFL",
+        "name": "Infuse the Sabre",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "3",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "P2bOgcgW": {
+        "_id": "P2bOgcgW",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "gte(@class.unlevel, 4) + gte(@class.unlevel, 7) + gte(@class.unlevel, 10)"
+    },
+    "tag": "infuseSabre"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "y4hs6v8b"
+    },
+    "merritt-pow": {
+      "use": {
+        "FhGK0CXv2RHjqzFL": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.IuSc71JCD5VeGBkd",
+              "duration": "3"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

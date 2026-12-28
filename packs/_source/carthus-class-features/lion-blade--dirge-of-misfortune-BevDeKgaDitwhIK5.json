@@ -1,0 +1,93 @@
+{
+  "_id": "BevDeKgaDitwhIK5",
+  "_key": "!items!BevDeKgaDitwhIK5",
+  "name": "Dirge of misfortune",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "t5ok615EX1vCag9V",
+  "sort": 516000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A Lion Blade of 5th level or higher can use her performance to break the concentration of her enemies, causing them to fail even at simple tasks. Once per round as an immediate action, as long as the Lion Blade continues performing, she can force a creature within 30 feet to reroll any d20 roll it just made before the effects are applied. The opponent must use the result of the reroll, which has a –2 penalty. Dirge of misfortune is a mind-affecting ability that relies on audible and visual components.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Lion Blade"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "t3GAplsYKCXJyF6W": {
+        "_id": "t3GAplsYKCXJyF6W",
+        "name": "Force a Reroll",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "xGZZjKs8W7TKfeOP": {
+        "_id": "xGZZjKs8W7TKfeOP",
+        "name": "Maintain for Another Round",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "xxRTC5A8": {
+        "_id": "xxRTC5A8",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "dirgeOfMisfortune"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5joyfb0ggp3j6ixw0kdt60"
+    },
+    "merritt-pow": {
+      "use": {
+        "t3GAplsYKCXJyF6W": {
+          "note": "While the performance lasts, once a round. The reroll has a -2 penalty and must be used."
+        },
+        "xGZZjKs8W7TKfeOP": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

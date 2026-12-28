@@ -1,0 +1,82 @@
+{
+  "_id": "EOQMgpC0RgyYqNk8",
+  "_key": "!items!EOQMgpC0RgyYqNk8",
+  "name": "Domain Specialization (Travel)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kmkVWiqcTOm4Umcp",
+  "sort": 6034000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Divine Scion Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "qmVgaloR": {
+        "_id": "qmVgaloR",
+        "formula": "4",
+        "target": "skill.acrobatics",
+        "type": "sacred"
+      }
+    },
+    "actions": {
+      "XRfaB8KBXm4Kkb3c": {
+        "_id": "XRfaB8KBXm4Kkb3c",
+        "name": "Expeditious Retreat",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "hvsC1VUp": {
+        "_id": "hvsC1VUp",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "3"
+    },
+    "tag": "domainSpecializationTravel",
+    "description": {
+      "value": "<p>expeditious retreat 3/day; +4 on Acrobatics checks</p>"
+    },
+    "tags": [
+      "Domain Specialization"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "XRfaB8KBXm4Kkb3c": {
+          "note": "Caster level [[@attributes.hd.total]]."
+        }
+      }
+    }
+  }
+}

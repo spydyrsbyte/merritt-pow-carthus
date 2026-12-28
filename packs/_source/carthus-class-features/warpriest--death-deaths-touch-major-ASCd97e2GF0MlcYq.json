@@ -1,0 +1,88 @@
+{
+  "_id": "ASCd97e2GF0MlcYq",
+  "_key": "!items!ASCd97e2GF0MlcYq",
+  "name": "Death’s Touch (major)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6028000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "W1Pgs3qjC32FJUk3": {
+        "target": "attack",
+        "text": "Death’s Touch: you can make a melee touch attack against an opponent to deliver grim suffering."
+      }
+    },
+    "actions": {
+      "jhdE9NLMkCYsHZc9": {
+        "_id": "jhdE9NLMkCYsHZc9",
+        "name": "Death’s Touch",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak",
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        },
+        "touch": true,
+        "ability": {
+          "attack": "str",
+          "critMult": 2
+        }
+      }
+    },
+    "scriptCalls": {
+      "kFPkatf5": {
+        "_id": "kFPkatf5",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 10th level, you can make a melee touch attack against an opponent to deliver grim suffering. If you succeed, you inflict 1 temporary negative level on the target for 1 minute. Alternatively, you can activate this ability as a swift action upon hitting an opponent with a melee attack. These temporary negative levels stack. You gain no benefit from imposing these negative levels (such as the temporary hit points undead gain from enervation).</p>"
+    },
+    "tag": "deathDeathsTouchMajor",
+    "tags": [
+      "Death"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "jhdE9NLMkCYsHZc9": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "_id": "vHzUUG2AtmqtCPXW",
+  "_key": "!items!vHzUUG2AtmqtCPXW",
+  "name": "Fear Aura",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "LT0654m2FlKtq3m4",
+  "sort": 307000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>Starting at 3<sup>rd</sup> level, creatures within 60 feet that look upon you must succeed on a Will save (DC 10 + half your Hit Dice + your Charisma modifier) or become frightened (if they have fewer than 5 HD) or shaken (if they have 5 or more HD) for a number of rounds equal to your total number of Hit Dice. Creatures with HD greater than yours are not affected. A creature that successfully saves cannot be affected again by your aura for 24 hours. This is a [mind-affecting, fear] effect.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Lich"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "srtoxWEXJZzIbU4b": {
+        "_id": "srtoxWEXJZzIbU4b",
+        "name": "Look upon the Lich",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod",
+          "description": "negates"
+        },
+        "duration": {
+          "value": "@attributes.hd.total",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "dX4kLyUO": {
+        "_id": "dX4kLyUO",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "fearAura"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ci2499gz"
+    },
+    "merritt-pow": {
+      "use": {
+        "srtoxWEXJZzIbU4b": {
+          "to": "targets",
+          "max": 99,
+          "choose": [
+            {
+              "name": "Shaken (5 HD or more)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.M34OBPaEeFplqdfA",
+                  "duration": "@attributes.hd.total"
+                }
+              ]
+            },
+            {
+              "name": "Frightened (fewer than 5 HD)",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.NLOVDAWynVBscus7",
+                  "duration": "@attributes.hd.total"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

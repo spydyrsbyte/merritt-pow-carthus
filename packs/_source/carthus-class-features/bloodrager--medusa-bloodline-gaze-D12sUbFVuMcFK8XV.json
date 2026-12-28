@@ -1,0 +1,67 @@
+{
+  "_id": "D12sUbFVuMcFK8XV",
+  "_key": "!items!D12sUbFVuMcFK8XV",
+  "name": "Gaze",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "LO6fR2FYWUqX0LZL",
+  "sort": 6004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bloodrager"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 1st level, you can harness the power of the medusa through your gaze. As a standard action, choose a creature within your line of sight who is within 30 feet of you. The creature must succeed at a Fortitude saving throw or have its speed halved for a number of rounds equal to your Constitution modifier (minimum 1 round). At 7th level you can use this ability as a move action.The DC of this save is equal to 10 + half your bloodrager level + your Constitution modifier.</p>"
+    },
+    "actions": {
+      "wz7bm6a9a9rluyyw": {
+        "_id": "wz7bm6a9a9rluyyw",
+        "actionType": "save",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "max(1, @abilities.con.mod)"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Fortitude negates",
+          "type": "fort"
+        },
+        "sort": 0,
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {}
+      }
+    },
+    "tag": "medusaBloodlineGaze",
+    "tags": [
+      "Medusa Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

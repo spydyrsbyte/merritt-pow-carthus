@@ -1,0 +1,81 @@
+{
+  "_id": "tYpdtsigBLXCI3Dw",
+  "_key": "!items!tYpdtsigBLXCI3Dw",
+  "name": "Avian Superiority",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5274000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 12th level, while bloodraging, any creature flying that attempts to attack you with a melee attack must attempt a Will save (DC = 10 + ½ your bloodrager level + your Charisma modifier). If the creature fails, it can’t follow through with the attack, that part of its action is lost, and it can’t directly attack you for the remainder of the round. Once a creature succeeds at this save, it is immune to this ability for 24 hours.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "actions": {
+      "FltKJSA7Qun33sYi": {
+        "_id": "FltKJSA7Qun33sYi",
+        "sort": 0,
+        "name": "Avian Superiority",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "flying creature attacking you in melee"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "or the attack is lost"
+        }
+      }
+    },
+    "contextNotes": {
+      "ZmvS3BPtaLQIhNZT": {
+        "target": "ac",
+        "text": "Flying creatures attacking in melee must save against Avian Superiority."
+      }
+    },
+    "tags": [
+      "12th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.FmbY7nMWUOTADsHd"
+        ],
+        "not": []
+      }
+    }
+  }
+}

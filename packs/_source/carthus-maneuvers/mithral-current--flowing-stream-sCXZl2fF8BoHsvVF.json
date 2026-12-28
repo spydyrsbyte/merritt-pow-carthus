@@ -1,0 +1,102 @@
+{
+  "_id": "sCXZl2fF8BoHsvVF",
+  "_key": "!items!sCXZl2fF8BoHsvVF",
+  "name": "Flowing Stream",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "dfBTfzAPdxUxdrFh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "mithral-current",
+    "level": 5,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Mithral Current (Counter)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Prerequisites</strong> Two Mithral Current maneuvers</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> self</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Your graceful movements allow you to distance yourself from enemies’ attacks. You can initiate this counter response to a melee or ranged attack being made against you or when caught in an effect that requires a Reflex saving throw. </p><p>Make a Perform (dance) check, using your opponent’s attack roll or the Reflex save DC+5 as the DC. On a success, gain a bonus to your AC or Reflex save equal to +4, +1 per 5 Initiator Levels beyond 10 and + 1 per 5 you beat the DC of the attack roll or saving throw DC and you can move up to your movement speed without provoking attacks of opporunity towards the originator of the attack or effect. Additionally if oyu have a sheathed melee weapon you may draw it and melee attack against your attacker after moving which deals +2d10 damage, +1d10 per 5 Initiator Levels beyond 10.</p>",
+      "summary": "Make a Perform (Dance) check to get a bonus to AC or a Reflex Save. If you succeed, you can move up to your speed, drawing a sheathed weapon and making an attack back against the creature that deals bonus damage."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(2+max(0,floor((@initiator.level-10)/5)))d10",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "perform",
+      "bonus": ""
+    },
+    "effects": {
+      "U6SAmmAc": {
+        "name": "Armor class and Reflex on a success (+1 per 5 above)",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Armor class and Reflex on a success (+1 per 5 above)",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "G295xHAD": {
+                "_id": "G295xHAD",
+                "formula": "4+max(0,floor((@initiator-10)/5))",
+                "target": "ac",
+                "type": "untyped"
+              },
+              "1lOZ8e8h": {
+                "_id": "1lOZ8e8h",
+                "formula": "4+max(0,floor((@initiator-10)/5))",
+                "target": "ref",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvlncgm042h03hc53yepahq"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "_id": "A48GYD0zdJU50k8z",
+  "_key": "!items!A48GYD0zdJU50k8z",
+  "name": "Finesse Training (Medic)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sYzrDcL8wWTSrZqb",
+  "sort": 103000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Whenever a medic makes a successful melee attack with a finesse weapon, she may add her Dexterity modifier (to a maximum of double her medic level) instead of her Strength modifier to the damage roll. If any effect would prevent the medic from adding her Strength modifier to the damage roll, she does not add her Dexterity modifier. </p>"
+    },
+    "associations": {
+      "classes": [
+        "Medic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "wb8zsOnR": {
+        "_id": "wb8zsOnR",
+        "name": "Dexterity to damage",
+        "value": "const ability = rollData?.action?.ability;\nif (ability?.damage !== \"str\" || !actionUse.isWeapon || !actionUse.hasAttack || actionUse.isRanged || !usedItem.system.capabilities?.finesse) return;\nconst cap = 2 * (item.$meta.class?.system.level ?? 0);\nconst { str, dex } = rollData.abilities;\nif (Math.min(dex.mod, cap) <= str.mod) return;\nability.damage = \"dex\";\nability.max = Math.min(ability.max ?? Infinity, cap);",
+        "category": "merritt-qol-damage"
+      }
+    },
+    "tag": "finesseTraining"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "k042bm8u"
+    }
+  }
+}

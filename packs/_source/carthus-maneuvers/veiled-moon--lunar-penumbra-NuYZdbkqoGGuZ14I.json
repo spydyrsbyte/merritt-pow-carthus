@@ -1,0 +1,132 @@
+{
+  "_id": "NuYZdbkqoGGuZ14I",
+  "_key": "!items!NuYZdbkqoGGuZ14I",
+  "name": "Lunar Penumbra",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "zk0nVYARtBRTjuU6",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "veiled-moon",
+    "level": 7,
+    "prerequisite": 3,
+    "descriptors": [
+      "Teleportation"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Veiled Moon (Counter) [Teleportation]</p>\n<p><strong>Level</strong> 7</p>\n<p><strong>Prerequisites</strong> Three Veiled Moon maneuvers</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Personal. medium range</p>\n<p><strong>Target</strong> You and one target</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>It is said that the moon is portrayed in some legends as a laughing trickster, and with this powerful ability, the Veiled Moon disciple is capable of pulling an incredible trick upon his foe. The initiator makes a Stealth check against his foe’s Perception check when targeted by spell or effect originating from within medium range. If you succeed, you gain a +1 bonus to AC and Saving Throws per 4 Initiator Levels, and the originator of that spell or effect must make a Will save. If they fail, and the spell or effect misses you or you pass the save against it, you switch positions with that enemy and they suffer the effects of the spell or effect instead.</p>",
+      "summary": "When targeted by a spell or effect, the disciple may make an opposed Stealth check against the enemy’s Perception; success indicates that the two switch positions through teleportation and the enemy suffers the spell or effect instead."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "YOHhjB4DSYsbFJz7": {
+        "_id": "YOHhjB4DSYsbFJz7",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "save",
+        "range": {
+          "units": "medium"
+        },
+        "target": {
+          "value": "You and one target"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "will",
+          "dc": "@initiator.dc",
+          "description": "negates the switch of positions"
+        }
+      }
+    },
+    "check": {
+      "skill": "stealth",
+      "bonus": ""
+    },
+    "effects": {
+      "KnVCF7Kc": {
+        "name": "Success",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Success",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "wwevFwF9": {
+                "_id": "wwevFwF9",
+                "formula": "floor(@initiator/4)",
+                "target": "ac",
+                "type": "untyped"
+              },
+              "iJC2kxRA": {
+                "_id": "iJC2kxRA",
+                "formula": "floor(@initiator/4)",
+                "target": "allSavingThrows",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6rffym01ov03hce96dx29r"
+    },
+    "merritt-pow": {}
+  }
+}

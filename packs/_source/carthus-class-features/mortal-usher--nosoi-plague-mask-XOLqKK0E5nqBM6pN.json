@@ -1,0 +1,152 @@
+{
+  "_id": "XOLqKK0E5nqBM6pN",
+  "_key": "!items!XOLqKK0E5nqBM6pN",
+  "name": "Nosoi Plague Mask",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "WNArHJ9E4avVXlim",
+  "sort": 301000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 3rd level, a mortal usher can conjure or dismiss a <u><a href=\"https://aonprd.com/MonsterDisplay.aspx?ItemName=Nosoi\" target=\"_blank\" rel=\"nofollow noopener\">nosoi</a></u> plague mask as a free action. This plague mask is a physical manifestation of the mortal usher’s soul and cannot be destroyed or stolen, though its magic can be suppressed by an <u><em><a href=\"https://aonprd.com/SpellDisplay.aspx?ItemName=antimagic%20field\" target=\"_blank\" rel=\"nofollow noopener\">antimagic field</a></em></u> or similar effect. As long as the mortal usher’s nosoi plague mask is conjured, the mortal usher gains the ability to cast <u><em><a href=\"https://aonprd.com/SpellDisplay.aspx?ItemName=invisibility\" target=\"_blank\" rel=\"nofollow noopener\">invisibility</a></em></u> on himself as a standard action with a caster level equal to 5 + his class level.</p><p>In addition, the mortal usher can activate the nosoi plague mask as a standard action, forcing all living and undead creatures within a 60-foot radius to attempt a Will saving throw (DC = 15 + the mortal usher’s class level). Those that fail are fascinated; this effect continues for every round the mortal usher maintains the effect as a swift action and for 1 round thereafter. The mortal usher cannot use the <u><em><a href=\"https://aonprd.com/SpellDisplay.aspx?ItemName=invisibility\" target=\"_blank\" rel=\"nofollow noopener\">invisibility</a></em></u> effect of the plague mask while using its fascinate ability, and a creature that saves against the fascination effect is immune for 24 hours. This is a sonic mind-affecting effect; it can affect undead even though they would normally be immune to mind-affecting effects.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Mortal Usher"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "PNWzJB2l4vChFec1": {
+        "_id": "PNWzJB2l4vChFec1",
+        "name": "Conjure or Dismiss the Mask",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "lW3vA12nTD1LWHhV": {
+        "_id": "lW3vA12nTD1LWHhV",
+        "name": "Invisibility",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "5 + @class.unlevel",
+          "units": "minute"
+        }
+      },
+      "h1Q2o2TqKR68LFyY": {
+        "_id": "h1Q2o2TqKR68LFyY",
+        "name": "Fascinate",
+        "sort": 200000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "living and undead creatures within 60 ft."
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "15 + @class.unlevel",
+          "description": "negates"
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "60"
+        }
+      },
+      "2tiTGVWJ9FSBppXT": {
+        "_id": "2tiTGVWJ9FSBppXT",
+        "name": "Maintain the Fascination",
+        "sort": 300000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "C6dq6G1c": {
+        "_id": "C6dq6G1c",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "nosoiPlagueMask"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5k0f4r0i903j6ip5xmqwn2"
+    },
+    "merritt-pow": {
+      "use": {
+        "lW3vA12nTD1LWHhV": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.LYgU0tgcXS77ndfw",
+              "level": "@classLevel",
+              "duration": "5 + @classLevel"
+            }
+          ]
+        },
+        "h1Q2o2TqKR68LFyY": {
+          "to": "targets",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.UFf02YRxfvjn7MS2",
+              "level": "@classLevel"
+            }
+          ],
+          "max": "99"
+        }
+      }
+    }
+  }
+}

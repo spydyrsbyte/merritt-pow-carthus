@@ -1,0 +1,251 @@
+{
+  "_id": "1DIxp7L4o1MazJEf",
+  "_key": "!items!1DIxp7L4o1MazJEf",
+  "name": "Flashfire",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "eE2dSfXy5UKTRk98",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "burning-citadel",
+    "level": 3,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Burning Citadel (Boost)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Initiation Action</strong> 1 move or swift action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>You may initiate this maneuver as a move or a swift action.</p><ul><li><strong>Move action</strong>: Move up to half your movement speed. The next strike you initiate this turn has its reach increased by 5ft, deals 2d6 extra fire damage, and gives 1 stack of immolation if it hits.</li><li><strong>Swfit</strong>: Your next strike this turn has its reach increased by 5ft and deals an additional 1d6 fire damage. You are Off-Guard for 1 round.</li></ul><p>When you initiate this maneuver you take 1 fire damage and then receive 3 immolation stacks.</p>",
+      "summary": "Increase your reach and deal extra damage but burn yourself"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "wD1BYAOyEjXb7m75": {
+        "_id": "wD1BYAOyEjXb7m75",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "kgo2sKr2": {
+        "name": "Move action",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Move action",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "aIeQera0": {
+                  "weaponOnly": true,
+                  "always": true,
+                  "dice": {
+                    "count": "2",
+                    "size": "6"
+                  },
+                  "damageTypes": [
+                    "fire"
+                  ],
+                  "maneuver": "strike",
+                  "first": true,
+                  "once": true,
+                  "note": "reach +5 ft., 1 stack of immolation",
+                  "label": "Move action"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Liu6QxC5": {
+        "name": "Swift action",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Swift action",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "aIeQera0": {
+                  "weaponOnly": true,
+                  "always": true,
+                  "dice": {
+                    "count": "1",
+                    "size": "6"
+                  },
+                  "damageTypes": [
+                    "fire"
+                  ],
+                  "maneuver": "strike",
+                  "first": true,
+                  "once": true,
+                  "note": "reach +5 ft.",
+                  "label": "Swift action"
+                }
+              }
+            }
+          }
+        }
+      },
+      "svHdqKQl": {
+        "name": "Off-Guard (swift action)",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Off-Guard (swift action)",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Off-Guard.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "ZNR4HKON": {
+        "name": "Immolation (you)",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Immolation (you)",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Immolation: [[3]] stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "sr0toVyG": {
+        "name": "Immolation",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Immolation",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Immolation: [[1]] stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "MG59drWU": {
+        "text": "You take [[1]] fire damage.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "lue7j5nd"
+    },
+    "merritt-pow": {}
+  }
+}

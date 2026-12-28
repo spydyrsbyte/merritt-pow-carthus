@@ -1,0 +1,86 @@
+{
+  "_id": "3K0J4kKdmX8qnmNT",
+  "_key": "!items!3K0J4kKdmX8qnmNT",
+  "name": "Prestigious Influence",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pz4HBPinXHMTLFlX",
+  "sort": 403000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 4th level, a noble scion can use his influence to receive special treatment, favors, and other services. He effectively has a pool of virtual silver pieces equal to 150 sp plus 10 sp per class level to spend on services and non-material goods. This pool replenishes at the beginning of every week.</p><p>Services and nonmaterial goods available to a noble scion include:</p><ul><li>Pay for lodgings, stabling, taxes, and tolls.</li><li>Improve his lifestyle quality.</li><li>Hire entertainers, messengers, mounts, servants, transport, workers, and so on.</li><li>Obtain invitations to exclusive events, or entry into privileged locations.</li><li>Spread rumors or start a whispering campaign.</li><li>Purchase spellcasting services.</li><li>Employ an expert hireling to make a skill check with a check bonus of +10 plus his class level (50 sp).</li></ul><p>A noble scion cannot permanently gain goods or wealth from this ability; boons attainable from this ability are generally only available in settlements of 5,000 people or more. The exact benefits available in a location are subject to GM discretion.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Noble Scion"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Wnnpp71iVOosilQ9": {
+        "_id": "Wnnpp71iVOosilQ9",
+        "name": "Pay for a Service",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "RSg9ngsc": {
+        "_id": "RSg9ngsc",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "week",
+      "value": 3,
+      "maxFormula": "150 + 10 * @class.unlevel"
+    },
+    "tag": "prestigiousInfluence"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5nngi707n23j6iceou11wa"
+    },
+    "merritt-pow": {
+      "use": {
+        "Wnnpp71iVOosilQ9": {
+          "amount": {
+            "min": 1,
+            "max": "@item.uses.value",
+            "label": "silver pieces"
+          },
+          "spend": {
+            "tag": "prestigiousInfluence",
+            "cost": "@amount"
+          }
+        }
+      }
+    }
+  }
+}

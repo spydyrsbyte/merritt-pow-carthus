@@ -1,0 +1,77 @@
+{
+  "_id": "HnUjS9vuVNJw1HKZ",
+  "_key": "!items!HnUjS9vuVNJw1HKZ",
+  "name": "Major Form (Mouse)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6077000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "zAhIuY6eLFpFCNtR": {
+        "_id": "zAhIuY6eLFpFCNtR",
+        "name": "Take the Major Form",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "gr2fe8eG": {
+        "_id": "gr2fe8eG",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Your shape changes to that of a Tiny mouse (as per the dire rat, but with a space of 2-1/2 feet and a reach of 0 feet; Bestiary 232). While in this form, you gain a base speed of 30 feet, a climb speed of 20 feet, a swim speed of 20 feet, lowlight vision, scent (30 feet), and a bite attack (1d4 damage), and you use your Dexterity modifier instead of your Strength modifier on Climb and Swim checks. At 8th level, your climb and swim speeds both increase to 40 feet. At 15th level, you do not provoke attacks of opportunity while moving through or out of a creature’s threatened area or moving into its space, but you do when you leave its space.</p>"
+    },
+    "tag": "mouseMajorFormMouse",
+    "tags": [
+      "Mouse"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "zAhIuY6eLFpFCNtR": {
+          "level": 4,
+          "spend": {
+            "tag": "wildShape",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

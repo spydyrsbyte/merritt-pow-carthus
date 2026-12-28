@@ -1,0 +1,51 @@
+{
+  "_id": "UGIcFWDHe5nCFrHO",
+  "_key": "!items!UGIcFWDHe5nCFrHO",
+  "name": "Damage Reduction (Vampire)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fP7p3EgoCbApXxnJ",
+  "sort": 411000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, you gain damage reduction 5/silver. The amount improves by +1 per vampire level thereafter. At 8th level, you have DR 10/magic and silver.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Vampire"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "dr": [
+      {
+        "formula": "(5 + @class.unlevel - 3) * lt(@class.unlevel, 8)",
+        "types": [
+          "silver"
+        ]
+      },
+      {
+        "formula": "10 * gte(@class.unlevel, 8)",
+        "types": [
+          "magic",
+          "silver"
+        ]
+      }
+    ],
+    "tag": "damageReduction"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "iuerzqus"
+    }
+  }
+}

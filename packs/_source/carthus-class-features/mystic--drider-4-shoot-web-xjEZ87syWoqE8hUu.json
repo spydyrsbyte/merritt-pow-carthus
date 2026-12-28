@@ -1,0 +1,78 @@
+{
+  "_id": "xjEZ87syWoqE8hUu",
+  "_key": "!items!xjEZ87syWoqE8hUu",
+  "name": "Shoot Web",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5225000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 4th level, while bloodraging, you produce thick, sticky webbing from your abdomen that you can shoot at your enemies. Shooting webbing is a ranged touch attack with a range increment of 10 feet. The webbing acts as a tanglefoot bag, except the DC of the Reflex save to avoid being glued to the floor or unable to fly is equal to 10 + half your bloodrager level + your Constitution modifier. Like a tanglefoot bag, your webbing does not work underwater.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "actions": {
+      "NwxM1SjLStq3BBzO": {
+        "_id": "NwxM1SjLStq3BBzO",
+        "sort": 0,
+        "name": "Shoot Web",
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "10",
+          "maxIncrements": 5
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "actionType": "rwak",
+        "touch": true,
+        "ability": {
+          "attack": "dex"
+        },
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "entangled; negates being glued"
+        }
+      }
+    },
+    "tags": [
+      "4th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.QkAEhKPeDeuwuE4Z"
+        ],
+        "not": []
+      }
+    }
+  }
+}

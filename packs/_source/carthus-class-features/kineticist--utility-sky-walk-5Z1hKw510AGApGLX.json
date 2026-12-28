@@ -1,0 +1,89 @@
+{
+  "_id": "5Z1hKw510AGApGLX",
+  "_key": "!items!5Z1hKw510AGApGLX",
+  "name": "Sky Walk",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EmhExrN5fVC6lq5a",
+  "sort": 6205000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "I1X3akcYGonb250H": {
+        "_id": "I1X3akcYGonb250H",
+        "name": "Use",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "fxOEpMpq": {
+        "_id": "fxOEpMpq",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> air; <strong>Type</strong> utility (Su); <strong>Level</strong> 7; <strong>Burn</strong> 1<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.LhghRhNNLRoWN9fQ]{air cushion} or @UUID[Compendium.pf1.class-abilities.Item.YAA5DN3XtRANPreU]{air's leap}, wings of air</p><hr><p>By accepting 1 point of burn, you can enable your allies to fly, as @UUID[Compendium.pf1.spells.Item.m6nj8x0gd1cugw6g]{Mass Fly}, except the duration of the effect is 10 minutes.</p>"
+    },
+    "tag": "utilitySkyWalk",
+    "tags": [
+      "Utility Wild Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "I1X3akcYGonb250H": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 14,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Ea1EyJTPZ6U4dc9q"
+        ],
+        "not": []
+      }
+    }
+  }
+}

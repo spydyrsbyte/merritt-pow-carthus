@@ -1,0 +1,82 @@
+{
+  "_id": "vBysxasFJBl6uEmK",
+  "_key": "!items!vBysxasFJBl6uEmK",
+  "name": "Defensive Field",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "m6i24JvEk183hRMb",
+  "sort": 6017000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bladecaster"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ivslhNWWM7qXEFnw": {
+        "_id": "ivslhNWWM7qXEFnw",
+        "name": "Defensive Field",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1 + gte(@class.unlevel, 5) + gte(@class.unlevel, 9)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "7aFEF1W4": {
+        "_id": "7aFEF1W4",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The bladecaster gains an bonus to AC equal to the spell's level.</p>"
+    },
+    "tag": "defensiveField"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ivslhNWWM7qXEFnw": {
+          "slot": {
+            "kinds": [
+              "arcane"
+            ]
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.nbf4AxA0Dnh5q2nT",
+              "level": "@slot",
+              "duration": "1 + gte(@classLevel, 5) + gte(@classLevel, 9)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "_id": "nR5TAYYU7LqQvBGz",
+  "_key": "!items!nR5TAYYU7LqQvBGz",
+  "name": "Maneuvers (Rogue)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Eup8viHwtGo0mpoh",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A rogue begins her career with knowledge of six martial maneuvers. The disciplines available to her are Steel Blade, Cursed Razor, Solar Wind, Steel Serpent, Thrashing Dragon, Tempest Gale, and either Mithral Current or Veiled Moon. The rogue's initiation modifier is intelligence. See Path of War for how maneuvers work.</p><p>In order to recover maneuvers, he may recover his rogue initiation modifier in expended maneuvers (min of 2) as a full round action to withdraw. When recovering his maneuvers in this way, he may move up to his base speed and adds a +4 insight bonus to his Armor Class as he defends his form. The square you start out in is not considered threatened by any opponent you can see, and therefore visible enemies do not get attacks of opportunity against you when you move from that square. Alternately, the rogue may take a moment to analyze the battlefield, recovering a single maneuver as a standard action..</p>"
+    },
+    "associations": {
+      "classes": [
+        "Rogue"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "6gwFe2MvaH3UzWj2": {
+        "_id": "6gwFe2MvaH3UzWj2",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "G0284iM5erEUZDQV": {
+        "_id": "G0284iM5erEUZDQV",
+        "name": "Recover Maneuvers (withdraw)",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "Dg7MUvYLYHzwAKo1": {
+        "_id": "Dg7MUvYLYHzwAKo1",
+        "name": "Choose",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        }
+      }
+    },
+    "scriptCalls": {
+      "02kBDKx0": {
+        "_id": "02kBDKx0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      },
+      "PDL5agVi": {
+        "_id": "PDL5agVi",
+        "name": "Choose",
+        "value": "if (action.name !== \"Choose\") return;\nshared.reject = true;\ngame.modules.get(\"merritt-pow\").api.openChoices(item);",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "tag": "maneuvers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clohy8ahj002303hcceq4ce35"
+    },
+    "merritt-pow": {
+      "use": {
+        "6gwFe2MvaH3UzWj2": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "G0284iM5erEUZDQV": {
+          "recover": "max(2, @initiation)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.8lpMuPqLZ6fF8ImT"
+            }
+          ],
+          "note": "You may move up to your base speed. The square you start in is not threatened by opponents you can see."
+        }
+      },
+      "disciplines": {
+        "list": [
+          "steel-blade",
+          "cursed-razor",
+          "solar-wind",
+          "steel-serpent",
+          "thrashing-dragon",
+          "tempest-gale"
+        ],
+        "choice": [
+          {
+            "count": 1,
+            "options": [
+              "mithral-current",
+              "veiled-moon"
+            ],
+            "alignment": ""
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "_id": "9tADRw0MrmC8rgjX",
+  "_key": "!items!9tADRw0MrmC8rgjX",
+  "name": "Footsteps of the Rough Beast",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6051000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "XEdQNhaOPxYDk97g": {
+        "_id": "XEdQNhaOPxYDk97g",
+        "name": "Footsteps of the Rough Beast",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "5"
+        },
+        "target": {
+          "value": "creatures in the area"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "5"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Mieer8cA": {
+        "_id": "Mieer8cA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You can expend 1 point of mental focus as a move action to cause the ground in a 5-foot-radius burst centered on you to crumble and rupture, becoming difficult terrain. If you remain stationary, in subsequent rounds you can concentrate on this area as though concentrating on a spell by expending 1 additional mental focus each round. As long as you maintain concentration; the radius of the difficult terrain increases by 5 feet (maximum 30-foot radius) each round. You immediately cease concentrating if you move from your originating location. Difficult terrain created this way remains for 24 hours before returning to its original state.</p>"
+    },
+    "tag": "evocationImplementFootstepsOfTheRoughBeast",
+    "tags": [
+      "Focus Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "XEdQNhaOPxYDk97g": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.yYxomixnXFnpOqgn"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "_id": "uX4zuqwFDdlTSZ4B",
+  "_key": "!items!uX4zuqwFDdlTSZ4B",
+  "name": "Smoke bomb",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Swdek9ZSMSVbUdpt",
+  "sort": 6059000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Alchemist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "description": {
+      "value": "<p>When the alchemist creates a bomb, he can choose to have it create a cloud of thick smoke when it detonates. The cloud functions as fog cloud, filling an area equal to twice the bomb's splash radius for 1 round per level.</p>"
+    },
+    "actions": {
+      "iaK2NvBWoi7yKaAm": {
+        "_id": "iaK2NvBWoi7yKaAm",
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20,
+          "damage": "int",
+          "damageMult": 1
+        },
+        "actionType": "twak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "size": "5",
+          "type": "circle"
+        },
+        "damage": {
+          "nonCritParts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2) - 1)d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ],
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "img": "systems/pf1/icons/items/inventory/bomb.jpg",
+        "name": "Throw",
+        "notes": {
+          "effect": [
+            "[[ceil(@class.unlevel / 2) + @abilities.int.mod]] Splash Damage"
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "20"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Reflex halves splash damage",
+          "type": "ref"
+        },
+        "sort": 0,
+        "splash": true,
+        "touch": true,
+        "uses": {}
+      },
+      "kC73OEt81tnprIix": {
+        "_id": "kC73OEt81tnprIix",
+        "actionType": "save",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "areaTemplate": {
+          "color": "#b0b0b0",
+          "origin": {
+            "center": true
+          },
+          "size": "10",
+          "type": "circle"
+        },
+        "description": "<p>@Embed[Compendium.pf1.spells.Item.g33euis7yi9pwddy inline=true]</p>",
+        "duration": {
+          "units": "round",
+          "value": "@class.level"
+        },
+        "img": "icons/magic/air/fog-gas-smoke-swirling-gray.webp",
+        "name": "Fog Cloud",
+        "sort": 100000,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "discoveriesSmokeBomb",
+    "tags": [
+      "Discoveries"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

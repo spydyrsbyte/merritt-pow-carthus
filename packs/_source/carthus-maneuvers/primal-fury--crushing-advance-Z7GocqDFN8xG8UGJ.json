@@ -1,0 +1,163 @@
+{
+  "_id": "Z7GocqDFN8xG8UGJ",
+  "_key": "!items!Z7GocqDFN8xG8UGJ",
+  "name": "Crushing Advance",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "primal-fury",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Rush)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> 1 round (see text)</p>\n<hr>\n<p>Some warriors rely on finesse to navigate a battlefield. Practitioners of Primal Fury instead rely on sheer mass and momentum, forcing their way through opposition with raw physical dominance.</p><p>Move a distance equal to 5 feet × your Strength modifier. This movement does not provoke attacks of opportunity.</p><p>During this movement, you may move through the squares of creatures whose Strength score is lower than your own. Doing so does not provoke attacks of opportunity. Each creature whose space you move through in this way suffers a –2 penalty to attack rolls and AC for 1 round.</p><p>If you attempt to move through the square of a creature whose Strength score is higher than your own, the movement to enter that square is wasted and you immediately suffer a –2 penalty to attack rolls and AC for 1 round. Your movement then ends.</p>",
+      "summary": "Move 5ft x your strength modifier, this movement does not provoke. You can move through enemies with lower strength scores than you during this without provoking, if you do, they suffer a -2 penalty to attack and AC for 1 round. If you attempt to move through a creature's square and they have a higher strength score than you, the movement to enter their square is wasted and instead you suffer a -2 penalty to attack and AC for 1 round."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "gMApECsD0bhPAErq": {
+        "_id": "gMApECsD0bhPAErq",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "mOQUiHb2": {
+        "name": "Moved through",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Moved through",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "changes": {
+              "eASdVElk": {
+                "_id": "eASdVElk",
+                "formula": "-2",
+                "target": "attack",
+                "type": "untyped"
+              },
+              "fb5FHd68": {
+                "_id": "fb5FHd68",
+                "formula": "-2",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      },
+      "rMZfRkTo": {
+        "name": "Stopped by a stronger creature",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Stopped by a stronger creature",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "changes": {
+              "kdwKshtW": {
+                "_id": "kdwKshtW",
+                "formula": "-2",
+                "target": "attack",
+                "type": "untyped"
+              },
+              "9E1gRsoF": {
+                "_id": "9E1gRsoF",
+                "formula": "-2",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ut0p2gr8"
+    },
+    "merritt-pow": {}
+  }
+}

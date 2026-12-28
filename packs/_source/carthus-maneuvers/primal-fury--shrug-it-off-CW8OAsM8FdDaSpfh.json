@@ -1,0 +1,141 @@
+{
+  "_id": "CW8OAsM8FdDaSpfh",
+  "_key": "!items!CW8OAsM8FdDaSpfh",
+  "name": "Shrug It Off",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "primal-fury",
+    "level": 4,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Counter)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> One Primal Fury maneuver</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>By relying on his instincts to protect him in the theater of war, the disciple twists and dodges to escape injury in the same manner as an animal can sense danger before it strikes. The initiator makes an opposed Survival check against the attacker’s melee or ranged attack roll. On a success, gain +3 AC, +1 per 4 Initiator Levels beyond 8 and + 1 per 5 you beat the attack roll. Regardless of whether you succeed, you also gain a number of temporary hit points equal to your initiator level + your initiator modifier that last until the end of your next turn.</p>",
+      "summary": "Make an opposed Survival check against a foe’s attack roll to gain a bonus to AC and gain temp hp"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "GsvrY7QyvDrURvTU": {
+        "_id": "GsvrY7QyvDrURvTU",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "survival",
+      "bonus": ""
+    },
+    "effects": {
+      "ozTn0o8A": {
+        "name": "Armor class on a success (+1 per 5 above)",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Armor class on a success (+1 per 5 above)",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "9dlsxo7x": {
+                "_id": "9dlsxo7x",
+                "formula": "3+max(0,floor((@initiator-8)/4))",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      },
+      "qvJL7NnD": {
+        "name": "Temporary hit points",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "@initiator+@initiation",
+        "buff": {
+          "name": "Temporary hit points",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnEnd"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvmtqex04j903hc9bhoz96s"
+    },
+    "merritt-pow": {}
+  }
+}

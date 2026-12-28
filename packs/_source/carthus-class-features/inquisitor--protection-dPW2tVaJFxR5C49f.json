@@ -1,0 +1,130 @@
+{
+  "_id": "dPW2tVaJFxR5C49f",
+  "_key": "!items!dPW2tVaJFxR5C49f",
+  "name": "Protection",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XSCYQY9cQOBjkIzo",
+  "sort": 6019000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "wmvgc5APNavIrbID": {
+        "_id": "wmvgc5APNavIrbID",
+        "name": "Pronounce Judgment",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "rREBOploeBdxpDyH": {
+        "_id": "rREBOploeBdxpDyH",
+        "name": "Change or Add",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "YFTj364ApFB1Fns7": {
+        "_id": "YFTj364ApFB1Fns7",
+        "name": "End",
+        "sort": 200000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "YC9koKEX": {
+        "_id": "YC9koKEX",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The inquisitor is surrounded by a protective aura, granting a +1 sacred bonus to Armor Class. This bonus increases by +1 for every five inquisitor levels she possesses. At 10th level, this bonus is doubled against attack rolls made to confirm critical hits against the inquisitor.</p>"
+    },
+    "tag": "protection"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "wmvgc5APNavIrbID": {
+          "spend": {
+            "tag": "judgment",
+            "cost": 1
+          },
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 8) + gte(@classLevel, 16)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.2GeFh4t0ifXEJIWI",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "rREBOploeBdxpDyH": {
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 8) + gte(@classLevel, 16)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.2GeFh4t0ifXEJIWI",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "YFTj364ApFB1Fns7": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.2GeFh4t0ifXEJIWI"
+          ]
+        }
+      }
+    }
+  }
+}

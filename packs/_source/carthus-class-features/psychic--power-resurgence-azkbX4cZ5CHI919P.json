@@ -1,0 +1,89 @@
+{
+  "_id": "azkbX4cZ5CHI919P",
+  "_key": "!items!azkbX4cZ5CHI919P",
+  "name": "Resurgence",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "dWFAG9Wx6A57Y7t7",
+  "sort": 6063000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Psychic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "02KPnUyCTiVRrqHG": {
+        "_id": "02KPnUyCTiVRrqHG",
+        "name": "Resurgence",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "heal",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d8",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "30"
+        }
+      }
+    },
+    "scriptCalls": {
+      "2KIsAZdV": {
+        "_id": "2KIsAZdV",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level when you would be reduced to 0 hit points or fewer by an attack, you can spend 2 points from your phrenic pool as an immediate action to regain a number of hit points equal to 1d8 points of damage + your psychic level.</p>\n<p>At 10th level, this ability’s healing increases to 3d8 + your psychic level. If this healing is insufficient to bring you above negative hit points, you are automatically stabilized.</p>\n<p>If you would still be killed by the amount of damage taken, you erupt with positive energy and heal all allies within 30-foot-radius burst for the amount you healed yourself.</p>"
+    },
+    "tag": "powerResurgence",
+    "tags": [
+      "Discipline Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "02KPnUyCTiVRrqHG": {
+          "spend": {
+            "tag": "phrenicPool",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

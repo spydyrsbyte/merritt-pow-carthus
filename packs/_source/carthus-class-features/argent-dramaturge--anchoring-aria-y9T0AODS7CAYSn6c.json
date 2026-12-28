@@ -1,0 +1,89 @@
+{
+  "_id": "y9T0AODS7CAYSn6c",
+  "_key": "!items!y9T0AODS7CAYSn6c",
+  "name": "Anchoring Aria",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ukq9DiuXD442xYjW",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Argent Dramaturge"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "LuMZLXDSuVdJCKRA": {
+        "_id": "LuMZLXDSuVdJCKRA",
+        "name": "Anchoring Aria",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "evil outsiders that teleport within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "staggered for 1 round when arriving"
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "30"
+        }
+      }
+    },
+    "scriptCalls": {
+      "W3U9ALq5": {
+        "_id": "W3U9ALq5",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 3rd level, the argent dramaturge can use her knowledge of the magical melodies woven into the Song of Silver to block the dimensional travel of fiends. As long as she maintains the aria, any evil outsider that attempts to use spells or spell-like abilities of the teleportation subschool within a 30-foot radius of the argent dramaturge must succeed at a caster level check (DC = 11 + her character level) or else the spell or spell-like ability fails. An evil outsider that uses a teleportation effect to appear within this 30-foot-radius area or that is summoned into this area must succeed at a Will saving throw or it is staggered for 1 round. At 5th level, this argent performance affects a 60-foot-radius area around the argent dramaturge.</p>"
+    },
+    "tag": "anchoringAria"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "LuMZLXDSuVdJCKRA": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Oc6Hk0pZXEndMq7d",
+              "level": "@classLevel"
+            }
+          ],
+          "note": "Leaving by teleportation needs a caster level check, DC 11 + your character level."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "_id": "rlvmhcPu4JyOYx9D",
+  "_key": "!items!rlvmhcPu4JyOYx9D",
+  "name": "Eldritch Smite (Fire)",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "m6i24JvEk183hRMb",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "tag": "eldritchSmiteFireBuff",
+    "description": {
+      "value": "<p>Extra damage from a burned spell.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "smite": {
+          "always": true,
+          "quiet": true,
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "dice": {
+            "count": "@item.level",
+            "size": "1",
+            "bonus": "@item.level"
+          },
+          "damageTypes": [
+            "fire"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "_id": "NOaE5ZUoOqbHjkIh",
+  "_key": "!items!NOaE5ZUoOqbHjkIh",
+  "name": "Claws",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vprAhKHrtJcVy11S",
+  "sort": 6181000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Sorcerer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "O4E0znFozCVosX4v": {
+        "target": "damage",
+        "text": "Claws count as magic from 5th level; from 11th level 1d6 energy damage of the bloodline."
+      }
+    },
+    "actions": {
+      "m0lAFZRYubyMXA3v": {
+        "_id": "m0lAFZRYubyMXA3v",
+        "name": "Grow Claws",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      },
+      "Ho2CzNygW2J5lrW6": {
+        "_id": "Ho2CzNygW2J5lrW6",
+        "name": "Claw",
+        "sort": 100000,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "mwak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "sizeRoll(1, 4 + 2 * gte(@class.unlevel, 7), @size)",
+              "types": [
+                "slashing"
+              ]
+            }
+          ]
+        },
+        "ability": {
+          "attack": "str",
+          "damage": "str",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "naturalAttack": {
+          "primary": true
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @abilities.cha.mod)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Starting at 1st level, you can grow claws as a free action. These claws are treated as natural weapons, allowing you to make two claw attacks as a full attack action using your full base attack bonus. Each of these attacks deals 1d4 points of damage plus your Strength modifier (1d3 if you are Small). At 5th level, these claws are considered magic weapons for the purpose of overcoming DR. At 7th level, the damage increases by one step to 1d6 points of damage (1d4 if you are Small). At 11th level, these claws deal an additional 1d6 points of damage of your energy type on a successful hit. You can use your claws for a number of rounds per day equal to 3 + your Charisma modifier. These rounds do not need to be consecutive.</p>"
+    },
+    "tag": "draconicBloodlineClaws",
+    "tags": [
+      "Draconic Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

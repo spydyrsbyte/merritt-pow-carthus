@@ -1,0 +1,355 @@
+{
+  "_id": "vSlUh5JHHWZtsBkN",
+  "_key": "!items!vSlUh5JHHWZtsBkN",
+  "name": "Divine Mandate",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xUFOYfugGknmm7b9",
+  "sort": 1210000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 12th level, a rajah can invoke the latent aura in other beings, bolstering their natural abilities. By spending one hour blessing an ally other than themself, the rajah can grant them a +2 inherent bonus to one of their ability scores of the rajah's choice. The rajah may have a maximum number of allies blessed in this way equal to their Charisma modifier, and may rescind their blessing as a free action, regardless of the distance separating them and the blessed ally. The rajah also gains the benefits of the status spell as a constant effect against any ally benefiting from their blessing. A creature can only benefit from a single divine mandate at any one time; a rajah cannot place a blessing onto an ally who already is benefiting from a divine mandate.</p><p>At 18th level, the rajah may choose to increase the bonus granted to the chosen ability score to +4, or choose to grant their blessed allies a +2 inherent bonus to a second ability score of the rajah's choice.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Rajah"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "uz5nWlUBqKlszmgb": {
+        "_id": "uz5nWlUBqKlszmgb",
+        "name": "Bless an Ally",
+        "sort": 0,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "4wL6ucGD": {
+        "_id": "4wL6ucGD",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "divineMandate"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ubabug7h"
+    },
+    "merritt-pow": {
+      "use": {
+        "uz5nWlUBqKlszmgb": {
+          "to": "target",
+          "limit": "max(1, @initiation)",
+          "choose": [
+            {
+              "name": "Strength",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "str": "2 + 2 * gte(@classLevel, 18)"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Dexterity",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "dex": "2 + 2 * gte(@classLevel, 18)"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Constitution",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "con": "2 + 2 * gte(@classLevel, 18)"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Intelligence",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "int": "2 + 2 * gte(@classLevel, 18)"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Wisdom",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "wis": "2 + 2 * gte(@classLevel, 18)"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Charisma",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "cha": "2 + 2 * gte(@classLevel, 18)"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Strength and Dexterity",
+              "level": 18,
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "str": 2,
+                    "dex": 2
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Strength and Constitution",
+              "level": 18,
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "str": 2,
+                    "con": 2
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Strength and Intelligence",
+              "level": 18,
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "str": 2,
+                    "int": 2
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Strength and Wisdom",
+              "level": 18,
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "str": 2,
+                    "wis": 2
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Strength and Charisma",
+              "level": 18,
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "str": 2,
+                    "cha": 2
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Dexterity and Constitution",
+              "level": 18,
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "dex": 2,
+                    "con": 2
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Dexterity and Intelligence",
+              "level": 18,
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "dex": 2,
+                    "int": 2
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Dexterity and Wisdom",
+              "level": 18,
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "dex": 2,
+                    "wis": 2
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Dexterity and Charisma",
+              "level": 18,
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "dex": 2,
+                    "cha": 2
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Constitution and Intelligence",
+              "level": 18,
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "con": 2,
+                    "int": 2
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Constitution and Wisdom",
+              "level": 18,
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "con": 2,
+                    "wis": 2
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Constitution and Charisma",
+              "level": 18,
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "con": 2,
+                    "cha": 2
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Intelligence and Wisdom",
+              "level": 18,
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "int": 2,
+                    "wis": 2
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Intelligence and Charisma",
+              "level": 18,
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "int": 2,
+                    "cha": 2
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Wisdom and Charisma",
+              "level": 18,
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pcqNdxdlGOx93grR",
+                  "unique": true,
+                  "values": {
+                    "wis": 2,
+                    "cha": 2
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

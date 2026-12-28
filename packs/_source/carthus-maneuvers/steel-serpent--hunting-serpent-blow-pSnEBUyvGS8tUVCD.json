@@ -1,0 +1,87 @@
+{
+  "_id": "pSnEBUyvGS8tUVCD",
+  "_key": "!items!pSnEBUyvGS8tUVCD",
+  "name": "Hunting Serpent Blow",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "Cb5sAJnHWYFrx8Tq",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "steel-serpent",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Steel Serpent (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>The disciple hunts his foe through the emulation of a hunting serpent, obfuscating his true attack until the moment he strikes. Make a Heal check as if you were making a feint attempt (replacing your Bluff with Heal) followed by an attack action. If the Heal check succeeds, the target is considered flat-footed against this strike’s attack action and this attack’s damage increases by 1d8, which increases by a further 1d8 for every 3 Initiator Levels you possess.</p><p>At Initiator Level 10 this attack action deals bonus damage even if your feint attempt fails and the bonus damage increases to 5d8, +1d8 per 2 Initiator Levels beyond 10.</p>",
+      "summary": "Disciple makes a Heal check, chance to make target flat-footed and inflict an additional 1d6 points of damage."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "heal",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6p7yfo00vr03hcqqp8tk8x"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "PxNTTkQi": {
+          "any": true,
+          "label": "Heal check succeeded",
+          "dice": {
+            "count": "((1+floor(@initiator/3))*(1-gte(@initiator, 10))+(5+floor((@initiator-10)/2))*gte(@initiator, 10))",
+            "size": "8"
+          },
+          "checked": true,
+          "note": "target is flat-footed"
+        },
+        "asHhuKtK": {
+          "any": true,
+          "label": "Heal check failed (level 10)",
+          "dice": {
+            "count": "((5+floor((@initiator-10)/2))*gte(@initiator, 10))",
+            "size": "8"
+          }
+        }
+      }
+    }
+  }
+}

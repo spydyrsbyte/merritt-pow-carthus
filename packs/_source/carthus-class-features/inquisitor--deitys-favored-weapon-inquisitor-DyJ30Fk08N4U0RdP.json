@@ -1,0 +1,75 @@
+{
+  "_id": "DyJ30Fk08N4U0RdP",
+  "_key": "!items!DyJ30Fk08N4U0RdP",
+  "name": "Deity's Favored Weapon (Inquisitor)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DPaCvMbAmAgPBRgi",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "class": "inquisitor",
+    "tag": "deitysFavoredWeapon",
+    "description": {
+      "value": "<p>Proficiency with the deity's favored weapon.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "lXXINXLuWXvb6X97": {
+        "_id": "lXXINXLuWXvb6X97",
+        "name": "Choose",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        }
+      }
+    },
+    "scriptCalls": {
+      "r5x99FWo": {
+        "_id": "r5x99FWo",
+        "name": "Choose",
+        "value": "if (action.name !== \"Choose\") return;\nshared.reject = true;\ngame.modules.get(\"merritt-pow\").api.openChoices(item);",
+        "category": "use"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kjww80djs3j6iy63tdcqj"
+    },
+    "merritt-pow": {
+      "classChoices": {
+        "fields": [
+          {
+            "key": "favoredWeapon",
+            "kind": "weapon",
+            "label": "Deity's favored weapon",
+            "proficient": true
+          }
+        ]
+      }
+    }
+  }
+}

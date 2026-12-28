@@ -1,0 +1,131 @@
+{
+  "_id": "qao6oAUuhW0GkAGO",
+  "_key": "!items!qao6oAUuhW0GkAGO",
+  "name": "Focused Rage",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "33HzhmzDRLNHNPJK",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Barbarian"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "dPKbrl8CkxwTvcZX": {
+        "_id": "dPKbrl8CkxwTvcZX",
+        "name": "Start Raging",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "y0BOwZ0Srw9yJZ5y": {
+        "_id": "y0BOwZ0Srw9yJZ5y",
+        "name": "Rage for Another Round",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "LWEfH7ape0QngAIr": {
+        "_id": "LWEfH7ape0QngAIr",
+        "name": "End the Rage",
+        "sort": 200000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "DDoyuQw8": {
+        "_id": "DDoyuQw8",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 4 + @abilities.wis.mod + 2 * (@class.unlevel - 1))"
+    },
+    "tag": "rageRounds",
+    "description": {
+      "value": "<p>An instinctual warrior can call upon inner reserves of strength and ferocity, granting her additional combat prowess. At 1st level, an instinctual warrior can rage for a number of rounds per day equal to 4 + her Wisdom modifier. For each level after 1st she possesses, the barbarian can rage for 2 additional rounds per day. Temporary increases to Wisdom do not increase the total number of rounds that an instinctual warrior can rage per day. An instinctual warrior can enter a rage as a free action. The total number of rounds of rage per day is renewed after resting for 8 hours, although these hours need not be consecutive.</p><p>Instead of the normal benefits from raging, they gain a +2 bonus on attack rolls and a +2 insight bonus to their wisdom while raging. She also gains 2 temporary hit points per Hit Die. These temporary hit points are lost first when a character takes damage, disappear when the rage ends, and are not replenished if the barbarian enters a rage again within 1 minute of her previous rage. While in a rage, an instinctual warrior cannot cast spells.</p><p>An instinctual warrior can end her rage as a free action, and is fatigued for 1 minute after a rage ends.An instinctual warrior can't enter a new rage while fatigued or exhausted, but can otherwise enter a rage multiple times per day. If an instinctual warrior falls unconscious, her rage immediately ends.</p><p><em>This otherwise functions as and replaces Rage.</em></p>"
+    },
+    "showInCombat": true,
+    "abilityType": "ex"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "dPKbrl8CkxwTvcZX": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.nXDnvgo0u4xLXe1E",
+              "values": {
+                "raging": "1",
+                "mighty": "@dFlags.mightyRage.on"
+              }
+            }
+          ],
+          "temporary": {
+            "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.libH0mQApkFCxj1P",
+            "amount": "(2 + gte(@classLevel, 11) + @dFlags.mightyRage.on) * @attributes.hd.total"
+          },
+          "note": "No temporary hit points within 1 minute of the previous rage."
+        },
+        "LWEfH7ape0QngAIr": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.nXDnvgo0u4xLXe1E",
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.libH0mQApkFCxj1P"
+          ],
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.3I3x1skjXjCsRt3r"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "_id": "FHNXdF8UcWGhWkCd",
+  "_key": "!items!FHNXdF8UcWGhWkCd",
+  "name": "Faked Death",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AWWWuHSaaTrW4SAq",
+  "sort": 6036000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "AVAe52cjqtWT9wlD": {
+        "target": "attack",
+        "text": "Faked Death: The mesmerist can trigger this trick when the subject is damaged by an attack."
+      }
+    },
+    "actions": {
+      "RPpM8awwBcylKWGD": {
+        "_id": "RPpM8awwBcylKWGD",
+        "name": "Implant",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "p0hEktmw2R70Z8Bx": {
+        "_id": "p0hEktmw2R70Z8Bx",
+        "name": "Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the subject of the trick"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "tBAVJMQl": {
+        "_id": "tBAVJMQl",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The subject appears to die, but actually can stealthily move about. The mesmerist can trigger this trick when the subject is damaged by an attack. The subject seems to fall down dead (as programmed image), but actually turns invisible (as invisibility) for a number of rounds equal to the mesmerist’s level or until she attacks. Once the subject becomes visible again, the illusory dead body disappears. These are illusion effects, and a creature that interacts with the false body can attempt a saving throw to disbelieve the effect. The false body is a figment; the invisibility is a glamer.</p>"
+    },
+    "tag": "mesmeristTricksFakedDeath",
+    "tags": [
+      "Mesmerist Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "RPpM8awwBcylKWGD": {
+          "spend": {
+            "tag": "mesmeristTricks",
+            "cost": 2
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "_id": "ZknW5xhsSiahivAZ",
+  "_key": "!items!ZknW5xhsSiahivAZ",
+  "name": "Rapid Current",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "dfBTfzAPdxUxdrFh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "mithral-current",
+    "level": 6,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Mithral Current (Strike)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> Two Mithral Current maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>You unleash a rapid flurry of attacks at an enemy, carving deep wounds into their flesh. Make two melee attacks at your full base attack bonus. Each attack that hits deals weapon damage as normal plus an additional 3d10 points of damage. At 18th level this improves to 4d10 extra damage.</p><p><strong>Iaijutsu</strong>: You can make a third attack against the same target. This attack does not deal additional damage from this strike</p><p>At Initiator Level 18, you may make two extra attacks on Iaijutsu instead by taking a -2 penalty to hit with all attacks from this strike.</p>",
+      "summary": "You make two melee attacks, dealing bonus damage on each. If you drew your weapon as part of this strike, you can make a third attack that does not deal additional damage."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((3+gte(@initiator.level, 18))*lt(@attackCount,2))d10",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "2",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvlni4n042u03hc7yilvffk"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "0jGIKm8f": {
+          "any": true,
+          "label": "Iaijutsu",
+          "attacks": "1"
+        },
+        "q3i2fng2": {
+          "any": true,
+          "label": "Iaijutsu with two extra attacks (level 18)",
+          "attacks": "2",
+          "attack": "-2"
+        }
+      }
+    }
+  }
+}

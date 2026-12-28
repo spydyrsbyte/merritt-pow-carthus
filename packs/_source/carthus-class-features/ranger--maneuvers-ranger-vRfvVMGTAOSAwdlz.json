@@ -1,0 +1,141 @@
+{
+  "_id": "vRfvVMGTAOSAwdlz",
+  "_key": "!items!vRfvVMGTAOSAwdlz",
+  "name": "Maneuvers (Ranger)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "MHLsM9Ni4MVOH6nK",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A ranger begins her career with knowledge of six martial maneuvers. The disciplines available to her are Steel Blade, Golden Lion, Primal Fury and one of the following Broken Blade, Iron Tortoise, Piercing Thunder, Scarlet Throne, Solar Wind, Tempest Gale, or Thrashing Dragon. The ranger's initiation modifier is wisdom. See Path of War for how maneuvers work. If the ranger possesses an animal companion, their companion may initiate their Primal Fury maneuvers.</p><p>In order to recover maneuvers, she must draw upon the forces of the wild to enhance her abilities as a full round action. When she does this she recovers a number of maneuvers equal to her imitation modifier and any animal companions she possesses gain temporary hit points equal to her level. Alternately, the ranger may take a moment to reassess his prey, recovering a single maneuver as a standard action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Ranger"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "a7T4uTGm473Hsjd4": {
+        "_id": "a7T4uTGm473Hsjd4",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "ZPTFSZF1RTgnna7Z": {
+        "_id": "ZPTFSZF1RTgnna7Z",
+        "name": "Recover Maneuvers (full round)",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "SUYmzBWDZZzAHpxs": {
+        "_id": "SUYmzBWDZZzAHpxs",
+        "name": "Choose",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        }
+      }
+    },
+    "scriptCalls": {
+      "IWR44tOe": {
+        "_id": "IWR44tOe",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      },
+      "q9W4uffg": {
+        "_id": "q9W4uffg",
+        "name": "Choose",
+        "value": "if (action.name !== \"Choose\") return;\nshared.reject = true;\ngame.modules.get(\"merritt-pow\").api.openChoices(item);",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "tag": "maneuvers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv7lfq480cbt3j6gcrttigj9"
+    },
+    "merritt-pow": {
+      "use": {
+        "a7T4uTGm473Hsjd4": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "ZPTFSZF1RTgnna7Z": {
+          "recover": "max(1, @initiation)",
+          "note": "Animal companions gain [[@classLevel]] temporary hit points."
+        }
+      },
+      "disciplines": {
+        "list": [
+          "steel-blade",
+          "golden-lion",
+          "primal-fury"
+        ],
+        "choice": [
+          {
+            "count": 1,
+            "options": [
+              "broken-blade",
+              "iron-tortoise",
+              "piercing-thunder",
+              "scarlet-throne",
+              "solar-wind",
+              "tempest-gale",
+              "thrashing-dragon"
+            ],
+            "alignment": ""
+          }
+        ]
+      }
+    }
+  }
+}

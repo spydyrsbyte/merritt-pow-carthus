@@ -1,0 +1,59 @@
+{
+  "_id": "2cD5fX6kcw4gNDHm",
+  "_key": "!items!2cD5fX6kcw4gNDHm",
+  "name": "Beguiling Touch",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ir2x86KzOY7FDTTf",
+  "sort": 6073000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Wizard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>You can charm a living creature by touching it. Creatures with more Hit Dice than your wizard level are unaffected, as are creatures in combat and those with an attitude of hostile toward you. Creatures receive a Will saving throw to negate the effect. The DC of this save is equal to 10 + 1/2 your wizard level + your Intelligence modifier. Creatures that fail their save are affected bycharm monsterfor a number of rounds equal to 1/2 your wizard level (minimum 1). This is a mind-affecting effect. You can use this ability a number of times per day equal to 3 + your Intelligence modifier.</p>"
+    },
+    "actions": {
+      "8py47srt072pt7sw": {
+        "_id": "8py47srt072pt7sw",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "max(1, floor(@class.unlevel / 2))"
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "3 + @abilities.int.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "manipulatorSchoolBeguilingTouch",
+    "tags": [
+      "Manipulator School"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

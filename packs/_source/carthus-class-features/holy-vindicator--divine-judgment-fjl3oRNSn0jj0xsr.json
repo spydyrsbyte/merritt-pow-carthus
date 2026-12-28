@@ -1,0 +1,79 @@
+{
+  "_id": "fjl3oRNSn0jj0xsr",
+  "_key": "!items!fjl3oRNSn0jj0xsr",
+  "name": "Divine Judgment",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "IMVMfKWPXETx56Pi",
+  "sort": 709000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 7th level, when a vindicator's melee attack reduces a creature to –1 or fewer hit points, he may sacrifice a prepared 2nd-level spell or available 2nd-level spell slot to invoke <em>death knell </em>upon the target as an immediate action (using the vindicator's caster level). As vindicators mete out divine judgment, this is not an evil act. The save DC increases by +2 if his weapon has a ×3 critical multiplier, or by +4 if it is ×4.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Holy Vindicator"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "HNBc3mP9oHTSX9jc": {
+        "_id": "HNBc3mP9oHTSX9jc",
+        "name": "Death Knell",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "a creature your melee attack brought to -1 or fewer hit points"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "12 + max(@abilities.wis.mod, @abilities.cha.mod)",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "awf0LAK9": {
+        "_id": "awf0LAK9",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "divineJudgment"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5gxqqu111g3j6idqnqpp91"
+    },
+    "merritt-pow": {
+      "use": {
+        "HNBc3mP9oHTSX9jc": {
+          "slot": {
+            "min": "2"
+          },
+          "note": "The DC is 2 higher with a weapon that has a x3 critical multiplier, 4 higher with x4."
+        }
+      }
+    }
+  }
+}

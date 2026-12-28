@@ -1,0 +1,95 @@
+{
+  "_id": "NY5oO0CQ0bzhA3v7",
+  "_key": "!items!NY5oO0CQ0bzhA3v7",
+  "name": "Shimmering Mirage",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EmhExrN5fVC6lq5a",
+  "sort": 6175000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "32iaSuaYfKTYb8El": {
+        "target": "attack",
+        "text": "Shimmering Mirage: While your shroud of water is active, attacks against you suffer a 20% miss chance due to concealment until the next time your burn is removed."
+      }
+    },
+    "actions": {
+      "AFkFrcDYDxUCGyzp": {
+        "_id": "AFkFrcDYDxUCGyzp",
+        "name": "Use",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "OyHY9hcu": {
+        "_id": "OyHY9hcu",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> water; <strong>Type</strong> utility (Sp); <strong>Level</strong> 5; <strong>Burn</strong> 1<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.fByatsQGf4x1E8Yk]{shroud of water}</p><hr><p>Your shroud bends light, creating a shimmering mirage. While your shroud of water is active, attacks against you suffer a 20% miss chance due to concealment until the next time your burn is removed.</p>"
+    },
+    "tag": "utilityShimmeringMirage",
+    "tags": [
+      "Utility Wild Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "AFkFrcDYDxUCGyzp": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

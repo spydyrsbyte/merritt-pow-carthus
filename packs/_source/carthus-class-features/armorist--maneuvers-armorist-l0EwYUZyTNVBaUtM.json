@@ -1,0 +1,106 @@
+{
+  "_id": "l0EwYUZyTNVBaUtM",
+  "_key": "!items!l0EwYUZyTNVBaUtM",
+  "name": "Maneuvers (Armorist)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "p1TZ3CoAippRMFMW",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>An armorist begins her career with knowledge of six martial maneuvers. The disciplines available to her are Abjurant Champion, Iron Tortoise, Mithral Current, Scarlet Throne, Shattered Mirror, and Solar Wind. The armorist's initiation modifier is intelligence. See Path of War for how maneuvers work.</p><p>In order to recover maneuvers, an armorist must spend a full round action action to recover their initiation modifier in maneuvers. Alternately they can recover a single maneuver as a standard action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Armorist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "5cEIjtIDFSeCfBPe": {
+        "_id": "5cEIjtIDFSeCfBPe",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "XdKKtyaFZj8SwtFf": {
+        "_id": "XdKKtyaFZj8SwtFf",
+        "name": "Recover Maneuvers (full round)",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "njH4qNqJ": {
+        "_id": "njH4qNqJ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "tag": "maneuvers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "l6f4r8a0"
+    },
+    "merritt-pow": {
+      "use": {
+        "5cEIjtIDFSeCfBPe": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "XdKKtyaFZj8SwtFf": {
+          "recover": "max(1, @initiation)",
+          "recoverOnly": true
+        }
+      },
+      "disciplines": {
+        "list": [
+          "abjurant-champion",
+          "iron-tortoise",
+          "mithral-current",
+          "scarlet-throne",
+          "shattered-mirror",
+          "solar-wind"
+        ]
+      }
+    }
+  }
+}

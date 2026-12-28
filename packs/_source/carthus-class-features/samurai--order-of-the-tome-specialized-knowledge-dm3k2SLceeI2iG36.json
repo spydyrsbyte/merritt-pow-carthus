@@ -1,0 +1,45 @@
+{
+  "_id": "dm3k2SLceeI2iG36",
+  "_key": "!items!dm3k2SLceeI2iG36",
+  "name": "Specialized Knowledge",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ajc9LqGxzud3PlfE",
+  "sort": 6145000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Samurai"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 2nd level, an order of the tome cavalier chooses either Knowledge (arcana) or Knowledge (religion). He can make the chosen skill checks untrained. He cannot change his chosen skill later. If he has ranks in his chosen skill, he receives a bonus on the check equal to 1/2 his cavalier level (minimum +1) as long as that check involves a book, tome, scroll, or any other form of written knowledge.</p>"
+    },
+    "contextNotes": {
+      "Kal7tdINOXU5vuzD": {
+        "target": "skill.knowledge.religion",
+        "text": "+[[if(@skills.knowledge.subSkills.religion.rank, max(1, floor(@class.level / 2)))]] if a book, tome, scroll, or any other form of written knowledge is involved."
+      },
+      "zfFqrw88tuAZmSxy": {
+        "target": "skill.knowledge.arcana",
+        "text": "+[[if(@skills.knowledge.subSkills.arcana.rank, max(1, floor(@class.level / 2)))]] if a book, tome, scroll, or any other form of written knowledge is involved."
+      }
+    },
+    "tag": "orderOfTheTomeSpecializedKnowledge",
+    "tags": [
+      "Order of the Tome"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

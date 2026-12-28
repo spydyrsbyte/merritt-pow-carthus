@@ -1,0 +1,106 @@
+{
+  "_id": "OiPd1o47z6Wp7kCx",
+  "_key": "!items!OiPd1o47z6Wp7kCx",
+  "name": "Death Attack (Master Spy)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "8X5K0MzHKEI0b93P",
+  "sort": 815000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 8th level, a master spy learns the art of killing or paralyzing a foe with a careful strike. This ability functions as the assassin's death attack ability. If the master spy has levels in another class that grants the death attack ability, these levels stack with her master spy level to determine the DC of her death attack, even if she has not yet reached 8th level as a master spy.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Master Spy"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "nZCLoqueG1BL7G0a": {
+        "_id": "nZCLoqueG1BL7G0a",
+        "name": "Kill or Paralyze",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "the victim that was sneak attacked after 3 rounds of study"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + @class.unlevel + @classes.assassin.level + @abilities.int.mod",
+          "description": "negates death or paralysis"
+        }
+      },
+      "6Av86lFFC3EcFUAQ": {
+        "_id": "6Av86lFFC3EcFUAQ",
+        "name": "Paralyze the Victim",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "a victim that failed its save"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "TgKW7Sx4": {
+        "_id": "TgKW7Sx4",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "deathAttack"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5o7fjm0bja3j6io2kc2fii"
+    },
+    "merritt-pow": {
+      "use": {
+        "6Av86lFFC3EcFUAQ": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.QqPxaJbsjrt0VU1U",
+              "level": "@classLevel",
+              "duration": "1d6 + @classLevel + @classes.assassin.level"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "_id": "MWG28NWRlDqLOqf4",
+  "_key": "!items!MWG28NWRlDqLOqf4",
+  "name": "Major Arcana",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Y7XFbGY8FMTxvfe4",
+  "sort": 511000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 5<sup>rd</sup> level, a Blackjack can invest a single playing card with a single touch or ranged spell as part of the spell's normal casting time. The spell must target a single creature, and the spell's range changes to match the thrown card's range increment. This ability otherwise functions identically to @UUID[Compendium.merritt-pow-carthus.carthus-classes.Item.Y33m80Da3Je64wFD]{Magus}, except it can only be applied to thrown playing cards instead of melee attacks.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Blackjack"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "36Pm2nSinrqEMClo": {
+        "_id": "36Pm2nSinrqEMClo",
+        "name": "Invest a Card with a Spell",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "2TgzLPOJ": {
+        "_id": "2TgzLPOJ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "majorArcana"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "riprqo19"
+    },
+    "merritt-pow": {
+      "use": {
+        "36Pm2nSinrqEMClo": {
+          "slot": {
+            "min": 1,
+            "max": 9
+          },
+          "note": "The spell is delivered with the thrown card. Level of the spell: [[@slot]]"
+        }
+      }
+    }
+  }
+}

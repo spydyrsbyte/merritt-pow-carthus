@@ -1,0 +1,101 @@
+{
+  "_id": "zKOZNpWb1343ycSE",
+  "_key": "!items!zKOZNpWb1343ycSE",
+  "name": "Persistent Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6058000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "iqSGCITD6MYrqJzl": {
+        "target": "damage",
+        "text": "Persistent Infusion: Creatures sharing a space with these chunks at the end of their turn take 1d6 damage of the type of blast that created them."
+      }
+    },
+    "actions": {
+      "MH0XD2LQdkIbFGHk": {
+        "_id": "MH0XD2LQdkIbFGHk",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "yCtBTqTH": {
+        "_id": "yCtBTqTH",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Element(s) earth, machine, viscera, water, or wood;</p><p>Type substance infusion; Level 1; Burn 1</p><p>Associated Blasts antimatter, autumn, bioelectric, blizzard, bone, charnel, chilled bone, chlorophyll, cold, crystal, crystalline, earth, forge, fossilized, great oak, ice, junk, magma, metal, mud, nano, nightshade, petrolic, pollutic, radiation, rust, sandstorm, spring, subzero, summer, venus, verdant, winter, wood</p><p>Saving Throw none</p><p>Your kinetic blasts leave behind residual chunks of energy or matter that last for 1 round per kineticist level. Creatures sharing a space with these chunks at the end of their turn take 1d6 damage of the type of blast that created them. You can place one 5-foot square of chunks per kineticist level; these chunks must be placed along the path of a ranged blast, centered on a melee blast, or within the area of effect of an area blast. You can increase the burn cost of this infusion by 1 to double the duration of these chunks.</p>"
+    },
+    "tag": "infusionPersistentInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "MH0XD2LQdkIbFGHk": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.9X9q7rSigakvfmxt",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ovCoKcmTAbTRDs4p",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3ZlEC46nM5VHbIyT"
+        ],
+        "not": []
+      }
+    }
+  }
+}

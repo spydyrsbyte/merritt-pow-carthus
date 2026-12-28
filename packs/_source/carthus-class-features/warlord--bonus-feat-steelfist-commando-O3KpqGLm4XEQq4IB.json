@@ -1,0 +1,43 @@
+{
+  "_id": "O3KpqGLm4XEQq4IB",
+  "_key": "!items!O3KpqGLm4XEQq4IB",
+  "name": "Bonus Feat (Steelfist Commando)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DcBcmMErWWb3F8Fd",
+  "sort": 103000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 1st level and at 6th level, and then every four levels after, the warlord gains a bonus combat feat or teamwork feat of his choosing. The warlord must qualify for the feat before selecting it.</p><p><strong>Steelfist Commando:</strong> not gained at level 1, 10.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Warlord"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "SMDk29PL": {
+        "_id": "SMDk29PL",
+        "formula": "max(0, 1 + max(0, floor((@class.unlevel - 2) / 4)) - gte(@class.unlevel, 1) - gte(@class.unlevel, 10))",
+        "target": "bonusFeats",
+        "type": "untyped"
+      }
+    },
+    "tag": "bonusFeat"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cly10d93i0dhc3j6i4oq1gz95"
+    }
+  }
+}

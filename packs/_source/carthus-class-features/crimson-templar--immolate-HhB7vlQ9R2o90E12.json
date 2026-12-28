@@ -1,0 +1,64 @@
+{
+  "_id": "HhB7vlQ9R2o90E12",
+  "_key": "!items!HhB7vlQ9R2o90E12",
+  "name": "Immolate",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hHCQNquv4cAvc0RD",
+  "sort": 705000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 7th level, whenever the crimson templar reduces a creature with an evil alignment to negative hit points with a sneak attack or coup de grace, the target must attempt a Fortitude saving throw (DC = 10 + the crimson templar’s class level + his Charisma modifier). If the target fails this save, it is entirely disintegrated, leaving behind only a trace of fine ash (as per disintegrate). If an evil target is reduced to negative hit points from the heavenly fire ability, it receives no saving throw against this effect. This ability has no effect if the target does not have an evil alignment.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Crimson Templar"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ObAw9xuQl8qUGZBZ": {
+        "_id": "ObAw9xuQl8qUGZBZ",
+        "name": "Disintegrate the Fallen",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "an evil creature brought below 0 hit points"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + @class.unlevel + @abilities.cha.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "tag": "immolate"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ckz8i0k8l3j6i0ovkrm77"
+    }
+  }
+}

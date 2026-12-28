@@ -1,0 +1,84 @@
+{
+  "_id": "R39utlW9OENKQQTS",
+  "_key": "!items!R39utlW9OENKQQTS",
+  "name": "Tea Time",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Z98aMA7WCfcQxGyH",
+  "sort": 6027000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Rajah"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "x2DgGIAW3Q5YymlJ": {
+        "_id": "x2DgGIAW3Q5YymlJ",
+        "name": "Tea Time",
+        "sort": 0,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "you and allies"
+        },
+        "uses": {
+          "cost": "0",
+          "self": {
+            "value": 1,
+            "maxFormula": "1",
+            "per": "day"
+          }
+        }
+      }
+    },
+    "scriptCalls": {
+      "wsFWInNd": {
+        "_id": "wsFWInNd",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "teaTime",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Once per day you and a number of allies up to your Charisma modifier can spend an hour taking part in a resftul ritual that restores your spirits and centers your hearts. Once this ritual has been completed, you and each participating ally gains 1 rest point, plus 1 additional rest point at 5th level and every 4 levels thereafter. These rest points persist for up to 24 hours, or until they benefit from this heraldry again.</p><p>Once per round as a free action, even outside of their turn, a creature with rest points may spend 1 rest point to gain one of the following benefits:</p><p>They may roll a skill check not made as a part of a maneuver, combat maneuver, or an attack twice and take the higher result.</p><p>They may add +1d6 to the result of any skill check not made as a part of a maneuver, combat maneuver, or an attack.</p><p>When making a skill check not made as a part of a maneuver, combat maneuver, or an attack, they may choose to take 10 on that roll, even if they normally couldn't.</p><p>These effects must be declared before the initial roll is made.</p><p>Additionally, your unseen servants gain the ability to conjure up to 1 lb. of foods suitable for a light snack as a standard action. This food, although tasty, is not nutritional or filling. If this ability is used again while any food remains, that uneaten food harmlessly dissipates away into nothingness. If you have the Ambrosia heraldry, your servants may also create a variety of teas, coffees, juices or fizzy sweet drinks using their create water spell-like ability, although any beverages created in this way have no nutritional value or benefits compared to normal water.</p>"
+    },
+    "tags": [
+      "Heraldry"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "x2DgGIAW3Q5YymlJ": {
+          "to": "targets",
+          "selfToo": true,
+          "max": "1 + max(0, @initiation)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.4fziZqAE2YVIjaTN",
+              "level": "1 + floor((@classLevel - 1) / 4)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

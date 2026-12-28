@@ -1,0 +1,118 @@
+{
+  "_id": "HUTB6f2o8QD44he1",
+  "_key": "!items!HUTB6f2o8QD44he1",
+  "name": "Warp",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "TN1ewlSozXfCXIQg",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, a warpmind can attempt to teleport another creature within her line of sight to a different space. The “warp distance” column indicates the distance that she may teleport this creature. To warp an unwilling creature, the opponent must make a Will save (DC = 10 + Intelligence modifier + ½ the warpmind's level). On a failed save, the creature is teleported and could be subjected to the televiscerate ability (see below).</p><p>If the target of the warp is flying, this ability can be used to bring it to the ground. This ability cannot be used to teleport creatures upwards into the air, nor does it allow the target to be teleported into objects or other creatures. The target must be teleported onto a clear, supported surface. Attempts to teleport a creature outside these rules always fail.</p><p>At 1st level, the warpmind can teleport creatures of Large or smaller size. At 5th level, this increases to include Huge creatures, at 10th Gargantuan, and at 15th Colossal. The warpmind cannot teleport herself with this ability.</p><hr>"
+    },
+    "associations": {
+      "classes": [
+        "Warpmind"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "g1HPpSbxPN0uCDR3": {
+        "target": "effect",
+        "text": "Largest creature: Large; from 5th level Huge, 10th Gargantuan, 15th Colossal."
+      }
+    },
+    "actions": {
+      "arptQqGRA2gDPezc": {
+        "_id": "arptQqGRA2gDPezc",
+        "name": "Warp a Creature",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one creature in sight"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        }
+      },
+      "yrG8XlxyXAB4unx7": {
+        "_id": "yrG8XlxyXAB4unx7",
+        "name": "Warp and Televiscerate",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one foe in sight"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(1 + floor(@class.unlevel / 3))d8 + (1 + floor(@class.unlevel / 3)) * @dFlags.warpMastery.on",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "cvBfvZhm": {
+        "_id": "cvBfvZhm",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "warp"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "awene6m3"
+    },
+    "merritt-pow": {
+      "use": {
+        "arptQqGRA2gDPezc": {
+          "note": "Warp distance: [[5 * (1 + floor(@classLevel / 2))]] feet."
+        },
+        "yrG8XlxyXAB4unx7": {
+          "note": "Warp distance: [[5 * (1 + floor(@classLevel / 2))]] feet."
+        }
+      }
+    }
+  }
+}

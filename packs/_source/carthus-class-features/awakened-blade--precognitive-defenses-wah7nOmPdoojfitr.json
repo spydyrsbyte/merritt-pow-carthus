@@ -1,0 +1,80 @@
+{
+  "_id": "wah7nOmPdoojfitr",
+  "_key": "!items!wah7nOmPdoojfitr",
+  "name": "Precognitive Defenses",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Xfjk0iaD91M5Ey61",
+  "sort": 504000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, the mind's eye within the awakened blade's defensive senses is capable of reacting to multiple dangerous scenarios at the same time. The character may expend his psychic focus as a free action to initiate a readied counter, even if he has already used his immediate or swift action this round. This specifically allows for the use of a free action on another creature's turn.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Awakened Blade"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "n8pTBT6lujaH4fFb": {
+        "_id": "n8pTBT6lujaH4fFb",
+        "name": "Initiate a Counter",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "FGxz5MuG": {
+        "_id": "FGxz5MuG",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "precognitiveDefenses"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "q9lccc8u"
+    },
+    "merritt-pow": {
+      "use": {
+        "n8pTBT6lujaH4fFb": {
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "ends": "psionicFocus",
+          "initiate": {
+            "types": [
+              "counter"
+            ],
+            "count": 1
+          }
+        }
+      }
+    }
+  }
+}

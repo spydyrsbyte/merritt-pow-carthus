@@ -1,0 +1,80 @@
+{
+  "_id": "Fe35BE9EEwmzj5Kd",
+  "_key": "!items!Fe35BE9EEwmzj5Kd",
+  "name": "Create Primal Event",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6030000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "SW0FYKyG": {
+        "_id": "SW0FYKyG",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The arcanist can twist the magic of an area, forcing primal magic events to occur there. As a standard action, she can spend 2 points from her arcane reservoir to create a 10-foot-by-10-foot area of primal magic at a point within 30 feet. The arcanist can increase the size of the area to 20-foot-by-20-foot by spending 2 additional points from her arcane reservoir.</p>\n<p>The primal magic effect remains for 1 minute.</p>"
+    },
+    "actions": {
+      "wyj0q8pe3fb4zyls": {
+        "_id": "wyj0q8pe3fb4zyls",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "arcanistExploitsCreatePrimalEvent",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "wyj0q8pe3fb4zyls": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 2
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 11,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

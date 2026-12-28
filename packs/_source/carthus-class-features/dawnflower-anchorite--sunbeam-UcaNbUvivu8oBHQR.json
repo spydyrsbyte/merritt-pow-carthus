@@ -1,0 +1,82 @@
+{
+  "_id": "UcaNbUvivu8oBHQR",
+  "_key": "!items!UcaNbUvivu8oBHQR",
+  "name": "Sunbeam",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "WcCnrfnH0HMYt2WS",
+  "sort": 702000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 7th level, a Dawnflower anchorite gains the ability to cast <em>sunbeam</em> once per day as a spell-like ability. His caster level is equal to his Hit Dice, and the save DC is Charisma-based. At 10th level, the Dawnflower anchorite can use this ability twice per day.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Dawnflower Anchorite"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "xa4eCoif1zcmMrbg": {
+        "_id": "xa4eCoif1zcmMrbg",
+        "name": "Sunbeam",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "17 + @abilities.cha.mod",
+          "description": "see text"
+        }
+      }
+    },
+    "scriptCalls": {
+      "9v7OgCFC": {
+        "_id": "9v7OgCFC",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1 + gte(@class.unlevel, 10)"
+    },
+    "tag": "sunbeam"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5j5e6r094t3j6izr622t3l"
+    },
+    "merritt-pow": {
+      "use": {
+        "xa4eCoif1zcmMrbg": {
+          "note": "Caster level [[@attributes.hd.total]]."
+        }
+      }
+    }
+  }
+}

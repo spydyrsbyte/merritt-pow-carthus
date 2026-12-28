@@ -1,0 +1,87 @@
+{
+  "_id": "TrrqYF0E89oKtp3Y",
+  "_key": "!items!TrrqYF0E89oKtp3Y",
+  "name": "Splintered Spear",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ir2x86KzOY7FDTTf",
+  "sort": 6181000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Wizard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, you can create a wooden shortspear appropriate to your size, which hurls itself as a ranged attack against one target within 100 feet (range penalties apply), using your Intelligence modifier as an attack bonus instead of your Strength or Dexterity modifier. The spear deals normal damage according to its size, plus your Intelligence modifier, then breaks into countless splinters; the target takes 1 point of bleed damage each round on its turn. At 6th-level and every 6 levels thereafter, the spear gains a +1 enhancement bonus and the bleed damage increases by +1. You can use this ability a number of times per day equal to 3 + your Intelligence modifier.</p>"
+    },
+    "actions": {
+      "Y1CjNXQuM5YsWl9u": {
+        "_id": "Y1CjNXQuM5YsWl9u",
+        "ability": {
+          "attack": "int",
+          "critMult": 2,
+          "critRange": 20,
+          "damage": "int",
+          "damageMult": 1
+        },
+        "actionType": "rwak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "attackBonus": "floor(@class.unlevel / 6)[Enhancement]",
+        "damage": {
+          "parts": [
+            {
+              "formula": "sizeRoll(1, 6, @size) + floor(@class.unlevel / 6)[Enhancement]",
+              "types": [
+                "piercing"
+              ]
+            },
+            {
+              "formula": "1 + floor(@class.unlevel / 6)",
+              "types": [
+                "Bleed"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "100"
+        },
+        "sort": 0,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "3 + @abilities.int.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "woodSchoolSplinteredSpear",
+    "tags": [
+      "Wood School"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

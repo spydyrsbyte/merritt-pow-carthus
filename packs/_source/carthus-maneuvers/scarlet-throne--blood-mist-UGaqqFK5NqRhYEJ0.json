@@ -1,0 +1,120 @@
+{
+  "_id": "UGaqqFK5NqRhYEJ0",
+  "_key": "!items!UGaqqFK5NqRhYEJ0",
+  "name": "Blood Mist",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "LAI6FJUwoPt7CChb",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "scarlet-throne",
+    "level": 7,
+    "prerequisite": 0,
+    "descriptors": [
+      "Mind Affecting"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Scarlet Throne (Counter) [Mind Affecting]</p>\n<p><strong>Level</strong> 7</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> close range</p>\n<p><strong>Target</strong> Bleeding Creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>When a creature that’s bleeding makes an attack against you, you cause a cloud of blood mist to appear around them. This cloud lasts for a number of rounds equal to your Initiator Modifier or until they stop bleeding, whichever happens first, and has a radius of 5 feet + 5 feet at bleed damages 10, 25, 45 and 70. Creatures within this mist have a 20% miss chance on attacks, increased to 33% miss chance at 20 bleed damage and 50% at 50 bleed damage.</p>",
+      "summary": "Create a mist of blood around a creature attacking you"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "FyOa4SijLom9Q3Mn": {
+        "_id": "FyOa4SijLom9Q3Mn",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "Bleeding Creature"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "JFtmEXEl": {
+        "name": "Blood mist",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Blood mist",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "contextNotes": {
+              "oaJqsTUG": {
+                "target": "attack",
+                "text": "20% miss chance (33% from 20 bleed damage, 50% from 50)"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "fb3nhs32"
+    },
+    "merritt-pow": {}
+  }
+}

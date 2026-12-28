@@ -1,0 +1,104 @@
+{
+  "_id": "QC89F9SW43xjJrfo",
+  "_key": "!items!QC89F9SW43xjJrfo",
+  "name": "Touch of Corruption (Antipaladin)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "exOsA9KXleoPbSdz",
+  "sort": 206000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Beginning at 2nd level, an antipaladin surrounds his hand with a fiendish flame, causing terrible wounds to open on those he touches. Each day he can use this ability a number of times equal to 1/2 his antipaladin level + his Charisma modifier. As a touch attack, an antipaladin can cause 1d6 points of damage for every two antipaladin levels he possesses. Using this ability is a standard action that does not provoke attacks of opportunity.</p><p>Alternatively, an antipaladin can use this power to heal undead creatures, restoring 1d6 hit points for every two levels the antipaladin possesses. This ability is modified by any feat, spell, or effect that specifically works with the lay on hands paladin class feature. For example, the Extra Lay On Hands feat grants an antipaladin 2 additional uses of the touch of corruption class feature</p><h4><strong>Selfish Healing (Su)</strong></h4><p>Beginning at 2nd level, an antipaladin can heal his wounds by touch. This is treated exactly like the <u><a href=\"https://www.d20pfsrd.com/classes/core-classes/paladin\" target=\"_blank\" rel=\"nofollow noopener\">paladin’s</a></u> <u><a href=\"https://www.d20pfsrd.com/classes/core-classes/paladin#TOC-Lay-On-Hands-Su-\" target=\"_blank\" rel=\"nofollow noopener\">lay on hands</a></u> class feature, except it can be used only to heal the antipaladin and cannot be used on other creatures.</p><p>You may replace touch of corruption with this ability</p>"
+    },
+    "associations": {
+      "classes": [
+        "Antipaladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "RegwbaKYJlqRMESG": {
+        "_id": "RegwbaKYJlqRMESG",
+        "name": "Harm by Touch",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one living creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "msak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, floor(@class.unlevel / 2)))d6",
+              "types": [
+                "negative"
+              ]
+            }
+          ]
+        },
+        "touch": true,
+        "ability": {
+          "attack": "str",
+          "critMult": 2
+        }
+      },
+      "huTm3BGFdTD8yL3V": {
+        "_id": "huTm3BGFdTD8yL3V",
+        "name": "Heal Undead",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one undead"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "heal",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, floor(@class.unlevel / 2)))d6",
+              "types": [
+                "negative"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, floor(@class.unlevel / 2) + @abilities.cha.mod)"
+    },
+    "tag": "touchOfCorruption"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kgw3m0da53j6i5qjx9929"
+    }
+  }
+}

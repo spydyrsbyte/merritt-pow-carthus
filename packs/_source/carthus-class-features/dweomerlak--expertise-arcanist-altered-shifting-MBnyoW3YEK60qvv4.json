@@ -1,0 +1,80 @@
+{
+  "_id": "MBnyoW3YEK60qvv4",
+  "_key": "!items!MBnyoW3YEK60qvv4",
+  "name": "Altered Shifting",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6020000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "Alnqw8nR": {
+        "_id": "Alnqw8nR",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When the arcanist is under the effect of a spell of the polymorph subschool that she cast, she can expend 1 point from her arcane reservoir to change to another valid form allowed by the spell. This reduces the spell’s caster level by 1, which can take the spell’s caster level below the minimum caster level necessary to cast the spell, and reduces the spell’s duration if applicable. The arcanist must have the Lepidstadt shifter exploit to select this exploit.</p>"
+    },
+    "actions": {
+      "ykrgra6ndx7m114k": {
+        "_id": "ykrgra6ndx7m114k",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "personal"
+        },
+        "sort": 0,
+        "target": {
+          "value": "self"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "arcanistExploitsAlteredShifting",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ykrgra6ndx7m114k": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

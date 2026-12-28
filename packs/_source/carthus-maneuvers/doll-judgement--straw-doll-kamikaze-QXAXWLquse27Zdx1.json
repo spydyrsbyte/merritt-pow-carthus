@@ -1,0 +1,132 @@
+{
+  "_id": "QXAXWLquse27Zdx1",
+  "_key": "!items!QXAXWLquse27Zdx1",
+  "name": "Straw Doll Kamikaze",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "YVHVW3SXtllHAAGf",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "doll-judgement",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Doll Judgement (Strike)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> Standard action</p>\n<p><strong>Range</strong> medium range</p>\n<p><strong>Target</strong> one creature.</p>\n<p><strong>Effect</strong> 10ft radius burst centered on a doll</p>\n<p><strong>Duration</strong> instantaneous</p>\n<hr>\n<p>A Doll Judgement practitioner makes her dolls with love and dedication, and with love and dedication will sacrifice them. You set one of your own dolls on fire and send it flying into a group of enemies.  Your doll and all creatures within 10ft of it suffer 1d6 fire damage for every initiator level you possess and are knocked prone. Creatures other than the doll may make a reflex save to half the damage and not be knocked prone.</p><blockquote><p>Elemental damage is halved for the doll.</p></blockquote>",
+      "summary": "Your doll explodes."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "CmGKRBTZ0MfbNcHR": {
+        "_id": "CmGKRBTZ0MfbNcHR",
+        "name": "Initiate",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(@initiator.level)d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "10"
+        },
+        "range": {
+          "units": "medium"
+        },
+        "target": {
+          "value": "one creature."
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "ref",
+          "dc": "@initiator.dc",
+          "description": "half and negates prone"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "uT1twzQX": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Straw Doll Kamikaze)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "w6cxrb15"
+    },
+    "merritt-pow": {}
+  }
+}

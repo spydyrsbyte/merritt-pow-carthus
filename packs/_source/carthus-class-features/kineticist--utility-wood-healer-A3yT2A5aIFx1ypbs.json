@@ -1,0 +1,89 @@
+{
+  "_id": "A3yT2A5aIFx1ypbs",
+  "_key": "!items!A3yT2A5aIFx1ypbs",
+  "name": "Wood Healer",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EmhExrN5fVC6lq5a",
+  "sort": 6201000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "yRjoqU59vE2YVkwd": {
+        "_id": "yRjoqU59vE2YVkwd",
+        "name": "Use",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "HYQYmgpW": {
+        "_id": "HYQYmgpW",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> wood; <strong>Type</strong> utility (Sp); <strong>Level</strong> 1; <strong>Burn</strong> 1<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.slnExrWBqj4EAvWg]{positive blast}<br><strong>Saving Throw</strong> none; <strong>SR</strong> yes</p><hr><p>This functions as @UUID[Compendium.pf1.class-abilities.Item.Qb03Rk761ECnCrpJ]{kinetic healer}, but you must base the amount of healing on your positive blast, not wood blast.</p><p>A phytokineticist with positive blast as her first blast qualifies for the kinetic chirurgeon archetype and gains this utility talent instead of kinetic healer.</p><p>This wild talent counts as kinetic healer for prerequisites for selecting other kineticist wild talents.</p>"
+    },
+    "tag": "utilityWoodHealer",
+    "tags": [
+      "Utility Wild Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "yRjoqU59vE2YVkwd": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3ZlEC46nM5VHbIyT"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "_id": "S2OhVEsa90jFWiPZ",
+  "_key": "!items!S2OhVEsa90jFWiPZ",
+  "name": "Disciple of Vigor",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BZCAbL8cUPY7KqOX",
+  "sort": 6021000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Pain Taster"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "XGTq2yESHOClgVX3": {
+        "_id": "XGTq2yESHOClgVX3",
+        "name": "Perform the Routine",
+        "sort": 0,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      },
+      "jAdDUWNJ2V41gBjG": {
+        "_id": "jAdDUWNJ2V41gBjG",
+        "name": "Perform as the Second Routine",
+        "sort": 100000,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "SECYDryy": {
+        "_id": "SECYDryy",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>By spending an hour hanging by the wrists from a tree, crossbeam, or any other support structure, the pain taster gains a +2 enhancement bonus to Strength for 24 hours. The initial torture session for this routine involves breaking each rib by lying on the ground, and then repeatedly dropping a large rock directly on the ribcage.</p><p>At 5th and again at 9th level the bonuses from your routine increase by +2.</p>"
+    },
+    "tag": "discipleOfVigor"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "XGTq2yESHOClgVX3": {
+          "group": {
+            "name": "painRoutine"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.MvGRluocW4KyImCG",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "jAdDUWNJ2V41gBjG": {
+          "level": 5,
+          "group": {
+            "name": "painRoutineSecond"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.AvCv0c5UzgJxMGPP",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

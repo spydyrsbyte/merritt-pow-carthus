@@ -1,0 +1,76 @@
+{
+  "_id": "2OlOfyp7S6FqDS1u",
+  "_key": "!items!2OlOfyp7S6FqDS1u",
+  "name": "Fuuton-no-Jutsu",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6376000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "e3xTD6AaIUhNdv9h": {
+        "_id": "e3xTD6AaIUhNdv9h",
+        "name": "Fuuton-no-Jutsu",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "bYR4k8uE": {
+        "_id": "bYR4k8uE",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 7th level, a Kato ninja can spend a point of Ki from her Ki Pool to cast levitate. At 11th level, she can spend a point of Ki from her Ki Pool to cast air walk. At 15th level, she can spend a ki point to cast fly. The duration of these powers lasts for a number of minutes per ninja level. These minutes do not need to be consecutive, but they must be spent in 1-minute increments.</p>"
+    },
+    "tag": "katoClanFuutonNoJutsu",
+    "tags": [
+      "Kato Clan"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "e3xTD6AaIUhNdv9h": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

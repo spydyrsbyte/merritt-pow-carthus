@@ -1,0 +1,104 @@
+{
+  "_id": "necb7hunhi2NPDrx",
+  "_key": "!items!necb7hunhi2NPDrx",
+  "name": "Minor Form (Elephant)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6038000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ZI554FvajHAUdmdo": {
+        "_id": "ZI554FvajHAUdmdo",
+        "name": "Take the Minor Form",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "W4JfAgmOMnHp41iT": {
+        "_id": "W4JfAgmOMnHp41iT",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "LEqjUCmL": {
+        "_id": "LEqjUCmL",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You gain a +4 enhancement bonus on bull rush and overrun combat maneuver checks. At 8th level, this bonus increases to +6, and at 15th level it increases to +8.</p>"
+    },
+    "tag": "elephantMinorFormElephant",
+    "tags": [
+      "Elephant"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ZI554FvajHAUdmdo": {
+          "spend": {
+            "tag": "shifterAspect",
+            "cost": 1
+          },
+          "group": {
+            "name": "minorForm",
+            "max": "1 + gte(@classLevel, 9) + gte(@classLevel, 14)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.TNnxVdVyoc9bbT2L",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "W4JfAgmOMnHp41iT": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.TNnxVdVyoc9bbT2L"
+          ]
+        }
+      }
+    }
+  }
+}

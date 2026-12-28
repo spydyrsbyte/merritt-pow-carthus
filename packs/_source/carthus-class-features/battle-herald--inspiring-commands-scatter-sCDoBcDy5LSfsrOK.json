@@ -1,0 +1,87 @@
+{
+  "_id": "sCDoBcDy5LSfsrOK",
+  "_key": "!items!sCDoBcDy5LSfsrOK",
+  "name": "Scatter",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "C3ojQE539TmdGt6Y",
+  "sort": 6025000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Battle Herald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "zLHpMpU6IHsLHIA3": {
+        "_id": "zLHpMpU6IHsLHIA3",
+        "name": "Issue the Command",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "up to [[1 + floor((@class.unlevel - 1) / 3)]] allies"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "TS4X8aHo": {
+        "_id": "TS4X8aHo",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>A number of allies equal to the battle herald's inspiring command bonus gain the benefits of the Wind Stance feat.</p>"
+    },
+    "tag": "inspiringCommandsScatter",
+    "tags": [
+      "Inspiring Commands"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "zLHpMpU6IHsLHIA3": {
+          "spend": {
+            "tag": "inspiringCommand",
+            "cost": 1
+          },
+          "to": "targets",
+          "feet": 60,
+          "max": "1 + floor((@classLevel - 1) / 3)",
+          "selfToo": false,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.s5sNw2ebwg0onSxc",
+              "level": "1 + floor((@classLevel - 1) / 3)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

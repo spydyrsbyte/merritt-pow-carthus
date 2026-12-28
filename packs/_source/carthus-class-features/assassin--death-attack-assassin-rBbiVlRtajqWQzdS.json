@@ -1,0 +1,137 @@
+{
+  "_id": "rBbiVlRtajqWQzdS",
+  "_key": "!items!rBbiVlRtajqWQzdS",
+  "name": "Death Attack (Assassin)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "iS5aetxIZJ9zMgUI",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>If an assassin studies his victim for 3 rounds and then makes a sneak attack with a melee weapon that successfully deals damage, the sneak attack has the additional effect of possibly either paralyzing or killing the target (assassin's choice). Studying the victim is a standard action. The death attack fails if the target detects the assassin or recognizes the assassin as an enemy (although the attack might still be a sneak attack if the target is denied his Dexterity bonus to his Armor Class or is flanked). If the victim of such a death attack fails a Fortitude save (DC 10 + the assassin's class level + the assassin's Int modifier) against the kill effect, she dies. If the saving throw fails against the paralysis effect, the victim is rendered helpless and unable to act for 1d6 rounds plus 1 round per level of the assassin. If the victim's saving throw succeeds, the attack is just a normal sneak attack. Once the assassin has completed the 3 rounds of study, he must make the death attack within the next 3 rounds.</p><p>If a death attack is attempted and fails (the victim makes her save) or if the assassin does not launch the attack within 3 rounds of completing the study, 3 new rounds of study are required before he can attempt another death attack.</p><p><strong>Poison Use</strong>: Assassins are trained in the use of poison and cannot accidentally poison themselves when applying poison to a blade (see Poison).</p><p><strong>Save Bonus against Poison</strong>: At 2nd level, the assassin gains a +1 saving throw bonus against poisons. This bonus increase by +1 every two levels.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Assassin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "gCxYQGpKaK0tYqVZ": {
+        "_id": "gCxYQGpKaK0tYqVZ",
+        "name": "Study the Victim",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one victim"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "wnDNAsVfHYZb1yQq": {
+        "_id": "wnDNAsVfHYZb1yQq",
+        "name": "Death Attack",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "the victim that was sneak attacked"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + @class.unlevel + @abilities.int.mod",
+          "description": "negates death or paralysis"
+        }
+      },
+      "eIhZ2eLR6DkxTSvo": {
+        "_id": "eIhZ2eLR6DkxTSvo",
+        "name": "Paralyze the Victim",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "a victim that failed its save"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1d6 + @class.unlevel",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "JtBuBeK2": {
+        "_id": "JtBuBeK2",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "deathAttack"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5mrfwr03t63j6i0frfdki3"
+    },
+    "merritt-pow": {
+      "use": {
+        "gCxYQGpKaK0tYqVZ": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Q0gwVeZlPfBfHw4O",
+              "level": "@classLevel",
+              "unique": true
+            }
+          ]
+        },
+        "eIhZ2eLR6DkxTSvo": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.rhMmEC8KVtTg6m01",
+              "level": "@classLevel",
+              "duration": "1d6 + @classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

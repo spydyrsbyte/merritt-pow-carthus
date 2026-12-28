@@ -1,0 +1,77 @@
+{
+  "_id": "BxNpFdcK3l1In2pj",
+  "_key": "!items!BxNpFdcK3l1In2pj",
+  "name": "Connaissance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6266000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You can spend a full-round action to attune yourself to the spirit world, gaining the benefit of a moment of prescience spell with the insight bonus equal to one half your oracle level (minimum 1). You may use this ability a number of times per day equal to your Charisma modifier (minimum 1), but you may only have one connaissance effect active at a time.</p>"
+    },
+    "actions": {
+      "mu61ud7lgy7w3lzd": {
+        "_id": "mu61ud7lgy7w3lzd",
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "hour",
+          "value": "@class.level"
+        },
+        "name": "Attune to spirit world",
+        "range": {
+          "units": "personal"
+        },
+        "sort": 0,
+        "target": {
+          "value": "self"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "max(@abilities.cha.mod, 1)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "jujuMysteryConnaissance",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.UIaJIDjOWCawoWmF"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "_id": "H7H0LDma5ZH7cKOm",
+  "_key": "!items!H7H0LDma5ZH7cKOm",
+  "name": "Inescapable Grasp",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "X8ZJLeLMzOjwpQnf",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "v6k86kzh937R4Fz5": {
+        "_id": "v6k86kzh937R4Fz5",
+        "name": "Inescapable Grasp",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.wis.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "eoayU7cW": {
+        "_id": "eoayU7cW",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "inescapableGrasp",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 9th level, a tetori can spend 1 point from his ki pool to suppress his opponents’ freedom of movement and magical bonuses to Escape Artist or on checks to escape a grapple. At 13th level, this ability also duplicates the effect of dimensional anchor. At 17th level, the tetori’s unarmed strike gains the ghost touch special ability, and an incorporeal creature that he strikes gains the grappled condition (Reflex negates, DC 10 + 1/2 the wrestler’s level + his Wisdom modifier). Inescapable grasp is a swift action and lasts until the beginning of the wrestler’s next turn.</p><p><em>This ability replaces the ki power gained at 12th level, improved evasion, timeless body, and tongue of sun and moon. A tetori may never take abundant step.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "v6k86kzh937R4Fz5": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

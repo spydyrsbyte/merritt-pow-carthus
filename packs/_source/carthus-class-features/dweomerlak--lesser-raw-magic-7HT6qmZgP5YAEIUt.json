@@ -1,0 +1,75 @@
+{
+  "_id": "7HT6qmZgP5YAEIUt",
+  "_key": "!items!7HT6qmZgP5YAEIUt",
+  "name": "Lesser Raw Magic",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kC4DKKCTdD3EqkS0",
+  "sort": 1006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 10th level, once per day, a dweomerlak can channel a lesser form of raw magic into a spell-like effect. This is treated as a 5th-level spell with verbal and somatic components and a casting time of 1 round. Manipulating lesser raw magic lets you create a wide range of minor effects, doing either of the following things.</p><ul><li>Duplicate any spell of 4th level or lower, provided the spell belongs to a class you have selected a blessing, bloodline, domain, hex, inquisition, or school from using the magic art class feature (or from the druid spell list, if you have selected the wild shape magic art).</li></ul><ul><li>Duplicate any other spell of 2nd level or lower</li></ul><p>A duplicated spell allows saving throws and spell resistance as normal, but the save DC is for a 5th-level spell. When lesser raw magic duplicates a spell with a material component, you must provide that component and an additional 500 sp diamond material component.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "SGgi9nmxK7oeGpSw": {
+        "_id": "SGgi9nmxK7oeGpSw",
+        "name": "Duplicate a Spell",
+        "sort": 0,
+        "activation": {
+          "type": "round"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "8Pk4la2u": {
+        "_id": "8Pk4la2u",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "lesserRawMagic"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "n94z14vq"
+    },
+    "merritt-pow": {
+      "use": {
+        "SGgi9nmxK7oeGpSw": {
+          "note": "Save DC 15 + [[@abilities.int.mod]]"
+        }
+      }
+    }
+  }
+}

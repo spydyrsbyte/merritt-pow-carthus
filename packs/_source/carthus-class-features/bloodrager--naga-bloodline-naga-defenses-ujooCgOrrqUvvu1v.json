@@ -1,0 +1,43 @@
+{
+  "_id": "ujooCgOrrqUvvu1v",
+  "_key": "!items!ujooCgOrrqUvvu1v",
+  "name": "Naga Defenses",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "LO6fR2FYWUqX0LZL",
+  "sort": 6125000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bloodrager"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 8th level, when entering a bloodrage, you gain a +2 enhancement bonus to your natural armor bonus and a +4 bonus on saves against poison. At 16th level, the bonus to your natural armor increases to +4 and the bonus on saves against poison increases to +8. At 20th level, the bonus to your natural armor increases to +6, and you gain immunity to poison.</p>"
+    },
+    "changes": {
+      "e6davhgp": {
+        "_id": "e6davhgp",
+        "formula": "(2 + if(gte(@class.unlevel, 16), 2) + if(gte(@class.unlevel, 20), 2)) * @dFlags.bloodrage.raging",
+        "target": "nac",
+        "type": "enh"
+      }
+    },
+    "tag": "nagaBloodlineNagaDefenses",
+    "tags": [
+      "Naga Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

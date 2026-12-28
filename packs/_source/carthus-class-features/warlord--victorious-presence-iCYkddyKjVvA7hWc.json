@@ -1,0 +1,111 @@
+{
+  "_id": "iCYkddyKjVvA7hWc",
+  "_key": "!items!iCYkddyKjVvA7hWc",
+  "name": "Victorious Presence",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EG0NKAc0GVe7Vyz3",
+  "sort": 6045000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warlord"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "XfsNJPOZlduqlguZ": {
+        "_id": "XfsNJPOZlduqlguZ",
+        "name": "Adopt",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "kraDBSNCP2jIzSBm": {
+        "_id": "kraDBSNCP2jIzSBm",
+        "name": "Foe Brought Down",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "y8T36ukO": {
+        "_id": "y8T36ukO",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The preternatural skill at arms that a warlord of at this level possesses is enough to win any battle. Any foe that the warlord brings to 0 or fewer hit points in battle immediately fuels his hunger for the win, granting him and his allies within 30-ft. of his position the character’s class level plus his warlord initiation modifier in temporary hit points. These hit points endure until they are lost or until the end of the encounter, whichever occurs first. Damage inflicted on the warlord is deducted from his temporary hit points first before being deducted from his normal hit point total. A warlord must be at least 9th level to select this presence.</p>"
+    },
+    "tag": "victoriousPresence",
+    "tags": [
+      "Tactical Presence"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "XfsNJPOZlduqlguZ": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Zfs6VZxp6pA2bwBn",
+              "level": "max(0, @initiation)"
+            }
+          ],
+          "group": {
+            "name": "tacticalPresence",
+            "max": "1 + gte(@classLevel, 11) + gte(@classLevel, 15)"
+          }
+        },
+        "kraDBSNCP2jIzSBm": {
+          "needs": {
+            "tag": "victoriousPresenceAdoptedBuff",
+            "name": "Victorious Presence"
+          },
+          "to": "allies",
+          "feet": 30,
+          "temporary": {
+            "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.q62BLN19ufLWsfSq",
+            "amount": "@classLevel + @initiation"
+          }
+        }
+      }
+    }
+  }
+}

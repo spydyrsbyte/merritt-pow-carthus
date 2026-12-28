@@ -1,0 +1,161 @@
+{
+  "_id": "1MFSgodm0Q4RO2Lc",
+  "_key": "!items!1MFSgodm0Q4RO2Lc",
+  "name": "Blood Thirst Awakening",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-daggers-paired-orange.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "stance",
+    "discipline": "primal-fury",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Stance)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Prerequisites</strong> Must have successfully dealt damage to a creature within the last round.</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Stance</p>\n<hr>\n<p><em>Once you've tasted the blood of a foe, the rhythm of the hunt seizes your limbs, guiding your strikes with primal memory. You hunger not for the kill, but the chase—the anticipation of watching them falter under your sharpened wrath.</em></p><ul><li><strong>Effect (Level 1):</strong> You gain a +1 competence bonus on attack rolls against a creature you successfully attacked on your previous turn.</li><li><strong>Level 5:</strong> Increase the attack bonus to +2. You also gain a +1 competence bonus to weapon damage rolls against that creature.</li><li><strong>Level 10:</strong> Increase previous bonuses by +1. You also gain a +1 competence bonus to AC against that creature’s attacks.</li><li><strong>Level 15:</strong> Increase all previous bonuses by +1. Additionally, if you deal damage to the marked creature, you gain temporary hit points equal to your initiation modifier (minimum 1). For each additional successful attack that deals damage to that creature during the same round (after the first), you gain +2 additional temporary hit points. These temporary hit points last until the start of your next turn.</li><li><strong>Level 20:</strong> Increase all previous bonuses by +1. Once per round, if the marked creature misses you with a melee attack, you may make an attack of opportunity against it.</li></ul><hr>",
+      "summary": ""
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "dyFIFO7CC9ocqvUI": {
+        "_id": "dyFIFO7CC9ocqvUI",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "spec"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "rqvpNj25": {
+        "name": "Successfully attacked last turn",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Successfully attacked last turn",
+          "img": "icons/skills/melee/maneuver-daggers-paired-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "contextNotes": {
+              "eeB86RzH": {
+                "target": "ac",
+                "text": "+[[gte(@initiator,10)+gte(@initiator,15)+gte(@initiator,20)]] competence against that creature"
+              }
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "OCu7HGi0": {
+                  "label": "That creature",
+                  "attack": "1+gte(@initiator, 5)+gte(@initiator, 10)+gte(@initiator, 15)+gte(@initiator, 20)",
+                  "type": "competence",
+                  "damage": "gte(@initiator, 5)+gte(@initiator, 10)+gte(@initiator, 15)+gte(@initiator, 20)",
+                  "types": [
+                    "mwak"
+                  ],
+                  "checked": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "Gj12b0Pe": {
+        "name": "Damage to that creature (level 15)",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "max(1,@initiation)",
+        "buff": {
+          "name": "Damage to that creature (level 15)",
+          "img": "icons/skills/melee/maneuver-daggers-paired-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            }
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "MTzRGCGj": {
+        "text": "Level 15: +2 temporary hit points for each further hit.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": null
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "6yHiwxCN6FAfdSVN",
+  "_key": "!items!6yHiwxCN6FAfdSVN",
+  "name": "Trapfinding (Rogue)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Eup8viHwtGo0mpoh",
+  "sort": 103000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A rogue adds 1/2 her level on Perception checks to locate traps and on Disable Device checks (minimum +1). A rogue can use Disable Device to disarm magic traps.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Rogue"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "bKRgeS9p": {
+        "_id": "bKRgeS9p",
+        "formula": "max(1, floor(@class.unlevel / 2))",
+        "target": "skill.disableDevice",
+        "type": "untyped"
+      }
+    },
+    "contextNotes": {
+      "5claRUl731aqBUPW": {
+        "target": "skill.perception",
+        "text": "+[[max(1, floor(@class.unlevel / 2))]] to locate traps"
+      }
+    },
+    "tag": "trapfinding"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clohy8ahj002303hcceq4ce35"
+    }
+  }
+}

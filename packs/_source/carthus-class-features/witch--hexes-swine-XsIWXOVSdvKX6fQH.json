@@ -1,0 +1,67 @@
+{
+  "_id": "XsIWXOVSdvKX6fQH",
+  "_key": "!items!XsIWXOVSdvKX6fQH",
+  "name": "Swine",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "R9gj512tt4EGtdWK",
+  "sort": 6072000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Witch"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The witch can partially transform an enemy into a pig. The effects of the transformation are mostly cosmetic and do not change the creature’s size category or overall shape, but the affected creature takes a –2 penalty on Will saving throws for a number of rounds equal to the witch’s Intelligence modifier (Will negates). At 8th level, the affected creature’s hands (or paws) turn into hooves, preventing it from using claw attacks or taking any action that would require the creature to use its fingers.</p>"
+    },
+    "actions": {
+      "gk9hwsjpma8q5pec": {
+        "_id": "gk9hwsjpma8q5pec",
+        "actionType": "save",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "@abilities.int.mod"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Will negates",
+          "type": "will"
+        },
+        "sort": 0,
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {}
+      }
+    },
+    "tag": "hexesSwine",
+    "tags": [
+      "Hexes"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

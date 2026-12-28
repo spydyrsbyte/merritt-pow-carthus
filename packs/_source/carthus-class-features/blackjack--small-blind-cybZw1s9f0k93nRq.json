@@ -1,0 +1,54 @@
+{
+  "_id": "cybZw1s9f0k93nRq",
+  "_key": "!items!cybZw1s9f0k93nRq",
+  "name": "Small Blind",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Y7XFbGY8FMTxvfe4",
+  "sort": 204000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 2<sup>nd</sup> level and again at 6<sup>th</sup> and 10<sup>th</sup> levels, a Blackjack gains a d6 of Sneak Attack damage, as the Rogue class feature. This is usable only with playing cards.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Blackjack"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "smallBlind"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "riprqo19"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "sneak": {
+          "label": "Small Blind: sneak attack with playing cards",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "dice": {
+            "count": "gte(@classLevel, 2) + gte(@classLevel, 6) + gte(@classLevel, 10)",
+            "size": "6"
+          },
+          "damageTypes": [
+            "precision"
+          ]
+        }
+      }
+    }
+  }
+}

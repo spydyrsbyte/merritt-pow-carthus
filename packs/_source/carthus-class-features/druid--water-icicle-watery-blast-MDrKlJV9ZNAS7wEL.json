@@ -1,0 +1,77 @@
+{
+  "_id": "MDrKlJV9ZNAS7wEL",
+  "_key": "!items!MDrKlJV9ZNAS7wEL",
+  "name": "Icicle/Watery Blast",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "VyRgmw8a6BPAX9XJ",
+  "sort": 6060000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Druid"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "tcZAkvnVdh9ih6FK": {
+        "_id": "tcZAkvnVdh9ih6FK",
+        "name": "Icicle/Watery Blast",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "rsak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6 + max(1, floor(@class.unlevel / 2))",
+              "types": [
+                "cold",
+                "bludgeoning"
+              ]
+            }
+          ]
+        },
+        "touch": true,
+        "ability": {
+          "attack": "dex",
+          "critMult": 2
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @abilities.wis.mod)"
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>As a standard action, you can fire either an icicle from your finger or a watery blast from your hand, targeting any foe within 30 feet as a ranged touch attack. The icicle deals 1d6 points of cold damage + 1 point for every two cleric levels you possess, while a watery blast deals bludgeoning damage. You can use this ability a number of times per day equal to 3 + your Wisdom modifier.</p>"
+    },
+    "tag": "waterIcicleWateryBlast",
+    "tags": [
+      "Water"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

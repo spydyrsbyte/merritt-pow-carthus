@@ -1,0 +1,74 @@
+{
+  "_id": "uYbojH49xCIqRAk1",
+  "_key": "!items!uYbojH49xCIqRAk1",
+  "name": "Subtle Manipulator",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DR09CRO5Az9mPlEK",
+  "sort": 306000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, if the Steel Falcon spends a full-round action studying a target, she can attempt a Sense Motive check opposed by the target’s Will save. If she succeeds, she gains a +5 circumstance bonus on Diplomacy checks against that opponent for a number of days equal to her Wisdom modifier. This ability can be used on a given target once per day, and a successful use resets its duration.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Steel Falcon Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Y49GAOYNoJ1m1Hah": {
+        "_id": "Y49GAOYNoJ1m1Hah",
+        "name": "Study a Target",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one target"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "PiBHjUZd": {
+        "_id": "PiBHjUZd",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "subtleManipulator"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ior6u050z3j6ipssikre3"
+    },
+    "merritt-pow": {
+      "use": {
+        "Y49GAOYNoJ1m1Hah": {
+          "note": "Sense Motive check against the Will save of the target. Success: +5 circumstance on Diplomacy against it for [[max(1, @abilities.wis.mod)]] days. Once a day for each target."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "_id": "hc7BeUwBDFsW27v4",
+  "_key": "!items!hc7BeUwBDFsW27v4",
+  "name": "Spiritual Form",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xlRsLXygn7SDpg3x",
+  "sort": 1004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Upon reaching 10th level, the evangelist gains the ability to assume a spiritual form. Assuming this form is a standard action, and the evangelist can remain in spiritual form for a number of minutes per day equal to her character level. This duration does not need to be consecutive, but it must be used in 1-minute increments. Returning to her normal form is a free action.</p><p>The evangelist’s spiritual form grants her telepathy to a range of 100 feet, as well as two variable abilities. Upon reaching 10th level, the evangelist must choose the form of these two abilities, and once she has selected them they can’t be changed. First, she chooses one ability score to which she gains a +4 bonus when in spiritual form. Second, she chooses one physical transformation from the following to gain when she transforms: wings (fly speed of 40 feet with good maneuverability), gills (ability to breathe water and a swim speed of 30 feet), or a single natural attack (a claw, bite, gore, slam, or tail sting that deals damage as appropriate for the evangelist’s size) as well as a temporary appendage capable of making such an attack if necessary.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Evangelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "7mLn56XHAvdatVoy": {
+        "_id": "7mLn56XHAvdatVoy",
+        "name": "Take Spiritual Form for a Minute",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Eoxp8cfv": {
+        "_id": "Eoxp8cfv",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "@attributes.hd.total"
+    },
+    "tag": "spiritualForm"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5g4yfs0xgy3j6iqoxdxt81"
+    },
+    "merritt-pow": {
+      "use": {
+        "7mLn56XHAvdatVoy": {
+          "choose": [
+            {
+              "name": "Strength",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.2CLJCXNdYjSHJuK3"
+                }
+              ]
+            },
+            {
+              "name": "Dexterity",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.ipC4rohDWJVGUpj1"
+                }
+              ]
+            },
+            {
+              "name": "Constitution",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.E8AEl1PSPfN1ekFG"
+                }
+              ]
+            },
+            {
+              "name": "Intelligence",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.BykkUsZmtsqoWHeT"
+                }
+              ]
+            },
+            {
+              "name": "Wisdom",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.hPkc6fVDZF0m6QOn"
+                }
+              ]
+            },
+            {
+              "name": "Charisma",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.v33jo8BxI6OlriBA"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "picks": [
+        {
+          "id": "jPHK582elhH4aYeK",
+          "level": 10,
+          "name": "Transformation",
+          "filters": {
+            "tag": [
+              "Spiritual Form"
+            ],
+            "class": [
+              "Evangelist"
+            ],
+            "pack": []
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "_id": "a2qWj9deiCKHVx9n",
+  "_key": "!items!a2qWj9deiCKHVx9n",
+  "name": "Harrow Casting",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "wi5YQDycQsE9Zz8m",
+  "sort": 201000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Beginning at 2nd level, a Harrower may, as she casts a spell, draw three cards from her Harrow deck. This adds both a somatic component (if the spell does not already have one) and a focus component (the Harrow deck) to the spell, but does not increase the spell’s casting time. Depending on the Harrower’s level, the cards she draws might change the parameters of her spell or grant her some other benefit, as described in each tower ability. The Harrower gains all of the different tower abilities available to her. If she draws cards that she has not yet gained the use of, those cards provide no benefit. Each card the Harrower draws that exactly matches her alignment counts as two cards of that suit. A spell may not be affected by both Harrow casting and a metamagic feat. The Harrower may use this ability a number of times per day equal to her class level.</p><table><tr><td><p>Alignment</p></td><td><p>Opposite</p></td><td><p>Partial Matches</p></td></tr><tr><td><p>LG</p></td><td><p>CE</p></td><td><p>CG, LE, LN, NG</p></td></tr><tr><td><p>NG</p></td><td><p>NE</p></td><td><p>CG, LG, N</p></td></tr><tr><td><p>CG</p></td><td><p>LE</p></td><td><p>CE, CN, LG, NG</p></td></tr><tr><td><p>LN</p></td><td><p>CN</p></td><td><p>LE, LG, N</p></td></tr><tr><td><p>N</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>CN</p></td><td><p>LN</p></td><td><p>CE, CG, N</p></td></tr><tr><td><p>LE</p></td><td><p>CG</p></td><td><p>CE, LG, LN, NE</p></td></tr><tr><td><p>NE</p></td><td><p>NG</p></td><td><p>CE, LE, N</p></td></tr><tr><td><p>CE</p></td><td><p>LG</p></td><td><p>CG, CN, LE, NE</p></td></tr></table>"
+    },
+    "associations": {
+      "classes": [
+        "Harrower"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "g5hxHCWwAuqCzTEo": {
+        "_id": "g5hxHCWwAuqCzTEo",
+        "name": "Draw Three Cards",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Z6pfQ2m0": {
+        "_id": "Z6pfQ2m0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "@class.unlevel"
+    },
+    "tag": "harrowCasting"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5gv8jt10z43j6i4k7371zd"
+    },
+    "merritt-pow": {
+      "use": {
+        "g5hxHCWwAuqCzTEo": {
+          "note": "The towers are features of their own; use each with the number of its cards."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "_id": "xbDM508dDxpjgP4v",
+  "_key": "!items!xbDM508dDxpjgP4v",
+  "name": "Maneuvers (Skipper)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "4f6ABU6upFQJ6N8N",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A Skipper begins his career with knowledge of five martial maneuvers. The disciplines available to him are Iron Blade, Eternal Guardian, Golden Lion, Piercing Thunder, Sleeping Goddess, and Veiled Moon. A Skipper's initiation modifier is Wisdom. See Path of War for how maneuvers work.</p><p>A skipper may take a standard action to regain a single maneuver or a full round maneuver to skip and regain their initiation modifier in maneuvers.</p><hr>"
+    },
+    "associations": {
+      "classes": [
+        "Skipper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "XzCIHK1fCv4VEJBZ": {
+        "_id": "XzCIHK1fCv4VEJBZ",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "m6S1xA8q1l1TdeLN": {
+        "_id": "m6S1xA8q1l1TdeLN",
+        "name": "Skip and Recover Maneuvers",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "7Dop1Dlv": {
+        "_id": "7Dop1Dlv",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "tag": "maneuvers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "krw1pxoq"
+    },
+    "merritt-pow": {
+      "use": {
+        "XzCIHK1fCv4VEJBZ": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "m6S1xA8q1l1TdeLN": {
+          "recover": "max(1, @initiation)",
+          "recoverOnly": true,
+          "note": "Skip as part of the action."
+        }
+      },
+      "disciplines": {
+        "list": [
+          "eternal-guardian",
+          "golden-lion",
+          "piercing-thunder",
+          "sleeping-goddess",
+          "veiled-moon"
+        ]
+      }
+    }
+  }
+}

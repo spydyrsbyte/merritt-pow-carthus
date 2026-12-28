@@ -1,0 +1,76 @@
+{
+  "_id": "E8QZSzacUGJ9NnuI",
+  "_key": "!items!E8QZSzacUGJ9NnuI",
+  "name": "Eldritch Blend",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "NVa3zpaWkubCaYs2": {
+        "_id": "NVa3zpaWkubCaYs2",
+        "name": "Regain Uses of Blended Arts",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "K6riMhLa": {
+        "_id": "K6riMhLa",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You can expend point from your eldritch pool as a swift action to regain 3 uses of your blended arts</p>"
+    },
+    "tag": "expertiseEldritchBlend",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "NVa3zpaWkubCaYs2": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          },
+          "refill": {
+            "tag": "blendedArts",
+            "amount": 3
+          }
+        }
+      }
+    }
+  }
+}

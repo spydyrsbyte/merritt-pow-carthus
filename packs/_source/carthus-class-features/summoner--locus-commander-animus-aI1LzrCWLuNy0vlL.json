@@ -1,0 +1,76 @@
+{
+  "_id": "aI1LzrCWLuNy0vlL",
+  "_key": "!items!aI1LzrCWLuNy0vlL",
+  "name": "Animus",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EIn8mNdNjiO3hTQS",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Summoner"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "OJ3VC0BGrTeYolex": {
+        "_id": "OJ3VC0BGrTeYolex",
+        "name": "Animus",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "max(1, @abilities.cha.mod)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "lYshRg0p": {
+        "_id": "lYshRg0p",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "animus",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A locus commander's martial prowess is in part fueled by a reservoir of roiling, turbulent energy from his locus, and the passion and danger of combat causes this arcane energy to overflow outwards. This power, called animus, waxes and wanes with a locus commander's use of his maneuvers in battle. Outside combat, a locus commander has no animus to spend, but his inner power can still be used for more subtle arcane arts. His levels in summoner count as arcane spellcaster levels for the purposes of qualifying for prerequisites (such as those of item creation feats or the Arcane Strike feat), and if a locus commander ever develops arcane spellcasting from another class, he may add his summoner level to his levels in that class to determine his overall caster level for the purposes of item creation feats. Finally, The locus commander may use spell trigger and spell completion items as if he could cast summoner spells, using his initiator level as his caster level.</p><p>When a locus commander enters combat, he gains an animus pool equal to his initiation modifier (minimum 1) at the start of his first turn, and adds one point of animus to his animus pool at the start of each of his turns thereafter. His animus pool persists for one minute after the last enemy combatant is defeated or the encounter otherwise ends. At the end of any round in which the locus commander initiates a maneuver (a strike, boost, or counter), he adds an additional point of animus to his pool. Certain abilities, such as some class features, maneuvers, and feats, require the locus commander to expend points of animus to use.</p><p>The primal power of animus can be used in several ways—the foremost of which is the augmentation of maneuvers. A locus commander can spend points of animus to augment his maneuvers in the following ways, depending on his class level. If the locus commander has the ability to augment his maneuvers in other ways, such as from another class feature or the maneuver itself, this cannot be combined with the augments granted by his animus class feature; he must choose which augmentation type to use when initiating the maneuver.</p><p>Starting at 1st level, a locus commander can spend a single point of animus to augment a maneuver as part of that maneuver's initiation action to apply one of the following effects to it (if applicable):</p><ul><li>Enhance Maneuver: For each point of animus spent, the locus commander adds a cumulative +2 insight bonus to all d20 rolls made (including attack rolls, combat maneuver checks, and skill checks) when initiating that maneuver (maximum of three animus may be spent on this augmentation); if the maneuver allows the user to make multiple attacks, then this bonus only applies to the first attack.</li><li>Planar Boon: For every point of animus spent, the locus commander chooses one creature in their locus. That creature's weapons count as either good, evil, chaotic, or lawful until the end of your next turn.</li></ul><p>At 5th level, a locus commander can spend up to two points of animus on maneuver augmentation rather than one, and gains access the following additional augmentations:</p><ul><li>Energize: For every point of animus spent, the locus commander chooses one creature in their locus. The creature's attacks deal 2 additional points of fire, electricity, cold, or acid damage until the end of their turn (chosen by the locus commander).</li><li>Reconfigure Forces: For every 2 points of animus expended, the locus commander may affect one creature within his locus as per the Alter Summoned Monster spell.</li></ul><p>At 10th level, a locus commander can spend up to three points of animus on maneuver augmentation, they can still be gain animus in antimagic areas, and gains access the following additional augmentations:</p><ul><li>Gift of Evolution: For every 2 points of animus expended, the locus commander may affect one eidolon or summoned creature within his locus as per the master's mutation spell.</li><li>Grant Maneuver: For every 2 points of animus spent, the locus commander grants the used maneuver to one creature in his locus the ability to initiate that maneuver one time within 1 round or until the locus commander chooses to recover the maneuver. The maneuver becomes a known and readied maneuver for that ally, using the locus commander's initiator level and initiation modifier. After the creature initiates the maneuver or 1 round passes, it is expended and the effect ends. This does not cause the creature to unlearn a maneuver it knows from other sources. A creature can only be affected by one instance of this ability at any given time.</li><li>World Within: For every 3 points of animus spent, the locus commander may ignore the effects of antimagic, dead magic areas and other similar effects. He instead provides energy and summons creatures from within his locus. The may ignore the effects of antimagic for a number of rounds equal to their Charisma modifier.</li></ul><p>At 15th level, a locus commander can spend up to four points of animus on maneuver augmentation, and gains access the following additional augmentations:</p><ul><li>Call to Aid: By expending 4 points of animus, the locus commander may use his summon monster ability as a free action as part of initiating a strike.</li><li>Banishing Blow: By expending 3 points of animus, the locus commander may affect the next creature he hits with a martial strike with the Banishment spell with a caster level equal to his initiation level. The save DC is Charisma-based.</li></ul><p>At 20th level, a locus commander can spend up to 5 points of animus on a maneuver augmentation, and gains access to the following additional augmentations:</p><ul><li>Planar Rift: By expending 5 points of animus, the locus commander may open a rift between the planes with his next attack. The next creature he hits with a martial strike is affected by the Plane Shift spell with a caster level equal to his initiation level. The save DC is Charisma-based. The locus commander may choose to leave a gateway as per the Gate spell (CL 20th) open between the plane he is on and the plane that he sent the target creature to.</li><li>Commander's Step: By expending 5 points of animus, the locus commander may teleport as per Greater Teleport. When he does, he leaves behind in his previous location a Teleportation Circle which lasts for 1 minute and directs to the point where the locus commander arrived.</li></ul>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "OJ3VC0BGrTeYolex": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.ab1D3sTiZUiXpcsb",
+              "duration": "max(1, @abilities.cha.mod)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

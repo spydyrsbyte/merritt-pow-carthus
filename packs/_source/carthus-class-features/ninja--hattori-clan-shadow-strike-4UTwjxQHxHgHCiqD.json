@@ -1,0 +1,88 @@
+{
+  "_id": "4UTwjxQHxHgHCiqD",
+  "_key": "!items!4UTwjxQHxHgHCiqD",
+  "name": "Shadow Strike",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6358000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Q78SE5NTq1yvuXBr": {
+        "_id": "Q78SE5NTq1yvuXBr",
+        "name": "Shadow Strike",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "aQEwjZGn": {
+        "_id": "aQEwjZGn",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>On a successful sneak attack, a Hattori ninja can spend a ki point to cast Shadow Trap against the target of her sneak attack, using her ninja level as her effective caster level.</p>"
+    },
+    "tag": "hattoriClanShadowStrike",
+    "tags": [
+      "Clan",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Q78SE5NTq1yvuXBr": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.5aX99z8yRDUidqct"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "_id": "a4QfCxtkC4pyqQS1",
+  "_key": "!items!a4QfCxtkC4pyqQS1",
+  "name": "Focus Your Spark",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fWA7BjX1bdzkQwuX",
+  "sort": 1006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 10<sup>th</sup> level, a Debtor can spend one hour in intense meditation and attempting to awaken a tiny fraction of divinity within themselves. At the end of this hour, the Debtor can erase one Debt with any number of deities he is currently indebted to. A Debtor can perform this action at most once per week.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "VwlZAXrdvpONjl2s": {
+        "_id": "VwlZAXrdvpONjl2s",
+        "name": "Meditate",
+        "sort": 0,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "CPQDRJ9L": {
+        "_id": "CPQDRJ9L",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "week",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "focusYourSpark"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "pafnhy4w"
+    },
+    "merritt-pow": {
+      "use": {
+        "VwlZAXrdvpONjl2s": {
+          "note": "Erase one debt with any number of gods."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "_id": "FHrbWkFlirDVeljZ",
+  "_key": "!items!FHrbWkFlirDVeljZ",
+  "name": "Monster Repelling Charm",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "AzG5FvS4KKRlZR55",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "abjurant-champion",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Abjurant Champion (Counter)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Prerequisites</strong> None</p>\n<p><strong>Initiation Action</strong> 1 Immediate Action</p>\n<p><strong>Range</strong> see text</p>\n<p><strong>Target</strong> One Magical Beast or Evil outsider</p>\n<p><strong>Duration</strong> Instantiations</p>\n<hr>\n<p><em>A simple sheet of paper with the right scribbled words can lock a monster in place. At least for a moment.</em></p><p>You may initiate this maneuver when another creature would enter or leave a square adjacent to you. The target must make a will save. On a failed save the creature cannot leave the adjacent square, that you triggered this ability from, for 1 round.</p>",
+      "summary": "Stop a magic beast or evil outsider from approaching you"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "dXheMPeNhDUqNc8k": {
+        "_id": "dXheMPeNhDUqNc8k",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "save",
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "One Magical Beast or Evil outsider"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "will",
+          "dc": "@initiator.dc",
+          "description": "negates"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "1lb8YXCa": {
+        "name": "Held",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Held",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Cannot leave its square.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "bz5u41p9"
+    },
+    "merritt-pow": {}
+  }
+}

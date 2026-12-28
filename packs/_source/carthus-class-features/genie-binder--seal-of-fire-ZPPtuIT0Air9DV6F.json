@@ -1,0 +1,177 @@
+{
+  "_id": "ZPPtuIT0Air9DV6F",
+  "_key": "!items!ZPPtuIT0Air9DV6F",
+  "name": "Seal of Fire",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "eh33JPyiJ4UBOCid",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Genie Binder"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "YhQcjmrPh1XTSXLu": {
+        "_id": "YhQcjmrPh1XTSXLu",
+        "name": "Place the Seal on a Creature",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak",
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        },
+        "touch": true
+      },
+      "M0zNSAHC5SWGMu3w": {
+        "_id": "M0zNSAHC5SWGMu3w",
+        "name": "Bind a Genie",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one genie with the fire subtype"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak",
+        "save": {
+          "type": "will",
+          "dc": "10 + 2 * @class.unlevel + @abilities.cha.mod",
+          "description": "negates charm monster"
+        },
+        "touch": true
+      },
+      "j8GHNwhdc4lGOoZJ": {
+        "_id": "j8GHNwhdc4lGOoZJ",
+        "name": "Glyph on a Surface",
+        "sort": 200000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one surface"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + 2 * @class.unlevel + @abilities.cha.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(min(10, max(1, floor(@attributes.hd.total / 2))))d8",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        }
+      },
+      "2L05HBmVdbmG5CWx": {
+        "_id": "2L05HBmVdbmG5CWx",
+        "name": "Extend the Seal",
+        "sort": 300000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "UuvwTCEO": {
+        "_id": "UuvwTCEO",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "sealOfFire",
+    "description": {
+      "value": "<p>Resistance 10 (20 from 5th level) to the matching energy. One weapon is flaming burst; sees through smoke and clouds.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "YhQcjmrPh1XTSXLu": {
+          "spend": {
+            "tag": "bindingPool",
+            "cost": 1
+          },
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.lJBcCcPPfWqsqkM8",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "M0zNSAHC5SWGMu3w": {
+          "spend": {
+            "tag": "bindingPool",
+            "cost": 1
+          }
+        },
+        "j8GHNwhdc4lGOoZJ": {
+          "spend": {
+            "tag": "bindingPool",
+            "cost": 1
+          }
+        },
+        "2L05HBmVdbmG5CWx": {
+          "spend": {
+            "tag": "bindingPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

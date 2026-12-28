@@ -1,0 +1,75 @@
+{
+  "_id": "dcN6ldycEq3uZuXY",
+  "_key": "!items!dcN6ldycEq3uZuXY",
+  "name": "Determined",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1YA1BBbWyYogjxqD",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Samurai"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "LGzUhrwMycn0bPVh": {
+        "_id": "LGzUhrwMycn0bPVh",
+        "name": "Determined",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "zKAChnko": {
+        "_id": "zKAChnko",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>As a standard action, the samurai can spend one use of his resolve to remove the fatigued, shaken, or sickened condition. If the samurai is at least 8th level, he can alternatively remove the exhausted, frightened, nauseated, or staggered condition. If the condition has a duration longer than 1 hour or is permanent, this ability removes the condition for 1 hour, at which time the condition returns.</p>"
+    },
+    "tag": "determined"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "LGzUhrwMycn0bPVh": {
+          "spend": {
+            "tag": "resolve",
+            "cost": 1
+          },
+          "removeConditions": [
+            "fatigued",
+            "shaken",
+            "sickened"
+          ],
+          "note": "With 8 levels also exhausted, frightened, nauseated or staggered."
+        }
+      }
+    }
+  }
+}

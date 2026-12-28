@@ -1,0 +1,134 @@
+{
+  "_id": "U9FsB3IyWo9U0peS",
+  "_key": "!items!U9FsB3IyWo9U0peS",
+  "name": "Greater Third Eye",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1616OKySnFxrPcbw",
+  "sort": 508000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 5th level, an Arclord can activate his Eye of the Arclord as a swift action. In addition, he can expend four uses of his hand of the apprentice while opening his third eye to gain <em>greater arcane sight </em>until the beginning of his next turn. If his caster level is equal to or greater than 11 then he can use this ability to gain benefits of <em>true seeing </em>instead<em>. </em>He gains both effects if he expends eight uses of this ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Arclord of Nex Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "nGgeXkxD18qRq3T6": {
+        "_id": "nGgeXkxD18qRq3T6",
+        "name": "Open the Eye as a Swift Action",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "CmRabL7RWHhUUlQk": {
+        "_id": "CmRabL7RWHhUUlQk",
+        "name": "Greater Arcane Sight",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      },
+      "epvGgQHPRRnMT1Me": {
+        "_id": "epvGgQHPRRnMT1Me",
+        "name": "True Seeing",
+        "sort": 200000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "dJCEyDye": {
+        "_id": "dJCEyDye",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "greaterThirdEye"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5m9h5n00n33j6ir1ilmo0l"
+    },
+    "merritt-pow": {
+      "use": {
+        "CmRabL7RWHhUUlQk": {
+          "spend": {
+            "tag": "handOfTheApprentice",
+            "cost": 4
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.5T7olL60GBZe9Sfg",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "epvGgQHPRRnMT1Me": {
+          "spend": {
+            "tag": "handOfTheApprentice",
+            "cost": 4
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.m2FkcfrlEsNt13kR",
+              "level": "@classLevel"
+            }
+          ],
+          "note": "Needs caster level 11."
+        }
+      }
+    }
+  }
+}

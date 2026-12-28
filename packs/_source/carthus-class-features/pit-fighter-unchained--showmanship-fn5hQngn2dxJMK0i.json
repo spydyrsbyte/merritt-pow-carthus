@@ -1,0 +1,92 @@
+{
+  "_id": "fn5hQngn2dxJMK0i",
+  "_key": "!items!fn5hQngn2dxJMK0i",
+  "name": "Showmanship",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "FoFi3gJUaGHplRpO",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Once per day at 1st level, a pit fighter can treat a regular combat as a performance combat (<em>Ultimate Combat </em>153), with the crowd’s starting attitude being unfriendly. He makes performance checks, may use performance feats, and takes bonuses or penalties based on the crowd’s reaction as normal, even if there is no crowd actually watching the fight. Only the pit fighter is affected by this ability. Activating this ability is a move action, but may be used as swift action at 3rd level. The encounter’s CR determines the DC of the pit fighter’s performance checks, as summarized in the table below.</p><table><tr><td><p><strong>Starting or Current Attitude</strong></p></td><td><p><strong>DC to Improve Attitude</strong></p></td></tr><tr><td><p>Hostile</p></td><td><p>15 + CR</p></td></tr><tr><td><p>Unfriendly</p></td><td><p>10 + CR</p></td></tr><tr><td><p>Indifferent</p></td><td><p>5 + CR</p></td></tr><tr><td><p>Friendly</p></td><td><p>10 + CR</p></td></tr><tr><td><p>Helpful</p></td><td><p>15 + CR</p></td></tr></table><p>The pit fighter can use this ability one additional time per day at 3rd level and every two levels thereafter (to a maximum of four times per day at 7th level).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pit Fighter Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "OZwInRnWwdOivV5k": {
+        "_id": "OZwInRnWwdOivV5k",
+        "name": "Treat the Fight as a Performance Combat",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "XD5WS7LfMbv7T16E": {
+        "_id": "XD5WS7LfMbv7T16E",
+        "name": "Treat the Fight as a Performance Combat (swift)",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "kUT7aBwJ": {
+        "_id": "kUT7aBwJ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1 + gte(@class.unlevel, 3) + gte(@class.unlevel, 5) + gte(@class.unlevel, 7)"
+    },
+    "tag": "showmanship"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "e6j8vi4d"
+    },
+    "merritt-pow": {
+      "use": {
+        "XD5WS7LfMbv7T16E": {
+          "level": 3
+        }
+      }
+    }
+  }
+}

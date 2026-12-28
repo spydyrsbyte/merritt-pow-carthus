@@ -1,0 +1,77 @@
+{
+  "_id": "UeZW2akzNLdRikqT",
+  "_key": "!items!UeZW2akzNLdRikqT",
+  "name": "Twinned Channeling",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "zLlaDupNFxfiIHn2",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Envoy of Balance"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "FUaVNBR6IJn3QaE9": {
+        "_id": "FUaVNBR6IJn3QaE9",
+        "name": "Channel Both Energies",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "30"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ATQj4847": {
+        "_id": "ATQj4847",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When channeling energy, the envoy of balance can simultaneously release waves of positive and negative energy. She chooses a category of creatures (either living or undead), and this conjoined energy both heals and harms the affected creatures. Roll the amounts of damage healed and dealt separately. Treat the envoy of balance’s effective cleric level as 2 lower than normal for the amounts of damage and the DC to halve damage taken. The envoy of balance can choose whether to include herself in either or both the healing and harming effects. If she has an ability that allows her to exclude targets from her channeled energy, such as the Selective Channel feat, she can choose to exclude different targets from the healing effect than from the harming effect. An envoy of balance must possess the spiritual equilibrium endowment to choose this endowment.</p>"
+    },
+    "tag": "endowmentsTwinnedChanneling",
+    "tags": [
+      "Endowments"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "FUaVNBR6IJn3QaE9": {
+          "spend": {
+            "tag": "channelEnergy",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

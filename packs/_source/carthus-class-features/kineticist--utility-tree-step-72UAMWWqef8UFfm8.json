@@ -1,0 +1,89 @@
+{
+  "_id": "72UAMWWqef8UFfm8",
+  "_key": "!items!72UAMWWqef8UFfm8",
+  "name": "Tree Step",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EmhExrN5fVC6lq5a",
+  "sort": 6284000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "YHHtrdmXqpsOCag6": {
+        "_id": "YHHtrdmXqpsOCag6",
+        "name": "Use",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "F2vIXafB": {
+        "_id": "F2vIXafB",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> wood; <strong>Type</strong> utility (Sp); <strong>Level</strong> 7; <strong>Burn</strong> 1<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.G4BKKuMT5Y8Vn13y]{greater woodland step}, @UUID[Compendium.pf1.class-abilities.Item.VBr9mK6Cl1X0EyaY]{woodland step}</p><hr><p>You can enter a tree and magically transport to a different tree of the same type within range, as per @UUID[Compendium.pf1.spells.6x6epf4g5wgzl1gh]{Tree Stride}. Each time you activate this ability, it lasts until you have taken a number of tree steps equal to your kineticist level, your burn is removed, or you accept burn again to refresh it.</p><p>Each time your burn is removed, you can automatically activate this ability once and ignore the burn cost. You can accept 1 additional point of burn while this ability is active to use all remaining tree steps at once, adding up the total distance traveled and instantly reaching your destination tree even if there wouldn’t have been enough trees along the way to make the journey one at a time.</p>"
+    },
+    "tag": "utilityTreeStep",
+    "tags": [
+      "Utility Wild Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "YHHtrdmXqpsOCag6": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 14,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3ZlEC46nM5VHbIyT"
+        ],
+        "not": []
+      }
+    }
+  }
+}

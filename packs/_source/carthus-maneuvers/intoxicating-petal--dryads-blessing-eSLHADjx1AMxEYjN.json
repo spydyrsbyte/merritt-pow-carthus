@@ -1,0 +1,123 @@
+{
+  "_id": "eSLHADjx1AMxEYjN",
+  "_key": "!items!eSLHADjx1AMxEYjN",
+  "name": "Dryad’s Blessing",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "75zDbLZ702mUJTJ7",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "intoxicating-petal",
+    "level": 5,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Intoxicating Petal (Boost)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> close range</p>\n<p><strong>Target</strong> One willing creature</p>\n<p><strong>Duration</strong> see text</p>\n<hr>\n<p>With the forest's magic, those who you ally with are partially transformed into trees. Their flesh is strengthened through wood for a number of rounds equal to your initiator modifier, granting them DR 5/Slashing, a +4 enhancement bonus to natural armor, and 60 feet of Greensight for the duration.</p><p>At Initiator Level 15 this increases to DR 10/Slashing, +6 Natural Armor, and 120 feet of Greensight for the duration instead</p>",
+      "summary": "Turn an ally to wood"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "ujC3aDwo2Ki9ndmI": {
+        "_id": "ujC3aDwo2Ki9ndmI",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "One willing creature"
+        },
+        "duration": {
+          "units": "seeText"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "xkvQqiuE": {
+        "name": "Dryad’s Blessing, rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Dryad’s Blessing",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>DR [[5+5*gte(@initiator,15)]]/slashing. Greensight [[60+60*gte(@initiator,15)]] ft.</p>"
+            },
+            "changes": {
+              "r76ECg0C": {
+                "_id": "r76ECg0C",
+                "formula": "4+2*gte(@initiator, 15)",
+                "target": "nac",
+                "type": "enh"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "sg75tuwy"
+    },
+    "merritt-pow": {}
+  }
+}

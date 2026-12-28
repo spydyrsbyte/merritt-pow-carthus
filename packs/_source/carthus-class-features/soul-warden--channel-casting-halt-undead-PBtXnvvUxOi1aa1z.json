@@ -1,0 +1,69 @@
+{
+  "_id": "PBtXnvvUxOi1aa1z",
+  "_key": "!items!PBtXnvvUxOi1aa1z",
+  "name": "Channel Casting (Halt Undead)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "v6cHI9FRPgBeaOi6",
+  "sort": 6010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Soul Warden"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "94nIBCJ98GkScBXz": {
+        "_id": "94nIBCJ98GkScBXz",
+        "name": "Cast Halt Undead",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "RaFdvEkY": {
+        "_id": "RaFdvEkY",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "channelCastingHaltUndead",
+    "description": {
+      "value": "<p>Halt Undead can be cast by expending a use of channel damage. From the next level on, it is on the spell list of one of your classes as a spell of level 3.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "94nIBCJ98GkScBXz": {
+          "spend": {
+            "tag": "channelDamage",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

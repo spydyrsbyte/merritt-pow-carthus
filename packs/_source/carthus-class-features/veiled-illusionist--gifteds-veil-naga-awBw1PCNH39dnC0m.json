@@ -1,0 +1,69 @@
+{
+  "_id": "awBw1PCNH39dnC0m",
+  "_key": "!items!awBw1PCNH39dnC0m",
+  "name": "Gifted's Veil (Naga)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "IpKryrjnqkR8BTHt",
+  "sort": 6011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Veiled Illusionist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "T3od3jfgxprknjRs": {
+        "_id": "T3od3jfgxprknjRs",
+        "name": "Coil the Illusion",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Z8yvNvJz": {
+        "_id": "Z8yvNvJz",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 10th level, as a free action while casting an illusion spell, a veiled illusionist can spend 1 point from her veil pool to coil the illusion upon itself. Any creature that disbelieves the illusion sees a second illusion within the translucent outline of the first, as if the illusionist had cast the spell a second time. Effectively, after a creature disbelieves the first illusion, it sees a second illusion in its place, which it must attempt to disbelieve separately. The veiled illusionist must determine the features of the second illusion as she casts the first. If the second illusion is especially similar to the first one, creatures that study or interact with it receive a +4 bonus on the save to disbelieve the effect.</p>"
+    },
+    "tag": "giftedsVeilNaga"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "T3od3jfgxprknjRs": {
+          "spend": {
+            "tag": "veilPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

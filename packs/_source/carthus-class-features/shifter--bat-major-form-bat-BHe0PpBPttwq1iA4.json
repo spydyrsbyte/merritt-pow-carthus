@@ -1,0 +1,77 @@
+{
+  "_id": "BHe0PpBPttwq1iA4",
+  "_key": "!items!BHe0PpBPttwq1iA4",
+  "name": "Major Form (Bat)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "5rfHgZ27kaP22oLc": {
+        "_id": "5rfHgZ27kaP22oLc",
+        "name": "Take the Major Form",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "8qVkulbj": {
+        "_id": "8qVkulbj",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Your shape changes to that of a dire bat (Pathfinder RPG Bestiary 30). While in this form, you gain a base speed of 30 feet, a fly speed of 40 feet (clumsy), blindsense with a range of 10 feet, and a bite attack (1d8 damage). At 8th level, the fly speed increases to 60 feet (good), the range of your blindsense increases to 20 feet, and you gain the Flyby Attack feat. At 15th level, your fly speed increases to 80 feet (good) and you gain the Hover feat.</p>"
+    },
+    "tag": "batMajorFormBat",
+    "tags": [
+      "Bat"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "5rfHgZ27kaP22oLc": {
+          "level": 4,
+          "spend": {
+            "tag": "wildShape",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

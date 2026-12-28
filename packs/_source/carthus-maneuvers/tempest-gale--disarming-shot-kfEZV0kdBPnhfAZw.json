@@ -1,0 +1,72 @@
+{
+  "_id": "kfEZV0kdBPnhfAZw",
+  "_key": "!items!kfEZV0kdBPnhfAZw",
+  "name": "Disarming Shot",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "ArXdOsaPxZJzTvW9",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "tempest-gale",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Tempest Gale (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Your careful training allows you to fire shots from an unexpected angle and strike opponents where they least expect it, their weapons. Make a ranged attack. If it hits, it deals an additional 1d6 damage for every 2 initiator levels you possess. If your attack hits you may make a disarm attempt against the target without provoking attacks of opportunity. You may roll sleight of hand in place of CMD for this disarm attempt. </p><p>At Initiator Level 5, if you disarm someone you may shoot the weapon up to 5 feet in a direction of your choice, + 5 feet per 5 Initiator Levels beyond 5, causing it to land on the ground in a square of your choice.</p>",
+      "summary": "Your ranged attack attack allows you to make a ranged disarm attempt using Sleight of Hand in place of your CMB."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "ranged",
+      "attackBonus": "",
+      "damage": "(max(1,floor(@initiator.level / 2)))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "FY7mWvIe": {
+        "text": "Free disarm: [[1d20+@attributes.cmb.total]]. Level 5: the weapon lands up to [[5*floor(@initiator.level/5)]] ft. away.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6py2h1011c03hcoybspzh5"
+    },
+    "merritt-pow": {}
+  }
+}

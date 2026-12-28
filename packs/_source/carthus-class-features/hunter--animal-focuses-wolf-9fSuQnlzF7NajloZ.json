@@ -1,0 +1,104 @@
+{
+  "_id": "9fSuQnlzF7NajloZ",
+  "_key": "!items!9fSuQnlzF7NajloZ",
+  "name": "Wolf",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "02pAc4hTyX6iBVW8",
+  "sort": 6024000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Hunter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "8VFD7eZ75WsYRbEm": {
+        "_id": "8VFD7eZ75WsYRbEm",
+        "name": "Take the Focus",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "6DNdJlc9JpCYbuRc": {
+        "_id": "6DNdJlc9JpCYbuRc",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "bQSFTJjm": {
+        "_id": "bQSFTJjm",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The creature gains the scent ability with a range of 10 feet. The range of this sense increases to 20 feet at 8th level and 30 feet at 15th level. The range doubles if the opponent is upwind, and is halved if the opponent is downwind.</p>"
+    },
+    "tag": "animalFocusesWolf",
+    "tags": [
+      "Animal Focuses"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "8VFD7eZ75WsYRbEm": {
+          "spend": {
+            "tag": "animalFocus",
+            "cost": 1
+          },
+          "group": {
+            "name": "animalFocus",
+            "max": "1 + gte(@classLevel, 8)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.2nUZ64jA83vrBO31",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "6DNdJlc9JpCYbuRc": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.2nUZ64jA83vrBO31"
+          ]
+        }
+      }
+    }
+  }
+}

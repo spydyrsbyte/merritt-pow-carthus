@@ -1,0 +1,124 @@
+{
+  "_id": "Z8bLARqSaoestZj5",
+  "_key": "!items!Z8bLARqSaoestZj5",
+  "name": "Inescapable Fetters",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "OchKN6Lutrno5wTM",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "eternal-guardian",
+    "level": 6,
+    "prerequisite": 2,
+    "descriptors": [
+      "curse",
+      "teleportation"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Eternal Guardian (Boost) [curse, teleportation]</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> Two Eternal Guardian maneuver</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>Your nightmarish oath that no foe will escape you draws. After initiating this boost, each creature you hit with a melee attack before the start of your next turn becomes cursed for one round per four initiator levels you possess. At the end of each of the turns of a creature cursed by this boost, that creature must succeed at a Will save or be teleported to an unoccupied square adjacent to you. This teleportation provokes an attack of opportunity from you, and functions regardless of the distance between you and the cursed creature, although it cannot teleport a target on another plane of existence. For every 10 feet a cursed creature moves during its turn preceding the teleportation, the save DC of this strike increases by +2 (up to a maximum of a +6 increase to the DC). You can touch a willing ally to curse them, in which case they automatically fail their Will save to resist being teleported back to you at the start of your next turn. You can end this effect and the cursed condition on any affected creature at any time as a free action.</p>",
+      "summary": ""
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "ZOPflSnC2D6g8gHr": {
+        "_id": "ZOPflSnC2D6g8gHr",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "save",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        },
+        "save": {
+          "type": "will",
+          "dc": "@initiator.dc",
+          "description": "negates the teleportation (DC +2 per 10 ft. moved, maximum +6)"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "aghepbY3": {
+        "name": "Cursed",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Cursed",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "max(1,floor(@initiator/4))",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Cursed.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvd5aot032p03hc39eeaho7"
+    },
+    "merritt-pow": {}
+  }
+}

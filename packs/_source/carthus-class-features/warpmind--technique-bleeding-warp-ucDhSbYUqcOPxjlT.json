@@ -1,0 +1,92 @@
+{
+  "_id": "ucDhSbYUqcOPxjlT",
+  "_key": "!items!ucDhSbYUqcOPxjlT",
+  "name": "Bleeding Warp",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "aucYIc64aYkI3Fse",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpmind"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "aSARmfDPmBeNwdA1": {
+        "_id": "aSARmfDPmBeNwdA1",
+        "name": "Bleeding",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the creature you warped"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "znse21fl": {
+        "_id": "znse21fl",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A warpmind with this teletechnique can choose to make her televiscerate deal bleed damage. This attack causes the target to take 1 additional point of damage each round for each die of the warpmind’s televiscerate (e.g., 4d8 equals 4 points of bleed). Bleeding creatures take that amount of damage every round at the start of each of their turns. The bleeding can be stopped by a DC 15 Heal check or the application of any effect that heals hit point damage.</p><p>Bleeding damage from this ability does not stack with itself. Bleeding damage bypasses any damage reduction the creature might possess. The warpmind must be 5th level to select this teletechnique.</p>"
+    },
+    "tag": "techniqueBleedingWarp",
+    "tags": [
+      "Teletechniques"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "aSARmfDPmBeNwdA1": {
+          "spend": {
+            "tag": "teletechniques",
+            "cost": 1
+          },
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Eqd8iwbaxfCv6Ww8",
+              "level": "1 + floor(@classLevel / 3)"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 5,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

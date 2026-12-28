@@ -1,0 +1,74 @@
+{
+  "_id": "buGDASbGU0R13hP7",
+  "_key": "!items!buGDASbGU0R13hP7",
+  "name": "Arcane Boost",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "udvJoHtBBsXWpFM2",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Eldritch Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ATt4U9oLc6doQmHE": {
+        "_id": "ATt4U9oLc6doQmHE",
+        "name": "Arcane Boost",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "71l7ip3f": {
+        "_id": "71l7ip3f",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "arcaneBoost",
+    "description": {
+      "value": "<p>At 10th level, you gain the ability to burn arcane energty to empower your martial abilities. As a swift action you can spend one of your uncast spells to grant yourself one of the following insight bonuses for 1 round.</p><ul><li>Bonus on attack rolls equal to the spell's level.</li><li>Bonus on weapon damage rolls equal to twice the spell's level.</li><li>Bonus to AC equal to the spell's level.</li><li>Bonus on saving throws equal to the spell's level.</li><li>Resistance to acid, cold, electricity, fire, and sonic equal to 5 × the spell's level.</li></ul><p><em>This replaces Spell Critical</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ATt4U9oLc6doQmHE": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6xqVtbcKpHK4Fd49"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "_id": "nhapsT1rCBWnqz0C",
+  "_key": "!items!nhapsT1rCBWnqz0C",
+  "name": "Disarming Riposte",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "obETJ8xmkcicYZ5h",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "brutal-crocodile",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Brutal Crocodile (Counter)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One Brutal Crocodile Maneuver</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Melee</p>\n<p><strong>Target</strong> Attacking Creature</p>\n<hr>\n<p>When you are targeted by an attack from a manufactured weapon, make an Athletics check against the attack roll. On a success, gain +3 AC, +1 per 5 Initiator Levels beyond 5 and + 1 per 5 you beat the attack roll. If you used this counter against a ranged attack and succeeded in your Athletics check, you may automatically grab the ammo or thrown weapon that attacked you (even if it still hit you). If you used this counter against a melee attack and succeeded in your Athletics check, compare it to the target’s Disarm CMD. If you pass, you disarm them of their weapon and may immediately grab it (even if it still hit you).</p>",
+      "summary": "Make an athletics check to counter an attack and disarm their weapon"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "cuhjVm5FVdldjqUT": {
+        "_id": "cuhjVm5FVdldjqUT",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "Attacking Creature"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "climb",
+      "bonus": ""
+    },
+    "effects": {
+      "31gB1EHq": {
+        "name": "Armor class on a success (+1 per 5 above)",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Armor class on a success (+1 per 5 above)",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "1ek9vc9J": {
+                "_id": "1ek9vc9J",
+                "formula": "3+max(0,floor((@initiator-5)/5))",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "qx97a2cj"
+    },
+    "merritt-pow": {}
+  }
+}

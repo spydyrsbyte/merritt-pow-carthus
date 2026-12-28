@@ -1,0 +1,88 @@
+{
+  "_id": "PIoiUQt4Bv1x9qCL",
+  "_key": "!items!PIoiUQt4Bv1x9qCL",
+  "name": "Grasping Shadow Bomb",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6354000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "yxKIIiLzZGWyGMVo": {
+        "_id": "yxKIIiLzZGWyGMVo",
+        "name": "Grasping Shadow Bomb",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Dn2JgVVb": {
+        "_id": "Dn2JgVVb",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A Hattori ninja’s smoke bombs contain traces of shadow-stuff from the plane of shadows. By spending an additional Ki point, creatures caught in her smoke bomb’s area of effect are entangled as long as they remain in the smoke and for 1d4 rounds after they leave. Entangled creatures that enter an area of bright light no longer become entangled. The ninja must have a smoke bomb trick to select this trick.</p>"
+    },
+    "tag": "hattoriClanGraspingShadowBomb",
+    "tags": [
+      "Clan",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "yxKIIiLzZGWyGMVo": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.5aX99z8yRDUidqct"
+        ],
+        "not": []
+      }
+    }
+  }
+}

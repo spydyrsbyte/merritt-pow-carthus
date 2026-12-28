@@ -1,0 +1,49 @@
+{
+  "_id": "RM7qNXOfKppLD24f",
+  "_key": "!items!RM7qNXOfKppLD24f",
+  "name": "Corpulence",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0hmGW7K68THN69MP",
+  "sort": 304000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 3rd level, a bloatmage becomes so massive that her rolls of fatty, blood-laden flesh grants her DR 1/- for each point in her Blood Pool. This DR stacks with the DR given by Adamantine Armor, but nothing else. At 7th level, she increases this DR by 1 each time she would gain a +1 to her bloat rolls for the day by bloating into her sickened threshold(And resetting at the same conditions, see 'Swollen and Supercharged' below) - however, at this stage, the sheer mass of her body reduces her speed by 10 feet. This movement speed penalty stacks with the penalty from the Bloatmage Initiate feat. This reduction in speed can never reduce the bloatmage’s speed below 5 feet, nor does it affect magical flying effects.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Bloatmage"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "oCXlo0R3": {
+        "_id": "oCXlo0R3",
+        "formula": "-10 * gte(@class.unlevel, 7)",
+        "target": "landSpeed",
+        "type": "untyped"
+      }
+    },
+    "dr": [
+      {
+        "formula": "@resources.bloodPool.value",
+        "types": []
+      }
+    ],
+    "tag": "corpulence"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5j3rn409263j6i5udqtoau"
+    }
+  }
+}

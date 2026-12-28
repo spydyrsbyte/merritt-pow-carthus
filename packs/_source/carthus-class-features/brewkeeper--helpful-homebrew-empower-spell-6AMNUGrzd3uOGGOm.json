@@ -1,0 +1,81 @@
+{
+  "_id": "6AMNUGrzd3uOGGOm",
+  "_key": "!items!6AMNUGrzd3uOGGOm",
+  "name": "Helpful Homebrew (Empower Spell)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "oGcPChAnRYAdJKr8",
+  "sort": 6019000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Brewkeeper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "DCep33g1YYxwMJOi": {
+        "_id": "DCep33g1YYxwMJOi",
+        "name": "Add Empower Spell",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "WJ3yXkhZ": {
+        "_id": "WJ3yXkhZ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "helpfulHomebrewEmpowerSpell",
+    "description": {
+      "value": "<p>Empower Spell can be added to a spell, extract or draught for 2 brew points.</p>"
+    },
+    "tags": [
+      "Helpful Homebrew"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "DCep33g1YYxwMJOi": {
+          "spend": {
+            "tag": "brewReservoir",
+            "cost": 2
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

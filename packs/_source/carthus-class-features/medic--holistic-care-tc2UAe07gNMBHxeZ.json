@@ -1,0 +1,52 @@
+{
+  "_id": "tc2UAe07gNMBHxeZ",
+  "_key": "!items!tc2UAe07gNMBHxeZ",
+  "name": "Holistic Care",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sYzrDcL8wWTSrZqb",
+  "sort": 205000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Beginning of 2nd level, the medic is an expert in caring for her comrades both during and after battle. She makes sure they eat right, stretch, etc. Either way, she makes sure the group recovers as quickly as possible. The medic doubles the amount of hit points and ability score damage her allies recover per day naturally.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Medic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "GQwK2ftW": {
+        "_id": "GQwK2ftW",
+        "name": "Double natural healing",
+        "value": "const [, resting, gathered] = args;\nfor (const other of resting) if (other !== actor) gathered.push({ actor: other, multiplier: 2 });",
+        "category": "merritt-qol-custom"
+      }
+    },
+    "tag": "holisticCare"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "k042bm8u"
+    },
+    "merritt-qol": {
+      "scriptHooks": {
+        "GQwK2ftW": {
+          "hook": "merritt-pow.partyRest",
+          "runOn": "user"
+        }
+      }
+    }
+  }
+}

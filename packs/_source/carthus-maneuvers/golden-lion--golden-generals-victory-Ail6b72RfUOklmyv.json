@@ -1,0 +1,99 @@
+{
+  "_id": "Ail6b72RfUOklmyv",
+  "_key": "!items!Ail6b72RfUOklmyv",
+  "name": "Golden General’s Victory",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "yRbb4lkqeQxmdxsw",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "golden-lion",
+    "level": 7,
+    "prerequisite": 3,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Golden Lion (Boost)</p>\n<p><strong>Level</strong> 7</p>\n<p><strong>Prerequisites</strong> 3 Golden Lion maneuvers</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> close range</p>\n<p><strong>Target</strong> Allies</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>The power and majesty of the lion lords of the wild lives within the disciple, so much so that his victories are a victory for all of his allies. When the initiator reduces a foe to 0 hit points or below he may initiate this boost; his allies are then bolstered and their hearts are rededicated to victory. All allies within close range of the initiator have a number of hit points equal to the disciple’s initiator level restored.</p>",
+      "summary": "Upon felling a foe, all allies within 60 ft. are healed a number of hit points equal to the disciple’s initiator level."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "9tLo43rflirEXZ5D": {
+        "_id": "9tLo43rflirEXZ5D",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "Allies"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "TitBulir": {
+        "name": "Heal",
+        "to": "allies",
+        "feet": "25+5*floor(@initiator / 2)",
+        "auto": true,
+        "healing": "@initiator",
+        "temporary": "",
+        "buff": {}
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvil71903dg03hcehkb0k8d"
+    },
+    "merritt-pow": {}
+  }
+}

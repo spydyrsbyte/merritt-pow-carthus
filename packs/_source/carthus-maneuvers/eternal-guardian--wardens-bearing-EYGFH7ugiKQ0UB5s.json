@@ -1,0 +1,119 @@
+{
+  "_id": "EYGFH7ugiKQ0UB5s",
+  "_key": "!items!EYGFH7ugiKQ0UB5s",
+  "name": "Warden’s Bearing",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "OchKN6Lutrno5wTM",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "eternal-guardian",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Eternal Guardian (Boost)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>You shift your weight and assume a stronger, more impressive position. You can activate this boost while making a combat maneuver attempt. You gain a +2 competence bonus on your combat maneuver check, you do not provoke attacks of opportunity for making that combat maneuver attempt, and you are treated as one size category larger for purposes of determining if your combat maneuver can affect your target (such as a Medium creature attempting to bull rush a Huge creature). The bonus from this boost increases by +1 for every 5 Initiator Levels you have and you’re considered 2 size categories larger instead of just one at Initiator Level 10.</p>",
+      "summary": "Get a bonus on a single combat maneuver, you are treated as a size larger for it and don't provoke attacks of opportunity from it."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "ECdGX7X3RtxyoOdb": {
+        "_id": "ECdGX7X3RtxyoOdb",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "rRDJyj55": {
+        "name": "Warden’s Bearing, this turn",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Warden’s Bearing",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "gNz2CZJw": {
+                "_id": "gNz2CZJw",
+                "formula": "2+floor(@initiator/5)",
+                "target": "cmb",
+                "type": "competence"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvd30qi02zs03hc98rrjzdp"
+    },
+    "merritt-pow": {}
+  }
+}

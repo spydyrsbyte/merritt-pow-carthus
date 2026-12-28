@@ -1,0 +1,136 @@
+{
+  "_id": "E9cYUHEFtNIx8D2l",
+  "_key": "!items!E9cYUHEFtNIx8D2l",
+  "name": "Double or Nothing",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sGKPJwJyVlhybuAE",
+  "sort": 6017000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "0tvLwXtn0Xu0e8pk": {
+        "_id": "0tvLwXtn0Xu0e8pk",
+        "name": "Boost",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d20",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      },
+      "SDd6MGk1wMZwx094": {
+        "_id": "SDd6MGk1wMZwx094",
+        "name": "Win: Draw 3",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "NO43T9admjHzKHZM": {
+        "_id": "NO43T9admjHzKHZM",
+        "name": "Lose: Discard the Hand",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "rgnTF04I": {
+        "_id": "rgnTF04I",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When you initiate this boost, roll 1d20. On an 11 or higher, draw 3 cards. On a 10 or lower, discard your hand.</p>"
+    },
+    "tag": "cardDoubleOrNothing",
+    "tags": [
+      "Professional Gambler",
+      "Special Card"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "0tvLwXtn0Xu0e8pk": {
+          "note": "11 or higher: draw 3 cards. 10 or lower: discard the hand."
+        },
+        "SDd6MGk1wMZwx094": {
+          "draw": "3"
+        },
+        "NO43T9admjHzKHZM": {
+          "expendHeld": true
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": true,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

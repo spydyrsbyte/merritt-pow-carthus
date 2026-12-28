@@ -1,0 +1,127 @@
+{
+  "_id": "kKwSGzIHve6qixGz",
+  "_key": "!items!kKwSGzIHve6qixGz",
+  "name": "Calamitous Burst",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "vriO8eMaOg4CTgmd",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "elemental-flux",
+    "level": 8,
+    "prerequisite": 3,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Elemental Flux (Strike)</p>\n<p><strong>Level</strong> 8</p>\n<p><strong>Prerequisites</strong> Three Elemental Flux maneuvers</p>\n<p><strong>Initiation Action</strong> 1 full-round action</p>\n<p><strong>Range</strong> see text</p>\n<p><strong>Target</strong> see text</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>You may create a long range line, a medium range cone, or a close range burst centered on you. Creatures and objects within that area take 1d10 points of elemental damage per initiator level you possess and may suffer an extra effect if you spend animus. A reflex save halves the damage and negates this extra effect.</p><ul><li>Boosted Calamity (Variable Animus): For every Animus spent on this augment your Initiator level is treated as 1 higher for the purposes of damage, range and area of this maneuver.</li></ul><ul><li>Force Calamity (3 Animus): This attack deals force damage instead of energy damage associated with your active element and all targets must succeed on a Reflex save or be pushed up to 30 feet away from you (if using a line or cone) or the center of the blast (if using a burst).</li><li>Disintegrating Eruption (3 Animus): The damage from this strike increases to 2d10 damage per Initiator Level and any creature that takes damage from it that is brought below 0 HP is turned to fine ash as through the Disintegration spell. Creatures may attempt a Fortitude Save (on top of the normal Reflex save) to halve this damage a second time and avoid being turned to ash.</li></ul>",
+      "summary": "Create a blast of damaging energy"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "full",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "@animusCap",
+      "damage": "(@animus)d10",
+      "dc": ""
+    },
+    "actions": {
+      "5NuvC0SdA1BXKZH6": {
+        "_id": "5NuvC0SdA1BXKZH6",
+        "name": "Initiate",
+        "activation": {
+          "type": "full",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 3
+          }
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(@initiator.level)d10",
+              "types": [
+                "activeElement"
+              ]
+            }
+          ]
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "see text"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "ref",
+          "dc": "@initiator.dc",
+          "description": "half and negates the extra effect"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "zy1gxqau"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "VHShQLDs": {
+          "any": true,
+          "label": "Disintegrating Eruption",
+          "dice": {
+            "count": "(@initiator)",
+            "size": "10"
+          },
+          "damageTypes": [
+            "activeElement"
+          ],
+          "animus": 3,
+          "note": "a second save, Fortitude, halves again and negates turning to ash"
+        },
+        "6kpVzAER": {
+          "any": true,
+          "label": "Force Calamity",
+          "attack": "0",
+          "animus": 3,
+          "note": "force damage, pushed 30 ft."
+        }
+      }
+    }
+  }
+}

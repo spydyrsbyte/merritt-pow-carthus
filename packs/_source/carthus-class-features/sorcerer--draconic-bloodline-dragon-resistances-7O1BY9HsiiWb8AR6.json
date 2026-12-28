@@ -1,0 +1,48 @@
+{
+  "_id": "7O1BY9HsiiWb8AR6",
+  "_key": "!items!7O1BY9HsiiWb8AR6",
+  "name": "Dragon Resistances",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vprAhKHrtJcVy11S",
+  "sort": 6182000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Sorcerer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, you gain resist 5 against your energy type and a +1 natural armor bonus. At 9th level, your energy resistance increases to 10 and natural armor bonus increases to +2. At 15th level, your natural armor bonus increases to +4.</p>"
+    },
+    "changes": {
+      "wvgstkuo": {
+        "_id": "wvgstkuo",
+        "formula": "1 + if(gt(@class.unlevel, 8), 1) + if(gt(@class.unlevel, 14), 2)",
+        "target": "nac",
+        "type": "untyped"
+      }
+    },
+    "eres": [
+      {
+        "formula": "5 * (gte(@class.unlevel, 3) + gte(@class.unlevel, 9))"
+      }
+    ],
+    "tag": "draconicBloodlineDragonResistances",
+    "tags": [
+      "Draconic Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

@@ -1,0 +1,48 @@
+{
+  "_id": "IE0cQhSkvLpjLgXc",
+  "_key": "!items!IE0cQhSkvLpjLgXc",
+  "name": "Energumen (Wisdom)",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BkER6rqkDqO3vHhC",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "changes": {
+      "KG4ohEGO": {
+        "_id": "KG4ohEGO",
+        "formula": "2 + 2 * gte(@item.level, 5) + 2 * gte(@item.level, 7)",
+        "target": "wis",
+        "type": "profane"
+      }
+    },
+    "contextNotes": {
+      "TBJcobhAdqs2lG9U": {
+        "target": "fort",
+        "text": "+[[4 * gte(@item.level, 5)]] against poison; from 7th level immune to electricity and poison"
+      }
+    },
+    "eres": [
+      {
+        "formula": "10 * gte(@item.level, 5)",
+        "types": [
+          "electric"
+        ]
+      }
+    ],
+    "tag": "energumenWisdomBuff",
+    "description": {
+      "value": "<p>Possessed by a demonic spirit. Confused afterwards for as many rounds.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

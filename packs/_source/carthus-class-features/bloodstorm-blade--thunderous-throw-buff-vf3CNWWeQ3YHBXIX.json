@@ -1,0 +1,38 @@
+{
+  "_id": "vf3CNWWeQ3YHBXIX",
+  "_key": "!items!vf3CNWWeQ3YHBXIX",
+  "name": "Thunderous Throw",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YVUh9d7vtTMVN3H7",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "turn",
+      "end": "turnEnd"
+    },
+    "tag": "thunderousThrowBuff",
+    "description": {
+      "value": "<p>Thrown weapons use the melee attack bonus.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "throw": {
+          "label": "Thunderous Throw: thrown weapon",
+          "types": [
+            "rwak"
+          ],
+          "checked": true,
+          "attack": "max(0, @abilities.str.mod - @abilities.dex.mod)"
+        }
+      }
+    }
+  }
+}

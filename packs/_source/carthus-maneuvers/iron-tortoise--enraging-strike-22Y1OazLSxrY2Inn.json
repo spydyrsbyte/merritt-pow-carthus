@@ -1,0 +1,95 @@
+{
+  "_id": "22Y1OazLSxrY2Inn",
+  "_key": "!items!22Y1OazLSxrY2Inn",
+  "name": "Enraging Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "w7fz5y40mfcFhs2F",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "iron-tortoise",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Iron Tortoise (Strike)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature of Intelligence 1 or higher.</p>\n<p><strong>Saving Throw</strong> Will partial</p>\n<hr>\n<p>The defensive nature of the Iron Tortoise teaches the disciple to protect his allies, and to do so, he must focus the attentions of his foes on him. Make a melee attack that deals an additional 1d8 damage for every 2 initiator levels you possess. If you hit the target must make a will save. On a failed save it must do its best to attempt to attack you in its next turn, including moving to a position it can do so if it otherwise cannot. The first attack they make takes a penalty equal to your initiator modifier and must be made as a melee attack if possible. If there is no possible way for it to attack you on its next turn, it moves as close as possible. This is a mind-affecting effect.</p>",
+      "summary": "Melee attack deals additional damage, chance to make target angry and attack you."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(max(1,floor(@initiator.level / 2)))d8",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "or it must attack you"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "oGNG2TIU": {
+        "name": "Enraging Strike, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Enraging Strike",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "contextNotes": {
+              "BDWHSPQQ": {
+                "target": "attack",
+                "text": "-[[@initiation]] on the first attack against the initiator"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvj8i9j03ia03hcuqu2a5eu"
+    },
+    "merritt-pow": {}
+  }
+}

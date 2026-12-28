@@ -1,0 +1,121 @@
+{
+  "_id": "7Xy3WEqQh64W1CvI",
+  "_key": "!items!7Xy3WEqQh64W1CvI",
+  "name": "Holy Thorns",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "CH5lB4TISvTzLYGY",
+  "sort": 6011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Rumor Warden"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "WHSLhKCVPCjuvuqO": {
+        "_id": "WHSLhKCVPCjuvuqO",
+        "name": "Sprout Thorns",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "round"
+        }
+      },
+      "memcK4npDzHL4jKW": {
+        "_id": "memcK4npDzHL4jKW",
+        "name": "Stagger a Damaged Target",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "a lawful or evil target"
+        },
+        "uses": {
+          "cost": ""
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + @class.unlevel + @abilities.int.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "yKmpdTyR": {
+        "_id": "yKmpdTyR",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Once per day as a swift action, the rumor warden can cause thorns to magically sprout from her weapon. The weapon counts as good-aligned for purposes of overcoming DR. A lawful or evil target damaged by this weapon must succeed at a Fortitude save or be wracked with pain and become staggered for 1 round. The thorns dissipate after a number of rounds equal to the rose warden’s class level.</p>"
+    },
+    "tag": "insurgentTechniquesHolyThorns",
+    "tags": [
+      "Insurgent Techniques",
+      "Insurgent Technique"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "WHSLhKCVPCjuvuqO": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.UCp78e5u8vGFO31h",
+              "level": "@classLevel",
+              "duration": "@classLevel"
+            }
+          ]
+        },
+        "memcK4npDzHL4jKW": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.3uwxgDxfYXcLInr8",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

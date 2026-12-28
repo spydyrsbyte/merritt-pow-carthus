@@ -1,0 +1,62 @@
+{
+  "_id": "fAyTg2H7Lc69EsrP",
+  "_key": "!items!fAyTg2H7Lc69EsrP",
+  "name": "Blended Arts",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kC4DKKCTdD3EqkS0",
+  "sort": 505000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 5th level, all of the abilities the dweomerlak gains from magic arts selections that have a number of uses per day equal to 3 + some ability score modifier (or functions for the same number of rounds per day) are now compiled into one pool of uses. The dweomerlak additionally adds half their class level to this pool.</p><p>For example, a 5th level dweomerlak with an 18 Intelligence who has selected the draconic (black dragon) bloodrager bloodline, draconic (white dragon) sorcerer bloodline, glory and healing domains, and evocation and fire schools, has six abilities (claws [bloodrager], claws [sorcerer], rebuke death, touch of glory, force missile, and fire jet) that have a number of uses per day equal to 3 + an ability modifier. Rather than each ability being used 7 times (or rounds) per day, the dweomerlack now has a pool of (7+7+7+7+7+7+ 2) 37 total uses/rounds per day which can be used for any of those powers.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "EwFeh5MFYwE1yCkN": {
+        "_id": "EwFeh5MFYwE1yCkN",
+        "name": "Use a Magic Art",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @abilities.int.mod) + floor(@class.unlevel / 2)"
+    },
+    "tag": "blendedArts"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "n94z14vq"
+    }
+  }
+}

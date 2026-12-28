@@ -1,0 +1,61 @@
+{
+  "_id": "LrxcO8DTI2TNfCNH",
+  "_key": "!items!LrxcO8DTI2TNfCNH",
+  "name": "Shift",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ir2x86KzOY7FDTTf",
+  "sort": 6052000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Wizard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 1st level, you can teleport to a nearby space as a swift action as if usingdimension door. This movement does not provoke an attack of opportunity. You must be able to see the space that you are moving into. You cannot take other creatures with you when you use this ability (except for familiars). You can move 5 feet for every two wizard levels you possess (minimum 5 feet). You can use this ability a number of times per day equal to 3 + your Intelligence modifier</p>"
+    },
+    "actions": {
+      "jhacwegoynxwcqkz": {
+        "_id": "jhacwegoynxwcqkz",
+        "activation": {
+          "type": "swift",
+          "unchained": {
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "spec",
+          "value": "5 * floor(@class.unlevel / 2)"
+        },
+        "sort": 0,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "3 + @abilities.int.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "teleportationSchoolShift",
+    "tags": [
+      "Teleportation School"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

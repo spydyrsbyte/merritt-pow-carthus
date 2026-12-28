@@ -1,0 +1,84 @@
+{
+  "_id": "HjMBZXmpgz66E3C8",
+  "_key": "!items!HjMBZXmpgz66E3C8",
+  "name": "Bloody Pustules",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "OGrkoaoC4qqqPWL7",
+  "sort": 710000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Beginning at 7th level, when you make a successful Rot Strike against a creature, that creature takes an amount of Bleed damage equal to your Constitution modifier. This damage stacks with itself, up to a maximum of your Plague Knight level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Plague Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "BoBav7KYvL9Xwkp3": {
+        "_id": "BoBav7KYvL9Xwkp3",
+        "name": "After a Rot Strike: Bleeding",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the creature you hit"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "yN6jTCm5": {
+        "_id": "yN6jTCm5",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "bloodyPustules"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "kyipaofb"
+    },
+    "merritt-pow": {
+      "use": {
+        "BoBav7KYvL9Xwkp3": {
+          "to": "target",
+          "amount": {
+            "min": 1,
+            "max": "@classLevel",
+            "label": "bleed (adds up)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.22EzSKTpLzaX6fot",
+              "level": "@amount"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

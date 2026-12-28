@@ -1,0 +1,111 @@
+{
+  "_id": "Hg8gA5BadM0DUhWe",
+  "_key": "!items!Hg8gA5BadM0DUhWe",
+  "name": "Ki Casting",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "FxP2fDxYxzGPGKga",
+  "sort": 809000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 8th level, the Wiseman begins to blend the use of his Ki with the use of his spells. When casting a spell that would normally take 1 standard action or less, he can increase the casting time to a Full-Round action and spend a number of Ki points equal to the spell's level. If he does so, the Prepared Spell or Spell Slot is not expended. Additionally, any time he would spend a point of Ki, he can expend a spell slot or prepared spell of a level equal to or greater than the amount of Ki he would spend on the ability. Doing so allows him to activate the ability without spending Ki. This ability cannot be used in tandem with itself.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Wiseman"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "XbRTqImTMIkY7I9R": {
+        "_id": "XbRTqImTMIkY7I9R",
+        "name": "Cast with Ki",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "XGIUO1H8vu3SiYyA": {
+        "_id": "XGIUO1H8vu3SiYyA",
+        "name": "Pay Ki with a Spell Slot",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "neCE0BNn": {
+        "_id": "neCE0BNn",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "kiCasting"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cm0hj2ufu001803hbttalb38v"
+    },
+    "merritt-pow": {
+      "use": {
+        "XbRTqImTMIkY7I9R": {
+          "amount": {
+            "min": 1,
+            "max": "@resources.kiPool.value",
+            "label": "level of the spell"
+          },
+          "spend": {
+            "tag": "kiPool",
+            "cost": "@amount"
+          }
+        },
+        "XGIUO1H8vu3SiYyA": {
+          "slot": {
+            "min": "1"
+          },
+          "refill": {
+            "tag": "kiPool",
+            "amount": "@slot"
+          }
+        }
+      }
+    }
+  }
+}

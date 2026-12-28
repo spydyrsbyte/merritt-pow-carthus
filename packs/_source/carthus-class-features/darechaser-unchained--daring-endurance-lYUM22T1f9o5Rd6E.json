@@ -1,0 +1,76 @@
+{
+  "_id": "lYUM22T1f9o5Rd6E",
+  "_key": "!items!lYUM22T1f9o5Rd6E",
+  "name": "Daring Endurance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "F8YcC6f4DePWr4hj",
+  "sort": 6014000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Darechaser Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "JeXl0LrzKAs6JRCx": {
+        "_id": "JeXl0LrzKAs6JRCx",
+        "name": "Temporary Hit Points",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "XwCucbcH": {
+        "_id": "XwCucbcH",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The darechaser immediately gains temporary hit points equal to 1d8 + twice her class level. These temporary hit points last for the duration of her adrenaline rush and stack with any temporary hit points granted by the unstoppable adrenaline deed.</p>"
+    },
+    "tag": "daringEndurance"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "JeXl0LrzKAs6JRCx": {
+          "needs": {
+            "tag": "adrenalineRushBuff",
+            "name": "Adrenaline Rush"
+          },
+          "temporary": {
+            "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.M0UwED7fY61CfeQU",
+            "amount": "1d8 + 2 * @classLevel"
+          }
+        }
+      }
+    }
+  }
+}

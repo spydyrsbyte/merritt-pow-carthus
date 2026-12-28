@@ -1,0 +1,75 @@
+{
+  "_id": "nrOOKgUd5UE1lp8A",
+  "_key": "!items!nrOOKgUd5UE1lp8A",
+  "name": "Bleeding Touch",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RVTsOlg9YCljrhWU",
+  "sort": 6299000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "Vr4AZ7NwbaQAnCYW": {
+        "target": "attack",
+        "text": "Bleeding Touch: As a ranged touch attack, you can cause a living creature within 30 feet to gain 1 stack of Wounded."
+      }
+    },
+    "actions": {
+      "zXDYWeAQeuxPEHYh": {
+        "_id": "zXDYWeAQeuxPEHYh",
+        "name": "Bleeding Touch",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "rsak",
+        "touch": true,
+        "ability": {
+          "attack": "dex",
+          "critMult": 2
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @abilities.wis.mod)"
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>As a ranged touch attack, you can cause a living creature within 30 feet to gain 1 stack of Wounded. You can use this ability a number of times per day equal to 3 + your Wisdom modifier.</p>"
+    },
+    "tag": "deathBleedingTouch",
+    "tags": [
+      "Death"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

@@ -1,0 +1,95 @@
+{
+  "_id": "oIhkGjAPneSYGTeQ",
+  "_key": "!items!oIhkGjAPneSYGTeQ",
+  "name": "Master Jokesmith",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "elCS0F3HX6M6VBaJ",
+  "sort": 909000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 9th level, choose either Feint or Demoralize. You can perform the chosen action as a swift action, instead of as a standard action. No matter your choice, you can spend 1 point of Ki to use the ability to gain a +5 bonus to the check as a free action, instead of a swift action, once per round.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Harlequin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "fKkwzacuBrsszM5b": {
+        "_id": "fKkwzacuBrsszM5b",
+        "name": "Feint or Demoralize",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "TuntccgO2YvgGAFK": {
+        "_id": "TuntccgO2YvgGAFK",
+        "name": "Feint or Demoralize with +5",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0",
+          "self": {
+            "value": 1,
+            "maxFormula": "1",
+            "per": "round"
+          }
+        }
+      }
+    },
+    "scriptCalls": {
+      "rblodEjW": {
+        "_id": "rblodEjW",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "masterJokesmith"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "j45rzkud"
+    },
+    "merritt-pow": {
+      "use": {
+        "TuntccgO2YvgGAFK": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

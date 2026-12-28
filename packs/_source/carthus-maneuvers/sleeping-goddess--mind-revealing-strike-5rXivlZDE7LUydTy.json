@@ -1,0 +1,132 @@
+{
+  "_id": "5rXivlZDE7LUydTy",
+  "_key": "!items!5rXivlZDE7LUydTy",
+  "name": "Mind-Revealing Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "IY8lKXXqGNltzc7H",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "sleeping-goddess",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [
+      "mind-affecting"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Sleeping Goddess (Strike) [mind-affecting]</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>You and your allies harry a foe, weakening its resolve and leaving it open to mental intrusion. Make an attack. If it hits, it deals an additional 1d6 points of damage for every 2 initiator levels you possess, and the target must succeed at a Will save or you become able to read their surface thoughts, as if by the read thoughts power, for a number of rounds equal to your initiation modifier. You do not need to concentrate on this ability to maintain it. Each time one of your allies successfully hits that creature while it is under the effect of this strike, the duration increases by one round, up to a maximum number of rounds equal to your initiator level.</p><p>You may make a melee touch attack instead of an attack action. If you do, you deal no damage from it, but the target must still pass a Will Save or have their mind read</p><p><strong>Augment: </strong>You can augment this maneuver in one or more of the following ways:</p><ul><li><strong>Augment: </strong>you may spend any number of PP, this strike deals an additional 1d6 points of damage for each pp spent. For every 2d6 you increase the damage by, the save DC of this strike increases by +1.</li><li><strong>Augment: 1</strong> PP: The target is also Shaken for the duration on a failed save.</li><li><strong>Augment: </strong>If you expend your psionic focus while initiating this strike, your target does not get a saving throw against it.</li></ul>",
+      "summary": "Your attack deals extradamage, and you become able to read the target’s surface thoughts on a failed Will save."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "(max(1,floor(@initiator.level / 2)))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "negates (psionic focus: no save)"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "NFIbdGqk": {
+        "name": "Surface thoughts read",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Surface thoughts read",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>The initiator reads its surface thoughts.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "EPpncyEV": {
+        "name": "Shaken, rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Shaken (Mind-Revealing Strike)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "conditions": [
+              "shaken"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ll48vly0"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "Hka5EzuW": {
+          "any": true,
+          "label": "Power points",
+          "amount": "@initiator",
+          "dice": {
+            "count": "(@amount)",
+            "size": "6"
+          },
+          "dc": "floor(@amount/2)"
+        }
+      }
+    }
+  }
+}

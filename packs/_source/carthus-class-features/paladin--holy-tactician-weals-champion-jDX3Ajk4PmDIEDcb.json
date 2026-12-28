@@ -1,0 +1,84 @@
+{
+  "_id": "jDX3Ajk4PmDIEDcb",
+  "_key": "!items!jDX3Ajk4PmDIEDcb",
+  "name": "Weal’s Champion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ALMqRWaRjf2sataz",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Paladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "6ylA2VIZ35YdwbYr": {
+        "_id": "6ylA2VIZ35YdwbYr",
+        "name": "Weal’s Champion",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "max(1, floor(@class.unlevel / 2))",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "GLFDATrJ": {
+        "_id": "GLFDATrJ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + floor((@class.unlevel - 1) / 3)"
+    },
+    "tag": "wealsChampion",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Once per day as swift action, a holy tactician can call on the powers of good to aid her against evil. Against evil targets, the holy tactician gains her Charisma bonus (if any) on her attack rolls against evil creatures, and if she hits, she adds 1/2 her paladin level on her weapon damage rolls as well. These bonuses last for 1 round for every two paladin levels the holy tactician has attained (minimum 1 round).</p><p>In addition, for 1 round after the holy tactician successfully strikes an evil creature, all non-evil allies within 30 feet of her gain a competence bonus on attack rolls equal to 1/2 her Charisma bonus against that creature as well as a +1 competence bonus on damage rolls. The bonus on damage rolls increases by +1 for every five levels the holy tactician attains (to a maximum of +5 at 20th level). She can grant this bonus against more than one creature at a time. To gain this benefit, the holy tactician’s allies must be able to see or hear her, and she must be conscious.</p><p><em>At 4th level, and every three levels thereafter, the holy tactician may use weal’s champion one additional time per day (to a maximum of seven times per day at 19th level). This ability replaces smite evil.</em></p><p><em>This ability counts as Divine Smite for purposes of abilities and feats.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "6ylA2VIZ35YdwbYr": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.gF60u2DEB53Oh9Z5",
+              "duration": "max(1, floor(@classLevel / 2))"
+            }
+          ],
+          "to": "allies",
+          "feet": 30
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "_id": "9UJYpGAd01ejhryR",
+  "_key": "!items!9UJYpGAd01ejhryR",
+  "name": "Fire Ray",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vprAhKHrtJcVy11S",
+  "sort": 6012000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Sorcerer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>Starting at 1st level, you can unleash an elemental ray as a standard action, targeting any foe within 30 feet as a ranged touch attack. This ray deals 1d6 points of fire damage + 1 for every two sorcerer levels you possess. You can use this ability a number of times per day equal to 3 + your Charisma modifier.</p><p>Beginning at 6th level, while casting a spell with a range of touch or ranged touch, you may expend two uses of this ability and an immediate action, to deliver a casted spell through Fire Ray. On successful hit, a target suffers from both Fire Ray and a spell as if he was hit by it. On a miss, a charge is wasted. Fire Ray may carry only one spell charge at the time.</p>"
+    },
+    "actions": {
+      "dp98vblzdgd3d45f": {
+        "_id": "dp98vblzdgd3d45f",
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "actionType": "rsak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6 + (floor(@class.unlevel / 2))",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "sort": 0,
+        "target": {
+          "value": "one creature"
+        },
+        "touch": true,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "3 + @abilities.cha.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "efreetiBloodlineFireRay",
+    "tags": [
+      "Efreeti Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

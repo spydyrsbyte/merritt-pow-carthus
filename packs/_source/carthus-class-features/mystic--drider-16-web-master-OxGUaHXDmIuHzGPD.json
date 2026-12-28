@@ -1,0 +1,81 @@
+{
+  "_id": "OxGUaHXDmIuHzGPD",
+  "_key": "!items!OxGUaHXDmIuHzGPD",
+  "name": "Web Master",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5228000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 16th level, you sling webs with incredible speed. You may create numerous web-ropes as you are moving, essentially allowing you to move at your base speed through the air so long as you are not incapacitated or otherwise prevented from moving and as long as you continue to have tether points within 50 feet above you. Web ropes you create in this way dissolve as soon as you are done using them to swing.</p><p>In addition, creatures entangled by your Shoot Web ability must make a Fortitude saving throw (DC = 10 + half your bloodrager level + your Constitution modifier) or take 1d4 Dexterity damage per round until they are no longer entangled. This is a poison effect.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "actions": {
+      "xiuauL3UnCfncW6Z": {
+        "_id": "xiuauL3UnCfncW6Z",
+        "sort": 0,
+        "name": "Web Venom",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "the creature hit"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "1d4 Dex damage per round while entangled"
+        }
+      }
+    },
+    "contextNotes": {
+      "luC9P8wH0VBwbmQJ": {
+        "target": "landSpeed",
+        "text": "Can move at base speed through the air between tether points within 50 feet above."
+      }
+    },
+    "tags": [
+      "16th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.QkAEhKPeDeuwuE4Z"
+        ],
+        "not": []
+      }
+    }
+  }
+}

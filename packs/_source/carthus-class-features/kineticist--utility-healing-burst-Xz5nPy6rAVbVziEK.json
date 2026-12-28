@@ -1,0 +1,98 @@
+{
+  "_id": "Xz5nPy6rAVbVziEK",
+  "_key": "!items!Xz5nPy6rAVbVziEK",
+  "name": "Healing Burst",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EmhExrN5fVC6lq5a",
+  "sort": 6170000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "JcTV7HOD7HKe9SXD": {
+        "target": "damage",
+        "text": "Healing Burst: Healing burst heals half as much damage as normal, unless your healing amount is based on positive blast, in which case it heals the full amount."
+      }
+    },
+    "actions": {
+      "RBSc4SRJ8nIIonOz": {
+        "_id": "RBSc4SRJ8nIIonOz",
+        "name": "Use",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "7ZvvwFcX": {
+        "_id": "7ZvvwFcX",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> aether, void, water, wood; <strong>Type</strong> utility (Sp); <strong>Level</strong> 4; <strong>Burn</strong> 1<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.Qb03Rk761ECnCrpJ]{kinetic healer} or @UUID[Compendium.pf1.class-abilities.Item.qMb5X1mUV9qqv7Lp]{void healer}<br><strong>Saving Throw</strong> none; <strong>SR</strong> yes</p><hr><p>You use kinetic healer or void healer (whichever you have, or either if you have both) to heal all creatures in a 30-foot radius around you. Healing burst heals half as much damage as normal, unless your healing amount is based on positive blast, in which case it heals the full amount. Unlike kinetic healer, you must accept the burn yourself. This counts as kinetic healer for the purpose of the kinetic chirurgeon archetype (the 17th-level metahealer ability heals the kinetic chirurgeon twice—once for half and once for full).</p>"
+    },
+    "tag": "utilityHealingBurst",
+    "tags": [
+      "Utility Wild Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "RBSc4SRJ8nIIonOz": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 8,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.gexaLLYXNboyG6fD",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ICX83ovP7v4SG0HH",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3ZlEC46nM5VHbIyT"
+        ],
+        "not": []
+      }
+    }
+  }
+}

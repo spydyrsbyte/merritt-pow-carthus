@@ -1,0 +1,71 @@
+{
+  "_id": "gOGDk2pgZWf4SmCz",
+  "_key": "!items!gOGDk2pgZWf4SmCz",
+  "name": "Wild Empathy",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ajc9LqGxzud3PlfE",
+  "sort": 6012000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Samurai"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "m3hWBFuPoAfxSLga": {
+        "_id": "m3hWBFuPoAfxSLga",
+        "name": "Wild Empathy",
+        "sort": 0,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one animal"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "kG1YHB5D": {
+        "_id": "kG1YHB5D",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 2nd level, the cavalier can improve the attitude of an animal. This ability functions as the druid ability of the same name. The cavalier uses his level as his effective druid level when using this ability.</p>"
+    },
+    "tag": "orderOfTheBeastAcgWildEmpathy",
+    "tags": [
+      "Order of the Beast (ACG)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "m3hWBFuPoAfxSLga": {
+          "note": "Wild empathy check: [[1d20 + @classLevel + @abilities.cha.mod]]"
+        }
+      }
+    }
+  }
+}

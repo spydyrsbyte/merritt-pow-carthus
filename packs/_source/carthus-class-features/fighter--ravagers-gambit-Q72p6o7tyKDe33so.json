@@ -1,0 +1,128 @@
+{
+  "_id": "Q72p6o7tyKDe33so",
+  "_key": "!items!Q72p6o7tyKDe33so",
+  "name": "Ravager’s Gambit",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "I2wwlVtc2dNQ9Qht",
+  "sort": 6041000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Fighter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Mejs5xlLy2D71G9j": {
+        "_id": "Mejs5xlLy2D71G9j",
+        "name": "Begin the Gambit",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "DK9TQpGj4JGntqzl": {
+        "_id": "DK9TQpGj4JGntqzl",
+        "name": "Success",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "pFnP6aowKydw6U06": {
+        "_id": "pFnP6aowKydw6U06",
+        "name": "Failure (Rake)",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "cGRcfCPV": {
+        "_id": "cGRcfCPV",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Risk:</strong> The fighter makes a sunder or Sunder Armor attempt.</p><p><strong>Reward:</strong> The fighter's sundering attack ignores a number of points of the targeted object’s hardness equal to his fighter initiation modifier.</p>"
+    },
+    "tag": "ravagersGambit",
+    "tags": [
+      "Gambit"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Mejs5xlLy2D71G9j": {
+          "combat": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.AcMY6BIHCDqAC5uA",
+              "level": "max(0, floor(@initiation / 2))"
+            }
+          ]
+        },
+        "DK9TQpGj4JGntqzl": {
+          "recover": "max(1, @initiation)",
+          "note": "The sunder attack ignores hardness equal to your initiation modifier. A maneuver initiated as part of the gambit cannot be recovered."
+        },
+        "pFnP6aowKydw6U06": {
+          "recover": 1,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pzxK9SueTpZ2jwG9"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

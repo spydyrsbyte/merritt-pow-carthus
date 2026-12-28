@@ -1,0 +1,85 @@
+{
+  "_id": "PH6ZPUrgAsgGYc7s",
+  "_key": "!items!PH6ZPUrgAsgGYc7s",
+  "name": "Planar Hunter",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BP1SE6X7otbSXooU",
+  "sort": 6037000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Magus"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "EWu0LgaXyngkdEUf": {
+        "_id": "EWu0LgaXyngkdEUf",
+        "name": "Planar Hunter",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "8zErYDbl": {
+        "_id": "8zErYDbl",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Whenever the magus enhances his weapon using his arcane pool, he can spend 1 additional point from his arcane pool to add the planarUE special ability to his weapon, or 2 additional points to add the phase lockingUE special ability. The magus must be at least 9th level before selecting this arcana.</p>"
+    },
+    "tag": "magusArcanaPlanarHunter",
+    "tags": [
+      "Magus Arcana"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "EWu0LgaXyngkdEUf": {
+          "spend": {
+            "tag": "arcanePool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 9,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

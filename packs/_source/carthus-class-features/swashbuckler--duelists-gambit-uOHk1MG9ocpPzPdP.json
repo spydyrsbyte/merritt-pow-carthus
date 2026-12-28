@@ -1,0 +1,134 @@
+{
+  "_id": "uOHk1MG9ocpPzPdP",
+  "_key": "!items!uOHk1MG9ocpPzPdP",
+  "name": "Duelist’s Gambit",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "jpEnNw6NM2vmvLhH",
+  "sort": 6051000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "xfkJRKi5be2qnJBV": {
+        "_id": "xfkJRKi5be2qnJBV",
+        "name": "Begin the Gambit",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "SgpgSoM65F9geANU": {
+        "_id": "SgpgSoM65F9geANU",
+        "name": "Success",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "5FEZf1S7F2sV6Mtl": {
+        "_id": "5FEZf1S7F2sV6Mtl",
+        "name": "Failure (Rake)",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "LoGt1ZIy": {
+        "_id": "LoGt1ZIy",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Risk:</strong> The swashbuckler makes a disarm attempt.</p><p><strong>Reward:</strong> The swashbuckler can make an attack of opportunity against the disarmed opponent. If he hits, he gain a morale bonus on the damage roll equal to his swashbuckler initiation modifier.</p>"
+    },
+    "tag": "duelistsGambit",
+    "tags": [
+      "Gambit"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "xfkJRKi5be2qnJBV": {
+          "combat": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.UBiGBWoWjfTZMDFa",
+              "level": "max(0, floor(@initiation / 2))"
+            }
+          ]
+        },
+        "SgpgSoM65F9geANU": {
+          "recover": "max(1, @initiation)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.O05ql95KfGy3vnRV",
+              "level": "max(1, @initiation)"
+            }
+          ],
+          "note": "Make an attack of opportunity against the disarmed opponent. A maneuver initiated as part of the gambit cannot be recovered."
+        },
+        "5FEZf1S7F2sV6Mtl": {
+          "recover": 1,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.w0VZ3EEHHZz0mS6a"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "_id": "ZZ1HNvLQBaCjRqK9",
+  "_key": "!items!ZZ1HNvLQBaCjRqK9",
+  "name": "The Next Day",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6490000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "G76VIPJCHax2U7Zz": {
+        "_id": "G76VIPJCHax2U7Zz",
+        "name": "The Next Day",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, @class.unlevel))d6",
+              "types": [
+                "nonlethal"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + gte(@class.unlevel, 10)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You can make a creature suffer the after-effects of a serious hangover. As a standard action, you may target one creature within 30 ft. of you. It takes 1d6 nonlethal damage per level and is also sickened. A Fortitude save halves the damage and negatives the sickened condition. A Will save negates this effect. At 10th level, creatures that fail their save are fatigued and sickened. At 12th level you also change the memory of past events as modify memory on target that fail their fort save, though you cannot make it recall an event with perfect clarity and the memory modification is instantaneous. A Will save negates this effect. At 15th level, creatures that fail their save are exhausted and sickened. You may use this ability once per day plus an additional time per day at 10th level.</p>"
+    },
+    "tag": "streetsMysteryTheNextDay",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.kbSuUYHYaxHyat27"
+        ],
+        "not": []
+      }
+    }
+  }
+}

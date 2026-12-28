@@ -1,0 +1,44 @@
+{
+  "_id": "s1s6VldOvsD819dN",
+  "_key": "!items!s1s6VldOvsD819dN",
+  "name": "Canny Defense",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "HuuuaDeVxsaMBf34",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>When wearing light or no armor and not using a shield, a Duelist adds 1 point of Intelligence or Charisma bonus (whichever higher) per Duelist class level as a dodge bonus to her Armor Class while wielding a melee weapon. If a Duelist is caught flat-footed or otherwise denied her Dexterity bonus, she also loses this bonus. At 5th level this bonus becomes uncapped.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "0ESD0zEc": {
+        "_id": "0ESD0zEc",
+        "formula": "(if(lt(@class.unlevel, 5), min(@class.unlevel, max(0, @abilities.int.mod, @abilities.cha.mod))) + if(gte(@class.unlevel, 5), max(0, @abilities.int.mod, @abilities.cha.mod))) * lte(@armor.type, 1) * eq(@shield.type, 0)",
+        "target": "ac",
+        "type": "dodge"
+      }
+    },
+    "tag": "cannyDefense"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls6ecpq30kf13j6ijwl42l1r"
+    }
+  }
+}

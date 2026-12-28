@@ -1,0 +1,85 @@
+{
+  "_id": "xFE0p7lHI5vushN6",
+  "_key": "!items!xFE0p7lHI5vushN6",
+  "name": "Yamaraj-Feather Cloak",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "WNArHJ9E4avVXlim",
+  "sort": 1005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 10th level, a mortal usher becomes immune to electricity and death effects, and whenever he is struck by an attack or effect dealing electricity damage, he regains 1 hit point per 3 points of electricity damage the attack or effect would normally deal. If the amount of healing would cause the mortal usher to exceed his maximum hit points, he gains any excess as temporary hit points (maximum 50) that last for 1 hour.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Mortal Usher"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "DBLxU2Vl6DrSTrli": {
+        "target": "fort",
+        "text": "Immune to electricity and death effects."
+      }
+    },
+    "actions": {
+      "pdmfByMrJktgoWYG": {
+        "_id": "pdmfByMrJktgoWYG",
+        "name": "Absorb Electricity",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "8KA7MAIJ": {
+        "_id": "8KA7MAIJ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "yamarajFeatherCloak"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5k0f4r0i903j6ip5xmqwn2"
+    },
+    "merritt-pow": {
+      "use": {
+        "pdmfByMrJktgoWYG": {
+          "amount": {
+            "min": 3,
+            "max": "600",
+            "label": "electricity damage of the attack"
+          },
+          "healing": "floor(@amount / 3)",
+          "note": "Healing above the maximum becomes temporary hit points, at most 50, for an hour."
+        }
+      }
+    }
+  }
+}

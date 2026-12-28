@@ -1,0 +1,102 @@
+{
+  "_id": "gnOxYkVhJgREb2jg",
+  "_key": "!items!gnOxYkVhJgREb2jg",
+  "name": "Shepherd of Souls Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6082000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "Qel64l5xxMpexTaG": {
+        "target": "will",
+        "text": "Shepherd of Souls Infusion: Burn 4 Associated Blasts any simple Saving Throw Will negates When your blast kills a living creature, it helps shepherd the creature's soul to the Boneyard, warding against effects of spells that would attempt to restore the creature to life."
+      }
+    },
+    "actions": {
+      "4rUuLwnyrwHExvlN": {
+        "_id": "4rUuLwnyrwHExvlN",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Will negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ZLfg1BAY": {
+        "_id": "ZLfg1BAY",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> universal; <strong>Type</strong> substance infusion; <strong>Level</strong> 7; <strong>Burn</strong> 4<br><strong>Associated Blasts</strong> any simple<br><strong>Saving Throw</strong> Will negates</p><hr><p>When your blast kills a living creature, it helps shepherd the creature’s soul to the Boneyard, warding against effects of spells that would attempt to restore the creature to life.</p><p>Spellcasters attempting to bring the creature back from the dead using @UUID[Compendium.pf1.spells.Item.c5anior2ysy6s2xy]{raise dead} or similar magic must succeed at a caster level check (DC = 11 + your kineticist level) or the spell fails and the material component is wasted.</p>"
+    },
+    "tag": "infusionShepherdOfSoulsInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "4rUuLwnyrwHExvlN": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "4",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 14,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

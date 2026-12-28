@@ -1,0 +1,104 @@
+{
+  "_id": "cLyqyJMRJma2mito",
+  "_key": "!items!cLyqyJMRJma2mito",
+  "name": "Avian Escape",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AWWWuHSaaTrW4SAq",
+  "sort": 6033000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "ZJZDDN1AZZncaxNY": {
+        "target": "attack",
+        "text": "Avian Escape: The mesmerist can trigger this trick when the subject takes damage from an enemy's attack."
+      }
+    },
+    "actions": {
+      "CA6rqXvjZU5JNwVC": {
+        "_id": "CA6rqXvjZU5JNwVC",
+        "name": "Implant",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "I9e7UHONTm8ockRV": {
+        "_id": "I9e7UHONTm8ockRV",
+        "name": "Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the subject of the trick"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "HE1CTX2C": {
+        "_id": "HE1CTX2C",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The subject changes shape to elude an attacking enemy. The mesmerist can trigger this trick when the subject takes damage from an enemy’s attack. The subject transforms into a bird (as beast shape III). Though the subject can appear as any Tiny bird, it uses the statistics for a raven (Pathfinder RPG Bestiary 133). This is a polymorph effect.</p>"
+    },
+    "tag": "mesmeristTricksAvianEscape",
+    "tags": [
+      "Mesmerist Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "CA6rqXvjZU5JNwVC": {
+          "spend": {
+            "tag": "mesmeristTricks",
+            "cost": 2
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

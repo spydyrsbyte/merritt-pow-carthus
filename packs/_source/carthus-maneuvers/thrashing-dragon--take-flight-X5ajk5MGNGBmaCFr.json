@@ -1,0 +1,131 @@
+{
+  "_id": "X5ajk5MGNGBmaCFr",
+  "_key": "!items!X5ajk5MGNGBmaCFr",
+  "name": "Take Flight",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "4BV7xvwmF6uHdckQ",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "thrashing-dragon",
+    "level": 3,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Thrashing Dragon (Counter)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> personal</p>\n<p><strong>Target</strong> Personal</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>You can initiate this maneuver in response to being attacked or subject to a reflex save. Make an acrobatics check against a DC equyal to either the attack roll or the reflex save dc. If you succeed you gain the benefits of evasion and +1 ac and +1 reflex save for every 2 initiator levels you possess against that effect. You may then make an acrobatics check to jump away from the attacker.</p>",
+      "summary": "Make an Acrobatics check to gain evasion, AC, and reflex bonus against an attack or reflex save. then jump away"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "fBjYsyEqjU63WVvS": {
+        "_id": "fBjYsyEqjU63WVvS",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "Personal"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "acrobatics",
+      "bonus": ""
+    },
+    "effects": {
+      "IEinwxP7": {
+        "name": "Success",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Success",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "Uag0Uy8i": {
+                "_id": "Uag0Uy8i",
+                "formula": "floor(@initiator / 2)",
+                "target": "ac",
+                "type": "untyped"
+              },
+              "H50ofMv0": {
+                "_id": "H50ofMv0",
+                "formula": "floor(@initiator / 2)",
+                "target": "ref",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "CraXHRdb": {
+        "text": "Evasion against that effect, then a jump: @Skill[acr].",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "k06ou6tn"
+    },
+    "merritt-pow": {}
+  }
+}

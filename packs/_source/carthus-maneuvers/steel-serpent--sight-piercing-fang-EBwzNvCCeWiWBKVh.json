@@ -1,0 +1,115 @@
+{
+  "_id": "EBwzNvCCeWiWBKVh",
+  "_key": "!items!EBwzNvCCeWiWBKVh",
+  "name": "Sight Piercing Fang",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "Cb5sAJnHWYFrx8Tq",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "steel-serpent",
+    "level": 4,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Steel Serpent (Strike)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> One Steel Serpent Maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> 1 minute</p>\n<hr>\n<p>With the swiftness of a striking snake, the disciple makes a jab at his opponent’s face to temporarily steal its vision. The disciple makes a melee attack against his target which if successful inflicts an additional 3d6 damage, which improves  by 1d6 at 12th level and every 3 levels after, and the target must make a Reflex save. If this save is unsuccessful, the target is blinded for 1 minute as his eyes are temporarily rendered useless.</p><p>At Initiator Level 14 the bonus damage from this strike improves to +7d6, +1d6 per 2 Initiator Levels beyond 14, the duration of the blinded condition increases to permanent if they fail their saving throw.</p>",
+      "summary": "Attack which inflicts an additional 2d6 points of damage, blinds opponent."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((3 + max(0, 1 + floor((@initiator.level - 12) / 3)))*(1-gte(@initiator.level, 14))+(7+floor((@initiator.level-14)/2))*gte(@initiator.level, 14))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "ref",
+        "dc": "",
+        "description": "negates blinded"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "bOOqV4U7": {
+        "name": "Blinded, 1 minute",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Blinded (Sight Piercing Fang)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "minute",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "blind"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "hP9ZX4nz": {
+        "name": "Blinded",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Blinded (Sight Piercing Fang)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "blind"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6p8mwk00x903hcmwkkh9ox"
+    },
+    "merritt-pow": {}
+  }
+}

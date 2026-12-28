@@ -1,0 +1,119 @@
+{
+  "_id": "M6XvgrXjOQXxGWAM",
+  "_key": "!items!M6XvgrXjOQXxGWAM",
+  "name": "Obsidian Sidestep",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "GUTBG3kgknRmDlfh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "shattered-mirror",
+    "level": 3,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Shattered Mirror (Counter)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>With an act of will, you distort reality to avoid harm. You can initiate this counter in response to making a saving throw. The disciple makes a Craft check against the saving throw DC. On a success, gain a +2 Insight bonus on your saving throw, +1 per 5 Craft ranks, +1 per 5 you beat the save DC.</p>",
+      "summary": "Make a Craft check in place of a saving throw."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "hFcV4Zl09yQ2IFXt": {
+        "_id": "hFcV4Zl09yQ2IFXt",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "craft",
+      "bonus": ""
+    },
+    "effects": {
+      "oWLnUmHm": {
+        "name": "Saving throw on a success (+1 per 5 above)",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Saving throw on a success (+1 per 5 above)",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "ko3OjwRt": {
+                "_id": "ko3OjwRt",
+                "formula": "2+floor(@skills.craft.rank/5)",
+                "target": "allSavingThrows",
+                "type": "insight"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6mkhcl00k203hcybw4c4b3"
+    },
+    "merritt-pow": {}
+  }
+}

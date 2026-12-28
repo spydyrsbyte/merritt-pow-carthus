@@ -1,0 +1,126 @@
+{
+  "_id": "AfdHx9xc847Drb8k",
+  "_key": "!items!AfdHx9xc847Drb8k",
+  "name": "Iron Wave",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "dfBTfzAPdxUxdrFh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "mithral-current",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Mithral Current (Strike)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee or close (25 ft. + 5 ft./2 levels)</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>By imitating the motions of ocean waves, you extend the reach of your blade beyond its edge. Make a melee attack. If it hits, it deals weapon damage as normal plus an additional 1d10 points of damage. This damage improves by 1d10 at 6th initiator level and every 3 levels after. </p><p>Iaijutsu: You may make this strike against a creature within close range instead, even if they’re not within your reach. This attack is still treated as a melee attack. Additionally a creature struck must succeed on a Will save or become dazzled and vulnerable to silver until the end of your next turn.</p><p>At Initiator Level 8, the range of the Iaijutsu ability increases to 2x close range, and at Initiator Level 16 it further increases to Medium range.</p>",
+      "summary": "Your melee attack deals bonus damage. If you drew your weapon as part of this strike, you can make this attack against a creature within close range, and your target must make a Will save or become vulnerable to silver."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((1 + max(0, 1 + floor((@initiator.level - 6) / 3))))d10",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "iaijutsu: negates dazzled and vulnerability to silver"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "PcUTdG7E": {
+        "name": "Vulnerable to silver",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Vulnerable to silver",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnEnd"
+            },
+            "description": {
+              "value": "<p>Takes 50% more damage from silver weapons.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "P1e7LzZb": {
+        "name": "Dazzled, until the end of the next turn",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Dazzled (Iron Wave)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnEnd"
+            },
+            "conditions": [
+              "dazzled"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvlmnwa040p03hc1qj07urw"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "0zDRHzLB": {
+          "any": true,
+          "label": "Iaijutsu",
+          "attack": "0",
+          "note": "reaches a creature at a distance"
+        }
+      }
+    }
+  }
+}

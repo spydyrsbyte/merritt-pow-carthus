@@ -1,0 +1,113 @@
+{
+  "_id": "1OOP2eyr4Km0KsdV",
+  "_key": "!items!1OOP2eyr4Km0KsdV",
+  "name": "Ether Wave",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "zk0nVYARtBRTjuU6",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "veiled-moon",
+    "level": 6,
+    "prerequisite": 2,
+    "descriptors": [
+      "Force"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Veiled Moon (Strike) [Force]</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> Two Veiled Moon maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> close range</p>\n<p><strong>Area</strong> Cone-shaped emanation</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>The Veiled Moon disciple concentrates his spiritual energies to his hand and tears into the barrier between the Astral and the Material, and releases the energies that form from this in a wracking wave of silvery-blue energy. The initiator unleashes a close range cone of dimensional energy which inflicts 1d6+2 points of force damage per initiator level to all targets within its area with a Reflex saving throw for half damage.</p>",
+      "summary": "The disciple unleashes a potent wave of dimensional energy as a close range cone inflicting force damage."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "kllcDr5f1lxDumnF": {
+        "_id": "kllcDr5f1lxDumnF",
+        "name": "Initiate",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(@initiator.level)d6+2*@initiator.level",
+              "types": [
+                "force"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "cone",
+          "size": "25+5*floor(@initiator.level / 2)",
+          "origin": {
+            "self": true
+          }
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "Cone-shaped emanation"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "ref",
+          "dc": "@initiator.dc",
+          "description": "half"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6re5uy01nj03hceygolsd4"
+    },
+    "merritt-pow": {}
+  }
+}

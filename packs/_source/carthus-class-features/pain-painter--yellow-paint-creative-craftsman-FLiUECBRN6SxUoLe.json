@@ -1,0 +1,136 @@
+{
+  "_id": "FLiUECBRN6SxUoLe",
+  "_key": "!items!FLiUECBRN6SxUoLe",
+  "name": "Yellow Paint",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "yFFsKY53XAQQhjsv",
+  "sort": 109000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>The target is Fatigued for 1 round. Successive attacks add 1 round to the duration. If the duration exceeds 5 rounds, the target becomes Exhausted for 1 round. The Exhausted condition cannot be extended.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pain Painter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "gtngZSy1xeFMUveA": {
+        "_id": "gtngZSy1xeFMUveA",
+        "name": "Paint the Target",
+        "sort": 0,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak"
+      },
+      "6nEbHWldajcbnnwS": {
+        "_id": "6nEbHWldajcbnnwS",
+        "name": "Paint the Target: Another Layer",
+        "sort": 100000,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak"
+      },
+      "DlkC74eMwQEfrpzk": {
+        "_id": "DlkC74eMwQEfrpzk",
+        "name": "More Than 5 Rounds: Exhausted",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "QALDToVO": {
+        "_id": "QALDToVO",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "yellowPaintCreativeCraftsman",
+    "contextNotes": {
+      "BoFAOiVVFzI7vHpj": {
+        "target": "attack",
+        "text": "Yellow Paint: Successive attacks add 1 round to the duration."
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "t24m5lxw"
+    },
+    "merritt-pow": {
+      "use": {
+        "gtngZSy1xeFMUveA": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.T0goXyCegKxjztRG",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "6nEbHWldajcbnnwS": {
+          "to": "target",
+          "extend": {
+            "tag": "paintYellowPainttheTarget",
+            "rounds": 1
+          }
+        },
+        "DlkC74eMwQEfrpzk": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.2li93vyPEHOyCuUo",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

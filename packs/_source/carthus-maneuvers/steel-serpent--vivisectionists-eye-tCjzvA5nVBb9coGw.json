@@ -1,0 +1,115 @@
+{
+  "_id": "tCjzvA5nVBb9coGw",
+  "_key": "!items!tCjzvA5nVBb9coGw",
+  "name": "Vivisectionist's Eye",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "Cb5sAJnHWYFrx8Tq",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "steel-serpent",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Steel Serpent (Rush)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Melee attack or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>As part of initiating this rush you may move up to half your movement speed directly towards a creature and make a heal check to identify their weak points (DC 10 + the creatures hd). If you succeed your movement doesnt provoke from that target, you learn major weakeness the target possesses that could be learned with a knowledge check, and you ignore 25% of the creatures fortification and critical immunity until the end of your next turn.</p><p>At level 9 and 18, the fortification bypass increases by 10%, and the duration increases by 1 round.</p>",
+      "summary": "Move up to a creature and ignore some of their fortifications"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "paYMAKLaUMITcfFP": {
+        "_id": "paYMAKLaUMITcfFP",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "heal",
+      "bonus": ""
+    },
+    "effects": {
+      "VlIXbVaH": {
+        "name": "Weak points",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Weak points",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1+gte(@initiator, 9)+gte(@initiator, 18)",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Ignores [[25+10*gte(@initiator,9)+10*gte(@initiator,18)]]% of the fortification and critical immunity of the creature.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "c3x6sy03"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "_id": "RTk3hchaNmL4qrFQ",
+  "_key": "!items!RTk3hchaNmL4qrFQ",
+  "name": "Eldas",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6013000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "p8IaqSmBm7uaB8Gq": {
+        "_id": "p8IaqSmBm7uaB8Gq",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "xKNuirvoCxwHZPXs": {
+        "_id": "xKNuirvoCxwHZPXs",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "DkZLbOtR": {
+        "_id": "DkZLbOtR",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtEldas",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Travel (Trade subdomain)</p><p>1st—Floating Disk, 2nd—locate object, 3rd—fly, 4th—dimension door, 5th—overland flight, 6th—find the path, 7th—greater teleport, 8th—phase door, 9th—gate</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "p8IaqSmBm7uaB8Gq": {
+          "refill": {
+            "tag": "debtEldas",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

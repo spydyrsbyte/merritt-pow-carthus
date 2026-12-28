@@ -1,0 +1,70 @@
+{
+  "_id": "6ZamHDWHzX3P486B",
+  "_key": "!items!6ZamHDWHzX3P486B",
+  "name": "Oceanic Spirit",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "cNNfTZeOYQuUcnsP",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A Storm Kindler gains a bonus equal to her class level on Fly and Swim checks, and never needs to attempt concentration checks because of natural weather. She gains resistance to electricity 5 and sonic 5. At 5th level, her resistance to electricity and sonic increases to 10. At 9th level, these resistances increase to 20.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Storm Kindler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "VHcwVdx0": {
+        "_id": "VHcwVdx0",
+        "formula": "@class.unlevel",
+        "target": "skill.fly",
+        "type": "untyped"
+      },
+      "Dh2XJSAV": {
+        "_id": "Dh2XJSAV",
+        "formula": "@class.unlevel",
+        "target": "skill.swim",
+        "type": "untyped"
+      }
+    },
+    "contextNotes": {
+      "MP3ydrPKaVnJmcvX": {
+        "target": "concentration",
+        "text": "No checks for natural weather."
+      }
+    },
+    "eres": [
+      {
+        "formula": "5 + 5 * gte(@class.unlevel, 5) + 10 * gte(@class.unlevel, 9)",
+        "types": [
+          "electric"
+        ]
+      },
+      {
+        "formula": "5 + 5 * gte(@class.unlevel, 5) + 10 * gte(@class.unlevel, 9)",
+        "types": [
+          "sonic"
+        ]
+      }
+    ],
+    "tag": "oceanicSpirit"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "d7cdupop"
+    }
+  }
+}

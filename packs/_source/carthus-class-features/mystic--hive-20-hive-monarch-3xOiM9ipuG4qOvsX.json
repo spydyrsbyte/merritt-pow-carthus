@@ -1,0 +1,97 @@
+{
+  "_id": "3xOiM9ipuG4qOvsX",
+  "_key": "!items!3xOiM9ipuG4qOvsX",
+  "name": "Hive Monarch",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5243000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 20th level, you gain immunity to acid damage and blindsight to a range of 60 feet. In addition, grow a horrific ovipositor, granting you a primary sting attack that deals 1d8 damage (1d6 if you are small) + your Strength modifier. Once per week, you may choose to use this tail to inject a helpless or willing creature of your size or larger with your DNA, incubating a perfect duplicate of yourself within them, functioning as the clone spell. If you are slain while a clone is active, the clone bursts out of the creature, dealing 20d6 acid damage to them. You have these benefits constantly, even while not bloodraging.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "LAQsMMsi5hsArfuR": {
+        "_id": "LAQsMMsi5hsArfuR",
+        "sort": 0,
+        "name": "Sting",
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": ""
+        },
+        "actionType": "mwak",
+        "ability": {
+          "attack": "str",
+          "damage": "str",
+          "critMult": 2
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "sizeRoll(1, 8, @size)",
+              "types": [
+                "piercing"
+              ]
+            }
+          ]
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "changes": {
+      "8Vg7OhwJ": {
+        "_id": "8Vg7OhwJ",
+        "formula": "max(60, @traits.senses.bs.total)",
+        "target": "sensebs",
+        "type": "untyped",
+        "operator": "set",
+        "priority": -1
+      }
+    },
+    "contextNotes": {
+      "nIJhceNmICRissVz": {
+        "target": "fort",
+        "text": "Immune to acid damage."
+      }
+    },
+    "tags": [
+      "Capstone (Mystic)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.MkkjKzcr5YxBxlo8"
+        ],
+        "not": []
+      }
+    }
+  }
+}

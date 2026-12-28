@@ -1,0 +1,102 @@
+{
+  "_id": "kd20H1X8QkoJsTnz",
+  "_key": "!items!kd20H1X8QkoJsTnz",
+  "name": "Kip-Up",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "MlFJLLBfXeBDu5j7",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "oh7a22fO": {
+        "_id": "oh7a22fO",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, while the swashbuckler has at least 1 panache point, she can kip-up from prone as a move action without provoking an attack of opportunity. She can kip-up as a swift action instead by spending 1 panache point.</p>"
+    },
+    "actions": {
+      "5MKCXuYpe1ESgT5X": {
+        "_id": "5MKCXuYpe1ESgT5X",
+        "activation": {
+          "type": "swift",
+          "unchained": {
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": "Stand up (swift)",
+        "range": {
+          "units": "personal"
+        },
+        "sort": 100000,
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "lF1Gsnal3JQKxt4C": {
+        "_id": "lF1Gsnal3JQKxt4C",
+        "activation": {
+          "type": "move",
+          "unchained": {
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": "Stand up",
+        "range": {
+          "units": "personal"
+        },
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "deedsKipUp",
+    "tags": [
+      "Deeds"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "5MKCXuYpe1ESgT5X": {
+          "spend": {
+            "tag": "panache",
+            "cost": 1
+          }
+        },
+        "lF1Gsnal3JQKxt4C": {
+          "spend": {
+            "tag": "panache",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

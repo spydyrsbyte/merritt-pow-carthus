@@ -1,0 +1,82 @@
+{
+  "_id": "DRk7rHWMgKZvmbgc",
+  "_key": "!items!DRk7rHWMgKZvmbgc",
+  "name": "Agathion Bond",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "lDgDScJCAVgcjpOT",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Paladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "siwDlVrP7L32izLp": {
+        "_id": "siwDlVrP7L32izLp",
+        "name": "Call the Agathion Spirit",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "RLOAysnO": {
+        "_id": "RLOAysnO",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>As a standard action, the paladin can call forth an agathion spirit that bonds to her healing hands for 1 minute per paladin level, causing her to manifest physical traits evocative of one kind of agathion. This bond allows the paladin to add her Charisma bonus to the amount of hit points that she restores with her spells, her lay on hands ability, and her channel energy ability. For every 3 levels beyond 5th, she restores 1 additional hit point with those abilities, up to a maximum of 5 + her Charisma modifier at 20th level. The paladin can use this ability once per day at 5th level, and one additional time per day for every 4 levels beyond 5th, up to a total of four times per day at 17th level.</p>"
+    },
+    "tag": "agathionBond"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "siwDlVrP7L32izLp": {
+          "spend": {
+            "tag": "divineBond",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.TjqHfM7A5XUG6uqZ",
+              "duration": "@classLevel",
+              "values": {
+                "cha": "max(0, @abilities.cha.mod)"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

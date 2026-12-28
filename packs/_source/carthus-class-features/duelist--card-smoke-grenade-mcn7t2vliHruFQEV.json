@@ -1,0 +1,101 @@
+{
+  "_id": "mcn7t2vliHruFQEV",
+  "_key": "!items!mcn7t2vliHruFQEV",
+  "name": "Smoke Grenade",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sGKPJwJyVlhybuAE",
+  "sort": 6025000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "4XM8pHWwL0npmORc": {
+        "_id": "4XM8pHWwL0npmORc",
+        "name": "Boost: Concealment",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "Fx8uAVAr0O1sOV8G": {
+        "_id": "Fx8uAVAr0O1sOV8G",
+        "name": "Boost: Total Concealment",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "A93MLWCC": {
+        "_id": "A93MLWCC",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>After initiating this boost, until the start of your next turn you gain concealment (20% miss chance). You may discard a card to instead gain total concealment (50% miss chance).</p>"
+    },
+    "tag": "cardSmokeGrenade",
+    "tags": [
+      "Professional Gambler",
+      "Special Card"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "4XM8pHWwL0npmORc": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.UrKubwbrnScHieIw"
+            }
+          ]
+        },
+        "Fx8uAVAr0O1sOV8G": {
+          "expend": {
+            "count": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.JDeDtMneXc9P4pUQ"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

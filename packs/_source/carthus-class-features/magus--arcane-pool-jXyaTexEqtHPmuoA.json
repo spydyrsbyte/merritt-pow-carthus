@@ -1,0 +1,90 @@
+{
+  "_id": "jXyaTexEqtHPmuoA",
+  "_key": "!items!jXyaTexEqtHPmuoA",
+  "name": "Arcane Pool",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "2CGNPkiv8QWKDug5",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 1st level, the magus gains a reservoir of mystical arcane energy that he can draw upon to fuel his powers and enhance his weapon. This arcane pool has a number of points equal to 1/2 his magus level (minimum 1) + his Intelligence modifier. The pool refreshes once per day when the magus prepares his spells.</p><p>At 1st level, a magus can expend 1 point from his arcane pool as a swift action to grant any weapon he is holding a +1 enhancement bonus for 1 minute. For every four levels beyond 1st, the weapon gains another +1 enhancement bonus, to a maximum of +5 at 17th level. These bonuses can be added to the weapon, stacking with existing weapon enhancement to a maximum of +5. Multiple uses of this ability do not stack with themselves.</p><p>At 5th level, these bonuses can be used to add any of the following weapon properties: <em>dancing</em>, <em>flaming</em>, <em>flaming burst</em>, <em>frost</em>, <em>icy burst</em>, <em>keen</em>, <em>shock</em>, <em>shocking burst</em>, <em>speed</em>, or <em>vorpal</em>. Adding these properties consumes an amount of bonus equal to the property's base price modifier (see the Magic Weapon Special Ability Descriptions). These properties are added to any the weapon already has, but duplicates do not stack. If the weapon is not magical, at least a +1 enhancement bonus must be added before any other properties can be added. These bonuses and properties are decided when the arcane pool point is spent and cannot be changed until the next time the magus uses this ability. These bonuses do not function if the weapon is wielded by anyone other than the magus.</p><p>A magus can only enhance one weapon in this way at one time. If he uses this ability again, the first use immediately ends.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Magus"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "WJJT6Qf809WZluFy": {
+        "_id": "WJJT6Qf809WZluFy",
+        "name": "Enhance the Weapon",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "jReD25TY": {
+        "_id": "jReD25TY",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, floor(@class.unlevel / 2)) + @abilities.int.mod"
+    },
+    "tag": "arcanePool"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kji9y0dj33j6isdrkeren"
+    },
+    "merritt-pow": {
+      "use": {
+        "WJJT6Qf809WZluFy": {
+          "amount": {
+            "min": 1,
+            "max": "1 + floor((@classLevel - 1) / 4)",
+            "label": "enhancement"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.4fRZcF6XaQisuP4X",
+              "level": "@amount"
+            }
+          ],
+          "note": "What is not taken as enhancement buys properties. The enhancement never goes over +5."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "_id": "tHZUlUAXiGfhTXHp",
+  "_key": "!items!tHZUlUAXiGfhTXHp",
+  "name": "Solar Invocation",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "WcCnrfnH0HMYt2WS",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "changes": {
+      "auTBkG3t": {
+        "_id": "auTBkG3t",
+        "formula": "@item.level * @item.dFlags.defense",
+        "target": "ac",
+        "type": "sacred"
+      },
+      "e8dt9to7": {
+        "_id": "e8dt9to7",
+        "formula": "@item.level * @item.dFlags.defense",
+        "target": "ref",
+        "type": "dodge"
+      }
+    },
+    "contextNotes": {
+      "ec8EW726bi3TfmsW": {
+        "target": "cl",
+        "text": "DC +1 for spells and domain powers against evil creatures (yours alone)"
+      }
+    },
+    "flags": {
+      "dictionary": {
+        "defense": 0
+      }
+    },
+    "tag": "solarInvocationBuff",
+    "description": {
+      "value": "<p>Competence bonus on attack and damage rolls against evil creatures.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "inv": {
+          "label": "Solar Invocation: evil creature",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "attack": "@item.level",
+          "damage": "@item.level",
+          "type": "competence"
+        }
+      }
+    }
+  }
+}

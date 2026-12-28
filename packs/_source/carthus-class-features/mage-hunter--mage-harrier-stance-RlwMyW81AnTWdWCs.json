@@ -1,0 +1,91 @@
+{
+  "_id": "RlwMyW81AnTWdWCs",
+  "_key": "!items!RlwMyW81AnTWdWCs",
+  "name": "Mage Harrier Stance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "oPDaP5usJXz2AHri",
+  "sort": 1013000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The final technique that the <em>Grimoire Serpentis Ferra</em> can teach its students is the Mage Harrier Stance, allowing him to cripple the ability of the mage within close range to him. Magic-users within the mage hunters melee reach are incapable of casting spells defensively; his knowledge of combating them allows him to disrupt their delicate spellcasting needs. Enemies affected by this ability can make a Knowledge (local) to identify the ability and know that they would be vulnerable to it; doing so allows them to cast defensively at a -5 penalty. Additionally, the mage hutner gains spell resistance equal to 11 + his initiator level, and spells that fail against his spell resistance or that he successfully saves against grant a number of temporary hit points equal to twice the spell level cast against him to the mage hunter, as his strength is restored as the mage’s strength fades. Temporary hit points last until used or until the end of the encounter.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Mage Hunter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "Zp7JGHQo": {
+        "_id": "Zp7JGHQo",
+        "formula": "max(11 + @initiator, @attributes.sr.total)",
+        "target": "spellResist",
+        "type": "untyped",
+        "operator": "set",
+        "priority": -1
+      }
+    },
+    "actions": {
+      "WQhFM0RziqCwaOyy": {
+        "_id": "WQhFM0RziqCwaOyy",
+        "name": "Resist a Spell",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "a7jPeIQ8": {
+        "_id": "a7jPeIQ8",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "mageHarrierStance"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ysjgocwx"
+    },
+    "merritt-pow": {
+      "use": {
+        "WQhFM0RziqCwaOyy": {
+          "amount": {
+            "max": "9",
+            "label": "(spell level)"
+          },
+          "temporary": {
+            "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.lK8UVcKidZY2ZUjJ",
+            "amount": "2 * @amount",
+            "stacks": true
+          }
+        }
+      }
+    }
+  }
+}

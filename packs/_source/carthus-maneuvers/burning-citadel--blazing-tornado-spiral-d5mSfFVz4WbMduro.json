@@ -1,0 +1,98 @@
+{
+  "_id": "d5mSfFVz4WbMduro",
+  "_key": "!items!d5mSfFVz4WbMduro",
+  "name": "Blazing Tornado Spiral",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "eE2dSfXy5UKTRk98",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "burning-citadel",
+    "level": 6,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Burning Citadel (Strike)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack + 10ft</p>\n<p><strong>Target</strong> all creature in range</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>You swing your blade around you, unleashing a circle of flame with a radius equal to your reach plus 10 feet. All creatures in range must make a reflex save or suffer the damage of an attack +4d6 fire damage and gain 4 stacks of immolation. A succesful save halves this damage and immolation stacks. At 16th and 20th level improve the reach of this strike by 5ft.</p>",
+      "summary": "Burn all creatures within reach +10ft"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "4d6",
+      "damageTypes": [
+        "fire"
+      ],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "ref",
+        "dc": "",
+        "description": "half damage and stacks"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "2eCnUj7j": {
+        "name": "Immolation",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Immolation",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Immolation: [[4]] stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "e1GKdi23": {
+        "text": "Applies to every creature within reach + [[10+5*gte(@initiator.level,16)+5*gte(@initiator.level,20)]] ft., no attack roll.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "p2xlakx2"
+    },
+    "merritt-pow": {}
+  }
+}

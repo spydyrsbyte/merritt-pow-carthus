@@ -1,0 +1,105 @@
+{
+  "_id": "92e9bA7PC4b3gvvb",
+  "_key": "!items!92e9bA7PC4b3gvvb",
+  "name": "Extradimensional Storage",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "lS0idEVGatcfznkn",
+  "sort": 6020000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Armorist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Ln1bfkYovYrmuNbF": {
+        "_id": "Ln1bfkYovYrmuNbF",
+        "name": "Store or Call an Object",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "CB7GvRnUWhfPFAVq": {
+        "_id": "CB7GvRnUWhfPFAVq",
+        "name": "Store or Call an Object (spell point)",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "8aAaL5lA": {
+        "_id": "8aAaL5lA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You gain a permanent extradimensional space that may hold up to 10 pounds per armorist level of non-living material. You can create a portal to this extradimensional space within arm’s reach at will. Placing an object in this space or calling an object from this space requires a full-round action, but may be done as a swift action by spending a spell point. Living things and attended objects cannot be placed in your extradimensional storage. If you die (or are destroyed, if you lack a Constitution score), all contents of your extradimensional space appear in your square or the nearest unoccupied space.</p><p>You may take this trick two times; when taken a second time your extradimensional space may hold an additional 15 pounds per armorist level, for a total of 25 pounds per armorist level. In addition, you may place or withdraw an object from your extradimensional space as a move action instead of a full-round action, which counts as drawing the equipment normally. If the object would normally be worn or have to be donned in some way (such as armor or a magic ring), you may remove or don it as part of the same action as placing or withdrawing it from storage.</p>"
+    },
+    "tag": "trickExtradimensionalStorage",
+    "tags": [
+      "Arsenal Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "CB7GvRnUWhfPFAVq": {
+          "spend": {
+            "tag": "manaPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": [
+          1,
+          1
+        ],
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

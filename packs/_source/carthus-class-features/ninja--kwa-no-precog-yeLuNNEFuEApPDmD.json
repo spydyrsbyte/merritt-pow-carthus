@@ -1,0 +1,73 @@
+{
+  "_id": "yeLuNNEFuEApPDmD",
+  "_key": "!items!yeLuNNEFuEApPDmD",
+  "name": "Precog",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0JZxcnDNYd017FBg",
+  "sort": 6014000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "RNlODpDWjfbFCLE8": {
+        "_id": "RNlODpDWjfbFCLE8",
+        "name": "Precog",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "KGXxtgZf": {
+        "_id": "KGXxtgZf",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "precog",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 8th level, as long as a kwa no has at least 1 point in her ki pool, she adds her Charisma bonus (if any) as a bonus on initiative rolls. In addition, she can spend 1 point from her ki pool to roll twice and select the better result on an initiative roll. She must choose to do this before initiative is rolled.</p><p><em>This replaces improved uncanny dodge.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "RNlODpDWjfbFCLE8": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

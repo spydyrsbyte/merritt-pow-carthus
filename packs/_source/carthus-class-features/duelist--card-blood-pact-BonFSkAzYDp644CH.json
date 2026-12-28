@@ -1,0 +1,85 @@
+{
+  "_id": "BonFSkAzYDp644CH",
+  "_key": "!items!BonFSkAzYDp644CH",
+  "name": "Blood Pact",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sGKPJwJyVlhybuAE",
+  "sort": 6015000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "xYhw9ztK093Ewdfx": {
+        "_id": "xYhw9ztK093Ewdfx",
+        "name": "Boost",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "JqWl8CtV": {
+        "_id": "JqWl8CtV",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When you initiate this boost you may pay any number of hit points. For every 5 hit points sacrificed this way, draw 1 card. You may not sacrifice more hp than you have.</p>"
+    },
+    "tag": "cardBloodPact",
+    "tags": [
+      "Professional Gambler",
+      "Special Card"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "xYhw9ztK093Ewdfx": {
+          "amount": {
+            "min": 1,
+            "max": "max(1, floor(@attributes.hp.value / 5))",
+            "label": "cards (5 hit points each)"
+          },
+          "draw": "@amount",
+          "note": "Lose [[5 * @amount]] hit points."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": true,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

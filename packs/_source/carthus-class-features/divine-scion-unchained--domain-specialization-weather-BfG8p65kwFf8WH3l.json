@@ -1,0 +1,82 @@
+{
+  "_id": "BfG8p65kwFf8WH3l",
+  "_key": "!items!BfG8p65kwFf8WH3l",
+  "name": "Domain Specialization (Weather)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kmkVWiqcTOm4Umcp",
+  "sort": 6039000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Divine Scion Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "q6znWiyZ": {
+        "_id": "q6znWiyZ",
+        "formula": "4",
+        "target": "skill.survival",
+        "type": "sacred"
+      }
+    },
+    "actions": {
+      "uA07lgOmwDX2MvDy": {
+        "_id": "uA07lgOmwDX2MvDy",
+        "name": "Cloak Of Winds",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "eJNTcna6": {
+        "_id": "eJNTcna6",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "domainSpecializationWeather",
+    "description": {
+      "value": "<p>cloak of winds 1/day; +4 on Survival checks</p>"
+    },
+    "tags": [
+      "Domain Specialization"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "uA07lgOmwDX2MvDy": {
+          "note": "Caster level [[@attributes.hd.total]]."
+        }
+      }
+    }
+  }
+}

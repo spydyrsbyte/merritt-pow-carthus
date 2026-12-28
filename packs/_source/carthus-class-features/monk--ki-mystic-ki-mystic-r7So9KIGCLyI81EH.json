@@ -1,0 +1,104 @@
+{
+  "_id": "r7So9KIGCLyI81EH",
+  "_key": "!items!r7So9KIGCLyI81EH",
+  "name": "Ki Mystic",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "o7FT3ZZX45DaaXxF",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "WMslsYavHYFHbalS": {
+        "target": "skill.knowledge.arcana",
+        "text": "If the monk has at least 1 point of ki in his ki pool, he gains a +2 bonus on all Knowledge skill checks."
+      },
+      "3xyW7YAQMJq5HINH": {
+        "target": "skill.knowledge.dungeoneering",
+        "text": "If the monk has at least 1 point of ki in his ki pool, he gains a +2 bonus on all Knowledge skill checks."
+      },
+      "LKf3KDnHPiDsoOtI": {
+        "target": "skill.knowledge.engineering",
+        "text": "If the monk has at least 1 point of ki in his ki pool, he gains a +2 bonus on all Knowledge skill checks."
+      },
+      "uH1P7wkv9zMc0GMK": {
+        "target": "skill.knowledge.geography",
+        "text": "If the monk has at least 1 point of ki in his ki pool, he gains a +2 bonus on all Knowledge skill checks."
+      },
+      "V7PRJyO0cEg5GQ0H": {
+        "target": "skill.knowledge.history",
+        "text": "If the monk has at least 1 point of ki in his ki pool, he gains a +2 bonus on all Knowledge skill checks."
+      },
+      "BqZGz3JVVHrzzt9d": {
+        "target": "skill.knowledge.local",
+        "text": "If the monk has at least 1 point of ki in his ki pool, he gains a +2 bonus on all Knowledge skill checks."
+      },
+      "Bo61nDob4Sli9qGs": {
+        "target": "skill.knowledge.nature",
+        "text": "If the monk has at least 1 point of ki in his ki pool, he gains a +2 bonus on all Knowledge skill checks."
+      },
+      "zo5jNrQhPWUB67pV": {
+        "target": "skill.knowledge.nobility",
+        "text": "If the monk has at least 1 point of ki in his ki pool, he gains a +2 bonus on all Knowledge skill checks."
+      }
+    },
+    "actions": {
+      "Tvwde3ObMkmJiVWE": {
+        "_id": "Tvwde3ObMkmJiVWE",
+        "name": "Ki Mystic",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "sF5zEW8l": {
+        "_id": "sF5zEW8l",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "kiMystic",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 2nd level, a ki mystic gains a pool of ki points equal to his Wisdom modifier. The pool increases to 1/2 his monk level + his Wisdom modifier + 2 at level 3. If the monk has at least 1 point of ki in his ki pool, he gains a +2 bonus on all Knowledge skill checks. As a swift action, the monk can spend 1 ki point immediately before making an ability, or skill check to gain a +4 insight bonus on the check.</p><p><em>This ability alters ki pool and replaces still mind.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Tvwde3ObMkmJiVWE": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "_id": "oGmQBB0EHqn7jKDd",
+  "_key": "!items!oGmQBB0EHqn7jKDd",
+  "name": "Clairsentient Counter",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Xfjk0iaD91M5Ey61",
+  "sort": 706000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>By anticipating the attack before the attacker ever considers making it, the awakened blade using this martial technique may act faster than his opponent can even think. To use this ability, the character expends a readied maneuver and his psychic focus as an immediate action; the clairsentient counter is used in response to attack against him of any sort (be it a melee or ranged attack, spell, power, or other spell-like or supernatural effect) and grants the character a standard or move action that he must use as part of this counter. This movement occurs before the attack is resolved but after the attack is made.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Awakened Blade"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "oGLUz2TBtd25fGEr": {
+        "_id": "oGLUz2TBtd25fGEr",
+        "name": "Clairsentient Counter",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "mDzRwW53": {
+        "_id": "mDzRwW53",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "clairsentientCounter"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "q9lccc8u"
+    },
+    "merritt-pow": {
+      "use": {
+        "oGLUz2TBtd25fGEr": {
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "ends": "psionicFocus",
+          "expend": {
+            "count": 1
+          },
+          "note": "A standard or move action, taken before the attack is resolved."
+        }
+      }
+    }
+  }
+}

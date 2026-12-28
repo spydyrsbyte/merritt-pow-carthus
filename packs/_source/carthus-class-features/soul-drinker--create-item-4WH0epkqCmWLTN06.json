@@ -1,0 +1,78 @@
+{
+  "_id": "4WH0epkqCmWLTN06",
+  "_key": "!items!4WH0epkqCmWLTN06",
+  "name": "Create Item",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "jxv65SSI5T0CCmb0",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Soul Drinker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "iw71Raa765BGHSRC": {
+        "_id": "iw71Raa765BGHSRC",
+        "name": "Pay with Soul Points",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "5foNszn6": {
+        "_id": "5foNszn6",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>A souldrinker can expend points from her soul pool to provide energy for the creation of magic items. Each point expended provides 500 gp worth of raw materials for the item.</p>"
+    },
+    "tag": "createItem"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "iw71Raa765BGHSRC": {
+          "amount": {
+            "min": 1,
+            "max": "@resources.soulPool.value",
+            "label": "soul points"
+          },
+          "spend": {
+            "tag": "soulPool",
+            "cost": "@amount"
+          },
+          "note": "Raw materials worth [[500 * @amount]] gp."
+        }
+      }
+    }
+  }
+}

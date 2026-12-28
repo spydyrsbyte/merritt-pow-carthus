@@ -1,0 +1,82 @@
+{
+  "_id": "NxTQ2J3QBfSJo0ih",
+  "_key": "!items!NxTQ2J3QBfSJo0ih",
+  "name": "Double (minor)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6097000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "JMP1BjYEtRW36LvS": {
+        "target": "damage",
+        "text": "Double: This ability doesn't stack with the additional damage from the mirror image spell."
+      }
+    },
+    "actions": {
+      "czWxhs34TXWmOiK4": {
+        "_id": "czWxhs34TXWmOiK4",
+        "name": "Double",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "max(1, @class.unlevel)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ILT0kqHS": {
+        "_id": "ILT0kqHS",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 1st level, as a move action you can create an illusory double of yourself. This double functions as a single mirror image, and lasts for a number of rounds equal to your warpriest level, or until the illusory duplicate is dispelled or destroyed. You can have no more than one double at a time. The double created by this ability doesn’t stack with the additional images from the mirror image spell. This ability doesn’t stack with the additional damage from the mirror image spell.</p>"
+    },
+    "tag": "trickeryDoubleMinor",
+    "tags": [
+      "Trickery"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "czWxhs34TXWmOiK4": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "pMc6O9tjhsYcukCw",
+  "_key": "!items!pMc6O9tjhsYcukCw",
+  "name": "Strategic Protection",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kkborf9zFvGnzBb2",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "turnStart"
+    },
+    "changes": {
+      "adbdayuk": {
+        "_id": "adbdayuk",
+        "formula": "3 + gte(@item.level, 3) + 2 * gte(@item.level, 5)",
+        "target": "cmd",
+        "type": "untyped"
+      }
+    },
+    "contextNotes": {
+      "k0kQoXyYJZygFyGb": {
+        "target": "conChecks",
+        "text": "+[[3 + gte(@item.level, 3) + 2 * gte(@item.level, 5)]] to stabilize"
+      }
+    },
+    "tag": "strategicProtectionBuff",
+    "description": {
+      "value": "<p>Bonus to CMD and to stabilize.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

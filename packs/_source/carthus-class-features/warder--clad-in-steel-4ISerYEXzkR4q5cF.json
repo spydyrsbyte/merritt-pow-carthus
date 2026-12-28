@@ -1,0 +1,50 @@
+{
+  "_id": "4ISerYEXzkR4q5cF",
+  "_key": "!items!4ISerYEXzkR4q5cF",
+  "name": "Clad in Steel",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "lldWqVXQnkUuaUzA",
+  "sort": 608000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Having improved her skill with her armor, the warder is a more capable combatant in it when protecting her allies or cause. The warder may subtract her aegis bonus from her total armor check penalty and increase the maximum Dexterity bonus on her armor by 1 at 6th level, and by 2 at 12th level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Warder"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "2DtHikFx": {
+        "_id": "2DtHikFx",
+        "formula": "-(1 + floor((@class.unlevel - 1) / 4))",
+        "target": "acpA",
+        "type": "untyped"
+      },
+      "YXlZkL48": {
+        "_id": "YXlZkL48",
+        "formula": "ifelse(gte(@class.unlevel, 12), 2, 1)",
+        "target": "mDexA",
+        "type": "untyped"
+      }
+    },
+    "tag": "cladInSteel"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cly126k6a0dfu3j6hrb84tdzs"
+    }
+  }
+}

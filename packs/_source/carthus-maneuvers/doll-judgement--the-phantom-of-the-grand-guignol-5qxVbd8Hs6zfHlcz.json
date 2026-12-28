@@ -1,0 +1,161 @@
+{
+  "_id": "5qxVbd8Hs6zfHlcz",
+  "_key": "!items!5qxVbd8Hs6zfHlcz",
+  "name": "The Phantom of the Grand Guignol",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "YVHVW3SXtllHAAGf",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "doll-judgement",
+    "level": 9,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Doll Judgement (Strike)</p>\n<p><strong>Level</strong> 9</p>\n<p><strong>Initiation Action</strong> Full-round action</p>\n<p><strong>Range</strong> 5 feet per Initiator level radius centered on you</p>\n<p><strong>Target</strong> any enemies inside the radius</p>\n<p><strong>Duration</strong> 3 rounds</p>\n<hr>\n<p>You carry one doll you never allow to see daylight, wrapped tightly in wards, bound behind seals, and hidden somewhere on your body like a malignant secret. Even through its bindings you sometimes notice the impossible: the faint lengthening of its hair, the warmth of tears soaking through the cloth, or the subtle shift of its weight as though it were breathing. You have always known this doll is <em>wrong</em>, dangerous in a way your other creations are not.</p><p>When you initiate this maneuver, you undo its bindings. The cursed doll slips free and rises into the air. Its hair spills downward in long, living strands. The space around it bends, fracturing into a dazzling, unstable cascade of colors. Weapons, spectral beasts, and unidentifiable shapes erupt and vanish in a storm of impossible assaults, striking at everything nearby.</p><p>This maneuver requires 3 rounds to fully manifest, during which it becomes clear that something catastrophic is building.</p><p>When the effect triggers, make a Craft (carpenter) check. Each enemy within the area takes damage equal to four times your check result, and is dazed for 1d6 rounds and blinded for the same duration. A successful Will save halves the damage and negates the daze and blindness, but even on a successful save, they are confused for 1 round as they struggle to comprehend what occurred. Allies are miraculously untouched.</p><p>You may sacrifice any number of dolls when initiating this maneuver. Each sacrificed doll reduces the activation time by 1 round. If reduced to 0, the effect occurs immediately. All sacrificed dolls are destroyed.</p>",
+      "summary": "Unleash a sealed horror"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "full",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "clCveYzssIyaFrnd": {
+        "_id": "clCveYzssIyaFrnd",
+        "name": "Initiate",
+        "activation": {
+          "type": "full",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 3
+          }
+        },
+        "actionType": "save",
+        "areaTemplate": {
+          "type": "circle",
+          "size": "5*@initiator.level",
+          "origin": {
+            "self": true
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "5"
+        },
+        "target": {
+          "value": "any enemies inside the radius"
+        },
+        "duration": {
+          "value": "3",
+          "units": "round"
+        },
+        "save": {
+          "type": "will",
+          "dc": "@initiator.dc",
+          "description": "half and only confused for 1 round"
+        }
+      }
+    },
+    "check": {
+      "skill": "craft",
+      "bonus": ""
+    },
+    "effects": {
+      "GxuX2KLP": {
+        "name": "Dazed and Blinded, 1d6 rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Dazed and Blinded (The Phantom of the Grand Guignol)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d6",
+              "end": "initiative"
+            },
+            "conditions": [
+              "dazed",
+              "blind"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "CCTBThd0": {
+        "name": "Confused, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Confused (The Phantom of the Grand Guignol)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "confused"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "baceJPK4": {
+        "text": "Damage: four times the result of the Craft check.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ao3v7w4z"
+    },
+    "merritt-pow": {}
+  }
+}

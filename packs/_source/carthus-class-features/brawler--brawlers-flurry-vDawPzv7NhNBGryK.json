@@ -1,0 +1,77 @@
+{
+  "_id": "vDawPzv7NhNBGryK",
+  "_key": "!items!vDawPzv7NhNBGryK",
+  "name": "Brawler’s Flurry",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "WeAQpkEmQFS44gzb",
+  "sort": 205000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Starting at 2nd level, a brawler can make a brawler’s flurry as a full-attack action. When doing so, a brawler has the Two-Weapon Fighting feat when attacking with any combination of unarmed strikes, weapons from the close fighter weapon group, or weapons with the “monk” special feature. She does not need to use two different weapons to use this ability.</p><p>A brawler applies her full Strength modifier to her damage rolls for all attacks made with brawler’s flurry, whether the attacks are made with an off-hand weapon or a weapon wielded in both hands. A brawler can substitute disarm, sunder, and trip combat maneuvers for unarmed attacks as part of brawler’s flurry. A brawler with natural weapons can’t use such weapons as part of brawler’s flurry, nor can she make natural weapon attacks in addition to her brawler’s flurry attacks.</p><p>At 8th level, the brawler gains use of the Improved Two-Weapon Fighting feat when using brawler’s flurry.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Brawler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "VRPfZaFmWjjrkKep": {
+        "_id": "VRPfZaFmWjjrkKep",
+        "ability": {
+          "attack": "_default",
+          "critMult": 2,
+          "critRange": 20,
+          "damage": "_default"
+        },
+        "actionType": "mwak",
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "sizeRoll(ceil(@class.unlevel / 11), 6 + floor(@class.unlevel / 4) % 3 * 2, @size)",
+              "types": [
+                "bludgeoning"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "extraAttacks": {
+          "type": "flurry"
+        },
+        "name": null,
+        "range": {
+          "units": "melee"
+        },
+        "sort": 0,
+        "uses": {}
+      }
+    },
+    "tag": "brawlersFlurry"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8khccs0db33j6igi8sga3o"
+    }
+  }
+}

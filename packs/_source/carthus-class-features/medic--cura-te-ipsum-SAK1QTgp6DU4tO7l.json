@@ -1,0 +1,57 @@
+{
+  "_id": "SAK1QTgp6DU4tO7l",
+  "_key": "!items!SAK1QTgp6DU4tO7l",
+  "name": "Cura Te Ipsum",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sYzrDcL8wWTSrZqb",
+  "sort": 308000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Starting at 3th level, the medic’s martial training enhances her ability to defend herself while she ensures the health and safety of her allies. Whenever the medic initiates a strike maneuver she gains a +1 insight bonus on all saving throws until the start of her next turn. This bonus increases by +1 at 7th level and again at every four levels thereafter.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Medic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "KACJphL1": {
+        "_id": "KACJphL1",
+        "name": "Bonus on saves after a strike",
+        "value": "const [maneuver] = args;\nif (maneuver.system.subType !== \"strike\") return;\nconst level = item.$meta.class?.system.level ?? 0;\nawait game.modules.get(\"merritt-pow\").api.placeBuff({ source: item, target: actor, buff: item.getFlag(\"merritt-pow\", \"buffs\").saves, level: 1 + Math.floor((level - 3) / 4) });",
+        "category": "merritt-qol-custom"
+      }
+    },
+    "tag": "curaTeIpsum"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "k042bm8u"
+    },
+    "merritt-pow": {
+      "buffs": {
+        "saves": "Compendium.merritt-pow-carthus.carthus-class-features.Item.gDxJz2WZEKZ7g4eq"
+      }
+    },
+    "merritt-qol": {
+      "scriptHooks": {
+        "KACJphL1": {
+          "hook": "merritt-pow.maneuverInitiated",
+          "runOn": "user"
+        }
+      }
+    }
+  }
+}

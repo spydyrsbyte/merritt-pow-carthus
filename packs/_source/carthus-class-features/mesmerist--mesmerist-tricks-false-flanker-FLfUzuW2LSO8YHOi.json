@@ -1,0 +1,95 @@
+{
+  "_id": "FLfUzuW2LSO8YHOi",
+  "_key": "!items!FLfUzuW2LSO8YHOi",
+  "name": "False Flanker",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AWWWuHSaaTrW4SAq",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "5cSggPejMoHqPn8I": {
+        "target": "attack",
+        "text": "False Flanker: This duplicate counts as threatening the enemy for the purposes of determining flanking, but can't actually make attacks."
+      }
+    },
+    "actions": {
+      "GmT6DndTQ9RCqkkI": {
+        "_id": "GmT6DndTQ9RCqkkI",
+        "name": "Implant",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "eH8WyOMpERoMAw9B": {
+        "_id": "eH8WyOMpERoMAw9B",
+        "name": "Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the subject of the trick"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "PtT46TC8": {
+        "_id": "PtT46TC8",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>A duplicate of the mesmerist appears momentarily, as though he were fighting in tandem with the subject. The mesmerist can trigger this trick when the subject moves into or begins her turn in a square where she threatens an enemy. An illusory duplicate of the mesmerist appears in any unoccupied space adjacent to that enemy. This duplicate counts as threatening the enemy for the purposes of determining flanking, but can’t actually make attacks. The duplicate disappears at the end of the turn during which the trick is triggered. This is an illusion (figment) effect, and a creature that interacts with the false flanker can attempt a saving throw to disbelieve the effect.</p>"
+    },
+    "tag": "mesmeristTricksFalseFlanker",
+    "tags": [
+      "Mesmerist Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "GmT6DndTQ9RCqkkI": {
+          "spend": {
+            "tag": "mesmeristTricks",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

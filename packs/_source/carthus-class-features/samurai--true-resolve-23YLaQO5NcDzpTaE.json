@@ -1,0 +1,81 @@
+{
+  "_id": "23YLaQO5NcDzpTaE",
+  "_key": "!items!23YLaQO5NcDzpTaE",
+  "name": "True Resolve",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fbFJaGGzy8RCTQ8k",
+  "sort": 1713000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 17th level, a samurai can spend uses of his resolve to avoid death. If he has at least two uses of his resolve remaining, he can spend all of the daily uses of his resolve that he has available to him to avoid death. Regardless of the source of the attack that would have killed him, he is left alive, at –1 hit points (or lower if he was already below –1), unconscious, and stable.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Samurai"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "j3PiGFZd14RQVaXv": {
+        "_id": "j3PiGFZd14RQVaXv",
+        "name": "Avoid Death",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "6VBoTGcI": {
+        "_id": "6VBoTGcI",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "trueResolve"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8klz230dpy3j6iq71mmczr"
+    },
+    "merritt-pow": {
+      "use": {
+        "j3PiGFZd14RQVaXv": {
+          "when": {
+            "formula": "gte(@resources.resolve.value, 2)",
+            "text": "at least two uses of Resolve are needed"
+          },
+          "spend": {
+            "tag": "resolve",
+            "cost": "@resources.resolve.value"
+          },
+          "note": "Left alive at -1 hit points, unconscious and stable."
+        }
+      }
+    }
+  }
+}

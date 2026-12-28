@@ -1,0 +1,79 @@
+{
+  "_id": "9pvGykmEjQoBOajx",
+  "_key": "!items!9pvGykmEjQoBOajx",
+  "name": "Dispelling Pulse",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "MGCndodcKBVjo5gM",
+  "sort": 6110000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Psychic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "qacg9g4x": {
+        "_id": "qacg9g4x",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The psychic can spend 3 points from her phrenic pool to entwine dispelling magic with a targeted spell. If the target is hit by the linked spell or fails its saving throw, it’s affected as though the psychic had cast a targeted dispel magic spell on it. This effect can dispel only spells of the linked spell’s level or lower. If the linked spell doesn’t already require an attack roll or allow a saving throw, the target can attempt a Will saving throw to avoid the dispelling effect only; the DC is calculated using the linked spell’s level (and all other bonuses that would apply if the linked spell allowed a Will save).</p>\n<p>This amplification can be linked only to a spell that targets one creature or object.</p>"
+    },
+    "actions": {
+      "9hfaqgknug7kcv2b": {
+        "_id": "9hfaqgknug7kcv2b",
+        "activation": {
+          "type": "free",
+          "unchained": {
+            "type": "free"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "amplificationDispellingPulse",
+    "tags": [
+      "Phrenic Amplifications"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "9hfaqgknug7kcv2b": {
+          "spend": {
+            "tag": "phrenicPool",
+            "cost": 3
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 11,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

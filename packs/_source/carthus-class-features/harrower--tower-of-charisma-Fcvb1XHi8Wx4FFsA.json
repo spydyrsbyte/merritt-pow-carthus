@@ -1,0 +1,78 @@
+{
+  "_id": "Fcvb1XHi8Wx4FFsA",
+  "_key": "!items!Fcvb1XHi8Wx4FFsA",
+  "name": "Tower of Charisma",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "wi5YQDycQsE9Zz8m",
+  "sort": 202000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Beginning at 2nd level, whenever a Harrower uses her Harrow casting ability, for each card she draws from the suit of Charisma, the save DC of the spell increases by +1.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Harrower"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "q8aNByy4jweoMnfw": {
+        "_id": "q8aNByy4jweoMnfw",
+        "name": "Cards of Charisma",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "qGli0GAd": {
+        "_id": "qGli0GAd",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "towerOfCharisma"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5gv8jt10z43j6i4k7371zd"
+    },
+    "merritt-pow": {
+      "use": {
+        "q8aNByy4jweoMnfw": {
+          "amount": {
+            "min": 1,
+            "max": "6",
+            "label": "cards of Charisma (exact matches count twice)"
+          },
+          "note": "DC of the spell +[[@amount]]."
+        }
+      }
+    }
+  }
+}

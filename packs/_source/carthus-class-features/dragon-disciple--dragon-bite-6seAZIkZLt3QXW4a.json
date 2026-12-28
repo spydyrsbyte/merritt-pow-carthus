@@ -1,0 +1,87 @@
+{
+  "_id": "6seAZIkZLt3QXW4a",
+  "_key": "!items!6seAZIkZLt3QXW4a",
+  "name": "Dragon Bite",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "yQsmMlgSrqaOfzX6",
+  "sort": 203000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 2nd level, whenever the dragon disciple uses his bloodline to grow claws, he also gains a bite attack. This is a primary natural attack that deals 1d6 points of damage (1d4 if the dragon disciple is Small), plus 1–1/2 times the dragon disciple's Strength modifier. Upon reaching 6th level, this bite also deals 1d6 points of energy damage. The type of damage dealt is determined by the dragon disciple's bloodline.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Dragon Disciple"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "oF4v2o2pVU33W7Oa": {
+        "_id": "oF4v2o2pVU33W7Oa",
+        "name": "Bite",
+        "sort": 0,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "mwak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "sizeRoll(1, 6, @size)",
+              "types": [
+                "piercing"
+              ]
+            }
+          ]
+        },
+        "ability": {
+          "attack": "str",
+          "damage": "str",
+          "damageMult": 1.5,
+          "critMult": 2,
+          "critRange": 20
+        }
+      }
+    },
+    "tag": "dragonBite"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ar0fh0e9p3j6inp6n0r7z"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "energy": {
+          "label": "Dragon Bite: 1d6 energy of your bloodline (6th level)",
+          "types": [
+            "mwak"
+          ],
+          "dice": {
+            "count": "gte(@classLevel, 6)",
+            "size": "6"
+          }
+        }
+      }
+    }
+  }
+}

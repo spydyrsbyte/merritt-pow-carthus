@@ -1,0 +1,78 @@
+{
+  "_id": "GYL8B8b2g33kd8hW",
+  "_key": "!items!GYL8B8b2g33kd8hW",
+  "name": "Deft Defender",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "GuCnNdXkyJHZnElt",
+  "sort": 6004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Adventuring Field Agent"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "5cCai45L2HJ2nV1v": {
+        "_id": "5cCai45L2HJ2nV1v",
+        "name": "After Aiding an Ally's Defense",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "L2BqzJxN": {
+        "_id": "L2BqzJxN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>When the Pathfinder field agent successfully uses the aid another action to increase an ally’s Armor Class, she gains a +1 dodge bonus to her AC until the start of her next turn.</p>"
+    },
+    "tag": "pathfinderTrainingDeftDefender",
+    "tags": [
+      "Pathfinder Training"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "5cCai45L2HJ2nV1v": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.OudgbMbAKfn4qUdW",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

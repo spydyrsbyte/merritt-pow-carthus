@@ -1,0 +1,83 @@
+{
+  "_id": "HIXcIu5Q5lnVBwRP",
+  "_key": "!items!HIXcIu5Q5lnVBwRP",
+  "name": "Lingering Flame",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "j4HBBWvpcmAILge1",
+  "sort": 304000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 3rd level, the silver pyromancer can choose whether or not a arcane spell that he casts that has the fire descriptor causes the target(s) to catch fire. This decision must be made before the spell is cast and is applied to all targets of the spell equally. If the spell would normally catch a target (or targets) on fire and the silver pyromancer does not want this effect, that part of the spell is simply omitted from casting. If the spell would not normally catch a target (or targets) on fire and that spell resolves with a Reflex save, those that fail the Reflex save are set on fire for 1d6 points of normal fire damage per round (which is not altered by the Sacred Flame class ability). If the spell does not resolve with a Reflex save (i.e. resolves via attack roll, Fortitude save, Will save, etc), the target (or targets) must make a second Reflex save, with a DC appropriate for the spell, or catch on fire for the same amount of damage. Use the standard rules for being caught on fire. This effect cannot be applied to cantrips.</p><p>While silver pyromancers typically uses this ability to limit the potential for their fire spells from going out of control, they do, on occasion, want to lay waste to all that offends them. Use of this class ability to cause targets to catch fire when they normally would not <em>does</em> cause structural damage from fire spells that would normally be instantaneous (i.e. <em>Fireball </em>or <em>Burning Hands</em>).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Silver Pyromancer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "K8LXu84J7MztTRyA": {
+        "_id": "K8LXu84J7MztTRyA",
+        "name": "Set the Target on Fire",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "a target of your fire spell"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "dGKpBe9x": {
+        "_id": "dGKpBe9x",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "lingeringFlame"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cm0942l2500vz3j6iel7i2qlg"
+    },
+    "merritt-pow": {
+      "use": {
+        "K8LXu84J7MztTRyA": {
+          "note": "A target of a spell without a Reflex save makes one against the DC of the spell."
+        }
+      }
+    }
+  }
+}

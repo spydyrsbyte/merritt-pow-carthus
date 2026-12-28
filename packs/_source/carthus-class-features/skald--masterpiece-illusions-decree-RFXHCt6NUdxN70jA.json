@@ -1,0 +1,78 @@
+{
+  "_id": "RFXHCt6NUdxN70jA",
+  "_key": "!items!RFXHCt6NUdxN70jA",
+  "name": "Illusion’s Decree",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6224000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "KibCD6YNDkD1OD83": {
+        "_id": "KibCD6YNDkD1OD83",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "igTia5qI": {
+        "_id": "igTia5qI",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Illusion’s Decree (Comedy, Oratory)</strong></p><p>These stories of wiliness and mystery inspire listeners to see through deceptions.</p><p>Prerequisite: Perform (comedy) 5 ranks or Perform (oratory) 5 ranks.</p><p>Cost: Feat or 2nd-level bard spell known.</p><p>Effect: These tales include the stories of The Marriage, The Queen Mother, and The Rakshasa, among others. While performing this masterpiece, you gain a +4 bonus on saving throws to disbelieve illusions. You can expend 1 round of bardic performance for each ally other than yourself whom you want to gain this bonus.</p><p>Use: 1 bardic performance round per round, +1 round per ally affected.</p><p>Action: 1 full round.</p>"
+    },
+    "tag": "masterpieceIllusionsDecree",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "KibCD6YNDkD1OD83": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 1
+          },
+          "note": "Action: 1 full round."
+        }
+      }
+    }
+  }
+}

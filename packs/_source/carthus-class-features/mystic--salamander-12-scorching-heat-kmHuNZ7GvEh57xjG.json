@@ -1,0 +1,88 @@
+{
+  "_id": "kmHuNZ7GvEh57xjG",
+  "_key": "!items!kmHuNZ7GvEh57xjG",
+  "name": "Scorching Heat",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5179000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 12th level, your weapons conduct heat. You deal 1d6 additional points of fire damage with natural weapons and melee attacks made with metal weapons. You also deal 2d6 points of fire damage per round to any creature you grapple. This does not damage your equipment.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "actions": {
+      "0NX7FU4YmsFtBrZq": {
+        "_id": "0NX7FU4YmsFtBrZq",
+        "sort": 0,
+        "name": "Scorch a Grappled Creature",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "creature you grapple, once per round"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "2d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "ZLr306u9": {
+        "_id": "ZLr306u9",
+        "name": "Extra damage",
+        "value": "if (![\"mwak\", \"msak\"].includes(actionUse.action.actionType) || rollData.critCount > 0) return;\nparts.push({ base: `1d6[${item.name}]`, extra: [], damageType: [\"fire\"], type: \"normal\" });",
+        "category": "merritt-qol-damage"
+      }
+    },
+    "tags": [
+      "12th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.UvgYHQkATuPpxPxr"
+        ],
+        "not": []
+      }
+    }
+  }
+}

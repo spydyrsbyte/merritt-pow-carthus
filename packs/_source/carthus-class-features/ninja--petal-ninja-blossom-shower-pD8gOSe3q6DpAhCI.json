@@ -1,0 +1,85 @@
+{
+  "_id": "pD8gOSe3q6DpAhCI",
+  "_key": "!items!pD8gOSe3q6DpAhCI",
+  "name": "Blossom Shower",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "GKFZsztYZBrgIrX4",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Qy2T8bS61SEcnUtW": {
+        "_id": "Qy2T8bS61SEcnUtW",
+        "name": "Blossom Shower",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "15"
+        },
+        "target": {
+          "value": "creatures in the area"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "15"
+        },
+        "duration": {
+          "value": "max(1, floor(@class.unlevel / 2))",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "TRoVwril": {
+        "_id": "TRoVwril",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "blossomShower",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 2nd level, as a standard action, a petal ninja can spend 1 ki point to create a burst of flower petals in a 15-foot radius centered on a point within 20 feet. A blossom shower lasts for a number of rounds equal to half the petal ninja’s level (minimum 1 round).</p><p>When activating a blossom shower, the petal ninja forgoes a number of sneak attack dice to determine the shower’s effects, as noted below. These sneak attack dice are unavailable for the duration of the blossom shower and are regained when the effect ends. If an effect requires a saving throw, the DC is equal to 10 + twice the number of sneak attack dice expended + the petal ninja’s Charisma modifier. The petal ninja can choose to create a lesser effect even if she expends more dice than required. For example, she can expend 4 sneak attack dice, but impart the effect of 3 sneak attack dice. The shower does not affect the petal ninja herself, apart from the concealment granted by using 1 sneak attack die.</p><p>1 Sneak Attack Die: Creatures within the radius gain concealment (20% miss chance).</p><p>2 Sneak Attack Dice: As 1 sneak attack die, except each creature in the radius must succeed at a Will save or be dazzled for 1d6 rounds.</p><p>3 Sneak Attack Dice: As 2 sneak attack dice, except creatures are sickened on a failed save.</p><p>4 Sneak Attack Dice: As 2 sneak attack dice, except creatures are fascinated on a failed save.</p><p>5 Sneak Attack Dice: As 2 sneak attack dice, except creatures are staggered on a failed save.</p><p>6 Sneak Attack Dice: As 2 sneak attack dice, except creatures are nauseated on a failed save.</p><p><em>This replaces the ninja trick gained at 2nd level.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Qy2T8bS61SEcnUtW": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

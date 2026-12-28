@@ -1,0 +1,67 @@
+{
+  "_id": "qX3H5HjbJXEIOsX9",
+  "_key": "!items!qX3H5HjbJXEIOsX9",
+  "name": "Teamwork Feat (Hunter)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "B4MIWBAEeNEuDfOl",
+  "sort": 310000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 3rd level and every 3 levels thereafter, the hunter gains a bonus teamwork feat in addition to those gained from normal advancement. The hunter must meet the prerequisites of the selected bonus teamwork feat.</p><p>As a standard action, the hunter can choose to learn a new bonus teamwork feat in place of the most recent bonus teamwork feat she has already learned. In effect, the hunter loses the bonus feat in exchange for the new one. She can change only the most recent teamwork feat gained, and must meet the prerequisites for the newly selected feat. A hunter can change her most recent teamwork feat a number of times per day equal to her Wisdom modifier (minimum 1). Whenever she gains a new teamwork feat, her previous teamwork feats become permanent.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Hunter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "bYFyox1FpRYWvqAr": {
+        "_id": "bYFyox1FpRYWvqAr",
+        "name": "Teamwork Feat",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, @abilities.wis.mod)"
+    },
+    "changes": {
+      "0eh5ngtp": {
+        "_id": "0eh5ngtp",
+        "formula": "floor(@class.unlevel / 3)",
+        "target": "bonusFeats",
+        "type": "untyped"
+      }
+    },
+    "tag": "teamworkFeat"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kj6fo0dii3j6i9bsfq70s"
+    }
+  }
+}

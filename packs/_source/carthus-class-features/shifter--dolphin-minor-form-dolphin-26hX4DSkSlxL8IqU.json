@@ -1,0 +1,104 @@
+{
+  "_id": "26hX4DSkSlxL8IqU",
+  "_key": "!items!26hX4DSkSlxL8IqU",
+  "name": "Minor Form (Dolphin)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6026000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "UAFxCBx5CJJMAEYO": {
+        "_id": "UAFxCBx5CJJMAEYO",
+        "name": "Take the Minor Form",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "FLWjawthD8r3Asv1": {
+        "_id": "FLWjawthD8r3Asv1",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "zA5yfufe": {
+        "_id": "zA5yfufe",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You gain a +4 competence bonus on Knowledge checks to identify creatures’ abilities and weaknesses. This bonus increases to +6 at 8th level and +8 at 15th level.</p>"
+    },
+    "tag": "dolphinMinorFormDolphin",
+    "tags": [
+      "Dolphin"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "UAFxCBx5CJJMAEYO": {
+          "spend": {
+            "tag": "shifterAspect",
+            "cost": 1
+          },
+          "group": {
+            "name": "minorForm",
+            "max": "1 + gte(@classLevel, 9) + gte(@classLevel, 14)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.BpRr1ZBz8IfPENTO",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "FLWjawthD8r3Asv1": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.BpRr1ZBz8IfPENTO"
+          ]
+        }
+      }
+    }
+  }
+}

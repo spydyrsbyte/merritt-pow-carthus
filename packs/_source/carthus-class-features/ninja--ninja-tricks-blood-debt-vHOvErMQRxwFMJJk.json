@@ -1,0 +1,88 @@
+{
+  "_id": "vHOvErMQRxwFMJJk",
+  "_key": "!items!vHOvErMQRxwFMJJk",
+  "name": "Blood Debt",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ROENyimHfoRnVkvl",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "HBadiwqA": {
+        "_id": "HBadiwqA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A ninja with this ability gains In Harm’s Way as a bonus feat, even if she doesn’t meet the prerequisites. When the ninja intercepts an attack using this feat, she can spend 1 ki point to impose a blood debt on the aided ally. The ninja’s ki pool is reduced by 1 until she ends this effect, which she may do as an immediate action. If the ninja ends the blood debt in response to a successful attack against her by a creature the indebted ally threatens, the ally (who must be willing) takes full damage from that attack and any associated effects instead of the ninja.</p>"
+    },
+    "changes": {
+      "7PCA8wig": {
+        "_id": "7PCA8wig",
+        "formula": "1",
+        "target": "bonusFeats",
+        "type": "untyped"
+      }
+    },
+    "actions": {
+      "wyotEz7WE6BZ5xON": {
+        "_id": "wyotEz7WE6BZ5xON",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "ninjaTricksBloodDebt",
+    "tags": [
+      "Ninja Tricks",
+      "Ninja Trick (Ninja)"
+    ],
+    "links": {
+      "supplements": [
+        {
+          "uuid": "Compendium.pf1.feats.Item.nW2GUYlGhZ2bmgdz",
+          "level": 1,
+          "name": "In Harm’s Way"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "wyotEz7WE6BZ5xON": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

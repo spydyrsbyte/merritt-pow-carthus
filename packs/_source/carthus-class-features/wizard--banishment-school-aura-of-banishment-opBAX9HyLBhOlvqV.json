@@ -1,0 +1,68 @@
+{
+  "_id": "opBAX9HyLBhOlvqV",
+  "_key": "!items!opBAX9HyLBhOlvqV",
+  "name": "Aura of Banishment",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ir2x86KzOY7FDTTf",
+  "sort": 6034000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Wizard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "aNo5RKGmu3DhymT6": {
+        "_id": "aNo5RKGmu3DhymT6",
+        "name": "Aura of Banishment",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 8th level, you can emit a 30-foot aura of banishment for a number of rounds per day equal to your wizard level. Any summoned or called creature in the area must make a Will save each round. Once the creature fails a Will saving throw, it is staggered as long as it remains inside the aura. If it fails a second Will saving throw, it is immediately sent back to its home plane and the spell that summoned it immediately ends. If that spell summoned more than one creature, only the creature that failed its saving throws is affected. These rounds do not need to be consecutive.</p>"
+    },
+    "uses": {
+      "maxFormula": "@class.unlevel",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "banishmentSchoolAuraOfBanishment",
+    "tags": [
+      "Banishment School"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

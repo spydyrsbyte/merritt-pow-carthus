@@ -1,0 +1,81 @@
+{
+  "_id": "pZdtpQZeCglOZtfL",
+  "_key": "!items!pZdtpQZeCglOZtfL",
+  "name": "Heavy-Duty Reinforcement",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ohmt31Qwwd5nda3g",
+  "sort": 6020000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Blacksmith"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "VXRWzcJsKKuWSkmx": {
+        "_id": "VXRWzcJsKKuWSkmx",
+        "name": "Perform the Maintenance",
+        "sort": 0,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "you and [[max(1, 1 + @abilities.con.mod)]] allies"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "tOXaFJMp": {
+        "_id": "tOXaFJMp",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The blacksmith adds temporary reinforcements to his and his allies’ equipment, increasing the hardness and hit points of all affected creatures’ weapons and armor by an amount equal to his class level. In addition, weapons affected by this maintenance ignore an amount of hardness when used to sunder or damage objects equal to 1/2 the blacksmith’s class level (minimum 1).</p>"
+    },
+    "tag": "maintenanceHeavyDutyReinforcement",
+    "tags": [
+      "Maintenances"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "VXRWzcJsKKuWSkmx": {
+          "to": "targets",
+          "selfToo": true,
+          "max": "max(1, 1 + @abilities.con.mod) + 1",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.U7pRUu9wMjjE2uKC",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

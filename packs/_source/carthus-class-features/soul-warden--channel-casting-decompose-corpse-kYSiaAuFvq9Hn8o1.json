@@ -1,0 +1,69 @@
+{
+  "_id": "kYSiaAuFvq9Hn8o1",
+  "_key": "!items!kYSiaAuFvq9Hn8o1",
+  "name": "Channel Casting (Decompose Corpse)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "v6cHI9FRPgBeaOi6",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Soul Warden"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "6v3ECPwYoBNtD8HO": {
+        "_id": "6v3ECPwYoBNtD8HO",
+        "name": "Cast Decompose Corpse",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "EnfPyZEg": {
+        "_id": "EnfPyZEg",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "channelCastingDecomposeCorpse",
+    "description": {
+      "value": "<p>Decompose Corpse can be cast by expending a use of channel damage. From the next level on, it is on the spell list of one of your classes as a spell of level 1.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "6v3ECPwYoBNtD8HO": {
+          "spend": {
+            "tag": "channelDamage",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

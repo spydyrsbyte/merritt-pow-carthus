@@ -1,0 +1,56 @@
+{
+  "_id": "GyDPOkUwlsNJSrUr",
+  "_key": "!items!GyDPOkUwlsNJSrUr",
+  "name": "Canny Sleuth",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "E14VGKZ089faFA0H",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A Sleepless detective adds her Intelligence bonus (if any) on all Perception and Sense Motive checks, as well as on Diplomacy checks made to gather information, in addition to adding her Wisdom or Charisma modifier as normal.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Sleepless Detective"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "3bWjziYD": {
+        "_id": "3bWjziYD",
+        "formula": "max(0, @abilities.int.mod)",
+        "target": "skill.perception",
+        "type": "untyped"
+      },
+      "PSjEKi3C": {
+        "_id": "PSjEKi3C",
+        "formula": "max(0, @abilities.int.mod)",
+        "target": "skill.senseMotive",
+        "type": "untyped"
+      }
+    },
+    "contextNotes": {
+      "mXsgCPQvjIeUJbq2": {
+        "target": "skill.diplomacy",
+        "text": "+[[max(0, @abilities.int.mod)]] to gather information"
+      }
+    },
+    "tag": "cannySleuth"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5nh8g006m63j6iqlrp1lwg"
+    }
+  }
+}

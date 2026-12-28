@@ -1,0 +1,82 @@
+{
+  "_id": "N3SwIMe7pEmkuofV",
+  "_key": "!items!N3SwIMe7pEmkuofV",
+  "name": "Retributive Ki",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XugwHt6JxGTYoDvW",
+  "sort": 2010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 20th level, the stalker’s mystical ki power allows for him to generate a powerful burst of energy to gain retribution on those who would injure him. When the stalker is harmed by an attack, spell, or ability of an enemy, as an immediate action he may spend two ki points to initiate a martial strike that he has readied (with an initiation action of one standard action) in retaliation against that attack. He uses the range of the attacker’s ability as the range of his strike, creating a phantom echo of himself with his ki (as with the phantom reach art) that rushes out and strikes his attacker if they are outside of the stalker’s normal reach. Use of this ability expends his strike as normal, and the strike functions as normal otherwise.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Stalker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "5HvhUOCb4BtjJjhJ": {
+        "_id": "5HvhUOCb4BtjJjhJ",
+        "name": "Retributive Ki",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "7FvF5E0Z": {
+        "_id": "7FvF5E0Z",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "tag": "retributiveKi",
+    "tags": [
+      "Capstone (Stalker)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clsy9ni0b001q3j6f5om7xpqn"
+    },
+    "merritt-pow": {
+      "use": {
+        "5HvhUOCb4BtjJjhJ": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 2
+          },
+          "initiate": {
+            "types": [
+              "strike"
+            ],
+            "standard": true
+          }
+        }
+      }
+    }
+  }
+}

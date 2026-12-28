@@ -1,0 +1,94 @@
+{
+  "_id": "vynqAHSlZXl5hzwZ",
+  "_key": "!items!vynqAHSlZXl5hzwZ",
+  "name": "Banishing Warp",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "aucYIc64aYkI3Fse",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpmind"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "2k7DasHXPOHPzpqT": {
+        "_id": "2k7DasHXPOHPzpqT",
+        "name": "Banish the Target",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one creature in sight"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "jz50CwAj": {
+        "_id": "jz50CwAj",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>This teletechnique allows a warpmind to teleport another creature far beyond her mind’s eye. By expending her psychic focus, the warpmind may attempt to use her warp ability on a target. If the target creature fails the warp save, it is teleported to a safe location as if she had casted Dimension Door with a caster level equal to her warpmind level. The warpmind must be 17th level to select this teletechnique.</p>"
+    },
+    "tag": "techniqueBanishingWarp",
+    "tags": [
+      "Teletechniques"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "2k7DasHXPOHPzpqT": {
+          "spend": {
+            "tag": "teletechniques",
+            "cost": 1
+          },
+          "note": "As dimension door at caster level [[@classLevel]].",
+          "ends": "psionicFocus",
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 17,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

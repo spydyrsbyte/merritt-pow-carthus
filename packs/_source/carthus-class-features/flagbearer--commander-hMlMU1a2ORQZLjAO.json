@@ -1,0 +1,127 @@
+{
+  "_id": "hMlMU1a2ORQZLjAO",
+  "_key": "!items!hMlMU1a2ORQZLjAO",
+  "name": "Commander",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "9ffVSYlnHBAR1rpT",
+  "sort": 1010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 10<sup>th</sup> level, a Flagbearer can spend a move action to issue a standard or move action to an ally with his Active Command ability. Additionally, he can spend a swift action to issue an immediate or swift action to an ally. He can spend a standard action to issue an additional standard action to all allies within range of the Active Command, but only once per day. Issuing a standard action to all allies in this way consumes a use of Active Command as normal.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Flagbearer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "KAkekyqH0ornbAiz": {
+        "_id": "KAkekyqH0ornbAiz",
+        "name": "Standard or Move Action",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one ally within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "gSMzFMjj1lQsteay": {
+        "_id": "gSMzFMjj1lQsteay",
+        "name": "Immediate or Swift Action",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one ally within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "mAcpHZPbeCiI7TMn": {
+        "_id": "mAcpHZPbeCiI7TMn",
+        "name": "Standard Action for All Allies",
+        "sort": 200000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "all allies within 30 ft."
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "1O94QIOs": {
+        "_id": "1O94QIOs",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "commander"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clwbotpa0028p3j6ivsj9tedf"
+    },
+    "merritt-pow": {
+      "use": {
+        "KAkekyqH0ornbAiz": {
+          "spend": {
+            "tag": "activeCommand",
+            "cost": 1
+          }
+        },
+        "gSMzFMjj1lQsteay": {
+          "spend": {
+            "tag": "activeCommand",
+            "cost": 1
+          }
+        },
+        "mAcpHZPbeCiI7TMn": {
+          "spend": {
+            "tag": "activeCommand",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

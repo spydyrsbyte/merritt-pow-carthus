@@ -1,0 +1,67 @@
+{
+  "_id": "0AYkHBuBAjH5y75D",
+  "_key": "!items!0AYkHBuBAjH5y75D",
+  "name": "Attribute Modifiers",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fP7p3EgoCbApXxnJ",
+  "sort": 105000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A vampire gains profane bonuses to attribute scores as shown in the table. The bonuses shown for each level supersede (do not stack with) those shown in previous rows. </p>"
+    },
+    "associations": {
+      "classes": [
+        "Vampire"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "9oGIUTHO": {
+        "_id": "9oGIUTHO",
+        "formula": "lookup(@class.unlevel, 0, 0, 0, 1, 2, 3, 4, 5, 6)",
+        "target": "str",
+        "type": "profane"
+      },
+      "XDgj9Pz3": {
+        "_id": "XDgj9Pz3",
+        "formula": "lookup(@class.unlevel, 0, 0, 1, 1, 2, 2, 3, 3, 4)",
+        "target": "dex",
+        "type": "profane"
+      },
+      "AH6V0z2f": {
+        "_id": "AH6V0z2f",
+        "formula": "lookup(@class.unlevel, 0, 0, 0, 0, 0, 0, 0, 1, 2)",
+        "target": "int",
+        "type": "profane"
+      },
+      "iXB6uVGF": {
+        "_id": "iXB6uVGF",
+        "formula": "lookup(@class.unlevel, 0, 0, 0, 1, 2, 2, 2, 2, 2)",
+        "target": "wis",
+        "type": "profane"
+      },
+      "MsklC9hA": {
+        "_id": "MsklC9hA",
+        "formula": "lookup(@class.unlevel, 0, 1, 2, 3, 4, 4, 4, 4, 4)",
+        "target": "cha",
+        "type": "profane"
+      }
+    },
+    "tag": "attributeModifiers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "iuerzqus"
+    }
+  }
+}

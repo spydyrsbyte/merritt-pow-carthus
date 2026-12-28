@@ -1,0 +1,184 @@
+{
+  "_id": "aZAnUrR7nXn0AVhJ",
+  "_key": "!items!aZAnUrR7nXn0AVhJ",
+  "name": "Direct the Pride",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "yRbb4lkqeQxmdxsw",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "golden-lion",
+    "level": 4,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Golden Lion (Boost)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> 1 Golden Lion maneuver</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> close range</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>Cooperation and teamwork form the backbone of tactical warfare, and through his knowledge of all of these things, the Golden Lion disciple may help direct the actions of his ally to greater effectiveness.  Choose an ally within close range and they gain one of hte following options</p><ul><li><strong>Attack</strong>: Your ally may make an attack, gaining a +2 bonus to hit and damage, +1 per 4 Initiator Levels beyond 8.</li><li><strong>Move</strong>: Your ally may take a move action, gaining a +20 feet bonus to their movement speed, +10 per 4 Initiator Levels beyond 8.</li><li><strong>Defend</strong>: Your ally may make a Full Defense action and gains temporary HP equal to your Initiator Level until the start of your next turn. This temporary HP is doubled at Initiator Level 16.</li><li><strong>Act</strong>: If the target’s initiative is lower than yours, they move their initiative immediately after yours.</li></ul>",
+      "summary": "Target adjacent ally who has not acted this turn, move his initiative directly after yours for this turn, the following turn he returns to his former initiative."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "G79FN0s0D1TZHE4a": {
+        "_id": "G79FN0s0D1TZHE4a",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "0hlsZkur": {
+        "name": "Attack",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Attack",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "GUiluBix": {
+                "_id": "GUiluBix",
+                "formula": "2+max(0,floor((@initiator-8)/4))",
+                "target": "attack",
+                "type": "untyped"
+              },
+              "uIBurUAB": {
+                "_id": "uIBurUAB",
+                "formula": "2+max(0,floor((@initiator-8)/4))",
+                "target": "damage",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      },
+      "MD5DOrDt": {
+        "name": "Move",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Move",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "qJSLDEb5": {
+                "_id": "qJSLDEb5",
+                "formula": "20+10*max(0,floor((@initiator-8)/4))",
+                "target": "landSpeed",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      },
+      "WBziREQc": {
+        "name": "Defend",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "@initiator*(1+gte(@initiator, 16))",
+        "buff": {
+          "name": "Defend",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "changes": {
+              "XHvtMU3N": {
+                "_id": "XHvtMU3N",
+                "formula": "4",
+                "target": "ac",
+                "type": "dodge"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvigd6b03bp03hcv96owb98"
+    },
+    "merritt-pow": {}
+  }
+}

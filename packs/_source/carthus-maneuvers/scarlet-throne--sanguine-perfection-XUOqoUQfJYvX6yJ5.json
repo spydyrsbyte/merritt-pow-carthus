@@ -1,0 +1,115 @@
+{
+  "_id": "XUOqoUQfJYvX6yJ5",
+  "_key": "!items!XUOqoUQfJYvX6yJ5",
+  "name": "Sanguine Perfection",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "LAI6FJUwoPt7CChb",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "scarlet-throne",
+    "level": 5,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Scarlet Throne (Counter)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Prerequisites</strong> Two Scarlet Throne maneuvers</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> A number of rounds equal to initiation modifier</p>\n<hr>\n<p>The supreme clarity of mind and focus of form allows a disciple of Scarlet Throne to simply overcome any obstacle placed before him, albeit for the short term. The disciple calls upon his supreme will and focus and may suppress one condition that they did not inflict upon themselves from the following list: Blinded, Confused, Dazzled, Deafened, Exhausted, Fascinated, Fatigued, Frightened, Nauseated, Shaken, Sickened and Staggered conditions</p><p>At Initiator Level 15, you may select the Cowering, Dazed, Disabled, Helpless, Panicked, Paralyzed and Stunned conditions as well.</p><p>At Initiator Level 20 you may also select the Dying, Helpless, Petrified and Unconscious conditions as well</p><p>For every 3 Initiator Levels beyond 9, you may select another condition from among the options listed to suppress. Conditions that require Initiator Level 15 count as two choices for this purpose and those that require Initiator Level 20 count as three. If you would be unable to take immediate actions (or actions at all) from one of these conditions (such as Dazed) you may instead initiate this counter as a full round action that you can make even if you can’t otherwise take actions (allowing you to for example suppress Nauseated or Dazed but unable to spend any other actions the turn you initiate this counter this way)</p>",
+      "summary": "Temporarily overcome negative condition ailments."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "K6hrmReu8ldyFDen": {
+        "_id": "K6hrmReu8ldyFDen",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "seeText"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "ndEQ5HDk": {
+        "name": "Sanguine Perfection, rounds",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Sanguine Perfection",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>[[1+max(0,floor((@initiator-9)/3))]] conditions are suppressed.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6mdsd200fv03hcb6ofejwj"
+    },
+    "merritt-pow": {}
+  }
+}

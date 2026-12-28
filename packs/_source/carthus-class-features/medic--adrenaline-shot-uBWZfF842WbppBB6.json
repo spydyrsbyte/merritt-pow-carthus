@@ -1,0 +1,108 @@
+{
+  "_id": "uBWZfF842WbppBB6",
+  "_key": "!items!uBWZfF842WbppBB6",
+  "name": "Adrenaline Shot",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sYzrDcL8wWTSrZqb",
+  "sort": 4038000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "tag": "medicAdrenalineShot",
+    "description": {
+      "value": "<p>The recipient gains the effects of haste. Prepared from 10th level, a full attack also has an extra attack at -5; from 15th level, another at -10.</p>"
+    },
+    "duration": {
+      "units": "round",
+      "value": "10",
+      "end": "initiative"
+    },
+    "changeFlags": [
+      "haste"
+    ],
+    "changes": {
+      "5fMI7sWN": {
+        "_id": "5fMI7sWN",
+        "formula": "1",
+        "target": "ac",
+        "type": "haste"
+      },
+      "DZbvkXbV": {
+        "_id": "DZbvkXbV",
+        "formula": "1",
+        "target": "attack",
+        "type": "haste"
+      },
+      "Mbeq6mpa": {
+        "_id": "Mbeq6mpa",
+        "formula": "1",
+        "target": "ref",
+        "type": "haste"
+      },
+      "Xk0KgXM7": {
+        "_id": "Xk0KgXM7",
+        "formula": "min(@movement.land.base, 30)",
+        "target": "landSpeed",
+        "type": "enh"
+      },
+      "1l69grmE": {
+        "_id": "1l69grmE",
+        "formula": "min(@movement.climb.base, 30)",
+        "target": "climbSpeed",
+        "type": "enh"
+      },
+      "pndbaWAz": {
+        "_id": "pndbaWAz",
+        "formula": "min(@movement.swim.base, 30)",
+        "target": "swimSpeed",
+        "type": "enh"
+      },
+      "8YH3unBA": {
+        "_id": "8YH3unBA",
+        "formula": "min(@movement.burrow.base, 30)",
+        "target": "burrowSpeed",
+        "type": "enh"
+      },
+      "e5M3GA7P": {
+        "_id": "e5M3GA7P",
+        "formula": "min(@movement.fly.base, 30)",
+        "target": "flySpeed",
+        "type": "enh"
+      }
+    },
+    "scriptCalls": {
+      "cBqnxjKC": {
+        "_id": "cBqnxjKC",
+        "name": "Fatigue afterwards",
+        "value": "if (state || !actor?.items.has(item.id)) return;\nconst { buff, rounds, factor } = item.getFlag(\"merritt-pow\", \"aftermath\");\nconst exhausted = actor.statuses.has(\"exhausted\");\nawait game.modules.get(\"merritt-pow\").api.placeBuff({\n  source: actor,\n  target: actor,\n  buff,\n  unique: true,\n  duration: rounds ?? factor * (Number(item.system.duration.value) || 1),\n  conditions: [exhausted ? \"exhausted\" : \"fatigued\"]\n});",
+        "category": "toggle"
+      },
+      "iDCN9rON": {
+        "_id": "iDCN9rON",
+        "name": "Extra attacks",
+        "value": "const [use] = args;\nconst extra = [-5, -10].slice(0, item.system.level - 1);\nif (!extra.length || !use.action.isWeapon) return;\nconst generate = use.generateAttacks;\nuse.generateAttacks = function (...parameters) {\n  const { config } = this.shared;\n  const picked = config.attacks?.length ? new Set(config.attacks) : null;\n  generate.apply(this, parameters);\n  if (!config.fullAttack) return this.shared.attacks;\n  const added = extra.map((bonus) => new pf1.components.AttackInstance(`${item.name} (${bonus})`, { bonuses: [{ formula: String(bonus), flavor: item.name }] }));\n  this.shared.attacks.push(...added);\n  this._indexAttacks();\n  this._assignDefaultAmmo(added);\n  if (picked) config.attacks = this.shared.attacks.map((attack) => attack.selectionId).filter((id) => picked.has(id));\n  return this.shared.attacks;\n};",
+        "category": "merritt-qol-custom"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "aftermath": {
+        "buff": "Compendium.merritt-pow-carthus.carthus-class-features.Item.GptVstjvCB4sgrtE",
+        "factor": 2
+      }
+    },
+    "merritt-qol": {
+      "scriptHooks": {
+        "iDCN9rON": {
+          "hook": "pf1.action.init",
+          "runOn": "user"
+        }
+      }
+    }
+  }
+}

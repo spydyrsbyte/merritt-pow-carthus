@@ -1,0 +1,78 @@
+{
+  "_id": "H9RmJKxhbXedQgUh",
+  "_key": "!items!H9RmJKxhbXedQgUh",
+  "name": "Spell Synthesis",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vN3lgT4MWEX2aoHH",
+  "sort": 1002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 10th level, a mystic theurge can cast two spells, one from each of his spellcasting classes, using one action. Both of the spells must have the same casting time. The mystic theurge can make any decisions concerning the spells independently. Any target affected by both of the spells takes a –2 penalty on saves made against each spell. The mystic theurge receives a +2 bonus on caster level checks made to overcome spell resistance with these two spells. A mystic theurge may use this ability once per day.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Mystic Theurge"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Ltnb7TDyYG1rA3sr": {
+        "_id": "Ltnb7TDyYG1rA3sr",
+        "name": "Cast Two Spells at Once",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "QCd8AK7r": {
+        "_id": "QCd8AK7r",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "spellSynthesis"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5olo080dkz3j6iohzgmiw4"
+    },
+    "merritt-pow": {
+      "use": {
+        "Ltnb7TDyYG1rA3sr": {
+          "note": "Targets of both spells: -2 on the saves. +2 on caster level checks against spell resistance."
+        }
+      }
+    }
+  }
+}

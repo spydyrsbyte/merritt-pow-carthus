@@ -1,0 +1,110 @@
+{
+  "_id": "V4m12WhZ5yBpKBeJ",
+  "_key": "!items!V4m12WhZ5yBpKBeJ",
+  "name": "Energy Spark",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "vriO8eMaOg4CTgmd",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "elemental-flux",
+    "level": 2,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Elemental Flux (Boost)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Prerequisites</strong> One Elemental Flux maneuver</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> 30 ft.</p>\n<p><strong>Target</strong> One or more creatures (see text)</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>You fill the air with elemental energy, which explodes as you strike your target. When you make an attack (including a strike), you can initiate this boost to fire a ray of energy at a creature within 30 feet. This ray requires a ranged touch attack to hit and deals 3d6 points of damage of your active element’s associated energy type.</p><p><strong>Animus augmentation: </strong>You may spend two points of animus to create an additional ray. The rays may be fired at the same or different targets, but both rays must be aimed at targets within 30 feet of you.</p>",
+      "summary": ""
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "wpeAFIcLwGlgO1Ix": {
+        "_id": "wpeAFIcLwGlgO1Ix",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "rsak",
+        "touch": true,
+        "damage": {
+          "parts": [
+            {
+              "formula": "3d6",
+              "types": [
+                "activeElement"
+              ]
+            }
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "One or more creatures (see text)"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvbmqde02rm03hchuvtd0rl"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "9IGcSUND": {
+          "any": true,
+          "label": "Second ray",
+          "attacks": "1",
+          "animus": 2
+        }
+      }
+    }
+  }
+}

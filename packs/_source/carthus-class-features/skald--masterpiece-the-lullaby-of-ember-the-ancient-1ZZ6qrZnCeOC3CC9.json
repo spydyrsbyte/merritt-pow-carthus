@@ -1,0 +1,74 @@
+{
+  "_id": "1ZZ6qrZnCeOC3CC9",
+  "_key": "!items!1ZZ6qrZnCeOC3CC9",
+  "name": "The Lullaby of Ember the Ancient",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6259000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "xb8yYgywrh9HzK0r": {
+        "_id": "xb8yYgywrh9HzK0r",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "CoPh5CBF": {
+        "_id": "CoPh5CBF",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>The Lullaby of Ember the Ancient (Sing)</strong></p><p>You can put powerful creatures to sleep with the power of your song.</p><p>Prerequisite: Perform (sing) 7 ranks.</p><p>Cost: Feat or 3rd-level bard spell known.</p><p>Effect: When you activate this soothing performance, one target within close range falls asleep as if affected by deep slumber as long as you maintain the performance. Unlike the spell (which affects weaker creatures first), this masterpiece targets a specific creature of your choice. Although this lullaby does have words, it is not a language-dependent effect.</p><p>Use: 1 bardic performance round per round.</p><p>Action: 1 round.</p>"
+    },
+    "tag": "masterpieceTheLullabyOfEmberTheAncient",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "xb8yYgywrh9HzK0r": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 1
+          },
+          "note": "Action: 1 round."
+        }
+      }
+    }
+  }
+}

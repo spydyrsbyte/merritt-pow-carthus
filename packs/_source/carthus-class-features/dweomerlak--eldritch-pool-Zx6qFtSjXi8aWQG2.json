@@ -1,0 +1,155 @@
+{
+  "_id": "Zx6qFtSjXi8aWQG2",
+  "_key": "!items!Zx6qFtSjXi8aWQG2",
+  "name": "Eldritch Pool",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kC4DKKCTdD3EqkS0",
+  "sort": 103000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 1st level, the dweomerlak gains a pool of mystical energy that he can draw upon to fuel his powers and enhance his weapon and some powers. This eldritch pool has a number of points equal to 1/2 his dweomerlak level (minimum 1) + his Intelligence modifier. The pool refreshes once per day when the dweomerlak regains uses of his daily abilities.</p><p>At 1st level, a dweomerlak can expend 1 point from his eldritch pool as a swift action to grant any weapon he is holding (or his unarmed attacks or one of his natural weapons) a +1 enhancement bonus for 1 minute. For every four levels beyond 1st, the weapon gains another +1 enhancement bonus, to a maximum of +5 at 17th level. These bonuses can be added to the weapon, stacking with existing weapon enhancement (or an <em>amulet of mighty fists</em>, or a <em>magic fang</em> spell) to a maximum of +5. Multiple uses of this ability do not stack with themselves. Alternatively, the dweomerlak can select to apply the benefit to all their abilities from magic arts that require attack rolls and deal damage (gaining the enhancement bonus to both related attack and damage rolls).</p><p>At 5th level, these bonuses can be used to add any of the following weapon properties: <em>flaming</em>, <em>flaming burst</em>, <em>frost</em>, <em>icy burst</em>, <em>keen</em>, <em>shock</em>, <em>shocking burst</em>, <em>speed</em>, or <em>vorpal</em>. Adding these properties consumes an amount of bonus equal to the property's base price modifier (see the Magic Weapon Special Ability descriptions). These properties are added to any the weapon already has, but duplicates do not stack. If the weapon is not magical, at least a +1 enhancement bonus must be added before any other properties can be added. These bonuses and properties are decided when the eldritch pool point is spent and cannot be changed until the next time the dweomerlak uses this ability. These bonuses do not function if the weapon is wielded by anyone other than the dweomerlak. Like enhancement bonuses, these weapon properties can instead be added to all magic art powers that require an attack roll and deal damage. A dweomerlak can only enhance one weapon in this way at one time (with all appropriate magic arts powers counting as a single weapon). If they use this ability again, the first use immediately ends.</p><p>If you have selected a bloodrager bloodline, you can also expend 1 point from your eldritch pool as a swift action to emulate a bloodrage for 4 rounds. This grants you none of the benefits or drawbacks of a bloodrage, but does allow you to use bloodline powers you can normally only use when entering a bloodrage. You can extend an emulated bloodrage by +4 rounds without taking an action by expending a point from your eldritch pool.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "HfUHEqJ83bQ7kjEc": {
+        "_id": "HfUHEqJ83bQ7kjEc",
+        "name": "Enhance a Weapon",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      },
+      "0VcBDoAdGsY4BXCK": {
+        "_id": "0VcBDoAdGsY4BXCK",
+        "name": "Emulate a Bloodrage",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "4",
+          "units": "round"
+        }
+      },
+      "iI4hIikToZvH4lZx": {
+        "_id": "iI4hIikToZvH4lZx",
+        "name": "Extend the Emulated Bloodrage",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "AUGImRV7": {
+        "_id": "AUGImRV7",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, floor(@class.unlevel / 2)) + @abilities.int.mod"
+    },
+    "tag": "eldritchPool"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "n94z14vq"
+    },
+    "merritt-pow": {
+      "use": {
+        "HfUHEqJ83bQ7kjEc": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          },
+          "amount": {
+            "min": 1,
+            "max": "min(5, 1 + floor((@classLevel - 1) / 4))",
+            "label": "enhancement"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.AVkiYvEJ4OFT36Dy",
+              "level": "@amount"
+            }
+          ]
+        },
+        "0VcBDoAdGsY4BXCK": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.LcrXeDhWYWCSI8Pv"
+            }
+          ]
+        },
+        "iI4hIikToZvH4lZx": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          },
+          "extend": {
+            "tag": "emulatedBloodrage",
+            "rounds": 4
+          }
+        }
+      }
+    }
+  }
+}

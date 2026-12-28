@@ -1,0 +1,75 @@
+{
+  "_id": "296BCexZhmdhxT2X",
+  "_key": "!items!296BCexZhmdhxT2X",
+  "name": "Poison Fangs",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5160000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 12th level, you gain the poison special attack, tied to your bite attack. Your poison is as follows: bite—injury; save Fort DC = 10 + 1/2 your bloodrager level + your Constitution modifier; frequency 1/round for 6 rounds; effect 1d2 Con damage; cure 1 save.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "actions": {
+      "rwZ0CRMO3SVclReg": {
+        "_id": "rwZ0CRMO3SVclReg",
+        "sort": 0,
+        "name": "Poison",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "the creature hit"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "1/round for 6 rounds, 1d2 Con damage, cure 1 save"
+        }
+      }
+    },
+    "tags": [
+      "12th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.qtm3B4vxtxAyuJeu"
+        ],
+        "not": []
+      }
+    }
+  }
+}

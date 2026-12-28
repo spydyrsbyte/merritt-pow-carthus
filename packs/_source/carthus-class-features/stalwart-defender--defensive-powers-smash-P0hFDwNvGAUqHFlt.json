@@ -1,0 +1,91 @@
+{
+  "_id": "P0hFDwNvGAUqHFlt",
+  "_key": "!items!P0hFDwNvGAUqHFlt",
+  "name": "Smash",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "52A97b1ukUTFeuIN",
+  "sort": 6014000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stalwart Defender"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "XV2lz5J3p7XBMET4": {
+        "_id": "XV2lz5J3p7XBMET4",
+        "name": "Smash",
+        "sort": 0,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "mwak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "sizeRoll(1, 4, @size)",
+              "types": [
+                "bludgeoning"
+              ]
+            }
+          ]
+        },
+        "ability": {
+          "attack": "str",
+          "damage": "str",
+          "damageMult": 0.5,
+          "critMult": 2,
+          "critRange": 20
+        }
+      }
+    },
+    "scriptCalls": {
+      "tZKzi5cD": {
+        "_id": "tZKzi5cD",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>While in a defensive stance, the stalwart defender may make an extra attack per round that is either a shield bash or a slam (even if he doesn't normally have a slam attack). If used as part of a full attack action, the extra attack is made at the stalwart defender's full base attack bonus –5. The smash deals 1d4 points of damage (if the stalwart defender is Medium, or 1d3 if he is Small) plus half the character's Strength modifier. The character can make this attack as part of the action to maintain or break free from a grapple; this attack is resolved before the grapple check is made. If the attack hits, any grapple checks made by the stalwart defender against the target this round are at a +2 bonus.</p>"
+    },
+    "tag": "defensivePowersSmash",
+    "tags": [
+      "Defensive Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "XV2lz5J3p7XBMET4": {
+          "needs": {
+            "tag": "defensiveStanceBuff",
+            "name": "Defensive Stance"
+          }
+        }
+      }
+    }
+  }
+}

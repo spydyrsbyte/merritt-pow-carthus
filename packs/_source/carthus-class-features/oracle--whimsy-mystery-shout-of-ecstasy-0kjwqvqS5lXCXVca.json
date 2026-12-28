@@ -1,0 +1,92 @@
+{
+  "_id": "0kjwqvqS5lXCXVca",
+  "_key": "!items!0kjwqvqS5lXCXVca",
+  "name": "Shout of Ecstasy",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6573000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "TnEtYwQqufTdsByS": {
+        "_id": "TnEtYwQqufTdsByS",
+        "name": "Shout of Ecstasy",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "15"
+        },
+        "target": {
+          "value": "creatures in the area"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, floor(@class.unlevel / 2)))d6",
+              "types": [
+                "sonic"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "cone",
+          "size": "15"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + max(0, 1 + floor((@class.unlevel - 5) / 5))"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Whether from pain or pleasure, you are overcome with strong feelings and shout it out as loud as you can. As a standard action, you shout so loud that it hurts those in a 15-foot cone, dealing 1d6 points of sonic damage per two levels (maximum 10d6) and deafening creatures within the area of effect for 1d4 rounds. A Fortitude save halves this damage and negates the deafness. You can use this ability once per day, plus one additional time per day at 5th level and every five levels thereafter.</p>"
+    },
+    "tag": "whimsyMysteryShoutOfEcstasy",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.sYa1OyINjVa1qQFo"
+        ],
+        "not": []
+      }
+    }
+  }
+}

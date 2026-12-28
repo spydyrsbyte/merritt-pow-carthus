@@ -1,0 +1,111 @@
+{
+  "_id": "mSDDOdLdxUKNzhfA",
+  "_key": "!items!mSDDOdLdxUKNzhfA",
+  "name": "Death Pulse",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "VAXXROCAwGB9oHfo",
+  "sort": 306000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p> Starting at 3rd level, you can expend an unquiet grave maneuver as a swift action to release a burst of negative energy in a 10-foot radius around you. You can choose whether or not you are affected by or protected from this. Creatures in the area take 1d8 damage + 1 damage/maneuver level from this negative energy (undead are healed instead, normally). Undead that you command are further empowered by this negative energy burst. They gain a +2 bonus on all attack rolls, weapon damage rolls, saving throws, and to their Armor Class for 1 round. This bonus increases to +3 at 6th level, and to +4 at 9th level. This is a Necromancy effect.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Grim Reaper (Prc)"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "6zdCeCWRBsnfrAfU": {
+        "_id": "6zdCeCWRBsnfrAfU",
+        "name": "Release the Burst",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "10"
+        }
+      },
+      "elcGhkEyK7n8RnVN": {
+        "_id": "elcGhkEyK7n8RnVN",
+        "name": "Empower Your Undead",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "10"
+        },
+        "target": {
+          "value": "undead you command in the area"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ChqbfJdA": {
+        "_id": "ChqbfJdA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "deathPulse"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "g919fnv3"
+    },
+    "merritt-pow": {
+      "use": {
+        "6zdCeCWRBsnfrAfU": {
+          "expend": {
+            "count": 1,
+            "disciplines": [
+              "unquiet-grave"
+            ]
+          },
+          "note": "Negative energy: [[1d8 + @maneuverLevel]] damage to the living in the area, the same healing for undead."
+        },
+        "elcGhkEyK7n8RnVN": {
+          "to": "targets",
+          "max": 99,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.xLVQ8E4LYeYI8exN",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

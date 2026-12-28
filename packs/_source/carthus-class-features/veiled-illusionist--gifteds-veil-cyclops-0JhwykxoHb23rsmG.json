@@ -1,0 +1,73 @@
+{
+  "_id": "0JhwykxoHb23rsmG",
+  "_key": "!items!0JhwykxoHb23rsmG",
+  "name": "Gifted's Veil (Cyclops)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "IpKryrjnqkR8BTHt",
+  "sort": 6010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Veiled Illusionist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "czNIZPFSMgVrnm9e": {
+        "_id": "czNIZPFSMgVrnm9e",
+        "name": "True Seeing",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "n9uFUlUF": {
+        "_id": "n9uFUlUF",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 8th level, a veiled illusionist can spend 1 point from her veil pool as a free action to gain the benefits of the spell true seeing until the beginning of her next turn.</p>"
+    },
+    "tag": "giftedsVeilCyclops"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "czNIZPFSMgVrnm9e": {
+          "spend": {
+            "tag": "veilPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

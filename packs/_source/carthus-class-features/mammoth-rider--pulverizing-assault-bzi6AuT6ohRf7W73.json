@@ -1,0 +1,81 @@
+{
+  "_id": "bzi6AuT6ohRf7W73",
+  "_key": "!items!bzi6AuT6ohRf7W73",
+  "name": "Pulverizing Assault",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "r8MkGYovwZmC32S4",
+  "sort": 913000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 9th level, if a mammoth rider is mounted on her steed and directs it to charge or make a constrict, powerful charge, or trample attack, then the first time that her steed deals damage with that attack this round, the target must succeed at a Fortitude save (DC = 10 + half the steed’s Hit Dice + the steed’s Strength modifier) or be staggered for 1d4 rounds.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Mammoth Rider"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "3fHseFBk5ldUYisX": {
+        "_id": "3fHseFBk5ldUYisX",
+        "name": "Stagger the Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "the first target the steed damages this round"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "JMncyk6O": {
+        "_id": "JMncyk6O",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "pulverizingAssault"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5nxuom0a8o3j6i5y0ochhp"
+    },
+    "merritt-pow": {
+      "use": {
+        "3fHseFBk5ldUYisX": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.xijJC7kZfO2gtZR3",
+              "level": "@classLevel",
+              "duration": "1d4"
+            }
+          ],
+          "note": "Fortitude DC 10 + half of the steed's Hit Dice + its Strength modifier."
+        }
+      }
+    }
+  }
+}

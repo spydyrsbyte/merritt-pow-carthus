@@ -1,0 +1,79 @@
+{
+  "_id": "g865Erhm1OyZCJBy",
+  "_key": "!items!g865Erhm1OyZCJBy",
+  "name": "Willing Warp",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "aucYIc64aYkI3Fse",
+  "sort": 6018000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpmind"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ltECfDVPpqIblbUI": {
+        "_id": "ltECfDVPpqIblbUI",
+        "name": "Warp an Ally Twice as Far",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "33UbvhuO": {
+        "_id": "33UbvhuO",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>With this teletechnique, any time a warpmind uses her warp ability to teleport an ally, she may expend her psychic focus to double the warp distance.</p>"
+    },
+    "tag": "techniqueWillingWarp",
+    "tags": [
+      "Teletechniques"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ltECfDVPpqIblbUI": {
+          "spend": {
+            "tag": "teletechniques",
+            "cost": 1
+          },
+          "ends": "psionicFocus",
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "note": "Warp distance: [[2 * 5 * (1 + floor(@classLevel / 2))]] feet."
+        }
+      }
+    }
+  }
+}

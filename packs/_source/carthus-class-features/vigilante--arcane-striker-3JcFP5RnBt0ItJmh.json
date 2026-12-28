@@ -1,0 +1,207 @@
+{
+  "_id": "3JcFP5RnBt0ItJmh",
+  "_key": "!items!3JcFP5RnBt0ItJmh",
+  "name": "Arcane Striker",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZHP1Cyvwp7DJ2HPt",
+  "sort": 6022000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Vigilante"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "mCNnOVmywiKcojft": {
+        "_id": "mCNnOVmywiKcojft",
+        "name": "Activate Arcane Strike",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "F3Iv4byl": {
+        "_id": "F3Iv4byl",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The warlock gains Arcane Strike as a bonus feat. At 12th level, when she activates Arcane Strike, she can choose to also give her weapons the flaming, frost, shock, or thundering weapon special ability. She makes this choice each time she activates Arcane Strike, and it lasts for the same duration. At 16th level, she adds anarchic, axiomatic, flaming burst, holy, icy burst, shocking burst, and unholy to the list of special abilities she can select. She can choose to apply an alignment-based weapon special ability only while in her vigilante identity, and only if it matches the alignment of her vigilante identity.</p>"
+    },
+    "tag": "arcaneStriker",
+    "tags": [
+      "Warlock Talent",
+      "Vigilante Talent (Warlock)"
+    ],
+    "links": {
+      "supplements": [
+        {
+          "uuid": "Compendium.pf1.feats.Item.QvlxYVVsBDlykPKe",
+          "level": 1,
+          "name": "Arcane Strike"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "mCNnOVmywiKcojft": {
+          "group": {
+            "name": "arcaneStrike"
+          },
+          "choose": [
+            {
+              "name": "No special ability",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.RRCChmiKmDneTU4T",
+                  "level": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Flaming",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.AVGUgK1Xe1rPFBtj",
+                  "level": "@classLevel"
+                }
+              ],
+              "level": 12
+            },
+            {
+              "name": "Frost",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.GMqsbR2bWpF6OBj4",
+                  "level": "@classLevel"
+                }
+              ],
+              "level": 12
+            },
+            {
+              "name": "Shock",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.yAb1xWNJscEbDPmf",
+                  "level": "@classLevel"
+                }
+              ],
+              "level": 12
+            },
+            {
+              "name": "Thundering",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.tZ6ozkmsMRniXAqb",
+                  "level": "@classLevel"
+                }
+              ],
+              "level": 12
+            },
+            {
+              "name": "Anarchic",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.NWZmN9Ao2a7ZHGS4",
+                  "level": "@classLevel"
+                }
+              ],
+              "level": 16
+            },
+            {
+              "name": "Axiomatic",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.xjfwxmxiJjsjzVRg",
+                  "level": "@classLevel"
+                }
+              ],
+              "level": 16
+            },
+            {
+              "name": "Holy",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.eCrNJXMQPa6x6lVy",
+                  "level": "@classLevel"
+                }
+              ],
+              "level": 16
+            },
+            {
+              "name": "Unholy",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.r0JtBZBcoYjIs7HB",
+                  "level": "@classLevel"
+                }
+              ],
+              "level": 16
+            },
+            {
+              "name": "Flaming burst",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.TmpS3Tn0PZBeK9Hw",
+                  "level": "@classLevel"
+                }
+              ],
+              "level": 16
+            },
+            {
+              "name": "Icy burst",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.gi8aaCae9LbOfQkh",
+                  "level": "@classLevel"
+                }
+              ],
+              "level": 16
+            },
+            {
+              "name": "Shocking burst",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.yk6t3yV6pBNloHYI",
+                  "level": "@classLevel"
+                }
+              ],
+              "level": 16
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "_id": "rboLTbr6aF742SEp",
+  "_key": "!items!rboLTbr6aF742SEp",
+  "name": "Venom Infusion, Greater",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6139000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "YLR2H3QTmH1XyEPk": {
+        "_id": "YLR2H3QTmH1XyEPk",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Fortitude negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "smYuiA7D": {
+        "_id": "smYuiA7D",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> universal; <strong>Type</strong> substance infusion; <strong>Level</strong> 7; <strong>Burn</strong> 4<br><strong>Prerequisite</strong> @UUID[Compendium.pf1.class-abilities.Item.Es9ZSosCXfOKwfWa]{venom speaker}, @UUID[Compendium.pf1.class-abilities.Item.Gqo2HXbYMeF43B6l]{venom infusion}<br><strong>Associated Blasts</strong> any simple or composite<br><strong>Saving Throw</strong> Fortitude negates</p><hr><p>This talent functions as the @UUID[Compendium.pf1.class-abilities.Item.x8BCB4tZdOdZzzdh]{greater toxic infusion} wild talent, except it affects any creature that takes any type of damage from the blast.</p>"
+    },
+    "tag": "infusionVenomInfusionGreater",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "YLR2H3QTmH1XyEPk": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "4",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 14,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "_id": "dhJJ7is4bYtG3TqF",
+  "_key": "!items!dhJJ7is4bYtG3TqF",
+  "name": "Illusion’s Decree",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6029000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "5GaJwGCmIq7wD87P": {
+        "_id": "5GaJwGCmIq7wD87P",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "cBzQJYfA": {
+        "_id": "cBzQJYfA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Illusion’s Decree (Comedy, Oratory)</strong></p><p>These stories of wiliness and mystery inspire listeners to see through deceptions.</p><p>Prerequisite: Perform (comedy) 5 ranks or Perform (oratory) 5 ranks.</p><p>Cost: Feat or 2nd-level bard spell known.</p><p>Effect: These tales include the stories of The Marriage, The Queen Mother, and The Rakshasa, among others. While performing this masterpiece, you gain a +4 bonus on saving throws to disbelieve illusions. You can expend 1 round of bardic performance for each ally other than yourself whom you want to gain this bonus.</p><p>Use: 1 bardic performance round per round, +1 round per ally affected.</p><p>Action: 1 full round.</p>"
+    },
+    "tag": "masterpieceIllusionsDecree",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "5GaJwGCmIq7wD87P": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "note": "Action: 1 full round."
+        }
+      }
+    }
+  }
+}

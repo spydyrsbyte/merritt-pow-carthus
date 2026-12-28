@@ -1,0 +1,101 @@
+{
+  "_id": "uZHZRw1CusACUasy",
+  "_key": "!items!uZHZRw1CusACUasy",
+  "name": "Touch of Ecstasy",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "LeDcVObnDaDpHvew",
+  "sort": 1013000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 10th level, an enchanting courtesan has perfectly mastered the sensual arts. As a standard action, the enchanting courtesan can touch a living target to saturate its being with pure bliss. An unwilling target can be affected with a melee touch attack. The target is filled with ecstatic pleasure for 1d4+1 rounds. The pleasure suppresses all pain<sup>UM</sup> effects during this time. The target must attempt a Fortitude save (DC = 20 + ½ of enchanting courtesan’s level + the enchanting courtesan’s Wisdom or Charisma modifier). If it succeeds at this saving throw, the target is staggered for the duration. If it fails, it is stunned instead. This is a mind-affecting emotion<sup>UM</sup> effect. Any effect or immunity that prevents precision damage negates this ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Enchanting Courtesan"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Wnhyjp3abyHvSEb9": {
+        "_id": "Wnhyjp3abyHvSEb9",
+        "name": "Touch",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one living creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak",
+        "save": {
+          "type": "fort",
+          "dc": "20 + floor(@class.unlevel / 2) + max(@abilities.wis.mod, @abilities.cha.mod)",
+          "description": "staggered instead of stunned"
+        },
+        "duration": {
+          "value": "1d4 + 1",
+          "units": "round"
+        },
+        "touch": true
+      }
+    },
+    "scriptCalls": {
+      "4fzXGzbC": {
+        "_id": "4fzXGzbC",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "touchOfEcstasy"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5n30yv04le3j6irw1xl5f7"
+    },
+    "merritt-pow": {
+      "use": {
+        "Wnhyjp3abyHvSEb9": {
+          "to": "target",
+          "choose": [
+            {
+              "name": "Failed save: stunned",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.aM4d2eU3JcVO4Xbz",
+                  "duration": "1d4 + 1"
+                }
+              ]
+            },
+            {
+              "name": "Successful save: staggered",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.D5ChAiUUK4tmQgHz",
+                  "duration": "1d4 + 1"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

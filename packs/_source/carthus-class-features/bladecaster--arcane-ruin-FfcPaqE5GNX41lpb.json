@@ -1,0 +1,80 @@
+{
+  "_id": "FfcPaqE5GNX41lpb",
+  "_key": "!items!FfcPaqE5GNX41lpb",
+  "name": "Arcane Ruin",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "m6i24JvEk183hRMb",
+  "sort": 506000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, the bladecaster brings ruin to his foes with every stroke of his blade and opens their defenses to the power of his arcane magic. A foe damaged by his martial strikes find that it suffers increased difficulties resisting the bladecaster's magic, suffering a -2 penalty to its Armor Class and saving throws against the bladecaster's arcane spells on subsequent rounds for the remainder of the encounter, or until the bladecaster recovers his maneuvers.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Bladecaster"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "WANxEYsxOuESKzCD": {
+        "_id": "WANxEYsxOuESKzCD",
+        "name": "Ruin the Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "unlimited"
+        },
+        "target": {
+          "value": "foe damaged by your martial strike"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "BXXBdf0e": {
+        "_id": "BXXBdf0e",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "arcaneRuin"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "px32mmtz"
+    },
+    "merritt-pow": {
+      "use": {
+        "WANxEYsxOuESKzCD": {
+          "to": "targets",
+          "max": 20,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.HADSf6Jqla77qHP4",
+              "unique": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

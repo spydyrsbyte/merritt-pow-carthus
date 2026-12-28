@@ -1,0 +1,84 @@
+{
+  "_id": "NAFYyhgKGCDqloEr",
+  "_key": "!items!NAFYyhgKGCDqloEr",
+  "name": "Ancients' Flight",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6204000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "lDFoSzzZIRUCFQsv": {
+        "_id": "lDFoSzzZIRUCFQsv",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "see text"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Will (see text)"
+        }
+      }
+    },
+    "scriptCalls": {
+      "oC6kAfa9": {
+        "_id": "oC6kAfa9",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Ancients' Flight (Oratory)</strong></p><p>You compel dragons to recite an epic poem telling the story of their race’s creation.</p><p>Prerequisite: Perform (oratory) 13 ranks, ability to speak Draconic.</p><p>Cost: Feat or 5th-level bard spell known.</p><p>Effect: This urgent verse tugs at the racial arrogance of dragonkind, compelling dragons, both true and lesser, to perform the epic alongside you. Any creatures of the dragon type that can hear this masterpiece must succeed at a Will save or be compelled to join in the performance. Affected dragons cannot use their mouths to attack or even speak except to recite Ancients’ Flight, preventing them from using their bite attacks and breath weapons, casting spells with vocal components, or otherwise communicating vocally for the duration of the performance. The effect ceases as soon as you end your bardic performance.</p><p>Use: 2 bardic performance rounds per round.</p><p>Action: 1 full round.</p>"
+    },
+    "tag": "masterpieceAncientsFlight",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "lDFoSzzZIRUCFQsv": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 2
+          },
+          "note": "Action: 1 full round."
+        }
+      }
+    }
+  }
+}

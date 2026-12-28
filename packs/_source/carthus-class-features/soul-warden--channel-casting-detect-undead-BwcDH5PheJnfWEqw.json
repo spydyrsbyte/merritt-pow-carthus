@@ -1,0 +1,69 @@
+{
+  "_id": "BwcDH5PheJnfWEqw",
+  "_key": "!items!BwcDH5PheJnfWEqw",
+  "name": "Channel Casting (Detect Undead)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "v6cHI9FRPgBeaOi6",
+  "sort": 6004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Soul Warden"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "EHth6l4D6xmwdRtU": {
+        "_id": "EHth6l4D6xmwdRtU",
+        "name": "Cast Detect Undead",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "8aPv5JvQ": {
+        "_id": "8aPv5JvQ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "channelCastingDetectUndead",
+    "description": {
+      "value": "<p>Detect Undead can be cast by expending a use of channel damage. From the next level on, it is on the spell list of one of your classes as a spell of level 1.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "EHth6l4D6xmwdRtU": {
+          "spend": {
+            "tag": "channelDamage",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

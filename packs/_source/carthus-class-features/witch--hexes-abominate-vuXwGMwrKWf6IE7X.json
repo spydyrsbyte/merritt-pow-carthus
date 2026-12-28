@@ -1,0 +1,76 @@
+{
+  "_id": "vuXwGMwrKWf6IE7X",
+  "_key": "!items!vuXwGMwrKWf6IE7X",
+  "name": "Abominate",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "R9gj512tt4EGtdWK",
+  "sort": 6123000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Witch"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>The witch transforms a creature within 30 feet into an aberration. This hex acts as baleful polymorph, except the target is transmuted into a Small, Medium, or Large aberration. The target’s abilities are modified as monstrous physique IV. Whether or not its save is successful, a creature cannot be the target of this hex again for 1 day.</p>"
+    },
+    "actions": {
+      "ix2eg9ckrrgm00sp": {
+        "_id": "ix2eg9ckrrgm00sp",
+        "actionType": "save",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "perm"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Fortitude negates, Will partial",
+          "type": "fort"
+        },
+        "sort": 0,
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {}
+      }
+    },
+    "tag": "hexesAbominate",
+    "tags": [
+      "Hexes"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 18,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

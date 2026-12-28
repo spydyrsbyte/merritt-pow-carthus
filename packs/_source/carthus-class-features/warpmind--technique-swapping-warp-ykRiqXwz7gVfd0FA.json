@@ -1,0 +1,89 @@
+{
+  "_id": "ykRiqXwz7gVfd0FA",
+  "_key": "!items!ykRiqXwz7gVfd0FA",
+  "name": "Swapping Warp",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "aucYIc64aYkI3Fse",
+  "sort": 6016000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpmind"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "krJ3nQmrJbSpliXM": {
+        "_id": "krJ3nQmrJbSpliXM",
+        "name": "Swap Two Creatures",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "two creatures"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "u1oIYBCs": {
+        "_id": "u1oIYBCs",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The warpmind can use her warp ability to swap the positions of two creatures on the battlefield. Any unwilling participants get a save, and the distance between the two creatures cannot be greater than the warpmind’s warp distance. When attempting to warp two unwilling creatures, if one creature fails the warp, both teleportations fail. The warpmind must be 5th level to select this teletechnique.</p>"
+    },
+    "tag": "techniqueSwappingWarp",
+    "tags": [
+      "Teletechniques"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "krJ3nQmrJbSpliXM": {
+          "spend": {
+            "tag": "teletechniques",
+            "cost": 1
+          },
+          "note": "Warp distance: [[5 * (1 + floor(@classLevel / 2))]] feet."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 5,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

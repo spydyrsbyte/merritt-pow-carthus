@@ -1,0 +1,112 @@
+{
+  "_id": "bsMfrQ3RTRYDm3mn",
+  "_key": "!items!bsMfrQ3RTRYDm3mn",
+  "name": "Soul Stone",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "bEUCpqHxBttjTWHl",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>During his induction into this prestige class, a living monolith has a stone scarab embedded in his forehead, often set with gems or inlaid with precious metals. This stone is inscribed on its inner side with the monolith’s true name and his oaths to the gods and pharaohs. It cannot be removed without his permission, cannot be dispelled (though it does not function in areas where magic does not work), and does not use a magic item slot.</p><p>The soul stone grants the living monolith a +2 bonus on saving throws against death effects, mind-affecting effects, effects that grant negative levels, and on saves to overcome negative levels.</p><p>A living monolith can invoke the power of his soul stone 3 times per day as a swift action, enabling him to grow in size as if using <em>enlarge person </em>(even if he is not a humanoid).</p><p>When a living monolith first gains the soul stone ability, he must decide whether it takes the form of an ib stone or a ka stone. If the character was a spellcaster before becoming a living monolith, he can choose either an ib stone or a ka stone. If the character was not a spellcaster before becoming a living monolith, he must take a ka stone.</p><ul><li><em>Ib Stone (Su)</em>: Starting at 2nd level, a living monolith with an ib stone gains new spells per day as if he had also gained a level in a spellcasting class he belonged to before adding the prestige class. He does not, however, gain other benefits a character of that class would have gained, except for additional spells per day, spells known (if he is a spontaneous spellcaster), and an increased effective level of spellcasting. If a character had more than one spellcasting class before becoming a living monolith, he must decide to which class he adds the new level for the purpose of determining spells per day. Once made, this choice cannot be changed. A living monolith with an ib stone does not gain the greater ka stone and master ka stone abilities. Additionally, choose one of the following class features: school, familiar, hex, eidolon, phantom, arcane pool, animal companion, bane, bardic performance, blessings, channel energy, domain, favored enemy, favored terrain, sacred weapon, or wild shape. The character adds half of his living monolith class levels to his effective class level in one class of his choice for the purpose of determining the effects of the chosen class feature</li></ul><ul><li><em>Ka Stone (Su)</em>: A living monolith with a ka stone gains Toughness as bonus feat. In addition, when a living monolith uses his ka stone to increase his size, his base attack bonus from his living monolith class levels is equal to his living monolith level. Additionally, choose one of the following class features: martial flexibility, challenge, deeds, studied combat, studied target, sneak attack, animal companion, bane, bardic performance, blessings, favored enemy, favored terrain or sacred weapon. The character adds half of his living monolith class levels to his effective class level in one class of his choice for the purpose of determining the effects of the chosen class feature</li></ul>"
+    },
+    "associations": {
+      "classes": [
+        "Living Monolith"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "l9W6NgZ8s6vfz6Wl": {
+        "target": "allSavingThrows",
+        "text": "+2 against death effects, mind-affecting effects and negative levels"
+      }
+    },
+    "actions": {
+      "uhUHES8nu8wte4Zt": {
+        "_id": "uhUHES8nu8wte4Zt",
+        "name": "Grow (enlarge person)",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "8WpthGl0": {
+        "_id": "8WpthGl0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "3"
+    },
+    "tag": "soulStone"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5jtbao0h0s3j6imliv2yba"
+    },
+    "merritt-pow": {
+      "use": {
+        "uhUHES8nu8wte4Zt": {
+          "group": {
+            "name": "soulStone"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.xwA10DJFyUHVIy0s",
+              "level": "@classLevel",
+              "duration": "@classLevel"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "picks": [
+        {
+          "id": "LnP62BNkHCV8rx4H",
+          "level": 1,
+          "name": "Soul Stone",
+          "filters": {
+            "tag": [
+              "Soul Stone"
+            ],
+            "class": [
+              "Living Monolith"
+            ],
+            "pack": []
+          }
+        }
+      ]
+    }
+  }
+}

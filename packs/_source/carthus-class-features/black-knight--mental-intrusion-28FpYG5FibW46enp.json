@@ -1,0 +1,77 @@
+{
+  "_id": "28FpYG5FibW46enp",
+  "_key": "!items!28FpYG5FibW46enp",
+  "name": "Mental Intrusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1iC2BP5wVruJLMw5",
+  "sort": 6057000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Black Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "COL1qHAEiEawojwl": {
+        "_id": "COL1qHAEiEawojwl",
+        "name": "Telepathy",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "58uHWhj0": {
+        "_id": "58uHWhj0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "gte(@class.unlevel, 3) + gte(@class.unlevel, 6) + gte(@class.unlevel, 9)"
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>The Black Knight can use telepathy as a spell-like ability, using her character level as her caster level.</p>"
+    },
+    "tag": "mentalIntrusion",
+    "tags": [
+      "Black Knight Discipline",
+      "Discipline of any order",
+      "Discipline of all orders"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "COL1qHAEiEawojwl": {
+          "note": "Caster level [[@attributes.hd.total]]."
+        }
+      }
+    }
+  }
+}

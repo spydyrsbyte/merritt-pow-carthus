@@ -1,0 +1,74 @@
+{
+  "_id": "dBBKmyXlQ7FAV6lI",
+  "_key": "!items!dBBKmyXlQ7FAV6lI",
+  "name": "Iron Body",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "X8ZJLeLMzOjwpQnf",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "SemBSF9mq6JK585e": {
+        "_id": "SemBSF9mq6JK585e",
+        "name": "Iron Body",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "FFBF4TCN": {
+        "_id": "FFBF4TCN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "ironBody",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 18th level, as a move action, a tetori can make his tissues ultra-dense for 1 minute as the iron body spell by spending 3 points from his ki pool.</p><p><em>This ability replaces the ki power gained at 18th level. A tetori may never take empty body.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "SemBSF9mq6JK585e": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 3
+          }
+        }
+      }
+    }
+  }
+}

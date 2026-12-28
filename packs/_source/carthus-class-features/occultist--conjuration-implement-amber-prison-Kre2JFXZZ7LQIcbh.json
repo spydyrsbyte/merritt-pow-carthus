@@ -1,0 +1,98 @@
+{
+  "_id": "Kre2JFXZZ7LQIcbh",
+  "_key": "!items!Kre2JFXZZ7LQIcbh",
+  "name": "Amber Prison",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6022000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "XhMREYRi1p3Ep7zJ": {
+        "_id": "XhMREYRi1p3Ep7zJ",
+        "name": "Amber Prison",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "40"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "UPePbg4M": {
+        "_id": "UPePbg4M",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You can expend 3 points of mental focus to entomb a creature within 40 feet in an amberlike prison, rendering it paralyzed and unconscious for 1 minute per occultist level you have. The amber prison has 20 hit points; destroying the prison frees the creature. A successful Reflex save negates this entombment. Whether or not the saving throw is successful, the creature can’t be the target of this focus power again for 1 day.</p>"
+    },
+    "tag": "conjurationImplementAmberPrison",
+    "tags": [
+      "Focus Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "XhMREYRi1p3Ep7zJ": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 3
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.6XhicXE4vFkmuD2H"
+        ],
+        "not": []
+      }
+    }
+  }
+}

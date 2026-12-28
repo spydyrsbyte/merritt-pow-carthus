@@ -1,0 +1,85 @@
+{
+  "_id": "cIOxqb80FzKOCuXR",
+  "_key": "!items!cIOxqb80FzKOCuXR",
+  "name": "Unstoppable",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "dzKxzighQjKvRSmT",
+  "sort": 6012000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Darechaser Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "jyxbldgBZSPFxs5L": {
+        "target": "conChecks",
+        "text": "+[[(1 + 2 * gte(@class.unlevel, 3) + 2 * gte(@class.unlevel, 5))]] more to stabilize"
+      }
+    },
+    "actions": {
+      "xSvDzLhfOmExOcRo": {
+        "_id": "xSvDzLhfOmExOcRo",
+        "name": "Temporary Hit Points of the Rush",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "2l6AgvV8": {
+        "_id": "2l6AgvV8",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When the darechaser begins her adrenaline rush, she gains a number of temporary hit points equal to her HD + 2 × her class level. These temporary hit points last for the duration of her adrenaline rush. In addition, she doubles her adrenaline rush bonus on Constitution checks to stabilize while dying.</p>"
+    },
+    "tag": "adrenalineDeedsUnstoppable",
+    "tags": [
+      "Adrenaline Deeds"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "xSvDzLhfOmExOcRo": {
+          "needs": {
+            "tag": "adrenalineRushBuff",
+            "name": "Adrenaline Rush"
+          },
+          "temporary": {
+            "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.GvcIcseHASGgiGiU",
+            "amount": "@attributes.hd.total + 2 * @classLevel"
+          }
+        }
+      }
+    }
+  }
+}

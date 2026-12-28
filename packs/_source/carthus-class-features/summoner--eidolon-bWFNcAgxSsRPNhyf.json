@@ -1,0 +1,491 @@
+{
+  "_id": "bWFNcAgxSsRPNhyf",
+  "_key": "!items!bWFNcAgxSsRPNhyf",
+  "name": "Eidolon",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "M3zcov4ci59tY5iy",
+  "sort": 103000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A summoner begins play with the ability to summon to his side a powerful outsider called an eidolon. The eidolon forms a link with the summoner, who forever after summons an aspect of the same creature. Each eidolon has a subtype, chosen when the eidolon is first summoned, that determines its origin and many of its abilities. An eidolon must be within one alignment step of the summoner who calls it (so a neutral good summoner can call a neutral, lawful good, or chaotic good eidolon) and can speak all of his languages. An eidolon is treated as a summoned creature, except it is not sent back to its home plane until reduced to a number of negative hit points equal to or greater than its Constitution score. In addition, due to its tie to its summoner, an eidolon can touch and attack creatures warded by <em>protection from evil</em> and similar effects that prevent contact with summoned creatures.</p><p>A summoner can summon his eidolon in a ritual that takes 1 minute to perform. When summoned in this way, the eidolon’s hit points are unchanged from the last time it was summoned. The only exception to this is if the eidolon was slain, in which case it returns with half its normal hit points. The eidolon does not heal naturally. The eidolon remains until dismissed by the summoner (a standard action). If the eidolon is sent back to its home plane due to death, it cannot be summoned again until the following day. The eidolon cannot be sent back to its home plane by means of <em>dispel magic</em>, but spells such as <em>dismissal</em> and <em>banishment</em> function normally. If the summoner is unconscious, asleep, or killed, his eidolon is immediately banished.</p><p>The eidolon takes a form shaped by the summoner’s desires. The eidolon’s Hit Dice, saving throws, skills, feats, and abilities are tied to the summoner’s class level and increase as the summoner gains levels. In addition, each eidolon gains a pool of evolution points based on the summoner’s class level that can be used to give the eidolon different abilities and powers. Whenever the summoner gains a level, he must decide how these points are spent, and they are set until he gains another level of summoner.</p><p>The eidolon’s physical appearance is up to the summoner, but it always appears as some sort of fantastical creature appropriate to its subtype. This control is not fine enough to make the eidolon appear like a specific creature. The eidolon also bears a glowing rune that is identical to a rune that appears on the summoner’s forehead as long as the eidolon is summoned. While this rune can be hidden through mundane means, it cannot be concealed through magic that changes appearance, such as <em>alter self</em> or <em>polymorph</em> (although <em>invisibility</em> does conceal it as long as the spell lasts).</p><p>See Eidolon for more info</p>"
+    },
+    "associations": {
+      "classes": [
+        "Summoner"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ISSMuZxp2xA5fURO": {
+        "_id": "ISSMuZxp2xA5fURO",
+        "name": "Summon the Eidolon",
+        "sort": 0,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "CUbVvEjL": {
+        "_id": "CUbVvEjL",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "eidolon"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8koeus0dv73j6i0wluyxb5"
+    },
+    "merritt-pow": {
+      "use": {
+        "ISSMuZxp2xA5fURO": {
+          "note": "1-minute ritual; dismissing it is a standard action."
+        }
+      }
+    },
+    "merritt-qol": {
+      "picks": [
+        {
+          "id": "nDrkjSEGb9CYVEJp",
+          "level": 1,
+          "name": "Eidolon Base Form",
+          "filters": {
+            "tag": [
+              "Eidolon Base Form"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "VXVjSEBt9Bba0L57",
+          "level": 1,
+          "name": "Eidolon Subtype",
+          "filters": {
+            "tag": [
+              "Eidolon Subtype"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "Xc3j1nUYDiEbfzw5",
+          "level": 1,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "mJQOYmbFVREPyQjt",
+          "level": 1,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "OxrFd8IhYGQdQsqm",
+          "level": 1,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "z2DTuwYIRTNTTLDu",
+          "level": 2,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "oCe0HV7lzBDHHOPx",
+          "level": 3,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "bbJuEqNwxHZdjFnJ",
+          "level": 4,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "7UU3IPlF3a7PID2n",
+          "level": 5,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "tcEWN0UcaTXbOv0k",
+          "level": 5,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "sxrw2rWdSaOr5bMC",
+          "level": 6,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "HpHgDHqfNhmk5VEq",
+          "level": 7,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "Fmcl5NhZsd3sK7PO",
+          "level": 8,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "Ow2AKf7u9lFmMpHi",
+          "level": 9,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "pa3iFK7OGWIcgGr2",
+          "level": 9,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "NDKr8YotfSheyb11",
+          "level": 10,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "I3oPsBd9Xct4nfeN",
+          "level": 11,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "ZtuN22Z6vbD1uXIR",
+          "level": 12,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "5BXMyGjbuv6GA7uC",
+          "level": 13,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "IF6Ft4QEiQ50mZJJ",
+          "level": 13,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "gN4AH0QqCo6mimDl",
+          "level": 14,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "i4uODDeaiiQpY29b",
+          "level": 15,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "QzuDHYOpFr1BKCX6",
+          "level": 16,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "1rLi9YVU83DqifJX",
+          "level": 17,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "l2F75MLZ5qPa1P8E",
+          "level": 17,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "ywHLrDOOOyYOr7UH",
+          "level": 18,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "gs0EHoF6gFbl9VF1",
+          "level": 19,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        },
+        {
+          "id": "WrsFrY0L933t1OVo",
+          "level": 20,
+          "name": "Eidolon Evolution",
+          "filters": {
+            "tag": [
+              "Eidolon Evolutions"
+            ],
+            "class": [
+              "Summoner"
+            ],
+            "pack": []
+          },
+          "optional": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "_id": "HsAvZ7Ay67u4UQbP",
+  "_key": "!items!HsAvZ7Ay67u4UQbP",
+  "name": "Crushing Blows",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "iS9OFyc33IwjSJ59",
+  "sort": 6027000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Zealot"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "LabKjIw350ipns5Q": {
+        "target": "attack",
+        "text": "While focused, ignores [[2 * (1 + floor(@class.unlevel / 5))]] points of hardness and damage reduction."
+      }
+    },
+    "actions": {
+      "Dts8cwObZ9SEYPTg": {
+        "_id": "Dts8cwObZ9SEYPTg",
+        "name": "Expend Focus",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "your collective"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "JmWVKtft": {
+        "_id": "JmWVKtft",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>By striking at the fundamental nature of the objects and creatures he wishes to destroy, the zealot can shatter them as easily as brittle vessels. At 4th level, as long as the zealot is psychically focused, his attacks ignore hardness and damage reduction up to double the intensity of his zeal. In addition, the zealot can expend his psychic focus as a free action to allow each member of his collective attacks to ignore hardness and automatically overcome some types of damage reduction with their attacks for one round; At 4th level you grant the ability to overcome dr/cold iron/silver, At 8th level you can overcome dr adamantine, and finally at 12th level you can overcome alignment based dr. A zealot's attacks can overcome typeless dr, but not dr with specific ways to overcome them unless they are the ones listed above (for example a zealot cannot bypass dr 20/mythic)</p>"
+    },
+    "tag": "crushingBlows",
+    "tags": [
+      "Mission"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Dts8cwObZ9SEYPTg": {
+          "to": "bearers",
+          "tag": "collectiveMember",
+          "selfToo": true,
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "ends": "psionicFocus",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.6uqaLAy8Yl7oSDHa"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

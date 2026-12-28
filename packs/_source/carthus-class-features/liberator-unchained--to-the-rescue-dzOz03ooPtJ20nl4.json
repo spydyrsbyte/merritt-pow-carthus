@@ -1,0 +1,80 @@
+{
+  "_id": "dzOz03ooPtJ20nl4",
+  "_key": "!items!dzOz03ooPtJ20nl4",
+  "name": "To the Rescue",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "GYkFRSx8kTKqwbcT",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The sight of a liberator staging a daring rescue proves inspirational to his allies. As a standard action, the liberator can shout an encouraging phrase or raise a rallying cry to bring hope to those awaiting rescue. All allies within 30 feet of the liberator gain a +1 morale bonus on attack rolls, a +4 morale bonus on Escape Artist checks, and a +4 morale bonus on saving throws made against fear effects. These bonuses persist for a number of rounds equal to 3 + the liberator’s Charisma modifier (minimum 3 rounds).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Liberator Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "tGS3JL7Fiw00l55k": {
+        "_id": "tGS3JL7Fiw00l55k",
+        "name": "Shout Encouragement",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "zAVcsDDc": {
+        "_id": "zAVcsDDc",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "toTheRescue"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "mvxpkhls"
+    },
+    "merritt-pow": {
+      "use": {
+        "tGS3JL7Fiw00l55k": {
+          "to": "allies",
+          "feet": 30,
+          "duration": "max(3, 3 + @abilities.cha.mod)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.hmyF6nNGpogbQ9cG",
+              "level": "@classLevel",
+              "duration": "max(3, 3 + @abilities.cha.mod)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

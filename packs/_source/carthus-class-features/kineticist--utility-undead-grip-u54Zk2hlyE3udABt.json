@@ -1,0 +1,97 @@
+{
+  "_id": "u54Zk2hlyE3udABt",
+  "_key": "!items!u54Zk2hlyE3udABt",
+  "name": "Undead Grip",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EmhExrN5fVC6lq5a",
+  "sort": 6211000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "description": {
+      "value": "<p><strong>Element</strong> void; <strong>Type</strong> utility (Sp); <strong>Level</strong> 3; Burn 0<br><strong>Saving Throw</strong> Will negates; <strong>SR</strong> yes</p><hr><p>This functions as @UUID[Compendium.pf1.class-abilities.Item.kaB6R8qXKoOZ95Lr]{elemental grip}, except it works on a single undead creature as per @UUID[Compendium.pf1.spells.f98kluovmjf6w7d5]{Halt Undead}. Unintelligent undead must succeed at a saving throw with a –4 penalty to negate the effects.</p>"
+    },
+    "actions": {
+      "NcPrYmfcT5FfNXkn": {
+        "_id": "NcPrYmfcT5FfNXkn",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "name": "Remove Concentration",
+        "sort": 100000,
+        "uses": {}
+      },
+      "m0eyUV9tmjB80asv": {
+        "_id": "m0eyUV9tmjB80asv",
+        "actionType": "spellsave",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "type": "special"
+          }
+        },
+        "duration": {
+          "concentration": true,
+          "units": "round",
+          "value": "@class.level"
+        },
+        "name": null,
+        "notes": {
+          "effect": [
+            "SR: [[/r 1d20[Base] + @class.level[Caster Level] + @abilities.con.mod[Casting Modifier]]]"
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "100 + (10 * @class.level))"
+        },
+        "save": {
+          "dc": "10[Base] + 3[Level] + @abilities.con.mod[Con]",
+          "description": "Will negates",
+          "type": "will"
+        },
+        "sort": 0,
+        "target": {
+          "value": "creature with matching element subtype"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "utilityUndeadGrip",
+    "tags": [
+      "Utility Wild Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ICX83ovP7v4SG0HH"
+        ],
+        "not": []
+      }
+    }
+  }
+}

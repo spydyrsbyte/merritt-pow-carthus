@@ -1,0 +1,89 @@
+{
+  "_id": "BcUzyyQT3bO1SnCm",
+  "_key": "!items!BcUzyyQT3bO1SnCm",
+  "name": "Earthmeld",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EmhExrN5fVC6lq5a",
+  "sort": 6163000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "description": {
+      "value": "<p>Element(s) earth; Type utility (Sp); Level 4; Burn 0</p><p>Prerequisite(s) earth climb</p><p>You meld a creature into stone, where it can listen to conversations without being detected. This functions as the meld into stone spell, except it can work on any willing creature, not just you, and it lasts for 10 minutes per kineticist level or until you use earthmeld again. The melded creature, not you, decides when to step out of the stone. You can accept 1 point of burn to increase the duration of an earthmeld until the next time you recover burn. Such increased earthmelds don’t end if you use earthmeld again, allowing you to maintain multiple earthmelds.</p>"
+    },
+    "actions": {
+      "iAw6A0vfkiwkIQkh": {
+        "_id": "iAw6A0vfkiwkIQkh",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "seeText"
+        },
+        "name": "Until burn is removed",
+        "sort": 100000,
+        "target": {
+          "value": "one willing ally"
+        },
+        "uses": {}
+      },
+      "iq1wr7p3geasvia1": {
+        "_id": "iq1wr7p3geasvia1",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "minute",
+          "value": "10 * @class.level"
+        },
+        "name": "Minutes",
+        "sort": 0,
+        "target": {
+          "value": "one willing ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "utilityEarthmeld",
+    "tags": [
+      "Utility Wild Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 8,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.9X9q7rSigakvfmxt"
+        ],
+        "not": []
+      }
+    }
+  }
+}

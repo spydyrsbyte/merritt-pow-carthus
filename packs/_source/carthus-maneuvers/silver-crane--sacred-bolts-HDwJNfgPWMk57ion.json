@@ -1,0 +1,155 @@
+{
+  "_id": "HDwJNfgPWMk57ion",
+  "_key": "!items!HDwJNfgPWMk57ion",
+  "name": "Sacred Bolts",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "RRMUr5RTzpArVc2n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "silver-crane",
+    "level": 4,
+    "prerequisite": 0,
+    "descriptors": [
+      "Good"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Silver Crane (Strike) [Good]</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Initiation Action</strong> 1 standard  action</p>\n<p><strong>Range</strong> close range</p>\n<p><strong>Target</strong> Target creature(s)</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Channeling the power of heaven you fire up to 3 ranged touch attacks against targets within close range. Each ray heals 2d6 hp or deals 3d6 holy damage to the target it hits (your choice). This damage increases to 5d6 damage against evil outsiders and undead.</p><p>At 12th level and every 3 levels after you may fire an additional bolt.</p>",
+      "summary": "Shoot bolts of holy energy"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "cjVvcB3yY49k6h23": {
+        "_id": "cjVvcB3yY49k6h23",
+        "name": "Initiate",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "rsak",
+        "touch": true,
+        "damage": {
+          "parts": [
+            {
+              "formula": "3d6",
+              "types": [
+                "sacred"
+              ]
+            }
+          ]
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "Target creature(s)"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      },
+      "SPqRiFVxNPDzKqt6": {
+        "_id": "SPqRiFVxNPDzKqt6",
+        "name": "Healing bolt",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "heal",
+        "damage": {
+          "parts": [
+            {
+              "formula": "2d6",
+              "types": [
+                "positive"
+              ]
+            }
+          ]
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "Target creature(s)"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "f6472pnh"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "rVIhaggv": {
+          "any": true,
+          "label": "Undead or evil outsider",
+          "dice": {
+            "count": "2",
+            "size": "6"
+          },
+          "damageTypes": [
+            "sacred"
+          ]
+        },
+        "EB2CuaiZ": {
+          "any": true,
+          "label": "Further bolts",
+          "amount": "2+max(0,1+floor((@initiator-12)/3))",
+          "attacks": "@amount",
+          "checked": true
+        }
+      }
+    }
+  }
+}

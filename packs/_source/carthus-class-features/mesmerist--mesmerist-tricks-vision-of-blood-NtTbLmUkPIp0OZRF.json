@@ -1,0 +1,104 @@
+{
+  "_id": "NtTbLmUkPIp0OZRF",
+  "_key": "!items!NtTbLmUkPIp0OZRF",
+  "name": "Vision of Blood",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AWWWuHSaaTrW4SAq",
+  "sort": 6044000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "fS5CB4RpbG40tN9h": {
+        "target": "attack",
+        "text": "Vision of Blood: The mesmerist can trigger this trick when the subject hits with an attack using a weapon, a natural weapon, or an unarmed strike."
+      }
+    },
+    "actions": {
+      "KB3oGkwu1z6iUCXE": {
+        "_id": "KB3oGkwu1z6iUCXE",
+        "name": "Implant",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "e2QcOfD99IxGJw69": {
+        "_id": "e2QcOfD99IxGJw69",
+        "name": "Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the subject of the trick"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "XJj4CzTq": {
+        "_id": "XJj4CzTq",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When an enemy is struck by the subject, it believes its wound is far more severe, and the shock overwhelms it. The mesmerist can trigger this trick when the subject hits with an attack using a weapon, a natural weapon, or an unarmed strike. The attack’s target must succeed at a Will saving throw or be stunned for 1 round. If the triggering attack was a critical hit, the target doesn’t get a saving throw.</p>"
+    },
+    "tag": "mesmeristTricksVisionOfBlood",
+    "tags": [
+      "Mesmerist Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "KB3oGkwu1z6iUCXE": {
+          "spend": {
+            "tag": "mesmeristTricks",
+            "cost": 2
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

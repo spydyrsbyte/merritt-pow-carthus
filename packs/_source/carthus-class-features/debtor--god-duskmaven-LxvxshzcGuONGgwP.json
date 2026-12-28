@@ -1,0 +1,101 @@
+{
+  "_id": "LxvxshzcGuONGgwP",
+  "_key": "!items!LxvxshzcGuONGgwP",
+  "name": "Duskmaven",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "D9zCsB8UpJH9qGMZ": {
+        "_id": "D9zCsB8UpJH9qGMZ",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "C7u29WlcPOmY9kPW": {
+        "_id": "C7u29WlcPOmY9kPW",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "MZiP1rHG": {
+        "_id": "MZiP1rHG",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtDuskmaven",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Repose</p><p>1st—deathwatch, 2nd—gentle repose, 3rd—speak with dead, 4th—death ward, 5th—slay living, 6th—undeath to death, 7th—destruction, 8th—waves of exhaustion, 9th—wail of the banshee.</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "D9zCsB8UpJH9qGMZ": {
+          "refill": {
+            "tag": "debtDuskmaven",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

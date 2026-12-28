@@ -1,0 +1,74 @@
+{
+  "_id": "urHhp3DsaEjlFt6Z",
+  "_key": "!items!urHhp3DsaEjlFt6Z",
+  "name": "Shift Focus",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0lhGBIuJh0xkoMxs",
+  "sort": 408000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, an occultist gains the ability to shift his mental focus from one implement to another, though some of the focus is lost along the way. Shifting mental focus removes a number of points of mental focus from one implement and adds the same number – 1 to another implement; this takes 1 minute of quiet contemplation while touching both implements. The occultist can shift his mental focus only from one implement to another implement; he can’t shift generic focus into an implement. Unlike expending focus normally, this shift can reduce the effect of a resonant power in the implement from which the mental focus was taken. It does not, however, add to the resonant power of the implement to which the focus is added.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "OCNCe5WslDBlFUjM": {
+        "_id": "OCNCe5WslDBlFUjM",
+        "name": "Shift Focus",
+        "sort": 0,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "DazOCwdz": {
+        "_id": "DazOCwdz",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "shiftFocus"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8klbff0do53j6irqdn7amp"
+    },
+    "merritt-pow": {
+      "use": {
+        "OCNCe5WslDBlFUjM": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 1
+          },
+          "note": "Any number of points moves; one is lost."
+        }
+      }
+    }
+  }
+}

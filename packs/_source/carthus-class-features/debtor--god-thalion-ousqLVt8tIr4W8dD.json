@@ -1,0 +1,101 @@
+{
+  "_id": "ousqLVt8tIr4W8dD",
+  "_key": "!items!ousqLVt8tIr4W8dD",
+  "name": "Thalion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "9lNoqtl3aheTLlT6": {
+        "_id": "9lNoqtl3aheTLlT6",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "lU3SC2caVHoRa8M1": {
+        "_id": "lU3SC2caVHoRa8M1",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "6KsxpCX6": {
+        "_id": "6KsxpCX6",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtThalion",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Strength</p><p>1st—enlarge person, 2nd—bull's strength, 3rd—magic vestment, 4th—spell immunity, 5th—righteous might, 6th—stoneskin, 7th—grasping hand, 8th—clenched fist, 9th—crushing hand.</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "9lNoqtl3aheTLlT6": {
+          "refill": {
+            "tag": "debtThalion",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

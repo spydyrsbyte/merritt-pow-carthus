@@ -1,0 +1,109 @@
+{
+  "_id": "guL8AY0T9vF7ybxd",
+  "_key": "!items!guL8AY0T9vF7ybxd",
+  "name": "Aelia's Boon",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6218000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "IO7b6xj6GXYuRBD6": {
+        "target": "attack",
+        "text": "You gain a +1 morale bonus on attack rolls, damage rolls, and Will saving throws against fear effects for a number of rounds equal to your Charisma bonus."
+      },
+      "Y10HtEPxd6VfgFKw": {
+        "target": "damage",
+        "text": "You gain a +1 morale bonus on attack rolls, damage rolls, and Will saving throws against fear effects for a number of rounds equal to your Charisma bonus."
+      },
+      "O9hW9Yk8VbUhySbO": {
+        "target": "will",
+        "text": "You gain a +1 morale bonus on attack rolls, damage rolls, and Will saving throws against fear effects for a number of rounds equal to your Charisma bonus."
+      }
+    },
+    "actions": {
+      "iM0d3cuhtOIpPmzy": {
+        "_id": "iM0d3cuhtOIpPmzy",
+        "name": "Aelia's Boon",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "max(1, @abilities.cha.mod)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ndyl8oop": {
+        "_id": "ndyl8oop",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + max(0, 1 + floor((@class.unlevel - 5) / 5))"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a move action, you can call upon your deities to grant you courage. You gain a +1 morale bonus on attack rolls, damage rolls, and Will saving throws against fear effects for a number of rounds equal to your Charisma bonus. At 7th level, this bonus increases to +2, and at 14th level this bonus increases to +3. You can use this ability once per day, plus one additional time per day at 5th level, and every 5 levels thereafter.</p>"
+    },
+    "tag": "godclawMysteryAeliasBoon",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "iM0d3cuhtOIpPmzy": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.HHCDKD4QQBWiKCeV",
+              "duration": "max(1, @abilities.cha.mod)"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.NByKGXkQ28dmIS3m"
+        ],
+        "not": []
+      }
+    }
+  }
+}

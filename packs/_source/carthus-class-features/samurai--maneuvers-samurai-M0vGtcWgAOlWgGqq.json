@@ -1,0 +1,113 @@
+{
+  "_id": "M0vGtcWgAOlWgGqq",
+  "_key": "!items!M0vGtcWgAOlWgGqq",
+  "name": "Maneuvers (Samurai)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fbFJaGGzy8RCTQ8k",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A samurai begins her career with knowledge of six martial maneuvers. The disciplines available to her are Steel Blade Golden Lion, Piercing Thunder, Mithral Current, Scarlet Throne, Solar Wind, and Tempest Gale. The samurai's initiation modifier is charisma. See Path of War for how maneuvers work.</p><p>In order for the samurai to recover maneuvers, he must spend a full-round action to adjust his position and refocus his assault. The samurai regains a number of expended maneuvers equal to his Charisma modifier (minimum 2), and he or his mount may move up to their speed as part of this action. The first attack that the cavalier makes on the turn after performing this action gains a bonus on the attack roll equal to the cavalier's Charisma modifier. Alternately, the cavalier may center himself to recover a single maneuver as a standard action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Samurai"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ceYJXoQeD0L1f9qz": {
+        "_id": "ceYJXoQeD0L1f9qz",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "tW32zhQyiCnQFGBh": {
+        "_id": "tW32zhQyiCnQFGBh",
+        "name": "Recover Maneuvers (full round)",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "EKCvjuIR": {
+        "_id": "EKCvjuIR",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "tag": "maneuvers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8klz230dpy3j6iq71mmczr"
+    },
+    "merritt-pow": {
+      "use": {
+        "ceYJXoQeD0L1f9qz": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "tW32zhQyiCnQFGBh": {
+          "recover": "max(2, @abilities.cha.mod)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.TC0gTSeGczhHttaC",
+              "level": "max(1, @abilities.cha.mod)"
+            }
+          ],
+          "note": "You or your mount may move up to its speed as part of this action."
+        }
+      },
+      "disciplines": {
+        "list": [
+          "steel-blade",
+          "golden-lion",
+          "piercing-thunder",
+          "mithral-current",
+          "scarlet-throne",
+          "solar-wind",
+          "tempest-gale"
+        ]
+      }
+    }
+  }
+}

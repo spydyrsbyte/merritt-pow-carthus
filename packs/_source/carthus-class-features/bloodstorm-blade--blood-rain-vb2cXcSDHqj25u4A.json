@@ -1,0 +1,100 @@
+{
+  "_id": "vb2cXcSDHqj25u4A",
+  "_key": "!items!vb2cXcSDHqj25u4A",
+  "name": "Blood Rain",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YVUh9d7vtTMVN3H7",
+  "sort": 809000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Beginning at 8th level, you can enter a state that enables you to inflict a terrible bleeding wound on any living creature you damage with a thrown weapon or a melee attack. Entering a Blood Rain is treated in all ways as though it were a style. The creature you hit with your attack takes 3 points of bleeding damage (they suffer 3 damage at the start of each of their turns). This effect ends if you stop using the style. An affected creature can end the effect by being the beneficiary of any healing (such as a cure spell) or a DC 15 Heal check. The bleeding effect of blood rain does not stack with itself or other bleed effects.  If you switch from Startoss Style to a Blood Rain, you may continue benefiting from its bonus to damage.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Bloodstorm Blade"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Fqja5KRBKvbciccL": {
+        "_id": "Fqja5KRBKvbciccL",
+        "name": "Enter the Style",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "GepCLdKIoHbHhd7y": {
+        "_id": "GepCLdKIoHbHhd7y",
+        "name": "Leave the Style",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "IyDtNvtm": {
+        "_id": "IyDtNvtm",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "bloodRain"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "qsu3otqw"
+    },
+    "merritt-pow": {
+      "use": {
+        "Fqja5KRBKvbciccL": {
+          "group": {
+            "name": "style"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.1lisFEwYzaBg99uV",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "GepCLdKIoHbHhd7y": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.1lisFEwYzaBg99uV"
+          ]
+        }
+      }
+    }
+  }
+}

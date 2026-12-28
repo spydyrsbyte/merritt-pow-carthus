@@ -1,0 +1,93 @@
+{
+  "_id": "En75dJ6BcUhkaeof",
+  "_key": "!items!En75dJ6BcUhkaeof",
+  "name": "Phantom Reach",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ANqKBuXHSG80EYrN",
+  "sort": 6029000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stalker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "gLvEWdm7wgEHoOQX": {
+        "_id": "gLvEWdm7wgEHoOQX",
+        "name": "Phantom Reach",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Z4LSHkO0": {
+        "_id": "Z4LSHkO0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "phantomReachArt",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The stalker is capable of extending the reach of melee range martial strikes by infusing ki into the maneuver, causing a phantom echo to rush towards the enemy and initiate the attack. The stalker can activate this ability by spending one point of ki as a swift action; if he does, the next melee martial strike he initiates this turn is is treated as if it instead had a range of close (25-ft. + 5-ft. / 2 levels). Strikes with a range greater than melee attack do not function with this art.</p>"
+    },
+    "tags": [
+      "Stalker Art"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "gLvEWdm7wgEHoOQX": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.oLvBVg0Gv4su25cC",
+              "duration": 1
+            }
+          ]
+        }
+      },
+      "attackOptions": {
+        "reach": {
+          "label": "Phantom Reach",
+          "always": true,
+          "maneuver": "strike",
+          "own": true,
+          "types": [
+            "mwak"
+          ],
+          "needs": "phantomReach",
+          "ends": "phantomReach",
+          "note": "range [[25 + 5 * floor(@classLevel / 2)]] feet"
+        }
+      }
+    }
+  }
+}

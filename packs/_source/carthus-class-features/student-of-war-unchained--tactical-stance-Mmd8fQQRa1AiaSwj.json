@@ -1,0 +1,158 @@
+{
+  "_id": "Mmd8fQQRa1AiaSwj",
+  "_key": "!items!Mmd8fQQRa1AiaSwj",
+  "name": "Tactical Stance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "FujI14u3GmDLZ1iL",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Student of War Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "jWE8WGiTMbYuekH3": {
+        "_id": "jWE8WGiTMbYuekH3",
+        "name": "Study a Foe",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one foe"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "minute"
+        }
+      },
+      "EHMB13Cml6fgX97E": {
+        "_id": "EHMB13Cml6fgX97E",
+        "name": "Study a Foe (swift)",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one foe"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "minute"
+        }
+      },
+      "kkgxvfW9QhJ6JwBH": {
+        "_id": "kkgxvfW9QhJ6JwBH",
+        "name": "Change to This Stance",
+        "sort": 200000,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "EAwGgGgg": {
+        "_id": "EAwGgGgg",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The bonus applies on combat maneuver checks and to CMD when initiating or defending against bull rush, disarm, grapple, overrun, and trip combat maneuvers. At 4th level, the student of war no longer provokes attacks of opportunity from a studied foe when attempting to bull rush, disarm, grapple, overrun, or trip that target; this does not affect attacks of opportunity made by any creature other than the studied foe.</p><p>A student of war can change her stance as a move action. The bonus lasts for 1 minute per class level or until the character uses this ability on another target. The bonus increases to +2 at 3rd level and +3 at 5th level. At 5th level, the student can use this ability as a swift action rather than a move action.</p>"
+    },
+    "tag": "tacticalStance"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "jWE8WGiTMbYuekH3": {
+          "group": {
+            "name": "knowYourEnemy"
+          },
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.xlAq5XEn1p0Yta8I",
+              "unique": true
+            }
+          ],
+          "selfBuffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.DjmACvN9KdK23HY1",
+              "level": "@classLevel",
+              "duration": "@classLevel"
+            }
+          ],
+          "note": "Knowledge check of the creature's type against DC 10 + its Hit Dice."
+        },
+        "EHMB13Cml6fgX97E": {
+          "group": {
+            "name": "knowYourEnemy"
+          },
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.xlAq5XEn1p0Yta8I",
+              "unique": true
+            }
+          ],
+          "selfBuffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.DjmACvN9KdK23HY1",
+              "level": "@classLevel",
+              "duration": "@classLevel"
+            }
+          ],
+          "note": "Knowledge check of the creature's type against DC 10 + its Hit Dice.",
+          "level": 5
+        },
+        "kkgxvfW9QhJ6JwBH": {
+          "group": {
+            "name": "knowYourEnemy"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.DjmACvN9KdK23HY1",
+              "level": "@classLevel",
+              "duration": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

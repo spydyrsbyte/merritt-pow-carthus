@@ -1,0 +1,79 @@
+{
+  "_id": "2MMZnXeGdqodFTGT",
+  "_key": "!items!2MMZnXeGdqodFTGT",
+  "name": "Dragon Form",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "yQsmMlgSrqaOfzX6",
+  "sort": 507000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 5th level, a Dragon Disciple can once per day assume the form of a dragon. This ability works like <em>form of the dragon I, form of the exotic dragon I </em>or <em>form of the alien dragon I</em>. At 7th level, this ability functions as <em>form of the dragon II, form of the exotic dragon II </em>or <em>form of the alien dragon II </em>and the Dragon Disciple can use this ability twice per day. At 10th level, this ability functions as <em>form of the dragon III, form of the exotic dragon III </em>or <em>form of the alien dragon III </em>and the Dragon Disciple can use this ability thrice per day. His caster level for this effect is equal to his effective level for his draconic bloodline. For the purpose of this ability <u><a href=\"https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Fighter%20Dragonheir%20Scion\" target=\"_blank\" rel=\"nofollow noopener\">Draconic bloodline</a></u> class feature counts as draconic bloodline.Whenever he casts <em>form of the dragon</em>, he must assume the form of a dragon of the same type as his bloodline (this limit does not apply to <em>form of the exotic dragon </em>or <em>form of the alien dragon</em>).</p><p>Additionally when under effect of this ability you count as (dragon) for the purpose of favored enemy class feature and bane. This does not replace your normal type.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Dragon Disciple"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ibiWzhQKmFexrDQf": {
+        "_id": "ibiWzhQKmFexrDQf",
+        "name": "Take the Form of a Dragon",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "max(1, @cl)",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "iQcgN7aD": {
+        "_id": "iQcgN7aD",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1 + gte(@class.unlevel, 7) + gte(@class.unlevel, 10)"
+    },
+    "tag": "dragonForm"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ar0fh0e9p3j6inp6n0r7z"
+    },
+    "merritt-pow": {
+      "use": {
+        "ibiWzhQKmFexrDQf": {
+          "note": "Form of the dragon I; II from 7th level, III from 10th level. The exotic and alien dragons are possible as well."
+        }
+      }
+    }
+  }
+}

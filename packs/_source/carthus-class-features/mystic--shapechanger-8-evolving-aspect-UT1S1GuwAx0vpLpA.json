@@ -1,0 +1,101 @@
+{
+  "_id": "UT1S1GuwAx0vpLpA",
+  "_key": "!items!UT1S1GuwAx0vpLpA",
+  "name": "Evolving Aspect",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5203000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 8th level, you gain Aspect of the Beast as a bonus feat even if you don’t meet the prerequisites. As normal for the feat, you must choose one of the manifestations, and you gain its benefits even while not bloodraging. When you enter a bloodrage, you can choose a second manifestation to affect you simultaneously for the duration of your bloodrage.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "H8dbcqct4H0bnF9y": {
+        "_id": "H8dbcqct4H0bnF9y",
+        "sort": 0,
+        "name": "Choose a Manifestation",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        }
+      }
+    },
+    "scriptCalls": {
+      "S7GxV6yI": {
+        "_id": "S7GxV6yI",
+        "name": "Choose the effect",
+        "value": "const { applyAid, alliesWithin } = game.modules.get(\"merritt-pow\").api;\nconst choice = item.getFlag(\"merritt-pow\", \"choices\")?.[action.id];\nif (!choice) return;\nconst text = (key, data = {}) => game.i18n.format(`MERRITT_POW.Bloodline.${key}`, data);\nconst stop = (message) => {\n  if (message) ui.notifications.warn(message);\n  shared.reject = true;\n};\nconst level = item.$meta.class?.system.level ?? item.system.level ?? 0;\nif (level < (choice.level ?? 0)) return stop(text(\"NeedsLevel\", { level: choice.level }));\nconst allies = choice.ally ? alliesWithin(actor, [...game.user.targets], choice.ally) : [];\nif (choice.ally && allies.length !== 1) return stop(game.i18n.format(\"MERRITT_POW.Candle.Ally\", { feet: choice.ally }));\nlet picked = choice.options[0].uuid;\nif (choice.options.length > 1) {\n  const { createFormGroup, createSelectInput } = foundry.applications.fields;\n  const input = createSelectInput({ name: \"effect\", options: choice.options.map(({ uuid, name }) => ({ value: uuid, label: name })), value: picked });\n  picked = await foundry.applications.api.DialogV2.prompt({\n    window: { title: action.name },\n    classes: [\"merritt-pow\"],\n    content: createFormGroup({ label: text(\"Effect\"), input }).outerHTML,\n    ok: { label: text(\"Choose\"), callback: (event, button) => button.form.elements.effect.value },\n    rejectClose: false\n  });\n  if (!picked) return stop();\n}\nconst { name } = choice.options.find(({ uuid }) => uuid === picked);\nconst target = allies[0]?.actor ?? actor;\nconst limit = 1 + (choice.more ?? []).filter((needed) => needed <= level).length;\nconst others = target.itemTypes.buff.filter((buff) => buff.getFlag(\"merritt-pow\", \"placed\")?.by === item.uuid && buff._stats.compendiumSource !== picked && choice.options.some(({ uuid }) => uuid === buff._stats.compendiumSource));\nconst replaces = others.slice(0, Math.max(0, others.length + 1 - limit)).map((buff) => buff._stats.compendiumSource);\nlet duration;\nif (choice.duration) {\n  const roll = await new Roll.defaultImplementation(choice.duration).evaluate({ allowInteractive: false });\n  duration = roll.total;\n}\nawait applyAid({ source: item, target, aid: { replaces, buffs: [{ buff: picked, level, duration }] } });\nif (choice.self) await applyAid({ source: item, target: actor, aid: { buffs: [{ buff: choice.self, level }] } });\n(shared.templateData.footnotes ??= []).push({ text: text(\"Active\", { name: target === actor ? name : `${name} (${target.name})` }) });",
+        "category": "use"
+      }
+    },
+    "tags": [
+      "8th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "choices": {
+        "H8dbcqct4H0bnF9y": {
+          "options": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.7kxcT0MYZwRAi5ma",
+              "name": "Night Senses (Low-Light Vision)"
+            },
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.hG32ALiHqAtmiiMz",
+              "name": "Night Senses (Darkvision)"
+            },
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Doo4BJFONHX9ZAnz",
+              "name": "Claws of the Beast"
+            },
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.rdUZCEAWI3bOENkW",
+              "name": "Predator's Leap"
+            },
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Jw9dW1qqmVO4F4xy",
+              "name": "Wild Instinct"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.6CCG7jCgsz7dpM8j"
+        ],
+        "not": []
+      }
+    }
+  }
+}

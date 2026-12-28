@@ -1,0 +1,119 @@
+{
+  "_id": "QbBR55jGqEkD72VF",
+  "_key": "!items!QbBR55jGqEkD72VF",
+  "name": "Arcane Torrent",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "vriO8eMaOg4CTgmd",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "elemental-flux",
+    "level": 4,
+    "prerequisite": 1,
+    "descriptors": [
+      "force"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Elemental Flux (Strike) [force]</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> One Elemental Flux maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> 60 ft.</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>You unleash a sudden burst of eldritch energy that surges towards a distant foe. When you initiate this strike, you may fire a number of force missiles equal to 1 + 1 per 3 initiator levels. You may divide the missiles among any number of targets within medium range, making touch attacks for each missile. These attacks ignore cover bonuses and miss chances except total cover/total concealment. Each missile deals 2d4 force damage + your initiation modifier. The missiles count as magic missiles for effects that can negate them.</p><p><strong>Animus augmentation: </strong></p><ul><li>Forceful Missiles (variable Animus): Each missile deals +1 damage per Animus you spend on this augment and targets hit by it must pass a Reflex save or be pushed 5 feet in any direction, with a -1 penalty on their save for each Animus you spend on this augment. If a creature is hit by multiple missiles, they make a single saving throw and if they fail they are pushed up to 5 feet per missile that hits them.</li><li>Arcane Barrage (2 Animus): Instead of shooting individual missiles, you select any number of targets within a medium-range cone. Each target must make a Reflex saving throw or be affected as if they were hit by 2 missiles, + 1 missile per 4 Initiator Levels beyond 8. If they succeed, they are still affected as if they were hit by 1 missile + 1 missile per 8 Initiator Levels beyond 8.</li></ul>",
+      "summary": "Fire a string of magic missiles"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "@animusCap",
+      "damage": "@animus",
+      "dc": ""
+    },
+    "actions": {
+      "ehhapWT0lwJFEnTM": {
+        "_id": "ehhapWT0lwJFEnTM",
+        "name": "Initiate",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "rsak",
+        "touch": true,
+        "damage": {
+          "parts": [
+            {
+              "formula": "2d4+@initiator.mod",
+              "types": [
+                "force"
+              ]
+            }
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "kNZUH7wG": {
+        "text": "One point of animus or more: @Save[ref;dc=@initiator.dc] negates 5 ft. push per missile.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvbn2tg02sa03hchbocozol"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "HeVB6RhJ": {
+          "any": true,
+          "label": "Missiles divided among targets",
+          "amount": "floor(@initiator/3)",
+          "attacks": "@amount",
+          "checked": true
+        }
+      }
+    }
+  }
+}

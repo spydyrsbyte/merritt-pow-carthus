@@ -1,0 +1,99 @@
+{
+  "_id": "FBaISPpC8GoD7mQU",
+  "_key": "!items!FBaISPpC8GoD7mQU",
+  "name": "Accursed Sympathy",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fhclv8qDF8JPE8El",
+  "sort": 806000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 8th level, whenever a Blackfire Adept or her called or summoned creature deals hit point damage to a target affected by her blackfire taint, as a swift action she can increase the damage dealt by the attack by 1 hit point per class level. If the target dies, the Blackfire Adept gains temporary hit points equal to 1/2 the target’s total number of Hit Dice. These temporary hit points last 1 hour and do not stack.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Blackfire Adept"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "zPVnEIv2rfdUQ6jK": {
+        "_id": "zPVnEIv2rfdUQ6jK",
+        "name": "The Target Died: Temporary Hit Points",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "jriqgRua": {
+        "_id": "jriqgRua",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "accursedSympathy"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls597vgq08113j6ifv8jc3wr"
+    },
+    "merritt-pow": {
+      "use": {
+        "zPVnEIv2rfdUQ6jK": {
+          "amount": {
+            "min": 1,
+            "max": "40",
+            "label": "half the target's Hit Dice"
+          },
+          "temporary": {
+            "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.grjBYtRUSw07zhfX",
+            "amount": "@amount"
+          }
+        }
+      },
+      "attackOptions": {
+        "more": {
+          "label": "Accursed Sympathy (swift): target with Blackfire Taint",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "spells": true,
+          "target": "blackfireTaint",
+          "damage": "@classLevel"
+        }
+      }
+    }
+  }
+}

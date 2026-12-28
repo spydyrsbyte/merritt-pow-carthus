@@ -1,0 +1,55 @@
+{
+  "_id": "YKmQ1iKCLezSDu87",
+  "_key": "!items!YKmQ1iKCLezSDu87",
+  "name": "Feline Vision",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sYzrDcL8wWTSrZqb",
+  "sort": 4040000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "tag": "medicFelineVision",
+    "description": {
+      "value": "<p>The recipient gains darkvision and a competence bonus on Perception checks: 30 ft. and +4, 60 ft. and +8 when prepared from 10th level, 120 ft. and +12 from 15th.</p>"
+    },
+    "duration": {
+      "units": "round",
+      "value": "10",
+      "end": "initiative"
+    },
+    "changes": {
+      "AYDtSKna": {
+        "_id": "AYDtSKna",
+        "formula": "30 * @item.level + 30 * max(0, @item.level - 2)",
+        "target": "sensedv",
+        "type": "base"
+      },
+      "ayMFBGlu": {
+        "_id": "ayMFBGlu",
+        "formula": "4 * @item.level",
+        "target": "skill.perception",
+        "type": "competence"
+      }
+    },
+    "scriptCalls": {
+      "cBqnxjKC": {
+        "_id": "cBqnxjKC",
+        "name": "Fatigue afterwards",
+        "value": "if (state || !actor?.items.has(item.id)) return;\nconst { buff, rounds, factor } = item.getFlag(\"merritt-pow\", \"aftermath\");\nconst exhausted = actor.statuses.has(\"exhausted\");\nawait game.modules.get(\"merritt-pow\").api.placeBuff({\n  source: actor,\n  target: actor,\n  buff,\n  unique: true,\n  duration: rounds ?? factor * (Number(item.system.duration.value) || 1),\n  conditions: [exhausted ? \"exhausted\" : \"fatigued\"]\n});",
+        "category": "toggle"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "aftermath": {
+        "buff": "Compendium.merritt-pow-carthus.carthus-class-features.Item.GptVstjvCB4sgrtE",
+        "factor": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "_id": "kPYawvWK7UUGbcn1",
+  "_key": "!items!kPYawvWK7UUGbcn1",
+  "name": "Trust Me",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fWA7BjX1bdzkQwuX",
+  "sort": 705000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 7<sup>th</sup> level, the Debtor can beseech the God he is currently Obedient to. Doing so is a move action, and requires that he loudly and proudly pledge himself to the service of that deity. He must then make a Diplomacy check (DC 20 + 10 for each Debt he has with that deity). If he succeeds, he is treated as though he had two additional Debts for the next hour, without incurring any penalties associated with having a higher Debt.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "fHeNHbOLR8GNUfdx": {
+        "_id": "fHeNHbOLR8GNUfdx",
+        "name": "Beseech the God",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d20 + @skills.diplomacy.mod",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "value": "1",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Hk1rtugU": {
+        "_id": "Hk1rtugU",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "trustMe"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "pafnhy4w"
+    },
+    "merritt-pow": {
+      "use": {
+        "fHeNHbOLR8GNUfdx": {
+          "note": "DC 20 + 10 for each debt with that god."
+        }
+      }
+    }
+  }
+}

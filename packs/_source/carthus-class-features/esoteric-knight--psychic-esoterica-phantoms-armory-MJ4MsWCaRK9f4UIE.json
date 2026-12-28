@@ -1,0 +1,81 @@
+{
+  "_id": "MJ4MsWCaRK9f4UIE",
+  "_key": "!items!MJ4MsWCaRK9f4UIE",
+  "name": "Phantom’s Armory",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0k5sKTdMJXI0gtdR",
+  "sort": 6014000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Esoteric Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "E4wFLMjHKViOlBQc": {
+        "_id": "E4wFLMjHKViOlBQc",
+        "name": "Ghost Touch",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "o0YW2LWi": {
+        "_id": "o0YW2LWi",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>By expending a 2nd-level spell slot as a swift action, the esoteric knight can cause her attacks (whether weapon attacks or kinetic blasts) and her armor to be treated as ghost touch weapons and armor for 1 minute, regardless of weapon or armor type or any other abilities modifying the weapons and armor.</p>"
+    },
+    "tag": "psychicEsotericaPhantomsArmory",
+    "tags": [
+      "Psychic Esoterica"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "E4wFLMjHKViOlBQc": {
+          "slot": {
+            "min": "2"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.I77IF3ogtDhqsXZb"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

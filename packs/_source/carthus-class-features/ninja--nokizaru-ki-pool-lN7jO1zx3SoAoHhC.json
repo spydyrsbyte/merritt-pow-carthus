@@ -1,0 +1,72 @@
+{
+  "_id": "lN7jO1zx3SoAoHhC",
+  "_key": "!items!lN7jO1zx3SoAoHhC",
+  "name": "Ki Pool",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xhyHLOTcsG0lRLWA",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "kncHjr5CJ7cW7lux": {
+        "_id": "kncHjr5CJ7cW7lux",
+        "name": "Ki Pool",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "QHWzc3Ec": {
+        "_id": "QHWzc3Ec",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "kiPool",
+    "description": {
+      "value": "<p>A nokizaru gains a ki pool, but has a slightly different selection of ki abilities than standard ninja. A nokizaru cannot spend 1 ki point to make one additional attack at her highest attack bonus when making a full attack. However, nokizaru can use their ki to assist in casting spells. By spending one ki point, a nokizaru may cast a single nokizaru spell without meeting its somatic component.</p><p>This ability is otherwise identical to the ninja ki pool.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "kncHjr5CJ7cW7lux": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "_id": "LkNZowMkVpW4AA7A",
+  "_key": "!items!LkNZowMkVpW4AA7A",
+  "name": "Cloak of Winter's Chill",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DCwuZXcaynEUIKG7",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a free action on his turn, a winterhaunt can shroud himself in a sphere of cold for a number of rounds per day equal to 3 + his level + his Charisma modifier. While cloaked in winter's chill, the winterhaunt gleams with a frosty radiance that is both alluring and terrifying. He gains a +2 profane bonus on Will saving throws and all Charisma-based checks, including all Charisma-based skills and rebuke or command undead checks.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Winterhaunt"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "6Raa879hFmU9homE": {
+        "_id": "6Raa879hFmU9homE",
+        "name": "Shroud Yourself in Cold",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      },
+      "pbDAYvHgNlUzL0RW": {
+        "_id": "pbDAYvHgNlUzL0RW",
+        "name": "End the Cloak",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "0KNawUZs": {
+        "_id": "0KNawUZs",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @class.unlevel + @abilities.cha.mod)"
+    },
+    "tag": "cloakOfWintersChill"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8h2fgv017l3j6inh60xrjc"
+    },
+    "merritt-pow": {
+      "use": {
+        "6Raa879hFmU9homE": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.WY7dAEl9qKseoJHT",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "pbDAYvHgNlUzL0RW": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.WY7dAEl9qKseoJHT"
+          ]
+        }
+      }
+    }
+  }
+}

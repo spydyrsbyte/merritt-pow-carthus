@@ -1,0 +1,55 @@
+{
+  "_id": "YL9BuhEZPsiPEvHD",
+  "_key": "!items!YL9BuhEZPsiPEvHD",
+  "name": "Phrenic Pool",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "nXkxDtv00CSwqwUH",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A psychic has a pool of supernatural mental energy that she can draw upon to manipulate psychic spells as she casts them. The maximum number of points in a psychic’s phrenic pool is equal to 1/2 her psychic level + her Wisdom or Charisma modifier, as determined by her psychic discipline. The phrenic pool is replenished each morning after 8 hours of rest or meditation; these hours don’t need to be consecutive. The psychic might be able to recharge points in her phrenic pool in additional circumstances dictated by her psychic discipline. Points gained in excess of the pool’s maximum are lost.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Psychic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, floor(@class.unlevel / 2) + max(@abilities.wis.mod * @dFlags.disciplineAbility.wis, @abilities.cha.mod * @dFlags.disciplineAbility.cha))"
+    },
+    "tag": "phrenicPool",
+    "actions": {
+      "tr7vyevvpam9e0lw": {
+        "_id": "tr7vyevvpam9e0lw",
+        "activation": {
+          "type": "special",
+          "unchained": {
+            "type": "special"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {}
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8klqxu0dpc3j6ibl23kht0"
+    }
+  }
+}

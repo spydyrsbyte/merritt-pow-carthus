@@ -1,0 +1,80 @@
+{
+  "_id": "Cbdta1Di1x70FzUs",
+  "_key": "!items!Cbdta1Di1x70FzUs",
+  "name": "Domain Specialization (Knowledge)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kmkVWiqcTOm4Umcp",
+  "sort": 6020000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Divine Scion Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "a8sGbePESx6IPemx": {
+        "target": "skill.knowledge.arcana",
+        "text": "+4 sacred with one Knowledge skill of your choice"
+      }
+    },
+    "actions": {
+      "GvjN4BopYEHW76LS": {
+        "_id": "GvjN4BopYEHW76LS",
+        "name": "Identify",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "JAMhnHTt": {
+        "_id": "JAMhnHTt",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "3"
+    },
+    "tag": "domainSpecializationKnowledge",
+    "description": {
+      "value": "<p>identify 3/day; +4 on Knowledge checks (choose one)</p>"
+    },
+    "tags": [
+      "Domain Specialization"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "GvjN4BopYEHW76LS": {
+          "note": "Caster level [[@attributes.hd.total]]."
+        }
+      }
+    }
+  }
+}

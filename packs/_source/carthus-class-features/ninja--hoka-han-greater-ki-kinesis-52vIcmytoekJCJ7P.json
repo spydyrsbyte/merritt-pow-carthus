@@ -1,0 +1,73 @@
+{
+  "_id": "52vIcmytoekJCJ7P",
+  "_key": "!items!52vIcmytoekJCJ7P",
+  "name": "Greater Ki Kinesis",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YH12UZb9Y5S6EWHw",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "4NB6TLDt2pCwu83d": {
+        "_id": "4NB6TLDt2pCwu83d",
+        "name": "Greater Ki Kinesis",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "XudhU7Va": {
+        "_id": "XudhU7Va",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "greaterKiKinesis",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 10th level, when a hoka-han uses her ki kinesis ability to add an infusion wild talent to her fire blast, she can apply one form infusion and one substance infusion to her fire blast. When doing so, she expends 4 ki points from her ki pool, plus an additional number of ki points equal to the combined burn cost of both infusions.</p><p><em>This ability replaces the ninja trick gained at 10th level.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "4NB6TLDt2pCwu83d": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 4
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "_id": "yrYqas7efRXSFo7U",
+  "_key": "!items!yrYqas7efRXSFo7U",
+  "name": "Warrior of the Court",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xUFOYfugGknmm7b9",
+  "sort": 406000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A rajah is a warrior of both steel and words. At 4th level, the rajah selects two of their class skills, gaining a +2 bonus to these skills. These chosen skills become the rajah's courtly skills.</p><p>At 8th level, whenever the rajah makes a skill check with one of their courtly skills, they may choose to treat the results of the d20 roll as if they had rolled an 11 twice per day. This ability may be used after the roll is made but before the results are revealed, allowing the rajah to potentially change the results of their roll.</p><p>At 12th level, the rajah may select another class skill to add to their list of courtly skills, and increase the bonus granted to their courtly skills to +3.</p><p>At 16th level, whenever the rajah makes a skill check with one of their courtly skills, they may choose to treat the results of the d20 roll as if they had rolled a 15 once per day. This ability may be used after the roll is made but before the results are revealed, allowing the rajah to potentially change the results of their roll.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Rajah"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "NRVLMaD7CwNmR42n": {
+        "_id": "NRVLMaD7CwNmR42n",
+        "name": "Treat the Roll as 11",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0",
+          "self": {
+            "value": 1,
+            "maxFormula": "2 * gte(@class.unlevel, 8)",
+            "per": "day"
+          }
+        }
+      },
+      "nqfGb01CBpCODhoB": {
+        "_id": "nqfGb01CBpCODhoB",
+        "name": "Treat the Roll as 15",
+        "sort": 100000,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0",
+          "self": {
+            "value": 1,
+            "maxFormula": "gte(@class.unlevel, 16)",
+            "per": "day"
+          }
+        }
+      }
+    },
+    "scriptCalls": {
+      "fTiDLd4q": {
+        "_id": "fTiDLd4q",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "warriorOfTheCourt"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ubabug7h"
+    },
+    "merritt-pow": {
+      "use": {
+        "NRVLMaD7CwNmR42n": {
+          "level": 8
+        },
+        "nqfGb01CBpCODhoB": {
+          "level": 16
+        }
+      }
+    },
+    "merritt-qol": {
+      "picks": [
+        {
+          "id": "GJChXJEFJL25LLur",
+          "level": 4,
+          "name": "Courtly Skill",
+          "filters": {
+            "tag": [
+              "Warrior of the Court"
+            ],
+            "class": [
+              "Rajah"
+            ],
+            "pack": [
+              "merritt-pow-carthus.carthus-class-features"
+            ]
+          }
+        },
+        {
+          "id": "tEmlmQEI7Pz5CdvS",
+          "level": 4,
+          "name": "Courtly Skill",
+          "filters": {
+            "tag": [
+              "Warrior of the Court"
+            ],
+            "class": [
+              "Rajah"
+            ],
+            "pack": [
+              "merritt-pow-carthus.carthus-class-features"
+            ]
+          }
+        },
+        {
+          "id": "yJKuq5l5M4M0lfR1",
+          "level": 12,
+          "name": "Courtly Skill",
+          "filters": {
+            "tag": [
+              "Warrior of the Court"
+            ],
+            "class": [
+              "Rajah"
+            ],
+            "pack": [
+              "merritt-pow-carthus.carthus-class-features"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

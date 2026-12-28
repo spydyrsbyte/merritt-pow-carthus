@@ -1,0 +1,131 @@
+{
+  "_id": "UGLHMb6ZGz4FJRee",
+  "_key": "!items!UGLHMb6ZGz4FJRee",
+  "name": "Acquire Enchantment",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "AzG5FvS4KKRlZR55",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "abjurant-champion",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Abjurant Champion (Boost)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Prerequisites</strong> None</p>\n<p><strong>Initiation Action</strong> 1 Swift Action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> Self</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>When you initiate this maneuver, choose a magic item currently affecting you. You deactivate that item for 1 round, gaining no benefits from it as if it had been suppressed by a <em>dispel magic</em> spell; however, you gain a +1 bonus to attack rolls and +1d4 bonus melee damage for 1 round.</p><p>At 5th level and every 5 levels after you may deactivate an additional item to increase the bonuses by +1 and +1d4 respectively.</p>",
+      "summary": "Deactivate a magic item to gain a bonus to hit and damage for a round."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "hFF3setxXswz4Vze": {
+        "_id": "hFF3setxXswz4Vze",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "Self"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "bdPPpoBl": {
+        "name": "Acquire Enchantment, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Acquire Enchantment",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "onVTIa9j": {
+                  "label": "Magic items deactivated",
+                  "amount": "1+floor(@initiator/5)",
+                  "attack": "@amount",
+                  "dice": {
+                    "count": "(@amount)",
+                    "size": "4"
+                  },
+                  "types": [
+                    "mwak"
+                  ],
+                  "checked": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "g6ktdx7r"
+    },
+    "merritt-pow": {}
+  }
+}

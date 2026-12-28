@@ -1,0 +1,80 @@
+{
+  "_id": "VXOZqNbs9Rcai4Dl",
+  "_key": "!items!VXOZqNbs9Rcai4Dl",
+  "name": "Melody of Surrender",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6230000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "MnPZR3hSX0LyKeBX": {
+        "_id": "MnPZR3hSX0LyKeBX",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "see text"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Will (see text)"
+        }
+      }
+    },
+    "scriptCalls": {
+      "qG9DcDN1": {
+        "_id": "qG9DcDN1",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Melody of Surrender (Sing, Wind)</strong></p><p>This gentle, relaxing tune makes its listeners calm and receptive.</p><p>Prerequisite: Perform (sing) or Perform (wind instruments) 4 ranks.</p><p>Cost: Feat or 2nd-level bard spell known.</p><p>Effect: This lilting tune is soothing and repetitive. When you activate the performance, choose one creature per bard level within close range. Any targeted creature must succeed at a Will save or take a –2 penalty on saving throws against enchantment effects and on Sense Motive checks. This effect lasts for as long as you maintain the performance.</p><p>Although this performance does have words, it is not a language-dependent effect.</p><p>Use: 1 bardic performance round per round.</p><p>Action: 1 round.</p>"
+    },
+    "tag": "masterpieceMelodyOfSurrender",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "MnPZR3hSX0LyKeBX": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 1
+          },
+          "note": "Action: 1 round."
+        }
+      }
+    }
+  }
+}

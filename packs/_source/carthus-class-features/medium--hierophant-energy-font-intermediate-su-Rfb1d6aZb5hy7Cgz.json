@@ -1,0 +1,74 @@
+{
+  "_id": "Rfb1d6aZb5hy7Cgz",
+  "_key": "!items!Rfb1d6aZb5hy7Cgz",
+  "name": "Energy Font (Intermediate, Su)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "JHK6vRHEVhpNGyFM",
+  "sort": 6022000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Medium"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "description": {
+      "value": "<p>You can channel energy a number of times per day equal to 1 + your Charisma modifier. Choose whether you channel positive or negative energy each time you contact a hierophant spirit; this choice must match the spirit’s faith. If you choose positive energy, add cure spells of each level you can cast from the cleric list to your medium spell list and spells known. Otherwise, add inflict spells in the same way. These spells count as divine, as in the divine surge spirit power.</p>"
+    },
+    "actions": {
+      "xulml2dqe7a7xk5j": {
+        "_id": "xulml2dqe7a7xk5j",
+        "actionType": "heal",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2))d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "personal"
+        },
+        "sort": 0,
+        "target": {
+          "value": "30-ft. radius burst"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "1 + @abilities.cha.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "hierophantEnergyFontIntermediateSu",
+    "tags": [
+      "Hierophant"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

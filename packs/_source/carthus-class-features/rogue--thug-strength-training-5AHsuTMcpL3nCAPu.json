@@ -1,0 +1,46 @@
+{
+  "_id": "5AHsuTMcpL3nCAPu",
+  "_key": "!items!5AHsuTMcpL3nCAPu",
+  "name": "Strength Training",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "rLCh4PRBMJQwDrcO",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Rogue"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "strengthTraining",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 1st level, a thug adds her Strength bonus (if any) on all Fortitude saves that she makes, up to a maximum of her rogue level. At 3rd level, 11th level, and 19th level, the thug gains a bonus feat, chosen from the following list: Cleave, Cleaving Finish, Dazing Assault, Furious Focus, Great Cleave, Improved Cleaving Finish, or Stunning Assault. She must meet the feat’s prerequisites, if any. This ability replaces finesse training.</p>"
+    },
+    "changes": {
+      "mX95kQTI": {
+        "_id": "mX95kQTI",
+        "formula": "min(@class.unlevel, max(0, @abilities.str.mod))",
+        "target": "fort",
+        "type": "untyped"
+      },
+      "GxRwKDcL": {
+        "_id": "GxRwKDcL",
+        "formula": "gte(@class.unlevel, 3) + gte(@class.unlevel, 11) + gte(@class.unlevel, 19)",
+        "target": "bonusFeats",
+        "type": "untyped"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

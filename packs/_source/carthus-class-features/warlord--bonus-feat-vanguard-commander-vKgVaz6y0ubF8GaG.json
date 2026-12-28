@@ -1,0 +1,43 @@
+{
+  "_id": "vKgVaz6y0ubF8GaG",
+  "_key": "!items!vKgVaz6y0ubF8GaG",
+  "name": "Bonus Feat (Vanguard Commander)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Wq0s09CF9qafR56W",
+  "sort": 103000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 1st level and at 6th level, and then every four levels after, the warlord gains a bonus combat feat or teamwork feat of his choosing. The warlord must qualify for the feat before selecting it.</p><p><strong>Vanguard Commander:</strong> not gained at level 1.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Warlord"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "SMDk29PL": {
+        "_id": "SMDk29PL",
+        "formula": "max(0, 1 + max(0, floor((@class.unlevel - 2) / 4)) - gte(@class.unlevel, 1))",
+        "target": "bonusFeats",
+        "type": "untyped"
+      }
+    },
+    "tag": "bonusFeat"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cly10d93i0dhc3j6i4oq1gz95"
+    }
+  }
+}

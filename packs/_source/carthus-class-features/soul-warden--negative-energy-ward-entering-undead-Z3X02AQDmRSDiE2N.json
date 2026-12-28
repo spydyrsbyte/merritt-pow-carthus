@@ -1,0 +1,92 @@
+{
+  "_id": "Z3X02AQDmRSDiE2N",
+  "_key": "!items!Z3X02AQDmRSDiE2N",
+  "name": "Negative Energy Ward: Entering Undead",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "6SIvoxhVUv0Tif5Q",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Soul Warden"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "7dmR8UbMq42jkBtx": {
+        "_id": "7dmR8UbMq42jkBtx",
+        "name": "Harm an Entering Undead",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "an undead that enters the ward"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + @class.unlevel",
+          "description": "negates"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "3d6",
+              "types": [
+                "positive"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "FDFh4cvn": {
+        "_id": "FDFh4cvn",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "negativeEnergyWardEnteringUndead",
+    "description": {
+      "value": "<p>An undead with Hit Dice of at least your caster level that enters the ward makes a Will save or takes 3d6 points of positive energy damage and is staggered for 1d4 rounds.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "7dmR8UbMq42jkBtx": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.TaBgGZA8DrE8jz1n",
+              "level": "@classLevel",
+              "duration": "1d4"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

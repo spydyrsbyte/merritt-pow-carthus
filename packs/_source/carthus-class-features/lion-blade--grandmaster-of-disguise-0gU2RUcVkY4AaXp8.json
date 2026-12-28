@@ -1,0 +1,80 @@
+{
+  "_id": "0gU2RUcVkY4AaXp8",
+  "_key": "!items!0gU2RUcVkY4AaXp8",
+  "name": "Grandmaster of Disguise",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "t5ok615EX1vCag9V",
+  "sort": 912000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 9th level, a Lion Blade can improvise a disguise using materials on hand that is as effective as one crafted using an actual disguise kit. She gains a +2 circumstance bonus on Disguise checks (this does not stack with the bonus from an actual disguise kit). She can attempt a Disguise check at a –20 penalty to create a disguise as a full-round action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Lion Blade"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "8rnOBmw0o7fFW9i8": {
+        "target": "skill.disguise",
+        "text": "+2 circumstance with materials at hand (does not stack with a disguise kit)."
+      }
+    },
+    "actions": {
+      "pG2Bt6QsEuvmhVp4": {
+        "_id": "pG2Bt6QsEuvmhVp4",
+        "name": "Create a Disguise at Once",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "UgUHvfOR": {
+        "_id": "UgUHvfOR",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "grandmasterOfDisguise"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5joyfb0ggp3j6ixw0kdt60"
+    },
+    "merritt-pow": {
+      "use": {
+        "pG2Bt6QsEuvmhVp4": {
+          "note": "Disguise check with a -20 penalty."
+        }
+      }
+    }
+  }
+}

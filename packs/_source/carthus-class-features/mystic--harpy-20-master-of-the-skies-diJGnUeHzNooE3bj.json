@@ -1,0 +1,68 @@
+{
+  "_id": "diJGnUeHzNooE3bj",
+  "_key": "!items!diJGnUeHzNooE3bj",
+  "name": "Master of the Skies",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5276000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 20th level, when bloodraging, you can command the winds themselves to defend you. You gain the effects of winds of vengeance constantly, though you may activate or deactivate this ability as a free action. In addition, you can gain access to your wings even while you are not bloodraging.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "xificAHG": {
+        "_id": "xificAHG",
+        "formula": "ifelse(gte(@class.unlevel, 16), 60, 60)",
+        "target": "flySpeed",
+        "type": "base"
+      },
+      "HZTedUnO": {
+        "_id": "HZTedUnO",
+        "formula": "max(ifelse(gte(@class.unlevel, 16), 1, 0), @movement.fly.maneuverability)",
+        "target": "flyManeuverability",
+        "type": "untyped",
+        "operator": "set",
+        "priority": -1
+      }
+    },
+    "contextNotes": {
+      "tW6W6GMLkH5H5CuS": {
+        "target": "ac",
+        "text": "While bloodraging: effects of winds of vengeance."
+      }
+    },
+    "tags": [
+      "Capstone (Mystic)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.FmbY7nMWUOTADsHd"
+        ],
+        "not": []
+      }
+    }
+  }
+}

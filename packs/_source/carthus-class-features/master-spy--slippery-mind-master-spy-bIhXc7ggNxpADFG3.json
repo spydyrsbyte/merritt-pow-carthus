@@ -1,0 +1,73 @@
+{
+  "_id": "bIhXc7ggNxpADFG3",
+  "_key": "!items!bIhXc7ggNxpADFG3",
+  "name": "Slippery Mind (Master Spy)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "8X5K0MzHKEI0b93P",
+  "sort": 512000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, a master spy can slip away from mental control. This functions as the rogue advanced talent of the same name. If the spy has the slippery mind ability from another class, these abilities stack, but she can still only use slippery mind once per round.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Master Spy"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "YyMCSuo67UvBHd39": {
+        "_id": "YyMCSuo67UvBHd39",
+        "name": "Second Save against Mental Control",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "bdTCX5TP": {
+        "_id": "bdTCX5TP",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "slipperyMind"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5o7fjm0bja3j6io2kc2fii"
+    },
+    "merritt-pow": {
+      "use": {
+        "YyMCSuo67UvBHd39": {
+          "note": "1 round later at the same DC; once a round."
+        }
+      }
+    }
+  }
+}

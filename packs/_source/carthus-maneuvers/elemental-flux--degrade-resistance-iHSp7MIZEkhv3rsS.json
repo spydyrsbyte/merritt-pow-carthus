@@ -1,0 +1,125 @@
+{
+  "_id": "iHSp7MIZEkhv3rsS",
+  "_key": "!items!iHSp7MIZEkhv3rsS",
+  "name": "Degrade Resistance",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "vriO8eMaOg4CTgmd",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "elemental-flux",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Elemental Flux (Boost)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>As a disciple of the Elemental Flux, you understand how to use elements to assault those normally resistant to them. When you initiate this boost, your attacks ignore the first 10 points of energy resistance to your active element for one round. The amount of resistance you ignore increases by +5 for every 4 Initiator Levels you possess beyond 4th.</p><p><strong>Animus augmentation: </strong></p><ul><li>Forceful Pierce (variable Animus): For each Animus spent on this augment, your attacks and maneuvers ignore 5 more points of energy resistance.</li><li>Pierce Immunity (2 Animus): Your attacks partially bypass Immunity, dealing half their damage to the target instead.</li><li>Greater Pierce Immunity (3 Animus): Your attacks fully bypass Immunity, dealing damage to the target as if it didn’t have immunity..</li></ul>",
+      "summary": "Your attacks for one round ignore 10 points of energy resistance of your active element’s associated energy type."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "@animusCap",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "eyBecxPm7tFIYGGN": {
+        "_id": "eyBecxPm7tFIYGGN",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "0C42VGQY": {
+        "name": "Degrade Resistance, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Degrade Resistance",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "wI7bh97U": {
+                  "weaponOnly": true,
+                  "always": true,
+                  "quiet": true,
+                  "note": "ignores [[10+5*max(0,floor((@initiator-4)/4))]] points of resistance to the active element (+5 per point of animus)",
+                  "label": "Degrade Resistance"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvbmfiy02r103hcp3jazpuh"
+    },
+    "merritt-pow": {}
+  }
+}

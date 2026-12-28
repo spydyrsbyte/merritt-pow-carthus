@@ -1,0 +1,70 @@
+{
+  "_id": "QF7GwXql2HhFY8Ry",
+  "_key": "!items!QF7GwXql2HhFY8Ry",
+  "name": "Glyph of Air",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Rl2IzMpuyddIieDM",
+  "sort": 4001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "tag": "glyphOfAir",
+    "description": {
+      "value": "<p>The glyph of air fills the mystic’s allies with energy and speed.</p><p><strong>At 3rd level:</strong> all movement speeds possessed by each ally under the effect of the glyph gain a +10-foot enhancement bonus to speed. In addition allies may choose to make one turn of up to 90 degrees while making charge attacks.</p><p><strong>At 8th level:</strong> this enhancement bonus to movement speed increases to 30 feet, and they may make Acrobatics checks to jump as if they had a running start.</p><p><strong>At 13th level:</strong> allies affected by the glyph of air gain the ability to move up to 30 feet as a swift action. This movement provokes attacks of opportunity as normal. See Rules Updates for information of full attacking after movement.</p><p><strong>At 19th level:</strong> whenever one of the mystic’s allies uses the glyph of air’s swift action movement ability, they can make a single attack with a weapon they are wielding at their highest base attack bonusat any point during this movement.</p>"
+    },
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "changes": {
+      "0H4PBtTU": {
+        "_id": "0H4PBtTU",
+        "formula": "min(1, @movement.land.base) * ifelse(gte(@item.level, 8), 30, 10)",
+        "target": "landSpeed",
+        "type": "enh"
+      },
+      "kR6D3B4f": {
+        "_id": "kR6D3B4f",
+        "formula": "min(1, @movement.climb.base) * ifelse(gte(@item.level, 8), 30, 10)",
+        "target": "climbSpeed",
+        "type": "enh"
+      },
+      "FeUr5B8e": {
+        "_id": "FeUr5B8e",
+        "formula": "min(1, @movement.swim.base) * ifelse(gte(@item.level, 8), 30, 10)",
+        "target": "swimSpeed",
+        "type": "enh"
+      },
+      "I3ubEzu6": {
+        "_id": "I3ubEzu6",
+        "formula": "min(1, @movement.burrow.base) * ifelse(gte(@item.level, 8), 30, 10)",
+        "target": "burrowSpeed",
+        "type": "enh"
+      },
+      "fbx2TKys": {
+        "_id": "fbx2TKys",
+        "formula": "min(1, @movement.fly.base) * ifelse(gte(@item.level, 8), 30, 10)",
+        "target": "flySpeed",
+        "type": "enh"
+      }
+    },
+    "contextNotes": {
+      "jQzPOMxHCZYPn3xw": {
+        "target": "skill.acrobatics",
+        "text": "Jumps as if with a running start."
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "levelNeeded": {
+        "jQzPOMxHCZYPn3xw": 8
+      }
+    }
+  }
+}

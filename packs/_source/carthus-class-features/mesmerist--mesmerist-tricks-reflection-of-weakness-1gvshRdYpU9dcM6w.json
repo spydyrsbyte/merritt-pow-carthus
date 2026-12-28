@@ -1,0 +1,95 @@
+{
+  "_id": "1gvshRdYpU9dcM6w",
+  "_key": "!items!1gvshRdYpU9dcM6w",
+  "name": "Reflection of Weakness",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AWWWuHSaaTrW4SAq",
+  "sort": 6022000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "CZCEpenSlEH6syjd": {
+        "target": "attack",
+        "text": "Reflection of Weakness: The mesmerist can trigger this trick when an attack or spell used by an enemy causes the subject to take ability damage, ability drain, bleed damage, or a minor or moderate condition listed under the touch treatment class feature."
+      }
+    },
+    "actions": {
+      "iRClQ1x5Y7vr88dg": {
+        "_id": "iRClQ1x5Y7vr88dg",
+        "name": "Implant",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "Bkaf4HzEDY1MJuwN": {
+        "_id": "Bkaf4HzEDY1MJuwN",
+        "name": "Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the subject of the trick"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "UDMqxVFX": {
+        "_id": "UDMqxVFX",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Psychic feedback causes an enemy to suffer from the same weakening effect it imposes on the subject. The mesmerist can trigger this trick when an attack or spell used by an enemy causes the subject to take ability damage, ability drain, bleed damage, or a minor or moderate condition listed under the touch treatment class feature. If the trick is triggered by ability damage, ability drain, or bleed damage, the amount of damage or drain the subject takes is reduced by 2 points (to a minimum of 0 points), and the creature that made the attack or cast the spell takes 2 points of ability damage to an ability score of the mesmerist’s choice. The monster can attempt a Will save to negate the ability damage. This ability can be used if the attacker inflicts a curse, disease, or poison that deals ability damage or drain, but only if it deals that damage immediately, with no onset time. If the trick is triggered by the subject gaining a condition, the subject is still affected by the condition, but the attacker takes a condition of the mesmerist’s choice for 1 round. This condition must come from the minor condition or moderate condition lists of the touch treatment class feature. The enemy can attempt a Will save to avoid gaining the condition. The mesmerist doesn’t need to have touch treatment to select or use this trick.</p>"
+    },
+    "tag": "mesmeristTricksReflectionOfWeakness",
+    "tags": [
+      "Mesmerist Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "iRClQ1x5Y7vr88dg": {
+          "spend": {
+            "tag": "mesmeristTricks",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

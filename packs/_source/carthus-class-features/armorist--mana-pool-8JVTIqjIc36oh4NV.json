@@ -1,0 +1,62 @@
+{
+  "_id": "8JVTIqjIc36oh4NV",
+  "_key": "!items!8JVTIqjIc36oh4NV",
+  "name": "Mana Pool",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "p1TZ3CoAippRMFMW",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>An armorist has a small reservoir of energy she can call on to create truly wonderous effects, called a mana pool. This pool contains a number of spell points equal to her class level + her Int modifier. This pool replenishes once per day after roughly 8 hours of rest.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Armorist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "kfHlANLjuP1mHCFA": {
+        "_id": "kfHlANLjuP1mHCFA",
+        "name": "Mana Pool",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "@class.unlevel + @abilities.int.mod"
+    },
+    "tag": "manaPool"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "l6f4r8a0"
+    }
+  }
+}

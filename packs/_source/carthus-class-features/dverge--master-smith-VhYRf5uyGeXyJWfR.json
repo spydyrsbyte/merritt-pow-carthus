@@ -1,0 +1,54 @@
+{
+  "_id": "VhYRf5uyGeXyJWfR",
+  "_key": "!items!VhYRf5uyGeXyJWfR",
+  "name": "Master Smith",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "bKLsmQnFr81gU83N",
+  "sort": 202000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Starting at 2nd level you add your Dverge class level as a racial bonus to all Craft checks; this stacks with any bonus from your racial traits. Also add half your Dverge level as a racial bonus to all checks you make to create magic items. When crafting items, you spend 10% less gold for raw materials. You also require 50% less time to create those items (this does not stack with any other time reducers). </p>"
+    },
+    "associations": {
+      "classes": [
+        "Dverge"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "ij9nlTNi": {
+        "_id": "ij9nlTNi",
+        "formula": "@class.unlevel",
+        "target": "skill.craft",
+        "type": "racial"
+      }
+    },
+    "contextNotes": {
+      "tPczlDGGf49Dw7aN": {
+        "target": "skill.spellcraft",
+        "text": "+[[floor(@class.unlevel / 2)]] racial to create magic items"
+      },
+      "P6h9hcREizTBeZB6": {
+        "target": "skill.craft",
+        "text": "+[[floor(@class.unlevel / 2)]] racial more to create magic items"
+      }
+    },
+    "tag": "masterSmith"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clwietemh017k3j6fgvtp7yk7"
+    }
+  }
+}

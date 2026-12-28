@@ -1,0 +1,123 @@
+{
+  "_id": "swdYKNDAQK8iDoDS",
+  "_key": "!items!swdYKNDAQK8iDoDS",
+  "name": "Solar Meteor Blow",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "GjNjrUysnldRtNfh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "solar-wind",
+    "level": 6,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Solar Wind (Strike)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> Two Solar Wind maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Ranged attack</p>\n<p><strong>Target</strong> One creature or space, then a 15-ft. radius for the air blast</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>The disciple of the Solar Wind wraps the force of a hurricane around his weapon before launching it high into the air to have it crash down amongst his enemies, scattering them to the ground. </p><p>The initiator makes a ranged attack that deals an additional 4d6 fire damage which increases by 1d6 at 15th and 18th level. If the attack hits every creature within a 15ft takes this bonus fire damage, is knocked prone, and is dazzled for 1d4 rounds. A fortitude save halves the damage on secondary targets and negates both the dazzled condition and being knocked prone. The initial target of the strike suffers a -4 penalty to this save.</p><p>For every 4 Initiator Levels beyond 12, you may increase the radius of this burst by 5 feet.</p>",
+      "summary": "High fired shot that when it lands on target inflicting damage and creates a massive gust of wind capable of knocking surrounding foes down."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "ranged",
+      "attackBonus": "",
+      "damage": "(4+gte(@initiator.level, 15)+gte(@initiator.level, 18))d6",
+      "damageTypes": [
+        "fire"
+      ],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "fort",
+        "dc": "",
+        "description": "half, negates prone and dazzled (the target takes -4)"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "Ms43MSpz": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Solar Meteor Blow)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "kM9xG8Pd": {
+        "name": "Dazzled, 1d4 rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Dazzled (Solar Meteor Blow)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d4",
+              "end": "initiative"
+            },
+            "conditions": [
+              "dazzled"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "jQLjFNUl": {
+        "text": "Creatures within [[15+5*max(0,floor((@initiator.level-12)/4))]] ft.: [[(4+gte(@initiator.level,15)+gte(@initiator.level,18))d6]] fire damage.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnu3a0t800ge03hcwwh6i21m"
+    },
+    "merritt-pow": {}
+  }
+}

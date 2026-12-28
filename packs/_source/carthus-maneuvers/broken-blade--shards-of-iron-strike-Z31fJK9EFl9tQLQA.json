@@ -1,0 +1,92 @@
+{
+  "_id": "Z31fJK9EFl9tQLQA",
+  "_key": "!items!Z31fJK9EFl9tQLQA",
+  "name": "Shards of Iron Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "4tRy5goo6gg8Ra3B",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "broken-blade",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Broken Blade (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>By mimicking the speed and piercing power of the legendary shattered blade of the founder of this discipline, the disciple makes a hard jabbing strike at his opponent’s vulnerable spots for maximum pain. </p><p>The initiator makes an attack against his target foe that deals +1d4 damage for every 3 initiator levels they possess.</p><p>At Initiator Level 7 this damage increases to +3d4, +1d4 per 2 Initiator Levels beyond 6.</p><p>At Initiator Level 14 this damage increases to +8d4, +2d4 per 3 Initiator Levels beyond 12.</p><p><strong>Close Quarters</strong>: The target must make a Fortitude save. If they fail, they become Staggered for 1 round.</p>",
+      "summary": "A piercing strike that potentially staggers an opponent with pain."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(floor(@initiator.level/3)*(1-gte(@initiator.level, 7))+(3+floor((@initiator.level-6)/2))*gte(@initiator.level, 7)*(1-gte(@initiator.level, 14))+(8+2*floor((@initiator.level-12)/3))*gte(@initiator.level, 14))d4",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "fort",
+        "dc": "",
+        "description": "Close Quarters: negates"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "THak1HB0": {
+        "name": "Staggered, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Staggered (Shards of Iron Strike)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "staggered"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnubjvqz01k203hc2slvpjb8"
+    },
+    "merritt-pow": {}
+  }
+}

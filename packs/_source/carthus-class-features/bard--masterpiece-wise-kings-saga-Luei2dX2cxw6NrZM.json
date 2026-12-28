@@ -1,0 +1,74 @@
+{
+  "_id": "Luei2dX2cxw6NrZM",
+  "_key": "!items!Luei2dX2cxw6NrZM",
+  "name": "Wise King’s Saga",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6076000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "dFKDGFt5m68FiilD": {
+        "_id": "dFKDGFt5m68FiilD",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "HInZiGjU": {
+        "_id": "HInZiGjU",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Wise King’s Saga (Oratory, Sing)</strong></p><p>Your saga magically weaves the counsel of sagacious ancestors into the telling.</p><p>Prerequisite: Perform (oratory) or Perform (sing) 15 ranks.</p><p>Cost: Feat or 5th-level bard spell known.</p><p>Effect: You begin an epic tale of kings and queens in ages past, recounting their lineages and sage deeds. The epic has no fixed form and has substantial room for improvisation; many bards include tales of their own wise ancestors, or the ancestors of noteworthy members of their audience. When you activate the performance, one target creature other than you within close range (25 feet + 5 feet/2 levels) gains the benefit of a commune spell. You must continue the performance for the target to receive answers, as your retelling is magically guided to include relevant responses. If you cease the performance before the target has asked all of its questions, or if you run out of bardic performance rounds, any remaining questions are lost.</p><p>Use: 10 bardic performance rounds, plus 1 bardic performance round per question.</p><p>Action: 10 minutes</p>"
+    },
+    "tag": "masterpieceWiseKingsSaga",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "dFKDGFt5m68FiilD": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 10
+          },
+          "note": "Action: 10 minutes."
+        }
+      }
+    }
+  }
+}

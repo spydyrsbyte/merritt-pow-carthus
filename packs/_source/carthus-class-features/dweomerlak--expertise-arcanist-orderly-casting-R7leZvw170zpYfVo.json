@@ -1,0 +1,74 @@
+{
+  "_id": "R7leZvw170zpYfVo",
+  "_key": "!items!R7leZvw170zpYfVo",
+  "name": "Orderly Casting",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6056000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "qARZ438C": {
+        "_id": "qARZ438C",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The arcanist can tie her spells to the rigid order of Axis, giving them predictable results. As a swift action, she can spend 1 point from her arcane reservoir. For the next minute, her spells deal damage as if she had rolled exactly average on all of the dice, rounded down. To find the average, treat the arcanist as if she had rolled 2-1/2 on all d4s, 3-1/2 on all d6s, 4-1/2 on all d8s, 5-1/2 on all d10s, and 6-1/2 on all d12s. For example, if a 3rd-level arcanist used this exploit and cast burning hands, the spell would deal a total of 7 points of damage.</p>"
+    },
+    "actions": {
+      "rh340j1rlydznf0x": {
+        "_id": "rh340j1rlydznf0x",
+        "activation": {
+          "type": "swift",
+          "unchained": {
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "minute",
+          "value": "1"
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "arcanistExploitsOrderlyCasting",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "rh340j1rlydznf0x": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

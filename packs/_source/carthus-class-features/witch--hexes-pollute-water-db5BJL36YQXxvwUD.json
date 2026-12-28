@@ -1,0 +1,90 @@
+{
+  "_id": "db5BJL36YQXxvwUD",
+  "_key": "!items!db5BJL36YQXxvwUD",
+  "name": "Pollute Water",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "R9gj512tt4EGtdWK",
+  "sort": 6058000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Witch"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The witch can corrupt bodies of water with foul energies. This functions as the blight hex, except it affects only either an area of standing water or a creature with the aquatic or water subtype. A creature of any type that drinks water from a polluted area or swims in the area must succeed at a Fortitude saving throw or become nauseated for 1d3 rounds and afflicted as if blighted with the blight hex curse. A creature that succeeds at this saving throw is immune to the effects of polluted water from this area for 24 hours. Polluted water does not quench thirst.</p>"
+    },
+    "actions": {
+      "CgEuiIY8vy6O827i": {
+        "_id": "CgEuiIY8vy6O827i",
+        "ability": {
+          "critMult": 2,
+          "critRange": 20
+        },
+        "actionType": "msak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "name": "Creature",
+        "range": {
+          "units": "touch"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Will negates",
+          "type": "will"
+        },
+        "sort": 0,
+        "target": {
+          "value": "creature touched"
+        },
+        "touch": true,
+        "uses": {}
+      },
+      "EZJDZ0IV8bTtn9g6": {
+        "_id": "EZJDZ0IV8bTtn9g6",
+        "activation": {
+          "type": "round",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "area": "radius of 10 ft per level",
+        "duration": {
+          "units": "seeText"
+        },
+        "name": "Area",
+        "range": {
+          "units": "touch"
+        },
+        "sort": 100000,
+        "target": {
+          "value": "area"
+        },
+        "uses": {}
+      }
+    },
+    "tag": "hexesPolluteWater",
+    "tags": [
+      "Hexes"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

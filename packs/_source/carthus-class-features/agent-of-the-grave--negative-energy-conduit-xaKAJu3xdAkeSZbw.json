@@ -1,0 +1,68 @@
+{
+  "_id": "xaKAJu3xdAkeSZbw",
+  "_key": "!items!xaKAJu3xdAkeSZbw",
+  "name": "Negative Energy Conduit",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "dGm0VTa79l2Ik27u",
+  "sort": 304000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p> At 3rd level, an agent of the grave bolsters undead around him. As a standard action, an agent of the grave manifests an aura identical to the <em>desecrate</em> spell, except this foul aura has a duration of 10 minutes per level. An agent of the grave can use this ability once per day. In addition, any undead the agent of the grave creates is treated as having been created within the area of a <em>desecrate</em> spell.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Agent of the Grave"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "8nJfVzLtdPyxKKCv": {
+        "_id": "8nJfVzLtdPyxKKCv",
+        "name": "Desecrating Aura",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "20"
+        },
+        "duration": {
+          "value": "10 * @class.unlevel",
+          "units": "minute"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "negativeEnergyConduit"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5j3bl709143j6inbzp10r7"
+    }
+  }
+}

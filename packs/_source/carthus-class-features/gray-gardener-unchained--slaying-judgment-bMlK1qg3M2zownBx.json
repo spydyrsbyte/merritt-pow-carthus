@@ -1,0 +1,69 @@
+{
+  "_id": "bMlK1qg3M2zownBx",
+  "_key": "!items!bMlK1qg3M2zownBx",
+  "name": "Slaying Judgment",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "9GOPHrW8lMlUErsA",
+  "sort": 611000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 6th level, while using the judgment or harsh judgment ability, a Gray Gardener can declare a slaying judgment against a foe when he makes a melee attack (or ranged attack, if the foe is within 30 feet) against the target. If the attack hits, it deals damage normally and the creature must make a Fortitude saving throw as if struck by a <em>slaying arrow </em>of its creature type. The DC of this save is equal to 10 + the Gray Gardener’s class level + the Gray Gardener’s Wisdom modifier. A Gray Gardener can use this ability once per day.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Gray Gardener Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "78Ly6eA6uRuuHrmv": {
+        "_id": "78Ly6eA6uRuuHrmv",
+        "name": "Slay the Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "a foe hit by your attack"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + @class.unlevel + @abilities.wis.mod",
+          "description": "negates death"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "slayingJudgment"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5okzhu0dj63j6i5c3aw6kv"
+    }
+  }
+}

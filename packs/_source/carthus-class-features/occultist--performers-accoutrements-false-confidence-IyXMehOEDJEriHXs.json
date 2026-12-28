@@ -1,0 +1,100 @@
+{
+  "_id": "IyXMehOEDJEriHXs",
+  "_key": "!items!IyXMehOEDJEriHXs",
+  "name": "False Confidence",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6096000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Nq1OlyvK7jexm8GK": {
+        "_id": "Nq1OlyvK7jexm8GK",
+        "name": "False Confidence",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        },
+        "duration": {
+          "value": "10",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "rAlBzzHw": {
+        "_id": "rAlBzzHw",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>By taking a standard action and expending 1 point of mental focus, you can instill incredible, boundless confidence in a single living creature with an Intelligence score of 3 or higher within 60 feet, granting that creature a +2 morale bonus on ability checks, attack rolls, saving throws, and skill checks for 10 minutes. As a move action, you can shatter the feeling of confidence, leaving the target feeling hopeless and distraught. If you do, the target can immediately attempt a Will save to negate the effect, with a cumulative –1 penalty for every 2 minutes the creature benefited from the morale bonus. If the target fails this save, it takes a –2 penalty on ability checks, attack rolls, saving throws, and skill checks for the remainder of the effect’s duration. If the creature then fails an ability check, attack roll, saving throw, or skill check by 10 or more while subject to this penalty, the penalty changes to –4.</p>"
+    },
+    "tag": "performersAccoutrementsFalseConfidence",
+    "tags": [
+      "Focus Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Nq1OlyvK7jexm8GK": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.M2x5yslVR3CsyKpM"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.ot3Y7yCSD7YeUeJE"
+        ],
+        "not": []
+      }
+    }
+  }
+}

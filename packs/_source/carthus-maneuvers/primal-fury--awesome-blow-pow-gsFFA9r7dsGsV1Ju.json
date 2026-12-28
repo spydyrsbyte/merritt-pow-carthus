@@ -1,0 +1,96 @@
+{
+  "_id": "gsFFA9r7dsGsV1Ju",
+  "_key": "!items!gsFFA9r7dsGsV1Ju",
+  "name": "Awesome Blow (pow)",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "primal-fury",
+    "level": 6,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Strike)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Make a melee attack that deals 6d8 extra damage which increases by 1d8 at 14th level and every 2 levels after. If your attack hits the target must make a reflex save or be sent flying up to 20ft in a direction of your choice and fall prone in that space. If this would make them collide with a wall or other obstacle (but not the floor) the target and the obstacle take 1d6 damage per 5 feet they didn’t travel due to the obstacle. If they pass their save, you may still push them back 10 feet, but they do not fall prone nor take extra damage from colliding with obstacles and cannot be sent to dangerous spaces (such as holes, off of cliffs, into traps or environmental dangers).</p><p>The distance you send targets is increased by 10ft at 16th and 20th level, or half as much on a passed save.</p>",
+      "summary": "Make an attack that deals bonus damage and may send target flying, pushing them back, knocking them prone and dealing extra damage if they hit an obstacle."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((6 + max(0, 1 + floor((@initiator.level - 14) / 2))))d8",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "ref",
+        "dc": "",
+        "description": "thrown [[20+10*gte(@initiator.level,16)+10*gte(@initiator.level,20)]] ft. and prone; on a save half the distance"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "pvdOMu3G": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Awesome Blow (pow))",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "lsP4s3Gl": {
+        "text": "Obstacle: [[1d6]] per 5 ft. not moved.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ci71bkix"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "_id": "AtZxCASpIbQ53Bap",
+  "_key": "!items!AtZxCASpIbQ53Bap",
+  "name": "Deep Pockets",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0lBz5cgJFj65DBlL",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A Pathfinder chronicler collects items as well as lore, picking up small amounts of this or that throughout her travels. As a result, she may carry unspecified equipment worth up to 100 gp per class level. This can be any kind of gear that can reasonably fit into a backpack, including potions and scrolls (but not any other sort of magic item). As a full-round action, the chronicler may dig through her pockets to retrieve an item she specifies at that time, deducting its value from the allocated amount of cost. This item cannot weigh more than 10 pounds. When the total remaining cost reaches 0, the chronicler can retrieve no more items until she refills her deep pockets by spending a few hours and an amount of gold to bring her total up to 100 gp per class level.</p><p>In addition, if she takes 1 hour to pack her gear each day, she gains a +4 bonus to Strength to determine her light encumbrance. This does not affect her maximum carrying capacity. The efficient distribution of weight simply encumbers her less than the same amount of weight normally should. Finally, the Pathfinder chronicler gains a +4 bonus on Sleight of Hand checks made to conceal small objects on her person.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Adventuring Chronicler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "mype7RCz418aebpE": {
+        "target": "skill.sleightOfHand",
+        "text": "+4 to conceal small objects on your person"
+      }
+    },
+    "actions": {
+      "phPjpEQC6z67R4Yk": {
+        "_id": "phPjpEQC6z67R4Yk",
+        "name": "Dig Out an Item",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "v4X7NYcS": {
+        "_id": "v4X7NYcS",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 100,
+      "maxFormula": "100 * @class.unlevel"
+    },
+    "tag": "deepPockets"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5olz2o0dlp3j6inayntlcm"
+    },
+    "merritt-pow": {
+      "use": {
+        "phPjpEQC6z67R4Yk": {
+          "note": "Take the price in gold pieces from the uses of this feature."
+        }
+      }
+    }
+  }
+}

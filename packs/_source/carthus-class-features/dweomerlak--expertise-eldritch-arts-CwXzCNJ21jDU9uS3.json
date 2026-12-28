@@ -1,0 +1,77 @@
+{
+  "_id": "CwXzCNJ21jDU9uS3",
+  "_key": "!items!CwXzCNJ21jDU9uS3",
+  "name": "Eldritch Arts",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "6Ql9uhObNqoX1jg9": {
+        "_id": "6Ql9uhObNqoX1jg9",
+        "name": "Raise the DC of a Magic Art",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "pQ67q6ak": {
+        "_id": "pQ67q6ak",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You can expend point from your eldritch pool as a swift action to increase the save DC of any one ability gained through the magic arts class feature by +2 for 1 round.</p>"
+    },
+    "tag": "expertiseEldritchArts",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "6Ql9uhObNqoX1jg9": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          },
+          "note": "+2 to the save DC of one magic art for 1 round."
+        }
+      }
+    }
+  }
+}

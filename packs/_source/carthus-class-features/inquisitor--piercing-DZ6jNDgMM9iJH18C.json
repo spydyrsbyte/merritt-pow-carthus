@@ -1,0 +1,130 @@
+{
+  "_id": "DZ6jNDgMM9iJH18C",
+  "_key": "!items!DZ6jNDgMM9iJH18C",
+  "name": "Piercing",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XSCYQY9cQOBjkIzo",
+  "sort": 6018000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "kO8Vw3Jh66xH4F3W": {
+        "_id": "kO8Vw3Jh66xH4F3W",
+        "name": "Pronounce Judgment",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "WsWaWvHWydDsRNRU": {
+        "_id": "WsWaWvHWydDsRNRU",
+        "name": "Change or Add",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "l3cF1F0taJe2VqHL": {
+        "_id": "l3cF1F0taJe2VqHL",
+        "name": "End",
+        "sort": 200000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Nj0Ccj3J": {
+        "_id": "Nj0Ccj3J",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>This judgment gives the inquisitor great focus and makes her spells more potent. This benefit grants a +1 sacred bonus on concentration checks and caster level checks made to overcome a target’s spell resistance. This bonus increases by +1 for every three inquisitor levels she possesses.</p>"
+    },
+    "tag": "piercing"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "kO8Vw3Jh66xH4F3W": {
+          "spend": {
+            "tag": "judgment",
+            "cost": 1
+          },
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 8) + gte(@classLevel, 16)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.kfxkTB8Dg2PWG4A8",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "WsWaWvHWydDsRNRU": {
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 8) + gte(@classLevel, 16)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.kfxkTB8Dg2PWG4A8",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "l3cF1F0taJe2VqHL": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.kfxkTB8Dg2PWG4A8"
+          ]
+        }
+      }
+    }
+  }
+}

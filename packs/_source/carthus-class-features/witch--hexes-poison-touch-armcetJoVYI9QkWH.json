@@ -1,0 +1,79 @@
+{
+  "_id": "armcetJoVYI9QkWH",
+  "_key": "!items!armcetJoVYI9QkWH",
+  "name": "Poison Touch",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "R9gj512tt4EGtdWK",
+  "sort": 6057000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Witch"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The witch empowers herself or an ally within 30 feet with poisonous nails. The affected creature gains a claw attack as a secondary attack that deals 1d4 points of damage (1d2 for Small creatures) and has the following poison ability: Witch Toxin: Claw—injury; save Fort DC 10 + half the witch’s level + the witch’s Intelligence modifier; frequency 1/round for 6 rounds; effect 1d2 Str; cure 1 save. The creature gains this claw attack for a number of minutes equal to the witch’s level. If the target already has a claw attack, that attack gains the poison ability listed above, but the DC is 1 higher. Once a creature has benefited from this hex, it cannot benefit from it again for 24 hours.</p>"
+    },
+    "actions": {
+      "31PxUUaqlXemuHiV": {
+        "_id": "31PxUUaqlXemuHiV",
+        "actionType": "save",
+        "activation": {
+          "type": "passive",
+          "unchained": {
+            "type": "passive"
+          }
+        },
+        "name": "Witch Toxin",
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Fort cures",
+          "type": "fort"
+        },
+        "sort": 100000,
+        "uses": {}
+      },
+      "tkb044PPOk8Gx4Lw": {
+        "_id": "tkb044PPOk8Gx4Lw",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "minute",
+          "value": "@class.level"
+        },
+        "name": "Grant Claw",
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "sort": 0,
+        "target": {
+          "value": "creature"
+        },
+        "uses": {}
+      }
+    },
+    "tag": "hexesPoisonTouch",
+    "tags": [
+      "Hexes"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

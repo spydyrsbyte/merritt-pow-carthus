@@ -1,0 +1,188 @@
+{
+  "_id": "UskP4YqGGqqSmQoY",
+  "_key": "!items!UskP4YqGGqqSmQoY",
+  "name": "Authoritative Command",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "bFPwxhTQIkflhXfW",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p> As a move action, a Golden Legionnaire can issue orders to a number of allies up to half his character level who are within 30 feet and can see, hear, and understand him. As long as at least one selected ally obeys the Golden Legionnaire’s orders during that round, the Golden Legionnaire and each compliant ally gain a +2 competence bonus to statistics depending on which order he chooses (see below) for 1 round. </p><ul><li>Offensive Order: attack rolls and weapon damage rolls</li><li>Defensive Order: saving throws and Armor Class</li></ul><p>Affected allies are not under any obligation to obey these commands, but do not gain the bonuses if they ignore the commands. At 6th level, this bonus increases to +2. At 8th level, this bonus increases by another +2 and a Golden Legionnaire can use authoritative command as a swift action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Golden Legionnaire"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "50eMQMczOkglxedJ": {
+        "_id": "50eMQMczOkglxedJ",
+        "name": "Offensive Order",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "up to [[floor(@attributes.hd.total / 2)]] allies"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      },
+      "dR7GKkA3QYDBEhD8": {
+        "_id": "dR7GKkA3QYDBEhD8",
+        "name": "Offensive Order (swift, 8th level)",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "up to [[floor(@attributes.hd.total / 2)]] allies"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      },
+      "jReBTiizu2KUDBxe": {
+        "_id": "jReBTiizu2KUDBxe",
+        "name": "Defensive Order",
+        "sort": 200000,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "up to [[floor(@attributes.hd.total / 2)]] allies"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      },
+      "aTmcrM5oWKLHaXyJ": {
+        "_id": "aTmcrM5oWKLHaXyJ",
+        "name": "Defensive Order (swift, 8th level)",
+        "sort": 300000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "up to [[floor(@attributes.hd.total / 2)]] allies"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "nKT2e0yT": {
+        "_id": "nKT2e0yT",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "authoritativeCommand"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5okvqs0dit3j6iboywb408"
+    },
+    "merritt-pow": {
+      "use": {
+        "50eMQMczOkglxedJ": {
+          "to": "targets",
+          "feet": 30,
+          "selfToo": true,
+          "max": "max(1, floor(@attributes.hd.total / 2))",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.nokiVVmClwfXy5H1",
+              "level": "2 + 2 * gte(@classLevel, 6) + 2 * gte(@classLevel, 8)"
+            }
+          ]
+        },
+        "dR7GKkA3QYDBEhD8": {
+          "level": 8,
+          "to": "targets",
+          "feet": 30,
+          "selfToo": true,
+          "max": "max(1, floor(@attributes.hd.total / 2))",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.nokiVVmClwfXy5H1",
+              "level": "2 + 2 * gte(@classLevel, 6) + 2 * gte(@classLevel, 8)"
+            }
+          ]
+        },
+        "jReBTiizu2KUDBxe": {
+          "to": "targets",
+          "feet": 30,
+          "selfToo": true,
+          "max": "max(1, floor(@attributes.hd.total / 2))",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.b1nJDxYcrFe7zq9O",
+              "level": "2 + 2 * gte(@classLevel, 6) + 2 * gte(@classLevel, 8)"
+            }
+          ]
+        },
+        "aTmcrM5oWKLHaXyJ": {
+          "level": 8,
+          "to": "targets",
+          "feet": 30,
+          "selfToo": true,
+          "max": "max(1, floor(@attributes.hd.total / 2))",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.b1nJDxYcrFe7zq9O",
+              "level": "2 + 2 * gte(@classLevel, 6) + 2 * gte(@classLevel, 8)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

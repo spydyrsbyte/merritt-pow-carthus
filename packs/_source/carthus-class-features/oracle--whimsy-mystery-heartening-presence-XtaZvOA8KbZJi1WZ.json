@@ -1,0 +1,112 @@
+{
+  "_id": "XtaZvOA8KbZJi1WZ",
+  "_key": "!items!XtaZvOA8KbZJi1WZ",
+  "name": "Heartening Presence",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6570000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "SqR2hEBxq65cEywG": {
+        "target": "attack",
+        "text": "All allies within 100 feet who can see you gain a +1 morale bonus on attack rolls, skill checks, and saving throws for a number of rounds equal to your Charisma modifier."
+      },
+      "SrDSiHkU19bXfeFM": {
+        "target": "allSavingThrows",
+        "text": "All allies within 100 feet who can see you gain a +1 morale bonus on attack rolls, skill checks, and saving throws for a number of rounds equal to your Charisma modifier."
+      },
+      "3tNckAfm04mpYcnh": {
+        "target": "skills",
+        "text": "All allies within 100 feet who can see you gain a +1 morale bonus on attack rolls, skill checks, and saving throws for a number of rounds equal to your Charisma modifier."
+      }
+    },
+    "actions": {
+      "381rvSqZzOdX7OAr": {
+        "_id": "381rvSqZzOdX7OAr",
+        "name": "Heartening Presence",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "100"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "max(1, @abilities.cha.mod)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "afr2GXB4": {
+        "_id": "afr2GXB4",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + floor(@class.unlevel / 5)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Your whimsical presence encourages your allies to carry on in their pursuits. As a standard action, you can encourage your allies. All allies within 100 feet who can see you gain a +1 morale bonus on attack rolls, skill checks, and saving throws for a number of rounds equal to your Charisma modifier. At 10th level, this bonus increases to +2 and removes all fear effects. You can use this ability once per day, plus one additional time per day at 5th level and for every five levels thereafter.</p>"
+    },
+    "tag": "whimsyMysteryHearteningPresence",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "381rvSqZzOdX7OAr": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.D7ODoohtdH37axWa",
+              "duration": "max(1, @abilities.cha.mod)"
+            }
+          ],
+          "to": "allies",
+          "feet": 100
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.sYa1OyINjVa1qQFo"
+        ],
+        "not": []
+      }
+    }
+  }
+}

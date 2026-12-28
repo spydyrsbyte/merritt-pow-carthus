@@ -1,0 +1,134 @@
+{
+  "_id": "O8xooZsH5ksFyJV6",
+  "_key": "!items!O8xooZsH5ksFyJV6",
+  "name": "Maneuvers (Blacksmith)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "118vO2Edm2sCaCLq",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A Blacksmith begins her career with knowledge of five martial maneuvers. The disciplines available to her are Iron Blade, Iron Tortoise, Tempest Gale, Golden Lion, Thrashing Dragon, and Piercing Thunder. . <strong>A blacksmith's initiation modifier is Constitution. </strong>. See Path of War for how maneuvers work.</p><p>Blacksmiths may recover their maneuvers in one of two ways. They regain one maneuver when they land a unaugment (no boosts, no maneuvers) attack that triggers Thunderous Attack. Alternately they may take a full round action to assess the state of their equipment and recover their initiation modifier in maneuvers as well as gaining the effects of a total defense.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Blacksmith"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "WxtdJuAEhVf0Lb66": {
+        "_id": "WxtdJuAEhVf0Lb66",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "SUcAg4UavtmwPizZ": {
+        "_id": "SUcAg4UavtmwPizZ",
+        "name": "Recover after a Thunderous Blow",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "JNrxgo9MYgGVhdCt": {
+        "_id": "JNrxgo9MYgGVhdCt",
+        "name": "Recover Maneuvers (full round)",
+        "sort": 200000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "zD4M2xnn": {
+        "_id": "zD4M2xnn",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "tag": "maneuvers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clntzutnz000203hccpednw2c"
+    },
+    "merritt-pow": {
+      "use": {
+        "WxtdJuAEhVf0Lb66": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "SUcAg4UavtmwPizZ": {
+          "recover": 1,
+          "recoverOnly": true,
+          "note": "After a hit without boost or strike that triggers Thunderous Blows."
+        },
+        "JNrxgo9MYgGVhdCt": {
+          "recover": "max(1, @initiation)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.cssmGV0IOQ6Dp93G"
+            }
+          ]
+        }
+      },
+      "disciplines": {
+        "list": [
+          "iron-tortoise",
+          "tempest-gale",
+          "golden-lion",
+          "thrashing-dragon",
+          "piercing-thunder"
+        ]
+      }
+    }
+  }
+}

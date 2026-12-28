@@ -1,0 +1,98 @@
+{
+  "_id": "C140SEFaX4ibfAI7",
+  "_key": "!items!C140SEFaX4ibfAI7",
+  "name": "Unbreaking Waves Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6130000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "xPxePpgjiJQMn5Il": {
+        "target": "damage",
+        "text": "Unbreaking Waves Infusion: Attempt a reposition or trip combat maneuver check against each target damaged by your infused blast, using your Constitution modifier instead of your Strength modifier to determine your combat maneuver bonus."
+      }
+    },
+    "actions": {
+      "VmsrjezZn3Ar7L3X": {
+        "_id": "VmsrjezZn3Ar7L3X",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "y3tVTME2": {
+        "_id": "y3tVTME2",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> water; <strong>Type</strong> substance infusion; <strong>Level</strong> 5; <strong>Burn</strong> 3<br><strong>Prerequisite</strong> @UUID[Actor.y2NYzKPqJpnB38qc.Item.5Qqkgw2gV3kWV2Iq]{kinetic fist}, member of the Monastery of Unbreaking Waves (Pathfinder Society Scenario #9–24: Beneath Unbroken Waves)<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.RgvLW5oLts22HjSv]{ice}, @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water}<br><strong>Saving Throw</strong> none</p><hr><p>Your infused blast buffets and redirects enemies with waves. Attempt a reposition or trip combat maneuver check against each target damaged by your infused blast, using your Constitution modifier instead of your Strength modifier to determine your combat maneuver bonus.</p><p>You can use this infusion only while also using the kinetic fist form infusion.</p>"
+    },
+    "tag": "infusionUnbreakingWavesInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "VmsrjezZn3Ar7L3X": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "3",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

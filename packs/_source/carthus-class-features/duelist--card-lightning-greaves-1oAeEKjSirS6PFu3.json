@@ -1,0 +1,70 @@
+{
+  "_id": "1oAeEKjSirS6PFu3",
+  "_key": "!items!1oAeEKjSirS6PFu3",
+  "name": "Lightning Greaves",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sGKPJwJyVlhybuAE",
+  "sort": 6026000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "2f6m3LWHvRg6GcQE": {
+        "_id": "2f6m3LWHvRg6GcQE",
+        "name": "Rush",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "3wvKnmYd": {
+        "_id": "3wvKnmYd",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When you initiate this rush you may move up to your movement speed without provoking attacks of opportunity.</p>"
+    },
+    "tag": "cardLightningGreaves",
+    "tags": [
+      "Professional Gambler",
+      "Special Card"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "2f6m3LWHvRg6GcQE": {
+          "note": "Move up to your speed without provoking attacks of opportunity."
+        }
+      }
+    }
+  }
+}

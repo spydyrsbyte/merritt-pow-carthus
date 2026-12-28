@@ -1,0 +1,82 @@
+{
+  "_id": "Xow4eDjyNnEA3mI8",
+  "_key": "!items!Xow4eDjyNnEA3mI8",
+  "name": "Panache",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "2uhcqtdkTCwvCH1H",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>More than just a lightly armored warrior, a swashbuckler is a daring combatant. She fights with panache: a fluctuating measure of a swashbuckler’s ability to perform amazing actions in combat. At the start of each day, a swashbuckler gains a number of panache points equal to her Charisma modifier (minimum 1). Her panache goes up or down throughout the day, but usually cannot go higher than her Charisma modifier (minimum 1), though feats and magic items can affect this maximum. A swashbuckler spends panache to accomplish deeds (see below), and regains panache in the following ways.</p><p><em>Critical Hit with a Light or One-Handed Piercing Melee Weapon</em>: Each time the swashbuckler confirms a critical hit with a light or one-handed piercing melee weapon, she regains 1 panache point. Confirming a critical hit on a helpless or unaware creature or a creature that has fewer Hit Dice than half the swashbuckler’s character level doesn’t restore panache.</p><p><em>Killing Blow with a Light or One-Handed Piercing Melee Weapon</em>: When the swashbuckler reduces a creature to 0 or fewer hit points with a light or one-handed piercing melee weapon attack while in combat, she regains 1 panache point. Destroying an unattended object, reducing a helpless or unaware creature to 0 or fewer hit points, or reducing a creature that has fewer Hit Dice than half the swashbuckler’s character level to 0 or fewer hit points doesn’t restore any panache.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "NGacRFFcvqTfG0LL": {
+        "_id": "NGacRFFcvqTfG0LL",
+        "name": "Regain 1 Point",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "50xA7V5m": {
+        "_id": "50xA7V5m",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, @abilities.cha.mod)"
+    },
+    "tag": "panache"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kookr0dvs3j6ilgmfhcny"
+    },
+    "merritt-pow": {
+      "use": {
+        "NGacRFFcvqTfG0LL": {
+          "refill": {
+            "tag": "panache",
+            "amount": 1
+          },
+          "note": "Critical hit or killing blow with a light or one-handed piercing melee weapon."
+        }
+      }
+    }
+  }
+}

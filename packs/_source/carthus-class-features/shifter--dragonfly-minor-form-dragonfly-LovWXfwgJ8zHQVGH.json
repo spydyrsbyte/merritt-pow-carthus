@@ -1,0 +1,104 @@
+{
+  "_id": "LovWXfwgJ8zHQVGH",
+  "_key": "!items!LovWXfwgJ8zHQVGH",
+  "name": "Minor Form (Dragonfly)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6030000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "nCaO3QS2RQkdex1L": {
+        "_id": "nCaO3QS2RQkdex1L",
+        "name": "Take the Minor Form",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "AhDhiBfGgpVwLaEM": {
+        "_id": "AhDhiBfGgpVwLaEM",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "wA1EirS5": {
+        "_id": "wA1EirS5",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You gain an enhancement bonus of +10 feet to your base speed when charging. This bonus increases to +20 feet at 8th level and +30 feet at 15th level.</p>"
+    },
+    "tag": "dragonflyMinorFormDragonfly",
+    "tags": [
+      "Dragonfly"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "nCaO3QS2RQkdex1L": {
+          "spend": {
+            "tag": "shifterAspect",
+            "cost": 1
+          },
+          "group": {
+            "name": "minorForm",
+            "max": "1 + gte(@classLevel, 9) + gte(@classLevel, 14)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.VaS5VGLsV5jAmv6W",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "AhDhiBfGgpVwLaEM": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.VaS5VGLsV5jAmv6W"
+          ]
+        }
+      }
+    }
+  }
+}

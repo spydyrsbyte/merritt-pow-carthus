@@ -1,0 +1,84 @@
+{
+  "_id": "u0FRBHGUbIHdIOj8",
+  "_key": "!items!u0FRBHGUbIHdIOj8",
+  "name": "Carving Stance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "3nZqpGrlwy13sRUj",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ronin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "w6Fx46MfPyhOjoud": {
+        "_id": "w6Fx46MfPyhOjoud",
+        "name": "Carving Strike",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the creature struck"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "4FJGF23n": {
+        "_id": "4FJGF23n",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The Ronin takes up a stance to slice and skewer his enemy, carving chunks of flesh from the target’s body. If the attack hits and deals damage, the target has its Damage Reduction (if any) reduced by an amount equal to the Ronin’s class level until the Ronin’s next turn. If the attack was a critical hit, the reduction lasts for a number of rounds equal to the Ronin’s critical modifier (2 rounds for a x2 weapon, 3 rounds for a x3 weapon, etc.)</p>"
+    },
+    "tag": "stanceCarvingStance",
+    "tags": [
+      "Stance"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "w6Fx46MfPyhOjoud": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.cscQokF4WPtBASqA",
+              "level": "@classLevel",
+              "duration": "@amount"
+            }
+          ],
+          "amount": {
+            "min": 1,
+            "max": "6",
+            "label": "rounds (critical hit: the critical multiplier)"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "_id": "2oPmyjNeHKZNYXA5",
+  "_key": "!items!2oPmyjNeHKZNYXA5",
+  "name": "Ki Blade",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xhyHLOTcsG0lRLWA",
+  "sort": 6004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "NNLalqJ3C1FKtrDP": {
+        "_id": "NNLalqJ3C1FKtrDP",
+        "name": "Ki Blade",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "XWr0CYCP": {
+        "_id": "XWr0CYCP",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "kiBlade",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A nokizaru can expend 1 ki point as a swift action to grant any weapon he is holding a +1 enhancement bonus for 1 minute. For every four levels beyond 1st, the weapon gains another +1 enhancement bonus, to a maximum of +5 at 17th level. These bonuses can be added to the weapon, stacking with existing weapon enhancement to a maximum of +5. Multiple uses of this ability do not stack with themselves. These bonuses do not function if the weapon is wielded by anyone other than the nokizaru. A nokizaru can only enhance one weapon in this way at one time. If he uses this ability again, the first use immediately ends.</p>"
+    },
+    "tags": [
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "NNLalqJ3C1FKtrDP": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [
+          "Compendium.merritt-pow-carthus.carthus-archetypes.Item.vvL4OwO3TFANMkyc"
+        ],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

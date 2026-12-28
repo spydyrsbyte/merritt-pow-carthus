@@ -1,0 +1,79 @@
+{
+  "_id": "qPNl9fLHqEzRot33",
+  "_key": "!items!qPNl9fLHqEzRot33",
+  "name": "Head Trauma",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "nsSOHCPiYuL1AxaQ",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Brawler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "9Qv177i5FQlEfl8v": {
+        "_id": "9Qv177i5FQlEfl8v",
+        "name": "Head Trauma",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + max(@abilities.str.mod, @abilities.dex.mod)",
+          "description": "negates"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + gte(@class.unlevel, 10) + gte(@class.unlevel, 16)"
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 4th level, once per day, the brawler can clobber a foe’s skull so severely that it muddles their senses. They must announce their intent before making their attack roll. If the brawler hits and the target takes damage from the blow, the target must succeed at a Fortitude saving throw (DC = 10 + ½ the brawler’s level + the higher of the brawler’s Strength or Dexterity modifiers) or become confused for 1d6 rounds. Each round on its turn, the confused target can attempt a new saving throw to end the condition as a full-round action that does not provoke an attack of opportunity (only if he isn't forced to do a different action by a confused condition). Creatures immune to critical hits or nonlethal damage are immune to this ability. At 10th level, the brawler can use this ability twice per day, and at 16th they can use it three times per day. This brawler art replaces knockout.</p>"
+    },
+    "tag": "headTrauma",
+    "tags": [
+      "Brawler Art"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

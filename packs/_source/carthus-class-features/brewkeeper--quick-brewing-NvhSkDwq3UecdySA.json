@@ -1,0 +1,76 @@
+{
+  "_id": "NvhSkDwq3UecdySA",
+  "_key": "!items!NvhSkDwq3UecdySA",
+  "name": "Quick Brewing",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7EEjHdkYbHKtL1nT",
+  "sort": 707000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 7th level, a brewkeeper can create a draught as a full-round action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Brewkeeper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "nvwDnTaEQ7WBb3wF": {
+        "_id": "nvwDnTaEQ7WBb3wF",
+        "name": "Create a Draught",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "B2wDsAkV": {
+        "_id": "B2wDsAkV",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "quickBrewing"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5j3wgw092j3j6iu33suxad"
+    },
+    "merritt-pow": {
+      "use": {
+        "nvwDnTaEQ7WBb3wF": {
+          "slot": {
+            "min": "1"
+          }
+        }
+      }
+    }
+  }
+}

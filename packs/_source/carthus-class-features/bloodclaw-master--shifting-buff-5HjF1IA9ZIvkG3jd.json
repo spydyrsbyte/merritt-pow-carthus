@@ -1,0 +1,61 @@
+{
+  "_id": "5HjF1IA9ZIvkG3jd",
+  "_key": "!items!5HjF1IA9ZIvkG3jd",
+  "name": "Shifting",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7EwbB2kHdLmjqYkg",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "combat"
+    },
+    "changes": {
+      "EQsLDou5": {
+        "_id": "EQsLDou5",
+        "formula": "2",
+        "target": "str",
+        "type": "untyped"
+      },
+      "x4DGtNtT": {
+        "_id": "x4DGtNtT",
+        "formula": "max(max(60 + 60 * gte(@item.level, 3), @traits.senses.dv.total), @traits.senses.dv.total)",
+        "target": "sensedv",
+        "type": "untyped",
+        "operator": "set",
+        "priority": -1
+      },
+      "ZuM8daw0": {
+        "_id": "ZuM8daw0",
+        "formula": "10 * gte(@item.level, 3)",
+        "target": "landSpeed",
+        "type": "untyped"
+      }
+    },
+    "contextNotes": {
+      "Eh9umAJwqXmuMmgS": {
+        "target": "attack",
+        "text": "Claws count as manufactured weapons."
+      },
+      "9ezedAcQqHdlNZpd": {
+        "target": "damage",
+        "text": "From 2nd level claws ignore DR/cold iron, DR/magic and DR/silver."
+      }
+    },
+    "tag": "tigerShifting",
+    "flags": {
+      "dictionary": {
+        "on": 1
+      }
+    },
+    "description": {
+      "value": "<p>The features of a tiger.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

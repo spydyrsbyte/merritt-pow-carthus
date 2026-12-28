@@ -1,0 +1,112 @@
+{
+  "_id": "QzTDF2o140fs0P6y",
+  "_key": "!items!QzTDF2o140fs0P6y",
+  "name": "Command Bane",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "9ffVSYlnHBAR1rpT",
+  "sort": 909000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 9<sup>th</sup> level, the Flagbearer gains the Inquisitor’s Bane class feature, as an Inquisitor of his Flagbearer level. He can spend a use of his Active Command when activating the Bane class feature to allow all allies within 30 feet who can hear him the use of his Bane for as long as he benefits from that class feature.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Flagbearer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "kUnBl3AJ4llt9aAi": {
+        "_id": "kUnBl3AJ4llt9aAi",
+        "name": "Imbue Your Weapon",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "GNOXXTe7KCLjIBXQ": {
+        "_id": "GNOXXTe7KCLjIBXQ",
+        "name": "Imbue the Weapons of Your Allies",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "wHRnu9gU": {
+        "_id": "wHRnu9gU",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "@class.unlevel"
+    },
+    "tag": "commandBane"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clwbotpa0028p3j6ivsj9tedf"
+    },
+    "merritt-pow": {
+      "use": {
+        "kUnBl3AJ4llt9aAi": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.sUoKPCeiezXWBX6g",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "GNOXXTe7KCLjIBXQ": {
+          "spend": {
+            "tag": "activeCommand",
+            "cost": 1
+          },
+          "to": "allies",
+          "feet": 30,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.sUoKPCeiezXWBX6g",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

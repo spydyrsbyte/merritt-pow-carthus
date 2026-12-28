@@ -1,0 +1,82 @@
+{
+  "_id": "Zm3zZTAnDLwKIgpF",
+  "_key": "!items!Zm3zZTAnDLwKIgpF",
+  "name": "Domain Specialization (Destruction)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kmkVWiqcTOm4Umcp",
+  "sort": 6013000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Divine Scion Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "OtWpOKD7": {
+        "_id": "OtWpOKD7",
+        "formula": "4",
+        "target": "skill.intimidate",
+        "type": "sacred"
+      }
+    },
+    "actions": {
+      "7bFV32SxLFD6x5zw": {
+        "_id": "7bFV32SxLFD6x5zw",
+        "name": "Break",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "iOX4PjHP": {
+        "_id": "iOX4PjHP",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "3"
+    },
+    "tag": "domainSpecializationDestruction",
+    "description": {
+      "value": "<p>break 3/day; +4 on Intimidate checks</p>"
+    },
+    "tags": [
+      "Domain Specialization"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "7bFV32SxLFD6x5zw": {
+          "note": "Caster level [[@attributes.hd.total]]."
+        }
+      }
+    }
+  }
+}

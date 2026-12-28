@@ -1,0 +1,134 @@
+{
+  "_id": "QzXsWPNFHHr1RU1q",
+  "_key": "!items!QzXsWPNFHHr1RU1q",
+  "name": "Eldritch Weapon",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0k5sKTdMJXI0gtdR",
+  "sort": 6013000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Esoteric Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ZMmoZfB1RenKeAg4": {
+        "_id": "ZMmoZfB1RenKeAg4",
+        "name": "Empower the Weapon",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "zmTlZB2g": {
+        "_id": "zmTlZB2g",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>By expending a 1stlevel spell slot as a swift action, the esoteric knight can grant a magic weapon she is wielding any one of the following special abilities for 1 minute: defending, flaming, frost, keen, merciful, or shock. This benefit stacks with (but cannot duplicate) any existing weapon enhancements. The esoteric knight can alternatively cause the weapon to be treated as cold iron or silver for the purpose of bypassing damage reduction for 1 minute.</p>"
+    },
+    "tag": "psychicEsotericaEldritchWeapon",
+    "tags": [
+      "Psychic Esoterica"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ZMmoZfB1RenKeAg4": {
+          "slot": {
+            "min": "1"
+          },
+          "choose": [
+            {
+              "name": "Defending",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.wVGjoLer4yZEQtCq"
+                }
+              ]
+            },
+            {
+              "name": "Flaming",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.3OAaz6jENF34COEi"
+                }
+              ]
+            },
+            {
+              "name": "Frost",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.zBh5h4sti1TzVxbu"
+                }
+              ]
+            },
+            {
+              "name": "Shock",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.9KY8m4SFDcC2kBLD"
+                }
+              ]
+            },
+            {
+              "name": "Keen",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.WqViIdw6RpYjEapu"
+                }
+              ]
+            },
+            {
+              "name": "Merciful",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.uYiEnQGE74wBJdk3"
+                }
+              ]
+            },
+            {
+              "name": "Cold iron or silver",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.eND8cnwo8SisN4Rp"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

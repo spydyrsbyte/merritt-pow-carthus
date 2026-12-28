@@ -1,0 +1,73 @@
+{
+  "_id": "6ldOtLnmG4lfHAx8",
+  "_key": "!items!6ldOtLnmG4lfHAx8",
+  "name": "Steely Resolve",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "GYkFRSx8kTKqwbcT",
+  "sort": 507000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A liberator fears magical domination more than anything else, for the enslavement of the mind is difficult to detect and remove. At 5th level, whenever a liberator is targeted by a charm or compulsion effect and fails his saving throw, he may attempt his saving throw again 1 round later at the same DC to resist the effect. He gets only this one extra chance to throw off any one effect.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Liberator Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "WpTiX5vB0C0PFHdL": {
+        "_id": "WpTiX5vB0C0PFHdL",
+        "name": "Second Save against Charm or Compulsion",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "B9GDoj27": {
+        "_id": "B9GDoj27",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "steelyResolve"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "mvxpkhls"
+    },
+    "merritt-pow": {
+      "use": {
+        "WpTiX5vB0C0PFHdL": {
+          "note": "1 round later, at the same DC."
+        }
+      }
+    }
+  }
+}

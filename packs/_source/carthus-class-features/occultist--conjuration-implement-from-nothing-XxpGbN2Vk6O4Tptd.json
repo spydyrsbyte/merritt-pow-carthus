@@ -1,0 +1,92 @@
+{
+  "_id": "XxpGbN2Vk6O4Tptd",
+  "_key": "!items!XxpGbN2Vk6O4Tptd",
+  "name": "From Nothing",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6017000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "24B0QrgcLbUJxi5k": {
+        "_id": "24B0QrgcLbUJxi5k",
+        "name": "From Nothing",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "CdgF9gd1": {
+        "_id": "CdgF9gd1",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>As a full-round action that provokes attacks of opportunity, you can expend 2 points of mental focus to create a nonmagical, unattended object of nonliving, organic matter. The volume of the item created cannot exceed 1 cubic foot per occultist level. You must succeed on an appropriate Craft skill check to make a complex item. Attempting to use any created object as a material component for spells causes the spell to fail. The object appears adjacent to you and lasts for 1 hour.</p>"
+    },
+    "tag": "conjurationImplementFromNothing",
+    "tags": [
+      "Focus Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "24B0QrgcLbUJxi5k": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 2
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.6XhicXE4vFkmuD2H"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "_id": "VbN3OEonTCwvOeIH",
+  "_key": "!items!VbN3OEonTCwvOeIH",
+  "name": "Satisfying Crunch",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "oK2g3FNmZFFCz79m",
+  "sort": 6044000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Blacksmith"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "zuy03EaTJO6vwpjK": {
+        "_id": "zuy03EaTJO6vwpjK",
+        "name": "After a Thunderous Blow",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "BVt65Nc5": {
+        "_id": "BVt65Nc5",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Whenever the blacksmith deals damage with a thunderous blow, he gains a +2 morale bonus to attack rolls until the end of his next turn. For every 6 class levels the blacksmith possesses, this morale bonus increases by an additional +1.</p>"
+    },
+    "tag": "insightSatisfyingCrunch",
+    "tags": [
+      "Smithing Insights"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "zuy03EaTJO6vwpjK": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.cKOMwzNjvevfi7Yy"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

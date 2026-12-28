@@ -1,0 +1,105 @@
+{
+  "_id": "XptrBQvXM3beevE2",
+  "_key": "!items!XptrBQvXM3beevE2",
+  "name": "Unsettling Skip",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7n8w61kJJVzslokp",
+  "sort": 6029000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skipper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "gLoph2jcN8BdFU3H": {
+        "_id": "gLoph2jcN8BdFU3H",
+        "name": "Skip through a Creature",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one creature in the way"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.wis.mod",
+          "description": "no damage, still sickened"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, floor((@class.unlevel + 1) / 4)))d8",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "N9QOWxtC": {
+        "_id": "N9QOWxtC",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The skipper gains the ability to teleport through her opponents, unnerving them and possibly damaging them. To use this ability, the skipper must use her skip to teleport in a straight line that passes through the square the target of this ability occupies. The target creature must attempt a Will save (DC 10 + ½ class level + Wisdom modifier). On a failed save, the skipper rips through the creature’s body as she passes through it, dealing damage equal to her inertial strike damage and causing the creature to be sickened for 1d4 rounds. If the target creature succeeds the save, it is sickened for 1d4 rounds but does not take damage. The skipper can use this ability a number of times per day equal to her Wisdom modifier. The skipper must be 16th level to select this skipping skill.</p>"
+    },
+    "tag": "skillUnsettlingSkip",
+    "tags": [
+      "Skipping Skills"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "gLoph2jcN8BdFU3H": {
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.FJ0EqEkJqXhpseQH",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 16,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

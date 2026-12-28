@@ -1,0 +1,77 @@
+{
+  "_id": "bHIPyV4CgXgEGwgG",
+  "_key": "!items!bHIPyV4CgXgEGwgG",
+  "name": "Major Form (Bear)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "IiuTHHfrRvZzpNm3": {
+        "_id": "IiuTHHfrRvZzpNm3",
+        "name": "Take the Major Form",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "qg1szeKq": {
+        "_id": "qg1szeKq",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Your shape changes to that of a dire bear (Bestiary 31). While in this form, you gain a base speed of 40 feet, low-light vision, scent (30 feet), a bite attack (1d8 damage), and two claw attacks (1d6 damage) with the grab ability. At 8th level, you gain Improved Natural Attack (Bestiary 315) with your claws. At 15th level, the critical multiplier of your claw attack increases by 1 (×2 becomes ×3) to a maximum of ×4, and you gain the Awesome Blow feat (Bestiary 314).</p>"
+    },
+    "tag": "bearMajorFormBear",
+    "tags": [
+      "Bear"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "IiuTHHfrRvZzpNm3": {
+          "level": 4,
+          "spend": {
+            "tag": "wildShape",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

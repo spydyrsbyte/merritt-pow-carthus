@@ -1,0 +1,75 @@
+{
+  "_id": "UDFyiLz5yrLwj2Cx",
+  "_key": "!items!UDFyiLz5yrLwj2Cx",
+  "name": "Ricochet Shell",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "w7fz5y40mfcFhs2F",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "iron-tortoise",
+    "level": 4,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Iron Tortoise (Strike)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> 1 Iron Tortoise Maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Ranged attack</p>\n<p><strong>Target</strong> Up to four creatures within 10 ft. of each other</p>\n<hr>\n<p>By hurling his shield at his foes with the speed and force of a giant-tossed boulder, the disciple of the Iron Tortoise bounces his shield between a few targets with rapid speed and punishing force. </p><p>The initiator makes a ranged attack, hurling his shield with a range increment of 20 ft.. If successful, this attack inflicts damage as a shield bash, inflicts an additional 4d8 damage which increases to 1d8 at 10th level and every 2 levels after, and may bounce to another valid target using the same attack roll within 10 ft. of the target. You may repeat this bounce to new targets until you miss, or you hit 4 targets. After all attacks are done, the shield returns to you and you may catch the shield as a free action and regain use of your shield.</p><p>For every 4 Initiator Levels beyond 8, the shield may bounce against an extra target and you increase the range increment of your shield by 10 feet and the maximum distance between each target by 5 feet.</p>",
+      "summary": "Throw shield at target, bouncing it between up to four targets within 10 ft. of each other, inflicting an additional 3d6 points of damage."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "ranged",
+      "attackBonus": "",
+      "damage": "((4 + max(0, 1 + floor((@initiator.level - 10) / 2))))d8",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvj8z8t03jg03hcsi8msiak"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "AyjSEjXJ": {
+          "any": true,
+          "label": "Further targets hit on the same roll",
+          "amount": "3+max(0,floor((@initiator-8)/4))",
+          "attacks": "@amount"
+        }
+      }
+    }
+  }
+}

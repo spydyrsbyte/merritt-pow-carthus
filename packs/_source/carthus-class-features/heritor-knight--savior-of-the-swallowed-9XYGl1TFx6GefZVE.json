@@ -1,0 +1,70 @@
+{
+  "_id": "9XYGl1TFx6GefZVE",
+  "_key": "!items!9XYGl1TFx6GefZVE",
+  "name": "Savior of the Swallowed",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "bbqiBGOtTISzqvdB",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 1st level, as a standard action, a heritor knight can make a melee attack with a longsword against a creature that is physically restraining an ally. This includes grappling, pinning, swallowing whole, and similar effects (at the GM’s discretion). Resolve the attack normally, but if the attack roll equals or exceeds the creature’s CMD, the restraining effect is immediately ended.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Heritor Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "GDeHBwgCHaC6JHNe": {
+        "_id": "GDeHBwgCHaC6JHNe",
+        "name": "Free an Ally",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "a creature that restrains an ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "DFzcFTuL": {
+        "_id": "DFzcFTuL",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "saviorOfTheSwallowed"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "wv7wpe9f"
+    },
+    "merritt-pow": {
+      "use": {
+        "GDeHBwgCHaC6JHNe": {
+          "note": "Attack roll against its CMD: the effect ends."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "_id": "bj40atMyzqd3gZWb",
+  "_key": "!items!bj40atMyzqd3gZWb",
+  "name": "Copycat Cut",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "GUTBG3kgknRmDlfh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "shattered-mirror",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Shattered Mirror (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>With a slight shift of your stance, you mimic an attack you’ve witnessed in the last few seconds of combat. Make a melee attack. If it hits, it deals weapon damage as normal plus an additional 1d6 points of damage plus 1d6 for every 4 initiator levels you possess, and you can choose to use the result of any attack roll made by your target in their next turn in place of one of your attack rolls in your next turn. If you strike that opponent with their own attack roll, the attack benefits from this strikes extra damage again. An attack made using an opponent’s attack roll does not threaten or confirm critical hits.</p>",
+      "summary": "Your melee attack deals extra damage, and you can use one of your target’s attack rolls in place of a later attack."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(1+floor(@initiator.level/4))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "XDhKfkfA": {
+        "name": "Copied attack roll",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Copied attack roll",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnEnd"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "iQRo3xxu": {
+                  "weaponOnly": true,
+                  "label": "Attack with the target's own roll",
+                  "dice": {
+                    "count": "(1+floor(@initiator/4))",
+                    "size": "6"
+                  },
+                  "first": true,
+                  "once": true,
+                  "note": "no critical hit"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6mk1i000ik03hcnqncxglw"
+    },
+    "merritt-pow": {}
+  }
+}

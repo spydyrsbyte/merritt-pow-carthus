@@ -1,0 +1,90 @@
+{
+  "_id": "Z44OnGHicZ7JLMIT",
+  "_key": "!items!Z44OnGHicZ7JLMIT",
+  "name": "Bleeding Wound",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "MlFJLLBfXeBDu5j7",
+  "sort": 6014000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "lCj8WFXI": {
+        "_id": "lCj8WFXI",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 11th level, when the swashbuckler hits a living creature with a light or one-handed piercing melee weapon attack, as a free action she can spend 1 panache point to have that attack deal additional bleed damage. The amount of bleed damage dealt is equal to the swashbuckler’s Dexterity modif ier (minimum 1). Alternatively, the swashbuckler can spend 2 panache points to deal 1 point of Strength, Dexterity, or Constitution bleed damage instead (swashbuckler’s choice). Creatures that are immune to sneak attacks are also immune to these types of bleed damage.</p>"
+    },
+    "actions": {
+      "572ZDrCZoybEUc31": {
+        "_id": "572ZDrCZoybEUc31",
+        "activation": {
+          "type": "free",
+          "unchained": {
+            "type": "free"
+          }
+        },
+        "name": "Bleed damage",
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "QlpRjerKqYj5WMhu": {
+        "_id": "QlpRjerKqYj5WMhu",
+        "activation": {
+          "type": "free",
+          "unchained": {
+            "type": "free"
+          }
+        },
+        "name": "Bleed attribute damage",
+        "sort": 100000,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "deedsBleedingWound",
+    "tags": [
+      "Deeds"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "572ZDrCZoybEUc31": {
+          "spend": {
+            "tag": "panache",
+            "cost": 1
+          }
+        },
+        "QlpRjerKqYj5WMhu": {
+          "spend": {
+            "tag": "panache",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

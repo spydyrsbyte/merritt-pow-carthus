@@ -1,0 +1,70 @@
+{
+  "_id": "p2m6mGZ8bRhJI5Wg",
+  "_key": "!items!p2m6mGZ8bRhJI5Wg",
+  "name": "Blast Rune",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "OU4A8PbNoFGfWxMA",
+  "sort": 6130000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Cleric"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>As a standard action, you can create a blast rune in any adjacent square. Any creature entering this square takes 1d4 points of damage + 1d4 points for every two cleric levels you possess. This rune deals either acid, cold, electricity, or fire damage, decided when you create the rune. The rune is invisible and lasts a number of minutes equal to your cleric level or until discharged. You cannot create a blast rune in a square occupied by another creature. This rune counts as a 1st-level spell for the purposes of dispelling. It can be discovered with a DC 26 Perception skill check and disarmed with a DC 26 Disable Device skill check. Beginning at 6th level, you may imbue the rune with alarm spell.</p><p>You can use this ability a number of times per day equal to 3 + your Wisdom modifier.</p>"
+    },
+    "actions": {
+      "rdqwafw8o4h9ojj8": {
+        "_id": "rdqwafw8o4h9ojj8",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "size": "5",
+          "type": "rectangle"
+        },
+        "duration": {
+          "units": "round",
+          "value": "@class.level"
+        },
+        "name": null,
+        "range": {
+          "units": "ft",
+          "value": "5"
+        },
+        "sort": 0,
+        "target": {
+          "value": "adjacent square"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "3 + @abilities.wis.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "runeBlastRune",
+    "tags": [
+      "Rune"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

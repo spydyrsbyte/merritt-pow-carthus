@@ -1,0 +1,82 @@
+{
+  "_id": "joo7BiurUCb7pg7S",
+  "_key": "!items!joo7BiurUCb7pg7S",
+  "name": "Self-Resurrection",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5170000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>From the ashes of your body springs forth new life. At 16th level, once per day when you are reduced below 0 hit points while you are bloodraging, you can call upon the power in your blood to pull yourself back from death. This functions as a breath of life spell cast upon yourself. At 20th level, this instead functions as a heal spell, except that the healing can return you to life as per breath of life, using your bloodrager level as your caster level. Using this ability does not take an action. This ability does not function if your body is completely destroyed by an effect such as disintegrate.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "actions": {
+      "9t8tMX6XzHwFNcLH": {
+        "_id": "9t8tMX6XzHwFNcLH",
+        "sort": 0,
+        "name": "Self-Resurrection",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        }
+      }
+    },
+    "scriptCalls": {
+      "WjC955w7": {
+        "_id": "WjC955w7",
+        "name": "Return to life",
+        "value": "const { applyAid } = game.modules.get(\"merritt-pow\").api;\nif (actor.system.attributes.hp.value >= 0) {\n  ui.notifications.warn(\"MERRITT_POW.Bloodline.Dead\", { localize: true });\n  shared.reject = true;\n  return;\n}\nconst level = item.$meta.class?.system.level ?? 0;\nconst roll = await new Roll.defaultImplementation(level >= 20 ? String(Math.min(150, 10 * level)) : `5d8 + ${Math.min(25, level)}`).evaluate({ allowInteractive: false });\nawait applyAid({ source: item, target: actor, aid: { healing: roll.total, revive: true } });\n(shared.templateData.footnotes ??= []).push({ text: game.i18n.format(\"MERRITT_POW.Bloodline.Healing\", { points: roll.total }) });",
+        "category": "use"
+      }
+    },
+    "tags": [
+      "16th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.0uyCdtG0LBA3cY3X"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "_id": "D15JPKjYjm4VUGcg",
+  "_key": "!items!D15JPKjYjm4VUGcg",
+  "name": "Channel Casting (Breath of Life)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "v6cHI9FRPgBeaOi6",
+  "sort": 6015000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Soul Warden"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "VYgH9mFr1EvAxGtx": {
+        "_id": "VYgH9mFr1EvAxGtx",
+        "name": "Cast Breath of Life",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "k9qZYcLS": {
+        "_id": "k9qZYcLS",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "channelCastingBreathOfLife",
+    "description": {
+      "value": "<p>Breath of Life can be cast by expending a use of channel damage. From the next level on, it is on the spell list of one of your classes as a spell of level 5.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "VYgH9mFr1EvAxGtx": {
+          "spend": {
+            "tag": "channelDamage",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "_id": "GMn5wxy0UXBziltI",
+  "_key": "!items!GMn5wxy0UXBziltI",
+  "name": "Energy Shield",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "m6i24JvEk183hRMb",
+  "sort": 6019000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bladecaster"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "bVcuzPitAegq2Qcl": {
+        "_id": "bVcuzPitAegq2Qcl",
+        "name": "Energy Shield",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1 + gte(@class.unlevel, 5) + gte(@class.unlevel, 9)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "cxU9EGjf": {
+        "_id": "cxU9EGjf",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The bladecaster gains resistance to acid, cold, electricity, fire, or sonic equal to 5 × the spell's level.</p>"
+    },
+    "tag": "energyShield"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "bVcuzPitAegq2Qcl": {
+          "slot": {
+            "kinds": [
+              "arcane"
+            ]
+          },
+          "choose": [
+            {
+              "name": "Acid",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.5IIP4SncqoIHrPxy",
+                  "level": "@slot",
+                  "duration": "1 + gte(@classLevel, 5) + gte(@classLevel, 9)"
+                }
+              ]
+            },
+            {
+              "name": "Cold",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.yP1MB8biXmDZqrH3",
+                  "level": "@slot",
+                  "duration": "1 + gte(@classLevel, 5) + gte(@classLevel, 9)"
+                }
+              ]
+            },
+            {
+              "name": "Electricity",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.q3mNwUzBDf0WJp8a",
+                  "level": "@slot",
+                  "duration": "1 + gte(@classLevel, 5) + gte(@classLevel, 9)"
+                }
+              ]
+            },
+            {
+              "name": "Fire",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.ALUR8FnSU2edV7JH",
+                  "level": "@slot",
+                  "duration": "1 + gte(@classLevel, 5) + gte(@classLevel, 9)"
+                }
+              ]
+            },
+            {
+              "name": "Sonic",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Mec6I5ldhLJnSNGU",
+                  "level": "@slot",
+                  "duration": "1 + gte(@classLevel, 5) + gte(@classLevel, 9)"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "_id": "3ad7BAp4ExaOgnzX",
+  "_key": "!items!3ad7BAp4ExaOgnzX",
+  "name": "Madness in the Soul",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "primal-fury",
+    "level": 7,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Boost)</p>\n<p><strong>Level</strong> 7</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> One attack</p>\n<p><strong>Duration</strong> 3 rounds.</p>\n<hr>\n<p><em>Your heart beats quickly and your eyes turn red as the beast overtakes you!</em></p><p>You send yourself in a terrible rage, but lose track of friend and foe in the process. For 3 rounds you gain the benefits of a @UUID[Compendium.merritt-pow-carthus.carthus-classes.Item.PIewdwVyPEACP1vE]{Barbarian}'s mighty rage. Any compulsion effects are suppressed as if you were under <em>protection from evil</em> for the duration. During the duration of this rage you are Confused. At the end of this boost you are not fatigued by the rage.</p><p>If you are struck with a mind-affecting effect during the duration, the enemy caster takes 1d6 points of damage per spell level as backlash damage for contacting your distorted raging mind. In addition you are immune to [Death] effects, and any attempt at using a death effect against you deals 1d6 damage per spell level back to the caster.</p>",
+      "summary": "Go berserk, gaining massive bonuses and immunities but losing your sense of ally and enemy"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "D8RHPpgQlOJjco8n": {
+        "_id": "D8RHPpgQlOJjco8n",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "One attack"
+        },
+        "duration": {
+          "units": "seeText"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "si5fHt9M": {
+        "name": "Mighty rage",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "4*@attributes.hd.total",
+        "buff": {
+          "name": "Mighty rage",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "3",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Loses track of friend and foe. Immune to death effects. Mind-affecting and death effects deal [[/r 1d6]] per spell level to their caster.</p>"
+            },
+            "changes": {
+              "DYABsY73": {
+                "_id": "DYABsY73",
+                "formula": "4",
+                "target": "mattack",
+                "type": "untyped"
+              },
+              "cUXhqhwA": {
+                "_id": "cUXhqhwA",
+                "formula": "4",
+                "target": "mdamage",
+                "type": "untyped"
+              },
+              "rLqKKbgN": {
+                "_id": "rLqKKbgN",
+                "formula": "4",
+                "target": "twdamage",
+                "type": "untyped"
+              },
+              "yhmMFNyU": {
+                "_id": "yhmMFNyU",
+                "formula": "4",
+                "target": "fort",
+                "type": "untyped"
+              },
+              "EfcrQ7V4": {
+                "_id": "EfcrQ7V4",
+                "formula": "4",
+                "target": "will",
+                "type": "untyped"
+              },
+              "uN4rD2kf": {
+                "_id": "uN4rD2kf",
+                "formula": "-2",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "l4fud4eu"
+    },
+    "merritt-pow": {}
+  }
+}

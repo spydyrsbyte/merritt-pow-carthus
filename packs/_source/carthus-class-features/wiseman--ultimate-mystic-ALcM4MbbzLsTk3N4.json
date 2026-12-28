@@ -1,0 +1,140 @@
+{
+  "_id": "ALcM4MbbzLsTk3N4",
+  "_key": "!items!ALcM4MbbzLsTk3N4",
+  "name": "Ultimate Mystic",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "FxP2fDxYxzGPGKga",
+  "sort": 1011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A Wiseman of 10th level gains a near-perfect level of mastery over his body, mind, and soul. Four ability scores of his choice increase by 2. In addition, once per day, whenever the Wiseman would die, he can expend all of his remaining Ki points (minimum of 5) or all of the prepared spells or spell slots of the highest level he can normally cast (minimum 2) in order to negate the effect that would kill him. This ability does not negate the effect with respect to other creatures also subject to the same effect. The Wiseman can activate this ability as a free action regardless of whether it's the Wiseman's turn.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Wiseman"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "N7ADDMMyI9uaQO54": {
+        "_id": "N7ADDMMyI9uaQO54",
+        "name": "Negate Your Death with Ki",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "FEU9YNLI": {
+        "_id": "FEU9YNLI",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "ultimateMystic"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cm0hj2ufu001803hbttalb38v"
+    },
+    "merritt-pow": {
+      "use": {
+        "N7ADDMMyI9uaQO54": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": "max(5, @resources.kiPool.value)"
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "picks": [
+        {
+          "id": "kPTfsGUqkekkx1PD",
+          "level": 10,
+          "name": "Ability Scores",
+          "filters": {
+            "tag": [
+              "Ultimate Mystic"
+            ],
+            "class": [
+              "Wiseman"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "rRzEGQ79xZlFvW3C",
+          "level": 10,
+          "name": "Ability Scores",
+          "filters": {
+            "tag": [
+              "Ultimate Mystic"
+            ],
+            "class": [
+              "Wiseman"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "7caiECDK50sscO3b",
+          "level": 10,
+          "name": "Ability Scores",
+          "filters": {
+            "tag": [
+              "Ultimate Mystic"
+            ],
+            "class": [
+              "Wiseman"
+            ],
+            "pack": []
+          }
+        },
+        {
+          "id": "bhfEY00j2CcvrqwH",
+          "level": 10,
+          "name": "Ability Scores",
+          "filters": {
+            "tag": [
+              "Ultimate Mystic"
+            ],
+            "class": [
+              "Wiseman"
+            ],
+            "pack": []
+          }
+        }
+      ]
+    }
+  }
+}

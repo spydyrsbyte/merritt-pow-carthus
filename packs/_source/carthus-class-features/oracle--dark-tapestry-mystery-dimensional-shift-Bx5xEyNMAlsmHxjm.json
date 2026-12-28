@@ -1,0 +1,91 @@
+{
+  "_id": "Bx5xEyNMAlsmHxjm",
+  "_key": "!items!Bx5xEyNMAlsmHxjm",
+  "name": "Dimensional Shift",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6146000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Vkv9feqQAUOfYI2J": {
+        "_id": "Vkv9feqQAUOfYI2J",
+        "name": "Dimensional Shift",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, floor(@class.unlevel / 2)) * 2)d5",
+              "types": [
+                "force"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + gte(@class.unlevel, 10)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You can open a doorway that traverses the dark tapestry, forcing a creature to experience horrible vistas and strange dimensions. As a standard action, you may target one creature with 30 feet of you that you can see. If the creature fails a Will save, it is teleported 2d5x10 in a random direction, it must make a fortitude saving throw and takes 1d6 of damage of force per two oracle levels (maximum 10d6) from the warping it must endure to travel through interdimensional space. A successful Fortitude save halves the damage.</p><p>At 10th level, the target is also shaken for 1 round if it fails the Fortitude save. At 15th level, the target is both shaken and sickened if it fails its Fortitude save. You may use this ability once per day plus one additional time per day at 10th level.</p>"
+    },
+    "tag": "darkTapestryMysteryDimensionalShift",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.i7mvwN1ckRrrDS51"
+        ],
+        "not": []
+      }
+    }
+  }
+}

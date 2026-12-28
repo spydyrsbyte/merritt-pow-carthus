@@ -1,0 +1,86 @@
+{
+  "_id": "4pAbblUT6aIPy3Ch",
+  "_key": "!items!4pAbblUT6aIPy3Ch",
+  "name": "Burning Ward",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6012000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "rdTHV3i0jrh90oxs": {
+        "_id": "rdTHV3i0jrh90oxs",
+        "name": "Burning Ward",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "5"
+        },
+        "target": {
+          "value": "creatures in the area"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(1 + floor((@class.unlevel) / 2))d4",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "5"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "round"
+        }
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, you can expend 3 points of psychic focus to create a 5-foot-radius ward centered on you for 1 round per occultist level. This ward burns undead creatures, dealing an amount of damage equal to 1d4 + 1d4 per 2 occultist levels you have when the undead enter the ward and each round they begin their turns within this area of effect. The warded area moves with you and can be used only defensively. Any attempt to force the ward against an undead creature immediately ends the effect.</p>"
+    },
+    "tag": "abjurationImplementBurningWard",
+    "tags": [
+      "Focus Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.5wx7uLleyBKdBsNN"
+        ],
+        "not": []
+      }
+    }
+  }
+}

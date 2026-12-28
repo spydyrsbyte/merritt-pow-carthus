@@ -1,0 +1,81 @@
+{
+  "_id": "uAJZL2z4sUDSzofy",
+  "_key": "!items!uAJZL2z4sUDSzofy",
+  "name": "Read Opponent",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XugwHt6JxGTYoDvW",
+  "sort": 6041000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stalker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ICQqETuuN5Adlr43": {
+        "_id": "ICQqETuuN5Adlr43",
+        "name": "Read Opponent",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "unlimited"
+        },
+        "target": {
+          "value": "one opponent"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "max(1, @abilities.wis.mod)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "fY8GtDeM": {
+        "_id": "fY8GtDeM",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, the stalker may use his deadly strikes in conjunction with his combat insight to “read” his opponent’s defenses and deliver devastating blows beyond his foe’s guard. The stalker spends one point of ki as a swift action to read his target opponent, and may apply his deadly strike to all martial strikes initiated by the stalker for a number of rounds equal to his stalker initiation modifier against this target. If the stalker scores a successful critical hit against the target while this ability is active, then he activates deadly strike as normal.</p>"
+    },
+    "tag": "readOpponent"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ICQqETuuN5Adlr43": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          },
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.uEvVHz00x9f2Kfny",
+              "duration": "@initiation"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

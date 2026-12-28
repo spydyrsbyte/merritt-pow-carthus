@@ -1,0 +1,106 @@
+{
+  "_id": "pOCUz4RkHRZ028JE",
+  "_key": "!items!pOCUz4RkHRZ028JE",
+  "name": "Reaping Curse",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "yA29ROidH7wBuhzr",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "cursed-razor",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Cursed Razor (Strike)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>This vicious strike rends its victims and causes those under your dark power to vent their life force. Make a melee attack or ranged attack action within 30 feet. The attack deals 2d6 extra damage, +1d6 damage per 2 initator levels beyond 4th level and curses the target. </p><p>If the target is already cursed this attack instead deals +4d6 damage, +1d6 damage per iniator level beyond 4th instead.</p><p>At Initiator Level 12, increase the damage die from this strike from d6 to d8.</p>",
+      "summary": "Deal extra damage to a cursed target"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "3EFuEVZ8": {
+        "name": "Cursed",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Cursed",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Cursed.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvar0km02jm03hc8oodgxve"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "BXTZUTJC": {
+          "any": true,
+          "label": "Target not cursed",
+          "damage": "(2+max(0,floor((@initiator-4)/2)))d(6+2*gte(@initiator, 12))",
+          "checked": true
+        },
+        "8F60g8kF": {
+          "any": true,
+          "label": "Target cursed",
+          "damage": "(4+max(0,@initiator-4))d(6+2*gte(@initiator, 12))"
+        }
+      }
+    }
+  }
+}

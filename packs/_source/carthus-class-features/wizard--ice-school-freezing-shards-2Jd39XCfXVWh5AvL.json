@@ -1,0 +1,95 @@
+{
+  "_id": "2Jd39XCfXVWh5AvL",
+  "_key": "!items!2Jd39XCfXVWh5AvL",
+  "name": "Freezing Shards",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ir2x86KzOY7FDTTf",
+  "sort": 6174000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Wizard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a standard action, you can cause shards of ice to burst forth from the ground around you. The shards deal 1d4 points of piercing damage and 1d6 points of cold damage + 1 point for every 2 wizard levels you have to all creatures within 5 feet of you. A successful Reflex save (DC = 10 + half your wizard level + your Intelligence modifier) negates the piercing damage and halves the cold damage. The shards remain until the beginning of your next turn; during this time, the area is difficult terrain. You are not affected by your own freezing shards and can move through the area normally. You can use this ability a number of times per day equal to 3 + your Intelligence modifier.</p>"
+    },
+    "actions": {
+      "dLgiqFa3ynxuVKQM": {
+        "_id": "dLgiqFa3ynxuVKQM",
+        "actionType": "save",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "area": "5 ft. radius centered on you",
+        "areaTemplate": {
+          "expansion": "burst",
+          "origin": {
+            "center": true,
+            "self": true
+          },
+          "size": "5",
+          "type": "circle"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d4",
+              "types": [
+                "piercing"
+              ]
+            },
+            {
+              "formula": "1d6 + floor(@class.unlevel / 2)",
+              "types": [
+                "cold"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "notes": {
+          "effect": [
+            "Affected area is difficult terrain (except for the caster) for one round."
+          ]
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Reflex negates piercing and halfs cold",
+          "type": "ref"
+        },
+        "sort": 0,
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "3 + @abilities.int.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "iceSchoolFreezingShards",
+    "tags": [
+      "Ice School"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

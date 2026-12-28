@@ -1,0 +1,91 @@
+{
+  "_id": "7q8EjuIiFToEPYAO",
+  "_key": "!items!7q8EjuIiFToEPYAO",
+  "name": "Trap Card",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "PfWiZktnib3Um8uX",
+  "sort": 6045000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "CsZ2NbRN60G1mXsK": {
+        "_id": "CsZ2NbRN60G1mXsK",
+        "name": "Place a Card Face Down",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "9LchxJKDmWnEAPIX": {
+        "_id": "9LchxJKDmWnEAPIX",
+        "name": "Spring the Trap",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "y4FLo6sJ": {
+        "_id": "y4FLo6sJ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>As a standard action you can place a card face down and name a condition as if you were readying an action. When the condition occurs you may immediately turn the card over and use the maneuver listed on the card. If the maneuver has a casting time longer than 1 standard action, the action required to place a card face-down becomes equal to the effect’s casting time.</p>"
+    },
+    "tag": "breakerTrapCard",
+    "tags": [
+      "Razor Cards"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "9LchxJKDmWnEAPIX": {
+          "initiate": {
+            "count": 1
+          }
+        }
+      }
+    }
+  }
+}

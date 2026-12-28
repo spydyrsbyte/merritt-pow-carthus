@@ -1,0 +1,83 @@
+{
+  "_id": "xFbozBnxTEeahQQP",
+  "_key": "!items!xFbozBnxTEeahQQP",
+  "name": "Living Bastion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "iS9OFyc33IwjSJ59",
+  "sort": 6030000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Zealot"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "RlZP4DAW": {
+        "_id": "RlZP4DAW",
+        "formula": "5 * @dFlags.psionicFocus.focused",
+        "target": "reach",
+        "type": "untyped"
+      }
+    },
+    "actions": {
+      "9mKBCjk46Dac4pqH": {
+        "_id": "9mKBCjk46Dac4pqH",
+        "name": "Shield an Ally",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "reach"
+        },
+        "target": {
+          "value": "one ally within reach"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "eJUQN6D2": {
+        "_id": "eJUQN6D2",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When a zealot's allies are wounded from battle, they can find a refuge at his side. At 4th level, as long as the zealot is psychically focused, your reach increases by 5 feet during your turns. In addition, whenever an ally within his reach takes hit point damage, the zealot can expend his psychic focus as a free action (even if it isn't his turn) to surround the ally with a telekinetic shield which reduces the damage they take by half (after applying damage reduction and energy resistance). A creature can only benefit from this ability once per round.</p>"
+    },
+    "tag": "livingBastion",
+    "tags": [
+      "Mission"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "9mKBCjk46Dac4pqH": {
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "ends": "psionicFocus",
+          "note": "The damage the ally takes is halved, after damage reduction and energy resistance."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "_id": "OQ4m7Wd4ZBHLDSqw",
+  "_key": "!items!OQ4m7Wd4ZBHLDSqw",
+  "name": "Soaring Assault (major)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "fNDqD6lQkbhdklka": {
+        "target": "skill.fly",
+        "text": "Soaring Assault: +[[@class.unlevel]] bonus"
+      }
+    },
+    "actions": {
+      "dAsmJoNzpnYvWHwX": {
+        "_id": "dAsmJoNzpnYvWHwX",
+        "name": "Soaring Assault",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "xMM2vrj2": {
+        "_id": "xMM2vrj2",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 10th level, you can touch an ally and give her the gift of flight for 1 minute (as fly). The ally gains a fly speed of 60 feet with average maneuverability. She gains a bonus on Fly skill checks equal to your level. Whenever the ally succeeds at a charge attack while flying, that attack deals an amount of additional electricity damage equal to your level.</p>"
+    },
+    "tag": "airSoaringAssaultMajor",
+    "tags": [
+      "Air"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "dAsmJoNzpnYvWHwX": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

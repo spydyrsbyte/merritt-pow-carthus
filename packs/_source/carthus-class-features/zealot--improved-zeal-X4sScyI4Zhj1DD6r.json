@@ -1,0 +1,95 @@
+{
+  "_id": "X4sScyI4Zhj1DD6r",
+  "_key": "!items!X4sScyI4Zhj1DD6r",
+  "name": "Improved Zeal",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "dCq3ugSLTmj9AkIX",
+  "sort": 6011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Zealot"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "L0BbwKcu9d5bC0O3": {
+        "_id": "L0BbwKcu9d5bC0O3",
+        "name": "Zeal (improved)",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "your collective and you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Oe1sqh7S": {
+        "_id": "Oe1sqh7S",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Whenever the zealot activates his zeal class feature, he can choose to pay 2 power points. If he does so, the intensity of his zeal increases by 1 for that use of his zeal class feature. A zealot must be at least 6th level before selecting this conviction.</p>"
+    },
+    "tag": "improvedZeal",
+    "tags": [
+      "Conviction"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "L0BbwKcu9d5bC0O3": {
+          "spend": {
+            "tag": "powerPoints",
+            "cost": 2
+          },
+          "to": "bearers",
+          "tag": "collectiveMember",
+          "selfToo": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.53nXJXiVvKO291mE",
+              "level": "1 + 1 + floor(@classLevel / 5)",
+              "duration": "1"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

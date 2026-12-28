@@ -1,0 +1,79 @@
+{
+  "_id": "RxIPHAHE6qXdrH5X",
+  "_key": "!items!RxIPHAHE6qXdrH5X",
+  "name": "Bypass Symbol",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "lz1A7EmjZqMW3Hur",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Cyphermage"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "nHA1bDsSmztXRmdt": {
+        "_id": "nHA1bDsSmztXRmdt",
+        "name": "Delay the Trap",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "FAipkZXC": {
+        "_id": "FAipkZXC",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When the Cyphermage attempts a saving throw against a magical glyph, symbol, sigil, or similar written trap, as an immediate action he can attempt a Spellcraft check against the same DC to delay the trap’s effects for 1d6 rounds. Once the delay is over, the trap has its normal effect. The Cyphermage must be at least 8th level to select this lore.</p>"
+    },
+    "tag": "cypherLoreBypassSymbol",
+    "tags": [
+      "Cypher Lore"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "nHA1bDsSmztXRmdt": {
+          "note": "Spellcraft check against the DC of the save; the effect is delayed [[1d6]] rounds."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 8,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

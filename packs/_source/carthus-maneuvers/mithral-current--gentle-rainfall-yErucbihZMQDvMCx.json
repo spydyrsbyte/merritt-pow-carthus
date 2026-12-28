@@ -1,0 +1,120 @@
+{
+  "_id": "yErucbihZMQDvMCx",
+  "_key": "!items!yErucbihZMQDvMCx",
+  "name": "Gentle Rainfall",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "dfBTfzAPdxUxdrFh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "mithral-current",
+    "level": 4,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Mithral Current (Rush)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Move your movement speed, plus an additional 5 feet for every creature you threaten at the start of your movement. Choose a number of squares equal to the amount of bonus movement this granted, leaving those squares does not provoke attacks of opportunity during the movement. For every square selected this way that you move through, all enemies adjacent to that square suffer a -2 penalty to their next attack roll within 1 round.</p>",
+      "summary": "Move your movement speed, plus an additional 5 feet for every creature you threaten. You does not provoke attacks of opportunity from a number of squares equal to the number of creatures you threaten during the movement. All enemies adjacent to those squares suffer a -2 to hit for 1 round."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "c2Fh1N20zfrGbYKN": {
+        "_id": "c2Fh1N20zfrGbYKN",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "Kj3MPrSm": {
+        "name": "Next attack",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Next attack",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "changes": {
+              "XqhZiFv1": {
+                "_id": "XqhZiFv1",
+                "formula": "-2",
+                "target": "attack",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "bxdblfhx"
+    },
+    "merritt-pow": {}
+  }
+}

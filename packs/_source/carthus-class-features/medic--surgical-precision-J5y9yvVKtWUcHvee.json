@@ -1,0 +1,43 @@
+{
+  "_id": "J5y9yvVKtWUcHvee",
+  "_key": "!items!J5y9yvVKtWUcHvee",
+  "name": "Surgical Precision",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sYzrDcL8wWTSrZqb",
+  "sort": 206000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 2nd level, the medic learns how to make a precise strike, dealing extra damage.</p><p>The medic’s attacks deal extra precision damage anytime her target would be denied a Dexterity bonus to AC (whether the target actually has a Dexterity bonus or not), or when the medic flanks her target. This extra damage is 1d6 at 2nd level, and increases by 1d6 every three medic levels thereafter. A medic may only use surgical precision with light piercing or slashing, melee weapons.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Medic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "LoH2KZ7m": {
+        "_id": "LoH2KZ7m",
+        "name": "Precision damage",
+        "value": "if (!actionUse.isWeapon || !actionUse.hasAttack || actionUse.isRanged || rollData?.critCount > 0) return;\nconst light = usedItem.system.weaponSubtype === \"light\" || usedItem.system.weapon?.type === \"light\";\nif (!light || !actionUse.damage.parts.some((part) => part.types.has(\"piercing\") || part.types.has(\"slashing\"))) return;\nconst [target] = game.user.targets;\nif (!options?.shared?.config?.flanking && !target?.actor?.changeFlags?.has(\"loseDexToAC\")) return;\nconst dice = 1 + Math.floor(((item.$meta.class?.system.level ?? 2) - 2) / 3);\nparts.push({ base: `${dice}d6[${pf1.utils.formula.safeFlair(item.name)}]`, extra: [], damageType: parts[0]?.damageType ?? [], type: \"nonCrit\" });",
+        "category": "merritt-qol-damage"
+      }
+    },
+    "tag": "surgicalPrecision"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "k042bm8u"
+    }
+  }
+}

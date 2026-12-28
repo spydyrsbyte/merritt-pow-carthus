@@ -1,0 +1,93 @@
+{
+  "_id": "tXIGsnHUufBBs7w0",
+  "_key": "!items!tXIGsnHUufBBs7w0",
+  "name": "Dreaming Nomad Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "IY8lKXXqGNltzc7H",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "sleeping-goddess",
+    "level": 6,
+    "prerequisite": 2,
+    "descriptors": [
+      "teleportation"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Sleeping Goddess (Strike) [teleportation]</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> Two Sleeping Goddess maneuvers</p>\n<p><strong>Initiation Action</strong> 1 full-round action</p>\n<p><strong>Range</strong> Melee attack and 50 ft. (see text)</p>\n<p><strong>Target</strong> One or more creatures (see text)</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>You force reality around you to become dreamlike, eschewing the restrictions of distance and becoming a whirlwind of strikes flowing across the battlefield without needing to take a single step. When you initiate this strike, you may teleport to any space within close range from which you could make a melee attack against an opponent. After you teleport, make a melee attack against that opponent. If it hits, it deals an additional 1d6 damage for every 4 initiator levels you possess, and you can repeat this process, teleporting to a space within close range of your new location. You may make up to 4 attacks, +1 for every 4 initiator levels you possess beyond 12. You cannot attack an individual creature more than once during this strike.</p><p><strong>Augment: </strong>You can augment this maneuver in one or more of the following ways:</p><ul><li>For every power point you spend, this strike deals an additional 1d6 points of damage. For every 2d6 you increase the damage by, the distance you can teleport before each attack increases by 10 feet.</li><li>For every 2 power points you spend, the maximum number of attacks you can make with this strike is increased by one.</li><li>If you expend your psionic focus while initiating this strike, you may teleport to any open space within close range at the conclusion of this strike, whether or not the strike ended because you missed an attack or because you made all possible attacks.</li></ul>",
+      "summary": "You teleport across the battlefield, striking multiple enemies."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(floor(@initiator.level/4))d6",
+      "damageTypes": [],
+      "activation": "full",
+      "attacks": "4+max(0,floor((@initiator.level-12)/4))",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "AiHNZSkY": {
+        "text": "One attack per creature.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "r0q320k7"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "QqVDAoO9": {
+          "any": true,
+          "label": "Power points",
+          "amount": "@initiator",
+          "dice": {
+            "count": "(@amount)",
+            "size": "6"
+          },
+          "dc": "floor(@amount/2)"
+        },
+        "4YexfxMW": {
+          "any": true,
+          "label": "Power points: attacks (one per 2 points)",
+          "amount": "max(1,floor(@initiator / 2))",
+          "attacks": "@amount"
+        }
+      }
+    }
+  }
+}

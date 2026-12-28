@@ -1,0 +1,79 @@
+{
+  "_id": "sPTe9knsjrxSNHoa",
+  "_key": "!items!sPTe9knsjrxSNHoa",
+  "name": "Seal of Storing",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ROENyimHfoRnVkvl",
+  "sort": 6038000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "QY93MCE4jqml36km": {
+        "_id": "QY93MCE4jqml36km",
+        "name": "Seal of Storing",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "5"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "TByQUKAa": {
+        "_id": "TByQUKAa",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A ninja with this trick can create mystic seals on her body, clothes, or gear that can store items for easy retrieval. The items seemingly disappear into the seal, but actually enter an extradimensional space that the ninja can later dismiss, making the item disappear. Storing an item in this way requires the ninja to spend 1 ki point as a full round action, and creates an arcane mark (as the spell) on her body, clothes, or gear. Each seal can store up to one item, and the ninja can have one seal active at a time at 2nd level, plus one additional seal per 3 ninja levels beyond 2nd that she possesses. These items must be items that the ninja can hold in one hand. Retrieving a stored item requires her to touch the seal and mentally dismiss it as a swift action. The item appears in the ninja’s hand, so worn items must still be donned to gain their benefits. If the ninja dies while any items are stored in seals that she created, those items fade into existence within 5 feet of her body or the target garment or gear</p>"
+    },
+    "tag": "ninjaTricksSealOfStoring",
+    "tags": [
+      "Ninja Tricks",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "QY93MCE4jqml36km": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

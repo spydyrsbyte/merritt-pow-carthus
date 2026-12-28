@@ -1,0 +1,128 @@
+{
+  "_id": "MEXT5jJ1bvVYOb2Y",
+  "_key": "!items!MEXT5jJ1bvVYOb2Y",
+  "name": "Ravager’s Gambit",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "jpEnNw6NM2vmvLhH",
+  "sort": 6056000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "HYvQWOlDZMuZP4Zi": {
+        "_id": "HYvQWOlDZMuZP4Zi",
+        "name": "Begin the Gambit",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "ezqbVHpU1kAe746l": {
+        "_id": "ezqbVHpU1kAe746l",
+        "name": "Success",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "enCMw511eeB85ORr": {
+        "_id": "enCMw511eeB85ORr",
+        "name": "Failure (Rake)",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "AA4RoeFC": {
+        "_id": "AA4RoeFC",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Risk:</strong> The swashbuckler makes a sunder attempt.</p><p><strong>Reward:</strong> The swashbuckler's sundering attack ignores a number of points of the targeted object’s hardness equal to his swashbuckler initiation modifier.</p>"
+    },
+    "tag": "ravagersGambit",
+    "tags": [
+      "Gambit"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "HYvQWOlDZMuZP4Zi": {
+          "combat": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.UBiGBWoWjfTZMDFa",
+              "level": "max(0, floor(@initiation / 2))"
+            }
+          ]
+        },
+        "ezqbVHpU1kAe746l": {
+          "recover": "max(1, @initiation)",
+          "note": "The sunder attack ignores hardness equal to your initiation modifier. A maneuver initiated as part of the gambit cannot be recovered."
+        },
+        "enCMw511eeB85ORr": {
+          "recover": 1,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.w0VZ3EEHHZz0mS6a"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

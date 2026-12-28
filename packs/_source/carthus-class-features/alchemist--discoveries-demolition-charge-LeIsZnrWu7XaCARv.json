@@ -1,0 +1,130 @@
+{
+  "_id": "LeIsZnrWu7XaCARv",
+  "_key": "!items!LeIsZnrWu7XaCARv",
+  "name": "Demolition Charge",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Swdek9ZSMSVbUdpt",
+  "sort": 6019000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Alchemist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "description": {
+      "value": "<p>When the alchemist creates a bomb, he can choose to have it deal damage to an object as if by a sunder combat maneuver. If the item is worn or held by an opponent, the item is considered the direct target, and the wearer/holder takes splash damage from the blast. If the object is unattended, a demolition charge deals an additional 2d6 points of damage on a direct hit. This bonus doesn’t affect the bomb’s splash damage.</p><p>An alchemist must be at least 8th level before selecting this discovery.</p>"
+    },
+    "actions": {
+      "4g70cFb63SAXVfZn": {
+        "_id": "4g70cFb63SAXVfZn",
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20,
+          "damage": "int",
+          "damageMult": 1
+        },
+        "actionType": "twak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "size": "5",
+          "type": "circle"
+        },
+        "conditionals": {
+          "XeYWulIMBsroJfb2": {
+            "_id": "XeYWulIMBsroJfb2",
+            "default": true,
+            "modifiers": {
+              "J2oFicmOJWzmKf6F": {
+                "_id": "J2oFicmOJWzmKf6F",
+                "damageType": [
+                  "fire"
+                ],
+                "formula": "2d6",
+                "subTarget": "allDamage",
+                "target": "damage"
+              }
+            },
+            "name": "Unattended object"
+          }
+        },
+        "damage": {
+          "nonCritParts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2) - 1)d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ],
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "img": "systems/pf1/icons/items/inventory/bomb.jpg",
+        "name": "Throw",
+        "notes": {
+          "effect": [
+            "[[ceil(@class.unlevel / 2) + @abilities.int.mod]] Splash Damage"
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "20"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Reflex halves splash damage",
+          "type": "ref"
+        },
+        "sort": 0,
+        "splash": true,
+        "target": {
+          "value": "One object"
+        },
+        "touch": true,
+        "uses": {}
+      }
+    },
+    "tag": "discoveriesDemolitionCharge",
+    "tags": [
+      "Discoveries"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 8,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

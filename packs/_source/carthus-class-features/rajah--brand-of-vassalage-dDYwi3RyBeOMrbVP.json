@@ -1,0 +1,100 @@
+{
+  "_id": "dDYwi3RyBeOMrbVP",
+  "_key": "!items!dDYwi3RyBeOMrbVP",
+  "name": "Brand of Vassalage",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xUFOYfugGknmm7b9",
+  "sort": 6004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Rajah"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "0GCd0inUVLhXsasN": {
+        "_id": "0GCd0inUVLhXsasN",
+        "name": "Brand of Vassalage",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Will negates"
+        }
+      },
+      "Nt5NwGt7nDK3u7Dj": {
+        "_id": "Nt5NwGt7nDK3u7Dj",
+        "name": "Brand after a Failed Save",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "creature that failed the save"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "NG7Zt0Jr": {
+        "_id": "NG7Zt0Jr",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Brand of Vassalage: As a move action you can attempt to place a brand of vassalage on a creature within close range. That creature may make a will save to resist becoming your vassal (dc 10 + 1/2 rajah level + your initiation modifier). If the creature fails, they are considered to be one of your vassals as long as they are within close range. When making an attack or using an ability through that vassal, you can target and attack the vassal itself. You gain no additional benefits or penalties for doing so.</p>"
+    },
+    "tag": "brandOfVassalage"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Nt5NwGt7nDK3u7Dj": {
+          "to": "target",
+          "feet": "25 + 5 * floor(@classLevel / 2)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.72RQlEvIgLFFYmf2",
+              "unique": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "_id": "evAHzex1cI6OClcT",
+  "_key": "!items!evAHzex1cI6OClcT",
+  "name": "Ki Transformation",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1z24GurZJY5aUxyZ",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "lgoCp591lJkUcyvi": {
+        "_id": "lgoCp591lJkUcyvi",
+        "name": "Ki Transformation",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "y01hA656": {
+        "_id": "y01hA656",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "kiTransformation",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, the formless ninja can spend 2 points from her ki pool when she uses her racial change shape ability in order to assume a form normally unavailable to her. She does not adjust her ability score modifiers while transformed, but gains any abilities granted by her new form. This transformation lasts 1 hour or until the formless ninja changes back. If the formless ninja’s ki pool is depleted while she is transformed into a creature whose form she could not normally assume using change shape, she immediately returns to her true form.</p><p><em>At 4th level, this ability works as alter self. At 8th level, this ability works as alter self or beast shape I. At 12th level, this ability works as alter self, beast shape II, or plant shape I. At 16th level, this ability works as alter self, beast shape III, or plant shape II. At 20th level, this ability works as alter self, beast shape IV, form of the dragon I, or plant shape III.</em></p><p><em>This ability replaces the ninja tricks earned at 4th level, 8th level, 12th level, 16th level and 20th level.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "lgoCp591lJkUcyvi": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

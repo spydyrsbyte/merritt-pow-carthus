@@ -1,0 +1,50 @@
+{
+  "_id": "RkEE3L6bClzleWpW",
+  "_key": "!items!RkEE3L6bClzleWpW",
+  "name": "Runic Singularity",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "41FQFYKmEZQFQ9N3",
+  "sort": 505000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, the animus adept gains the ability to cast a martial glyph against a target within close range as part of the initiation action of a boost. In addition, he adds one additional point of animus to his animus pool at the start of each of his turns in a combat.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Animus Adept"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "w49sq210Ht9J2qPm": {
+        "target": "effect",
+        "text": "A glyph can be cast as part of initiating a boost."
+      }
+    },
+    "scriptCalls": {
+      "fgAZc5JK": {
+        "_id": "fgAZc5JK",
+        "name": "One more animus each turn",
+        "value": "const { animusPoints, setAnimusPoints } = game.modules.get(\"merritt-pow\").api;\nawait setAnimusPoints(actor, animusPoints(actor) + 1);",
+        "category": "merritt-qol-turn-start"
+      }
+    },
+    "tag": "runicSingularity"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "v193pd6r"
+    }
+  }
+}

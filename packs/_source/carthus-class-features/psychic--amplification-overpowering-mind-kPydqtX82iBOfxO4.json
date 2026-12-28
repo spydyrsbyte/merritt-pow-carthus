@@ -1,0 +1,70 @@
+{
+  "_id": "kPydqtX82iBOfxO4",
+  "_key": "!items!kPydqtX82iBOfxO4",
+  "name": "Overpowering Mind",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "MGCndodcKBVjo5gM",
+  "sort": 6128000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Psychic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "8xLsmuXp": {
+        "_id": "8xLsmuXp",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The psychic can spend 2 points from her phrenic pool to increase the Will save DC of the linked spell by 1.</p>\n<p>At 8th level, she can choose to instead spend 4 points to increase the DC by 2.</p>\n<p>At 15th level, she can choose to instead spend 6 points to increase the DC by 3.</p>\n<p>This amplification can be linked only to spells that have the mind-affecting descriptor and require a Will saving throw.</p>"
+    },
+    "actions": {
+      "4ov0ab890vt0ldy9": {
+        "_id": "4ov0ab890vt0ldy9",
+        "activation": {
+          "type": "free",
+          "unchained": {
+            "type": "free"
+          }
+        },
+        "name": null,
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "amplificationOverpoweringMind",
+    "tags": [
+      "Phrenic Amplifications"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "4ov0ab890vt0ldy9": {
+          "spend": {
+            "tag": "phrenicPool",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

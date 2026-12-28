@@ -1,0 +1,131 @@
+{
+  "_id": "CJIu4u4fymXYdQ3r",
+  "_key": "!items!CJIu4u4fymXYdQ3r",
+  "name": "Adrenaline Rush",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "8sEALkW7fl6ScsYq",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A darechaser can call upon her inner reserves of strength and speed as a free action to overcome otherwise insurmountable obstacles. A darechaser can harness this energy for a number of rounds per day equal to 4 + her Constitution modifier. At each level after 1st, she can use adrenaline rush for an additional 3 rounds. Temporary increases to Constitution do not allow her to use this ability for additional rounds per day. If she has the rage class feature, she can expend rounds of rage to activate and sustain her adrenaline rush (e.g. for making Constitution checks).</p><p>While experiencing an adrenaline rush, a darechaser gains a +1 bonus on Acrobatics, Climb, Constitution, Dexterity, Escape Artist, Ride, Strength, and Swim checks. This bonus increases by 2 at 3rd and 5th level.<br>She additionally gains +1 dodge bonus to AC which increases by 1 every 2 levels.</p><p>A darechaser can end her adrenaline rush as a free action and is fatigued afterward for a number of rounds equal to double the number of rounds she used this ability. A darechaser can’t begin an adrenaline rush while fatigued or exhausted. If she falls unconscious, she can choose to continue her adrenaline rush.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Darechaser Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Yskz8OkkRcK8TrWu": {
+        "_id": "Yskz8OkkRcK8TrWu",
+        "name": "Start the Rush",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "Dy0CXzJs3SYAkPCn": {
+        "_id": "Dy0CXzJs3SYAkPCn",
+        "name": "Another Round",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "44QGVKHGO9D3LpqV": {
+        "_id": "44QGVKHGO9D3LpqV",
+        "name": "End the Rush",
+        "sort": 200000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "aCRncfFa": {
+        "_id": "aCRncfFa",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 4 + @abilities.con.mod + 3 * (@class.unlevel - 1))"
+    },
+    "tag": "adrenalineRush",
+    "showInCombat": true
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5a3h0j0bs73j6irlfpsrk0"
+    },
+    "merritt-pow": {
+      "use": {
+        "Yskz8OkkRcK8TrWu": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.MCFjfXLGzannD7XC",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "44QGVKHGO9D3LpqV": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.MCFjfXLGzannD7XC"
+          ],
+          "amount": {
+            "min": 1,
+            "max": "100",
+            "label": "rounds the rush lasted"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.qEWHCL1VnecLW5iv",
+              "duration": "2 * @amount"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

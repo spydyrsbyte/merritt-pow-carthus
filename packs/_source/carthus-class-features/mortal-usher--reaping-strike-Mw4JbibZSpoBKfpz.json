@@ -1,0 +1,72 @@
+{
+  "_id": "Mw4JbibZSpoBKfpz",
+  "_key": "!items!Mw4JbibZSpoBKfpz",
+  "name": "Reaping Strike",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "WNArHJ9E4avVXlim",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 1st level, whenever a mortal usher deals hit point damage by using the attack action, casting a spell that targets only a single creature, or throwing an alchemical item as a standard action (including an <u><a href=\"https://aonprd.com/ClassDisplay.aspx?ItemName=Alchemist\" target=\"_blank\" rel=\"nofollow noopener\">alchemist’s</a></u> bombs), he deals an additional 1d6 points of damage to the target, plus an additional 1d6 points of damage for every 2 additional class levels he has beyond 1st. This damage is positive energy damage if the target is undead, or negative energy damage if the target is living; creatures that are neither living nor dead, such as constructs, are unaffected by this ability.</p><p><strong>Vital Strike</strong>: At 1st level, a mortal usher gains the <u><a href=\"https://aonprd.com/FeatDisplay.aspx?ItemName=Vital%20Strike\" target=\"_blank\" rel=\"nofollow noopener\">Vital Strike</a></u> feat, and at 6th level he gains the <u><a href=\"https://aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Vital%20Strike\" target=\"_blank\" rel=\"nofollow noopener\">Improved Vital Strike</a></u> feat, even if he would not normally meet the prerequisites for them. If the mortal usher already has Vital Strike or Improved Vital Strike when he would gain it through this ability, he can immediately swap it for another feat for which he qualified at the level he first took it. For the purposes of qualifying for any feat that includes Vital Strike as a prerequisite, the mortal usher can use his class level in place of his base attack bonus, adding this value to his base attack bonus from any other classes he has as normal.</p><p><strong>Mortal Talents</strong>: At 2nd level, a mortal usher must choose a class he belonged to before adding the prestige class. At 2nd level and every 2 levels thereafter, the mortal usher gains the class features of an additional level in his chosen class (for example, a <u><a href=\"https://aonprd.com/ClassDisplay.aspx?ItemName=Wizard\" target=\"_blank\" rel=\"nofollow noopener\">wizard</a></u> 5/mortal usher 4 would have the arcane bond benefits, caster level, and spells per day of a 7th-level wizard). He still retains the Hit Dice, base attack bonus, saving throw bonuses, and skill ranks of the prestige class, but gains all other class features of his chosen class at the specified levels.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Mortal Usher"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "reapingStrike"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5k0f4r0i903j6ip5xmqwn2"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "living": {
+          "label": "Reaping Strike: living target",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "dice": {
+            "count": "ceil(@classLevel / 2)",
+            "size": "6"
+          },
+          "damageTypes": [
+            "negative"
+          ]
+        },
+        "undead": {
+          "label": "Reaping Strike: undead target",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "dice": {
+            "count": "ceil(@classLevel / 2)",
+            "size": "6"
+          },
+          "damageTypes": [
+            "positive"
+          ]
+        }
+      }
+    }
+  }
+}

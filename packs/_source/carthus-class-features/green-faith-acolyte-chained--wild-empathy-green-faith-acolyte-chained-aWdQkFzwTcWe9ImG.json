@@ -1,0 +1,71 @@
+{
+  "_id": "aWdQkFzwTcWe9ImG",
+  "_key": "!items!aWdQkFzwTcWe9ImG",
+  "name": "Wild Empathy (Green Faith Acolyte Chained)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "TD8xySIaUxgt2ZAN",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>This ability is identical to the druid class ability. For the purpose of this ability, a Green Faith acolyte’s class level stacks with levels in any other class that grants the wild empathy ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Green Faith Acolyte Chained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "5Ft40CHapdmJnCpd": {
+        "_id": "5Ft40CHapdmJnCpd",
+        "name": "Wild Empathy",
+        "sort": 0,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one animal"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "QRR5DFRa": {
+        "_id": "QRR5DFRa",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "wildEmpathy"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cm1x1jkhr000903hbytvis7a5"
+    },
+    "merritt-pow": {
+      "use": {
+        "5Ft40CHapdmJnCpd": {
+          "note": "Wild empathy check: [[1d20 + @classLevel + @classes.druid.level + @abilities.cha.mod]]"
+        }
+      }
+    }
+  }
+}

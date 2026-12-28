@@ -1,0 +1,70 @@
+{
+  "_id": "jJebl78kaEhQmCMx",
+  "_key": "!items!jJebl78kaEhQmCMx",
+  "name": "Weapondance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vXMKYGDKGdY5RCni",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "C9wNWcaVRGCxVsEU": {
+        "_id": "C9wNWcaVRGCxVsEU",
+        "name": "Weapondance",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "JBqlRWZp": {
+        "_id": "JBqlRWZp",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "weapondance",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Starting at 7th level, as a fullround action, you can spend 1 grit or panache point to move up to your speed and perform a single standard action strike without provoking any attacks of opportunity from the target of your attack. You may make the attack at any point during the movement.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "C9wNWcaVRGCxVsEU": {
+          "spend": {
+            "tag": "panache",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

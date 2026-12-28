@@ -1,0 +1,172 @@
+{
+  "_id": "Ok6HH4PpixqQNJ7k",
+  "_key": "!items!Ok6HH4PpixqQNJ7k",
+  "name": "Energumen",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BkER6rqkDqO3vHhC",
+  "sort": 203000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Once per day at 2nd level, a demoniac can open her soul to a demonic spirit as a free action. This demonic spirit possesses the demoniac for a number of rounds equal to her demoniac level, granting a +2 profane bonus to one ability score of the demoniac’s choice.</p><p>At 5th level, energumen grants a +4 profane bonus to one ability score, electricity resistance 10, and a +4 bonus on saving throws against poison.</p><p>At 7th level, energumen grants a +6 profane bonus to one ability score and immunity to electricity and poison.</p><p>When the energumen ends, the demoniac becomes confused for a number of rounds equal to her demoniac level as the demonic spirit has its way with her mind. At the start of each round of confusion, the demoniac can attempt a DC 25 Will save to end the confusion effect immediately.</p><p>Energumen is a possession effect, and it is negated by protection from evil or protection from chaos. A demoniac can prevent or end the confusion side effect by using one of these spells, but being affected by such a spell before the energumen has run its course also causes the benefits granted to end prematurely.</p><p><strong>Demonic Boon (Ex, Sp, or Su)</strong>: As a demoniac gains levels, she gains boons from her demonic patron as her body and soul become increasingly infused with demonic energies. The nature of the boons granted varies, depending on the demoniac’s chosen demon lord and which category of boon she elects to embody. Each demon lord grants three boons, each more powerful than the last. At 3rd level, the demoniac gains the first boon. At 6th level, she gains the second boon, and at 9th level, she gains the third and final boon. Consult the Fiendish Obedience feat on page 178 and the demon lord and nascent demon lord descriptions in Chapter 1 for details on these boons. When a demonic boon grants a spell-like ability, the demoniac’s caster level for the spell-like ability is equal to her total character level. This ability allows a demoniac to access these boons earlier than normal; it does not grant additional uses of the boons once the character reaches the necessary Hit Dice to earn the boons normally.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Demoniac"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "bDo9nBrz5KLhRnlu": {
+        "_id": "bDo9nBrz5KLhRnlu",
+        "name": "Open Your Soul",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "round"
+        }
+      },
+      "cbzTnfXbPBEtZBtB": {
+        "_id": "cbzTnfXbPBEtZBtB",
+        "name": "The Spirit Leaves",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "djtzTti7": {
+        "_id": "djtzTti7",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "energumen"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5f9xao0wan3j6ial7lgdvp"
+    },
+    "merritt-pow": {
+      "use": {
+        "bDo9nBrz5KLhRnlu": {
+          "choose": [
+            {
+              "name": "Strength",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.MHfosxEMsUQcHY51",
+                  "level": "@classLevel",
+                  "duration": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Dexterity",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.4uQRVWPUVRwBujsO",
+                  "level": "@classLevel",
+                  "duration": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Constitution",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.23KZyfd3Tls61xS5",
+                  "level": "@classLevel",
+                  "duration": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Intelligence",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.d2sSVimsvrQtszfc",
+                  "level": "@classLevel",
+                  "duration": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Wisdom",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.IE0cQhSkvLpjLgXc",
+                  "level": "@classLevel",
+                  "duration": "@classLevel"
+                }
+              ]
+            },
+            {
+              "name": "Charisma",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.3yRhy2mSxrn8ul3q",
+                  "level": "@classLevel",
+                  "duration": "@classLevel"
+                }
+              ]
+            }
+          ]
+        },
+        "cbzTnfXbPBEtZBtB": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.VDQkfADpwYugaAQv",
+              "duration": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

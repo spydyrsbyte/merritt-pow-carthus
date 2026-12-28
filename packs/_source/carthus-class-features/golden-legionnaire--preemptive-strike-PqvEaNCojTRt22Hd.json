@@ -1,0 +1,70 @@
+{
+  "_id": "PqvEaNCojTRt22Hd",
+  "_key": "!items!PqvEaNCojTRt22Hd",
+  "name": "Preemptive Strike",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "bFPwxhTQIkflhXfW",
+  "sort": 707000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 7th level, a Golden Legionnaire can make an attack of opportunity against a foe that moves into any square the Golden Legionnaire threatens, regardless of whether or not this movement would normally provoke an attack of opportunity. He can use this ability against each opponent once per day, and no more than once per round.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Golden Legionnaire"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "TYtCnZctY1o6HcB8": {
+        "_id": "TYtCnZctY1o6HcB8",
+        "name": "Attack of Opportunity on Movement",
+        "sort": 0,
+        "activation": {
+          "type": "aoo"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "C8Po2pjz": {
+        "_id": "C8Po2pjz",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "preemptiveStrike"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5okvqs0dit3j6iboywb408"
+    },
+    "merritt-pow": {
+      "use": {
+        "TYtCnZctY1o6HcB8": {
+          "note": "Once a day against each opponent, once a round."
+        }
+      }
+    }
+  }
+}

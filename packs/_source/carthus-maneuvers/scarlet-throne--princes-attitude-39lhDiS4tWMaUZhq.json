@@ -1,0 +1,133 @@
+{
+  "_id": "39lhDiS4tWMaUZhq",
+  "_key": "!items!39lhDiS4tWMaUZhq",
+  "name": "Prince’s Attitude",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "LAI6FJUwoPt7CChb",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "scarlet-throne",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Scarlet Throne (Boost)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> One round</p>\n<hr>\n<p>The Scarlet Throne disciple knows that he is nobility in the savagery of war, and conducts himself as such when moving through melee. The initiator gains a +2 dodge bonus to his Armor Class when he moves through threatened areas and provokes attacks of opportunity and a +1 competence bonus to Reflex and Will saves until his next turn. These bonuses increase by +2 and +1 respectively for every 6 Initiator Level you possess</p>",
+      "summary": "Bonus to AC, Reflex, and Will saves until the start of your next turn"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "MbwLm2aoyHnLby2f": {
+        "_id": "MbwLm2aoyHnLby2f",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "aHP3q7TT": {
+        "name": "Prince’s Attitude, until the start of your turn",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prince’s Attitude",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "changes": {
+              "lG4Z6BNn": {
+                "_id": "lG4Z6BNn",
+                "formula": "1+floor(@initiator/6)",
+                "target": "ref",
+                "type": "competence"
+              },
+              "D8frjeMn": {
+                "_id": "D8frjeMn",
+                "formula": "1+floor(@initiator/6)",
+                "target": "will",
+                "type": "competence"
+              }
+            },
+            "contextNotes": {
+              "jmq5LFvD": {
+                "target": "ac",
+                "text": "+[[2+2*floor(@initiator/6)]] dodge against attacks of opportunity from moving"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6mciu200ct03hcm15h4hhp"
+    },
+    "merritt-pow": {}
+  }
+}

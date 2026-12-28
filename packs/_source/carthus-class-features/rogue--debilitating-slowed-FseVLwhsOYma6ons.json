@@ -1,0 +1,38 @@
+{
+  "_id": "FseVLwhsOYma6ons",
+  "_key": "!items!FseVLwhsOYma6ons",
+  "name": "Slowed (Debilitating Injury)",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Eup8viHwtGo0mpoh",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "changes": {
+      "GeC5QLDX": {
+        "_id": "GeC5QLDX",
+        "formula": "-(1 + (1 + gte(@item.level, 10) + gte(@item.level, 16)))",
+        "target": "init",
+        "type": "untyped"
+      }
+    },
+    "tag": "debilitatingSlowedBuff",
+    "description": {
+      "value": "<p>Penalty on initiative checks.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "group": "debilitatingInjury"
+    }
+  }
+}

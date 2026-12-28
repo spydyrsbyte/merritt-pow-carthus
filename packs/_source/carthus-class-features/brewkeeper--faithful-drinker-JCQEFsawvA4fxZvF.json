@@ -1,0 +1,78 @@
+{
+  "_id": "JCQEFsawvA4fxZvF",
+  "_key": "!items!JCQEFsawvA4fxZvF",
+  "name": "Faithful Drinker",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7EEjHdkYbHKtL1nT",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>When a brewkeeper drinks a potion, elixir, mutagen, draught, or other magical beverage, the brewkeeper gains a +2 sacred bonus on Will saves for 1 round.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Brewkeeper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Ruo6MvO4O0Ehj5rR": {
+        "_id": "Ruo6MvO4O0Ehj5rR",
+        "name": "Drink",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "etlrOBaB": {
+        "_id": "etlrOBaB",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "faithfulDrinker"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5j3wgw092j3j6iu33suxad"
+    },
+    "merritt-pow": {
+      "use": {
+        "Ruo6MvO4O0Ehj5rR": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.GZOkFFwW1RlaDbgZ",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

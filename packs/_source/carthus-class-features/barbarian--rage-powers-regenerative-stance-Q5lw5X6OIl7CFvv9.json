@@ -1,0 +1,113 @@
+{
+  "_id": "Q5lw5X6OIl7CFvv9",
+  "_key": "!items!Q5lw5X6OIl7CFvv9",
+  "name": "Regenerative Stance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "wqED5moVvDEcdOdO",
+  "sort": 6020000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Barbarian"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "0IXz1I1vbdQxICgq": {
+        "_id": "0IXz1I1vbdQxICgq",
+        "name": "Enter the Stance",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "NL5kodCAnWKmXFjf": {
+        "_id": "NL5kodCAnWKmXFjf",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "sL2A8LXW": {
+        "_id": "sL2A8LXW",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The barbarian can continually replenish her health. At the start of her turn, she regains 1 temporary hit point for every 4 levels she has (up to 5 hit points per round), but this cannot give her more than her maximum temporary hit points from rage. This is a stance rage power. A barbarian must be at least 4th level to select this rage power.</p>"
+    },
+    "tag": "ragePowersRegenerativeStance",
+    "tags": [
+      "Rage Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "0IXz1I1vbdQxICgq": {
+          "needs": {
+            "tag": "rage",
+            "name": "Rage"
+          },
+          "group": {
+            "name": "rageStance"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.sI8tunaiiaItvwFM",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "NL5kodCAnWKmXFjf": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.sI8tunaiiaItvwFM"
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

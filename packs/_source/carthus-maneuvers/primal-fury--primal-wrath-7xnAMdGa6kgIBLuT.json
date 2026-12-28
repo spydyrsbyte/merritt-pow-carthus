@@ -1,0 +1,74 @@
+{
+  "_id": "7xnAMdGa6kgIBLuT",
+  "_key": "!items!7xnAMdGa6kgIBLuT",
+  "name": "Primal Wrath",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "primal-fury",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>A wild but powerful strike is better than a frail and accurate one, says the disciple of Primal Fury. By sacrificing accuracy for potency, the disciple achieves his desired result. The initiator inflicts an additional 1 damage per initiator level. This increases to +2 damage per initiator level when using a two handed weapon instead.</p><p>This bonus improves by +1 damage per Initiator Level for every 8 Initiator Levels. (+2/+3 at IL 8 and +3/+4 at IL 16).</p>",
+      "summary": "A forceful strike that adds extra damage on hit."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "@initiator.level*(1+floor(@initiator.level/8))",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvms2ed04gs03hcuggow9r6"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "J6Aqfqqc": {
+          "any": true,
+          "label": "Wielded in two hands",
+          "damage": "@initiator"
+        }
+      }
+    }
+  }
+}

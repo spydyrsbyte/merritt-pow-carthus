@@ -1,0 +1,83 @@
+{
+  "_id": "99L4nBPLK9CiYbSh",
+  "_key": "!items!99L4nBPLK9CiYbSh",
+  "name": "Tower of Intelligence",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "wi5YQDycQsE9Zz8m",
+  "sort": 406000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Beginning at 4th level, whenever a Harrower uses her Harrow casting ability, for each card she draws from the suit of Intelligence, she gains a +1 bonus on caster level checks made to penetrate Spell Resistance.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Harrower"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "IDIeBuJAVKtnzPjo": {
+        "_id": "IDIeBuJAVKtnzPjo",
+        "name": "Cards of Intelligence",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "l0mvBOWE": {
+        "_id": "l0mvBOWE",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "towerOfIntelligence"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5gv8jt10z43j6i4k7371zd"
+    },
+    "merritt-pow": {
+      "use": {
+        "IDIeBuJAVKtnzPjo": {
+          "amount": {
+            "min": 1,
+            "max": "6",
+            "label": "cards of Intelligence (exact matches count twice)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Hc008vcLXmvluCpi",
+              "level": "@amount"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

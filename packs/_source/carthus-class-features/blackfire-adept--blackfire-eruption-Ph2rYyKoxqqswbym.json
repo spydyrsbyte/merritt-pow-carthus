@@ -1,0 +1,83 @@
+{
+  "_id": "Ph2rYyKoxqqswbym",
+  "_key": "!items!Ph2rYyKoxqqswbym",
+  "name": "Blackfire Eruption",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fhclv8qDF8JPE8El",
+  "sort": 403000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 4th level, a Blackfire Adept can sacrifice a prepared spell or spell slot of 4th level or higher, calling forth a searing ebon vortex in the spell’s stead. A blackfire eruption acts as <em>unholy blight</em>, but its maximum damage is increased by 1d8 points (2d6 against good outsiders) per level of the sacrificed spell above 4th. A blackfire eruption ignores the hardness of objects, as it unravels their fundamental reality. A creature slain or an object destroyed by a blackfire eruption is reduced to ash, as by the <em>disintegrate </em>spell. This is a conjuration effect.<br>Additionaly, ff he expends a:</p><ul><li>5th level spell slot then this ability acts as if affected by <em>Apocalyptic </em>metamagic</li><li>6th level spell slot then this ability acts as if affected by <em>Heighten (5h level) and Apocalyptic </em>metamagic</li><li>7th level spell slot then this ability acts as if affected by <em>Heighten (6th level) and Apocalyptic </em>metamagic</li><li>8th level spell slot then this ability acts as if affected by <em>Heighten (7th level) and Apocalyptic </em>metamagic</li><li>9th level spell slot then this ability acts as if affected by <em>Quicken </em>metamagic</li></ul>"
+    },
+    "associations": {
+      "classes": [
+        "Blackfire Adept"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "A0ocDfKu27nnIjED": {
+        "_id": "A0ocDfKu27nnIjED",
+        "name": "Blackfire Eruption",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "medium"
+        },
+        "target": {
+          "value": "creatures in a 20-foot-radius spread"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + @class.unlevel + @abilities.cha.mod",
+          "description": "half"
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "20"
+        }
+      }
+    },
+    "scriptCalls": {
+      "a2c6BgZX": {
+        "_id": "a2c6BgZX",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "blackfireEruption"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls597vgq08113j6ifv8jc3wr"
+    },
+    "merritt-pow": {
+      "use": {
+        "A0ocDfKu27nnIjED": {
+          "slot": {
+            "min": "4"
+          },
+          "note": "Damage: [[(min(5, floor(@cl / 2)) + @slot - 4)d8]]; good outsiders: [[(min(10, @cl) + 2 * (@slot - 4))d6]]. Ignores hardness."
+        }
+      }
+    }
+  }
+}

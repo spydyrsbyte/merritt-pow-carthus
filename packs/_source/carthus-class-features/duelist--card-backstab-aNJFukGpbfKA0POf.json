@@ -1,0 +1,75 @@
+{
+  "_id": "aNJFukGpbfKA0POf",
+  "_key": "!items!aNJFukGpbfKA0POf",
+  "name": "Backstab",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sGKPJwJyVlhybuAE",
+  "sort": 6019000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "VAHLtwOrup6MhrRs": {
+        "_id": "VAHLtwOrup6MhrRs",
+        "name": "Boost",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "LPZFzE0n": {
+        "_id": "LPZFzE0n",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When you initiate this boost, you gain sneak attack as a rogue of your level until the start of your next turn.</p>"
+    },
+    "tag": "cardBackstab",
+    "tags": [
+      "Professional Gambler",
+      "Special Card"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "VAHLtwOrup6MhrRs": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.SSMIn3B2mosxTEq1",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

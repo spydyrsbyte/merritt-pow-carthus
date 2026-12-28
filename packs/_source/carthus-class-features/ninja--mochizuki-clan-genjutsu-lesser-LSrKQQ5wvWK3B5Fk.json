@@ -1,0 +1,76 @@
+{
+  "_id": "LSrKQQ5wvWK3B5Fk",
+  "_key": "!items!LSrKQQ5wvWK3B5Fk",
+  "name": "Genjutsu, Lesser",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6385000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "C4TgrFxHeGZbXxJl": {
+        "_id": "C4TgrFxHeGZbXxJl",
+        "name": "Genjutsu, Lesser",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "GskYwpoy": {
+        "_id": "GskYwpoy",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A Mochizuki ninja can spend a point of Ki from her Ki pool to cast Charm Person or Silent Image as a spell-like ability, using her ninja level as her effective caster level. The saving throw DC is Charisma-based. Additionally, she may cast prestidigitation at will.</p>"
+    },
+    "tag": "mochizukiClanGenjutsuLesser",
+    "tags": [
+      "Mochizuki Clan"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "C4TgrFxHeGZbXxJl": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "_id": "Aprpn36ES7EDlm6v",
+  "_key": "!items!Aprpn36ES7EDlm6v",
+  "name": "Energy Blast",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6045000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "scriptCalls": {
+      "KyhZXCcs": {
+        "_id": "KyhZXCcs",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>As a standard action that provokes attacks of opportunity, you can expend 2 points of mental focus to unleash a blast of energy. This blast has a range of 100 feet, and deals 5d6 points of energy damage, plus an additional 1d6 points for every 2 occultist levels you possess beyond 5th (6d6 at 7th, 7d6 at 9th, and so on, to a maximum of 12d6 at 19th level). The blast deals damage to each creature in a 20-foot-radius burst, but each affected creature can attempt a Reflex save to halve the damage. When you unleash an energy blast, you must decide what type of damage it deals (acid, cold, electricity, or fire). You must be at least 5th level to select this focus power.</p>"
+    },
+    "actions": {
+      "0flumr0oli3nhw3i": {
+        "_id": "0flumr0oli3nhw3i",
+        "actionType": "spellsave",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "size": "20",
+          "type": "circle"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(min(12, 5 + floor((@class.unlevel - 5) / 2)))d6",
+              "types": [
+                "acid"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "img": "icons/magic/acid/orb-bubble-smoke-drip.webp",
+        "name": "Acid Blast",
+        "range": {
+          "units": "ft",
+          "value": "100"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Reflex half",
+          "type": "ref"
+        },
+        "sort": 0,
+        "target": {
+          "value": "20-ft. radius burst"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "I5WS8OUAbcM7Zf4k": {
+        "_id": "I5WS8OUAbcM7Zf4k",
+        "actionType": "spellsave",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "color": "#006eff",
+          "size": "20",
+          "type": "circle"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(min(12, 5 + floor((@class.unlevel - 5) / 2)))d6",
+              "types": [
+                "cold"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "img": "icons/magic/water/barrier-ice-crystal-wall-jagged-blue.webp",
+        "name": "Cold Blast",
+        "range": {
+          "units": "ft",
+          "value": "100"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Reflex half",
+          "type": "ref"
+        },
+        "sort": 100000,
+        "target": {
+          "value": "20-ft. radius burst"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "Wy97VJRaXhLqHrXG": {
+        "_id": "Wy97VJRaXhLqHrXG",
+        "actionType": "spellsave",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "color": "#fbff00",
+          "size": "20",
+          "type": "circle"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(min(12, 5 + floor((@class.unlevel - 5) / 2)))d6",
+              "types": [
+                "electric"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "img": "icons/magic/lightning/bolt-strike-explosion-blue.webp",
+        "name": "Electricity Blast",
+        "range": {
+          "units": "ft",
+          "value": "100"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Reflex half",
+          "type": "ref"
+        },
+        "sort": 200000,
+        "target": {
+          "value": "20-ft. radius burst"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "XYDlzdnXIthajMFQ": {
+        "_id": "XYDlzdnXIthajMFQ",
+        "actionType": "spellsave",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "color": "#ff9500",
+          "size": "20",
+          "type": "circle"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(min(12, 5 + floor((@class.unlevel - 5) / 2)))d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "img": "icons/magic/fire/barrier-wall-explosion-orange.webp",
+        "name": "Fire Blast",
+        "range": {
+          "units": "ft",
+          "value": "100"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "Reflex half",
+          "type": "ref"
+        },
+        "sort": 300000,
+        "target": {
+          "value": "20-ft. radius burst"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "evocationImplementEnergyBlast",
+    "tags": [
+      "Focus Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "0flumr0oli3nhw3i": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 2
+          }
+        },
+        "I5WS8OUAbcM7Zf4k": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 2
+          }
+        },
+        "Wy97VJRaXhLqHrXG": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 2
+          }
+        },
+        "XYDlzdnXIthajMFQ": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 2
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 5,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.yYxomixnXFnpOqgn"
+        ],
+        "not": []
+      }
+    }
+  }
+}

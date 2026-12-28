@@ -1,0 +1,70 @@
+{
+  "_id": "GWcVtupkmFpmNk19",
+  "_key": "!items!GWcVtupkmFpmNk19",
+  "name": "Nonmagical Aura",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "8X5K0MzHKEI0b93P",
+  "sort": 306000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, the auras of magic items the master spy is carrying are hidden (as per magic aura). The master spy can suppress or reactivate this effect as a standard action.  DC is equal to 15 + master spy level + her charisma modifier.At 7th level, the master spy and any magic items she is carrying appear to be nonmagical (as if he had cast greater magic aura). </p>"
+    },
+    "associations": {
+      "classes": [
+        "Master Spy"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "F6Pw8HCPDG8JY7E7": {
+        "_id": "F6Pw8HCPDG8JY7E7",
+        "name": "Suppress or Resume Magic Aura",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "7HIZmbV5": {
+        "_id": "7HIZmbV5",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "nonmagicalAura"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5o7fjm0bja3j6io2kc2fii"
+    },
+    "merritt-pow": {
+      "use": {
+        "F6Pw8HCPDG8JY7E7": {
+          "note": "DC [[15 + @classLevel + @abilities.cha.mod]]. From 7th level all of it appears nonmagical."
+        }
+      }
+    }
+  }
+}

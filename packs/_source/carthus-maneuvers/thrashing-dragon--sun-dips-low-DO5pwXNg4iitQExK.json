@@ -1,0 +1,104 @@
+{
+  "_id": "DO5pwXNg4iitQExK",
+  "_key": "!items!DO5pwXNg4iitQExK",
+  "name": "Sun Dips Low",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "4BV7xvwmF6uHdckQ",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "thrashing-dragon",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Thrashing Dragon (Counter)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> One melee attack</p>\n<p><strong>Target</strong> Personal</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>With a sudden, darting movement the Thrashing Dragon disciple may dodge an attack and protect himself from harm, if perfectly timed. The disciple opposes an enemy’s attack roll by making an Acrobatics check. On a success, gain +2 AC, +1 per 5 Initiator Levels and + 1 per 5 you beat the attack roll. </p><p>At Initiator Level 10, if you’re wielding two weapons, you may make an immediate attack back with one weapon or both weapons if you’re at Initiator Level 15.</p>",
+      "summary": "Make an opposed Acrobatics check against an attack to gain ac"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "acrobatics",
+      "bonus": ""
+    },
+    "effects": {
+      "8QK9yRYq": {
+        "name": "Armor class on a success (+1 per 5 above)",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Armor class on a success (+1 per 5 above)",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "aXl7rjYP": {
+                "_id": "aXl7rjYP",
+                "formula": "2+floor(@initiator/5)",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6qnt5x019103hcngv4br24"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "GYB0SMxM": {
+          "any": true,
+          "label": "Attack with the second weapon (level 15)",
+          "attacks": "gte(@initiator, 15)"
+        }
+      }
+    }
+  }
+}

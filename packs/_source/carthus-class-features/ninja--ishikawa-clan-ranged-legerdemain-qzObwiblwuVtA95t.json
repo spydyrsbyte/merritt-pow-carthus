@@ -1,0 +1,73 @@
+{
+  "_id": "qzObwiblwuVtA95t",
+  "_key": "!items!qzObwiblwuVtA95t",
+  "name": "Ranged Legerdemain",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6365000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "E8MpFNHrp6IexTN4": {
+        "_id": "E8MpFNHrp6IexTN4",
+        "name": "Ranged Legerdemain",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "r21eELe5": {
+        "_id": "r21eELe5",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>An Ishikawa ninja can spend a Ki point as a swift action to perform a Ranged Legerdemain as the Arcane Trickster class feature for a number of rounds up to her ninja level. This doesn’t count as ranged legerdemain for the purpose of meeting feats requirements.</p>"
+    },
+    "tag": "ishikawaClanRangedLegerdemain",
+    "tags": [
+      "Ishikawa Clan"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "E8MpFNHrp6IexTN4": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "_id": "C5jLJK6e06mBThkd",
+  "_key": "!items!C5jLJK6e06mBThkd",
+  "name": "Wild Shape (Druid)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "LZzPf7S0UXGfIboX",
+  "sort": 412000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, a druid gains the ability to turn herself into any Small or Medium animal and back again once per day. Her options for new forms include all creatures with the animal type. This ability functions like the <em>beast shape I </em>spell, except as noted here. The effect lasts for 1 hour per druid level, or until she changes back. Changing form (to animal or back) is a standard action and doesn't provoke an attack of opportunity. The form chosen must be that of an animal with which the druid is familiar.</p><p>A druid loses her ability to speak while in animal form because she is limited to the sounds that a normal, untrained animal can make, but she can communicate normally with other animals of the same general grouping as her new form. (The normal sound a wild parrot makes is a squawk, so changing to this form does not permit speech.)</p><p>A druid can use this ability an additional time per day at 6th level and every two levels thereafter, for a total of eight times at 18th level. At 20th level, a druid can use wild shape at will. As a druid gains levels, this ability allows the druid to take on the form of larger and smaller animals, elementals, and plants. Each form expends one daily use of this ability, regardless of the form taken.</p><p>At 6th level, a druid can also use wild shape to change into a Large or Tiny animal or a Small elemental. When taking the form of an animal, a druid's wild shape now functions as<em>beast shape II</em>. When taking the form of an elemental, the druid's wild shape functions as<em>elemental body I</em>.</p><p>At 8th level, a druid can also use wild shape to change into a Huge or Diminutive animal, a Medium elemental, or a Small or Medium plant creature. When taking the form of animals, a druid's wild shape now functions as<em>beast shape III</em>. When taking the form of an elemental, the druid's wild shape now functions as<em>elemental body II</em>. When taking the form of a plant creature, the druid's wild shape functions as<em>plant shape I</em>.</p><p>At 10th level, a druid can also use wild shape to change into a Large elemental or a Large plant creature. When taking the form of an elemental, the druid's wild shape now functions as<em>elemental body III</em>. When taking the form of a plant, the druid's wild shape now functions as<em>plant shape II</em>.</p><p>At 12th level, a druid can also use wild shape to change into a Huge elemental or a Huge plant creature. When taking the form of an elemental, the druid's wild shape now functions as<em>elemental body IV</em>. When taking the form of a plant, the druid's wild shape now functions as<em>plant shape III</em>.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Druid"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "s2yqSP3cGdM2kydg": {
+        "_id": "s2yqSP3cGdM2kydg",
+        "name": "Change Form",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "hour"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "if(lt(@class.unlevel, 20), floor((@class.unlevel - 2) / 2)) + if(gte(@class.unlevel, 20), 99)"
+    },
+    "tag": "wildShape"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8khvle0dcc3j6igvwb15vl"
+    }
+  }
+}

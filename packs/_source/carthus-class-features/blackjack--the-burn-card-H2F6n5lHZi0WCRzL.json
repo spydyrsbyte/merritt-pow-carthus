@@ -1,0 +1,120 @@
+{
+  "_id": "H2F6n5lHZi0WCRzL",
+  "_key": "!items!H2F6n5lHZi0WCRzL",
+  "name": "The Burn Card",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Y7XFbGY8FMTxvfe4",
+  "sort": 712000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 7<sup>th</sup> level, cards wielded as weapons by the Blackjack gain an additional +1d6 points of elemental damage- either Acid, Cold, Electricity, or Fire damage. The type is determined randomly when she prepares spells (you may roll 1d4 at the start of the first combat of the day to determine type rather than rolling every day)</p>"
+    },
+    "associations": {
+      "classes": [
+        "Blackjack"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "HYefCfmxEk1ghnLE": {
+        "_id": "HYefCfmxEk1ghnLE",
+        "name": "Draw the Element of the Day",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d4",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "QAx4AEHs": {
+        "_id": "QAx4AEHs",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "theBurnCard"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "riprqo19"
+    },
+    "merritt-pow": {
+      "use": {
+        "HYefCfmxEk1ghnLE": {
+          "group": {
+            "name": "burnCard"
+          },
+          "choose": [
+            {
+              "name": "Acid",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.5jxzbpioZ3v14J4M"
+                }
+              ]
+            },
+            {
+              "name": "Cold",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.taVMD1ONwe5otdPq"
+                }
+              ]
+            },
+            {
+              "name": "Electricity",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Hf3Qq4OzorK5TRyi"
+                }
+              ]
+            },
+            {
+              "name": "Fire",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.0xbHFzo0AWj66ckW"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "_id": "uMRmA2xvPjAeBnFJ",
+  "_key": "!items!uMRmA2xvPjAeBnFJ",
+  "name": "Cloud the Mind",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "t5ok615EX1vCag9V",
+  "sort": 710000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 7th level, whenever a Lion Blade’s opposed Disguise or Stealth check is exceeded by one or more observers’ Perception checks, she can trick the observers into thinking they imagined noticing anything wrong as an immediate action. She attempts a Bluff check opposed by the targets’ Sense Motive checks. Each target who fails this opposed check ignores the fact that he saw her. The Lion Blade also gains an amount of spell resistance equal to 10 + her class level against divination spells. If a spell is foiled by her spell resistance, she learns the spell’s normal effect and can choose a substitute result for the divination rather than causing it to obviously fail.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Lion Blade"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "iAII209tGBBsSKoE": {
+        "target": "allSavingThrows",
+        "text": "Spell resistance [[10 + @class.unlevel]] against divination"
+      }
+    },
+    "actions": {
+      "ZV5hXaRpSdWrqd0k": {
+        "_id": "ZV5hXaRpSdWrqd0k",
+        "name": "Trick the Observers",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "observers whose Perception beat your Disguise or Stealth"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "4Eb9Kb7q": {
+        "_id": "4Eb9Kb7q",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "cloudTheMind"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5joyfb0ggp3j6ixw0kdt60"
+    },
+    "merritt-pow": {
+      "use": {
+        "ZV5hXaRpSdWrqd0k": {
+          "note": "Bluff check against the Sense Motive checks of the observers."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "_id": "uOJ6Dn4ffTEjcMmw",
+  "_key": "!items!uOJ6Dn4ffTEjcMmw",
+  "name": "Lantern Arcana (Continual Flame)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kYw0vYzmPeTpHzIU",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Lantern Bearer Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "16Y6Bxl7x3zDyHVK": {
+        "_id": "16Y6Bxl7x3zDyHVK",
+        "name": "Continual Flame",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "XwUofP5LPg3vGSka": {
+        "_id": "XwUofP5LPg3vGSka",
+        "name": "Extinguish for Searing Light",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "medium"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "rsak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(min(5, max(1, floor(@attributes.hd.total / 2))))d8",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "touch": true
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + gte(@class.unlevel, 5)"
+    },
+    "tag": "lanternArcanaContinualFlame",
+    "description": {
+      "value": "<p>Continual Flame as a spell-like ability. Caster level: your character level.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

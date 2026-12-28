@@ -1,0 +1,101 @@
+{
+  "_id": "QPC0pHgkZ3QzVDY1",
+  "_key": "!items!QPC0pHgkZ3QzVDY1",
+  "name": "Sanctus",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "QQQDbqpO13dsFpkX": {
+        "_id": "QQQDbqpO13dsFpkX",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "1M8vV70SNyBx0uWN": {
+        "_id": "1M8vV70SNyBx0uWN",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "dtDxYiqG": {
+        "_id": "dtDxYiqG",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtSanctus",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Law</p><p>1st—protection from chaos, 2nd—align weapon (law only), 3rd—magic circle against chaos, 4th—order's wrath, 5th—dispel chaos, 6th—hold monster, 7th—dictum, 8th—shield of law, 9th—summon monster IX (law spell only).</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "QQQDbqpO13dsFpkX": {
+          "refill": {
+            "tag": "debtSanctus",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

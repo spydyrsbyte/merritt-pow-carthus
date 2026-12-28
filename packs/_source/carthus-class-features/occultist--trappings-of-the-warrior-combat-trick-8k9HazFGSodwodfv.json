@@ -1,0 +1,77 @@
+{
+  "_id": "8k9HazFGSodwodfv",
+  "_key": "!items!8k9HazFGSodwodfv",
+  "name": "Combat Trick",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6106000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "50Gw1yEx2wvy52jt": {
+        "_id": "50Gw1yEx2wvy52jt",
+        "name": "Combat Trick",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "2AH14U9e": {
+        "_id": "2AH14U9e",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>As a move action, you can expend 3 points of mental focus to gain a single combat feat for which you qualify. This benefit lasts for 1 minute.</p>"
+    },
+    "tag": "trappingsOfTheWarriorCombatTrick",
+    "tags": [
+      "Trappings of the Warrior"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "50Gw1yEx2wvy52jt": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 3
+          }
+        }
+      }
+    }
+  }
+}

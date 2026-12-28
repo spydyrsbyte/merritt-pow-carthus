@@ -1,0 +1,84 @@
+{
+  "_id": "O0546c7JyGtCwmhZ",
+  "_key": "!items!O0546c7JyGtCwmhZ",
+  "name": "Bane (Gray Gardener Unchained)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "9GOPHrW8lMlUErsA",
+  "sort": 306000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 3rd level, a Gray Gardener can enhance his weapon so it excels against certain foes. This ability is identical to the inquisitor’s bane ability, and he can use it for a number of rounds per day equal to his class level. These rounds don’t need to be consecutive. A Gray Gardener’s class levels stack with levels in other classes that grant the bane ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Gray Gardener Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "XeOq0L7a4kvhmJuZ": {
+        "_id": "XeOq0L7a4kvhmJuZ",
+        "name": "Imbue the Weapon",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "7LosmWH1": {
+        "_id": "7LosmWH1",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "@class.unlevel"
+    },
+    "tag": "bane"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5okzhu0dj63j6i5c3aw6kv"
+    },
+    "merritt-pow": {
+      "use": {
+        "XeOq0L7a4kvhmJuZ": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.AkbHx6uDTrWwGv4V",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

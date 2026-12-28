@@ -1,0 +1,44 @@
+{
+  "_id": "AVkiYvEJ4OFT36Dy",
+  "_key": "!items!AVkiYvEJ4OFT36Dy",
+  "name": "Eldritch Weapon",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kC4DKKCTdD3EqkS0",
+  "sort": 6001000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "minute",
+      "value": "1",
+      "end": "initiative"
+    },
+    "tag": "eldritchWeaponBuff",
+    "description": {
+      "value": "<p>Enhancement bonus on one weapon, or on all magic arts that need an attack roll.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "pool": {
+          "label": "Eldritch Pool: enhanced weapon or magic art",
+          "checked": true,
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "type": "enh",
+          "attack": "@item.level",
+          "damage": "@item.level"
+        }
+      }
+    }
+  }
+}

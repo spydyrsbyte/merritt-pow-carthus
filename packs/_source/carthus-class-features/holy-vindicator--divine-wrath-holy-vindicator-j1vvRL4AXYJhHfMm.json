@@ -1,0 +1,79 @@
+{
+  "_id": "j1vvRL4AXYJhHfMm",
+  "_key": "!items!j1vvRL4AXYJhHfMm",
+  "name": "Divine Wrath (Holy Vindicator)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "IMVMfKWPXETx56Pi",
+  "sort": 405000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 4th level, when a vindicator confirms a critical hit, he may sacrifice a prepared 1st-level spell or available 1st-level spell slot to invoke <em>doom </em>upon the target as an immediate action (using the vindicator's caster level). The save DC is increased by +2 if his weapon has a ×3 damage multiplier, or by +4 if it is ×4. The vindicator can also use this ability in response to being critically hit, even if the attack incapacitates or kills the vindicator.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Holy Vindicator"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "tFNsHCD6v2zoyvsO": {
+        "_id": "tFNsHCD6v2zoyvsO",
+        "name": "Doom",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "a foe you critically hit, or that critically hit you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "11 + max(@abilities.wis.mod, @abilities.cha.mod)",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "B6u6JGX2": {
+        "_id": "B6u6JGX2",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "divineWrath"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5gxqqu111g3j6idqnqpp91"
+    },
+    "merritt-pow": {
+      "use": {
+        "tFNsHCD6v2zoyvsO": {
+          "slot": {
+            "min": "1"
+          },
+          "note": "The DC is 2 higher with a weapon that has a x3 critical multiplier, 4 higher with x4."
+        }
+      }
+    }
+  }
+}

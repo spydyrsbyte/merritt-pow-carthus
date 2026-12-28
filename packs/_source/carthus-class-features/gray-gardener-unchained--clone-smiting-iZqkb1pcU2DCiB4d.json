@@ -1,0 +1,130 @@
+{
+  "_id": "iZqkb1pcU2DCiB4d",
+  "_key": "!items!iZqkb1pcU2DCiB4d",
+  "name": "Smiting",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "k1OPeXhddyVeYAQq",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Gray Gardener Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "JdAVPinBMCl6em57": {
+        "_id": "JdAVPinBMCl6em57",
+        "name": "Pronounce Judgment",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "dCz6QsU1z96rfxu5": {
+        "_id": "dCz6QsU1z96rfxu5",
+        "name": "Change or Add",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "BViWvFlIb0hhNS8i": {
+        "_id": "BViWvFlIb0hhNS8i",
+        "name": "End",
+        "sort": 200000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "MV9obCGZ": {
+        "_id": "MV9obCGZ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>This judgment bathes the inquisitor’s weapons in a divine light. The inquisitor’s weapons count as magic for the purposes of bypassing damage reduction. At 6th level, the inquisitor’s weapons also count as one alignment type (chaotic, evil, good, or lawful) for the purpose of bypassing damage reduction. The type selected must match one of the inquisitor’s alignments. If the inquisitor is neutral, she does not receive this bonus. At 10th level, the inquisitor’s weapons also count as adamantine for the purpose of overcoming damage reduction (but not for reducing hardness).</p>"
+    },
+    "tag": "smiting"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "JdAVPinBMCl6em57": {
+          "spend": {
+            "tag": "judgment",
+            "cost": 1
+          },
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 4)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.enSt8xxUWkQ15jsh",
+              "level": "(@classLevel + 3 + @classes.inquisitor.level)"
+            }
+          ]
+        },
+        "dCz6QsU1z96rfxu5": {
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 4)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.enSt8xxUWkQ15jsh",
+              "level": "(@classLevel + 3 + @classes.inquisitor.level)"
+            }
+          ]
+        },
+        "BViWvFlIb0hhNS8i": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.enSt8xxUWkQ15jsh"
+          ]
+        }
+      }
+    }
+  }
+}

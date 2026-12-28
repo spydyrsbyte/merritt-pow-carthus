@@ -1,0 +1,107 @@
+{
+  "_id": "vG9otF3BlceNQ4jX",
+  "_key": "!items!vG9otF3BlceNQ4jX",
+  "name": "My Answer",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "primal-fury",
+    "level": 5,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Rush)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>Make an unarmed strike in the form of a dropkick with a –5 penalty on the attack roll. This attack applies 1-1/2 times your Strength modifier to damage as though it were made with a two-handed weapon.</p><p>If the attack hits, you may immediately attempt a bull rush combat maneuver against the target as a free action that does not provoke attacks of opportunity. You gain a bonus on this bull rush attempt equal to half the damage dealt by the attack.</p><p>After initiating this maneuver, you are Off-Guard until the start of your next turn. In addition, after resolving the attack you cannot move for the remainder of the current round.</p>",
+      "summary": "Dropkick someone to send them flying"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "-5",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "cKFbGyRX": {
+        "name": "Off-Guard",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Off-Guard",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "description": {
+              "value": "<p>Off-Guard. Cannot move for the rest of the round.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "cRzHAaqV": {
+        "text": "Free bull rush: [[1d20+@attributes.cmb.total]] plus half the damage dealt.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "k2vnqadk"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "zwLVEuLU": {
+          "always": true,
+          "any": true,
+          "damage": "floor(@abilities.str.mod/2)",
+          "label": "My Answer"
+        }
+      }
+    }
+  }
+}

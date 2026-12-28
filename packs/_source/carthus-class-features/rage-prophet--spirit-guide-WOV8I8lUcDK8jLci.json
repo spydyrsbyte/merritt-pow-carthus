@@ -1,0 +1,107 @@
+{
+  "_id": "WOV8I8lUcDK8jLci",
+  "_key": "!items!WOV8I8lUcDK8jLci",
+  "name": "Spirit Guide",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "PD4oto3MelQ12uEv",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>Every rage prophet possesses a spirit guide, an insubstantial phantom that speaks to his mind, watches over him, and lends him its strength and wisdom. Whenever the rage prophet rages, he gains the benefit of a single guidance spell from his spirit guide; this bonus can be used at any time during his rage. The spirit guide also allows the rage prophet to use <em>dancing lights</em>, <em>ghost sound</em>, and <em>mage hand </em>as spell-like abilities once per day each (caster level equal to the rage prophet's class level). The DCs are Charisma-based.</p><p><strong>Rage Prophet Mystery</strong>: At 2nd level and every even level thereafter, a rage prophet learns an additional spell from his spirit guide. These spells are in addition to those listed in Table 2-6: Oracle Spells Known. Like spells from an oracle's mystery, the rage prophet cannot exchange these spells for different spells at higher levels. The rage prophet must be able to cast oracle spells of the listed level to learn one of these spells from his spirit guide. The rage prophet treats the spell as an oracle spell of the listed level. The possible spells are <em>arcane eye </em>(4th), <em>augury </em>(2nd), <em>divination </em>(4th), <em>dream </em>(5th), <em>find the path </em>(6th), <em>helping hand </em>(3rd), <em>see invisibility </em>(2nd), <em>shadow walk </em>(6th), <em>speak with dead </em>(3rd), <em>spectral hand </em>(2nd), <em>spiritual weapon </em>(2nd), <em>unseen servant </em>(1st), <em>vision </em>(7th), and <em>whispering wind </em>(2nd).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Rage Prophet"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "0TJohbvqmB5v4yNf": {
+        "_id": "0TJohbvqmB5v4yNf",
+        "name": "Guidance while Raging",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "tjltBlohXhL0XG58": {
+        "_id": "tjltBlohXhL0XG58",
+        "name": "Guidance against a Fey, Outsider, Undead or Incorporeal Creature",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "i4SH8sxh": {
+        "_id": "i4SH8sxh",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "spiritGuide"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5hxp1201lj3j6ijxcgplvg"
+    },
+    "merritt-pow": {
+      "use": {
+        "0TJohbvqmB5v4yNf": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.IstiUhrTL8nmyE8e",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "tjltBlohXhL0XG58": {
+          "level": 5,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.1FC5xr3GnsEuZqLj",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

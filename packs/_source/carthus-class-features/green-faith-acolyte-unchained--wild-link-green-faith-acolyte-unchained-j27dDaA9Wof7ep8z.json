@@ -1,0 +1,70 @@
+{
+  "_id": "j27dDaA9Wof7ep8z",
+  "_key": "!items!j27dDaA9Wof7ep8z",
+  "name": "Wild Link (Green Faith Acolyte Unchained)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "WT01rLgTUGOTrt6h",
+  "sort": 202000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At the indicated levels, a Green Faith acolyte increases her effective druid level by 1 for determining uses per day of her wild shape ability. If a Green Faith acolyte doesn’t have the wild shape class ability, she instead gains the wild shape ability of a 4th-level druid when she has a wild link bonus of +4, increasing her effective druid level by 1 for each iteration of this ability beyond +4.If Green Faith acolyte already possessed a wild shape class ability when she reached a +4 bonus then she instead may treat her HD as her druid level for the purpose of both uses per day (retaining a bonus for number of uses) and power of her wild shape.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Green Faith Acolyte Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "jf89pehFoTgqnb5G": {
+        "target": "effect",
+        "text": "Effective druid level for wild shape: +[[ceil((@class.unlevel - 1) / 2) + gte(@class.unlevel, 10)]]."
+      }
+    },
+    "actions": {
+      "DcOE3eaWNkdm27bk": {
+        "_id": "DcOE3eaWNkdm27bk",
+        "name": "Change Form",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "@attributes.hd.total",
+          "units": "hour"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "if(gte(@classes.druid.level, 4), floor((@classes.druid.level + ceil((@class.unlevel - 1) / 2) + gte(@class.unlevel, 10) - 2) / 2) - floor((@classes.druid.level - 2) / 2)) + if(lt(@classes.druid.level, 4), gte(@class.unlevel, 8) * (1 + gte(@class.unlevel, 10)))"
+    },
+    "tag": "wildShape"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5gq8bw10gt3j6i639vd9ri"
+    }
+  }
+}

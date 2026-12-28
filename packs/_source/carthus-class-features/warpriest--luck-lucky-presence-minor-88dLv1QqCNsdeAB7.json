@@ -1,0 +1,78 @@
+{
+  "_id": "88dLv1QqCNsdeAB7",
+  "_key": "!items!88dLv1QqCNsdeAB7",
+  "name": "Lucky Presence (minor)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6060000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "0wT0HEQB6RjLiGzY": {
+        "target": "attack",
+        "text": "Lucky Presence: The target of this luck can call upon it to roll any one ability check, attack roll, saving throw, or skill check twice and take the better result."
+      }
+    },
+    "actions": {
+      "1MYWKrQDGuaC5jXN": {
+        "_id": "1MYWKrQDGuaC5jXN",
+        "name": "Lucky Presence",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "neZJD8pd": {
+        "_id": "neZJD8pd",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 1st level, you can touch an ally and grant it a lucky presence. The target of this luck can call upon it to roll any one ability check, attack roll, saving throw, or skill check twice and take the better result. The decision to use this ability must be made before the roll is made. Once used, or once 1 minute passes, the effect ends. Once used, the effect ends.</p>"
+    },
+    "tag": "luckLuckyPresenceMinor",
+    "tags": [
+      "Luck"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "1MYWKrQDGuaC5jXN": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

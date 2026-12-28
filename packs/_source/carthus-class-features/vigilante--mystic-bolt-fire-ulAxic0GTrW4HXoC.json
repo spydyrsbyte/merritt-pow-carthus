@@ -1,0 +1,104 @@
+{
+  "_id": "ulAxic0GTrW4HXoC",
+  "_key": "!items!ulAxic0GTrW4HXoC",
+  "name": "Mystic Bolt (Fire)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "aFEMhCgTcYDRx6LD",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Vigilante"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "EgCls3axsAkGPX6o": {
+        "_id": "EgCls3axsAkGPX6o",
+        "name": "Melee Mystic Bolt",
+        "sort": 0,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature within reach"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "mwak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6 + floor(@class.unlevel / 3)",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "ability": {
+          "attack": "str",
+          "critMult": 2,
+          "critRange": 20
+        }
+      },
+      "ab0ldHS5bOFZn5RB": {
+        "_id": "ab0ldHS5bOFZn5RB",
+        "name": "Ranged Mystic Bolt",
+        "sort": 100000,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "rwak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6 + floor(@class.unlevel / 3)",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20
+        }
+      }
+    },
+    "tag": "mysticBolt",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Your mystic bolts can deal fire damage.</p>"
+    },
+    "tags": [
+      "Mystic Bolt"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

@@ -1,0 +1,119 @@
+{
+  "_id": "Ne3FmpRTomm4VBDM",
+  "_key": "!items!Ne3FmpRTomm4VBDM",
+  "name": "Image of Divinity",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "bbqiBGOtTISzqvdB",
+  "sort": 707000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 7th level, a humanoid heritor knight’s appearance changes to superficially resemble the Inheritor herself, although she is still recognizable to those who know her, and her statistics do not change. Nonhumanoids do not change in appearance in this way. Three times per day as a swift action, the heritor knight can touch a creature. If the touched creature is good-aligned, it regains 1d6 hit points per class level of the heritor knight; evil-aligned creatures instead take that amount of damage. If this ability heals the target, the target is also affected by <em>restoration</em>. If this ability damages the target, the target must succeed at a Fortitude save (DC = 10 + the heritor knight’s level + the heritor knight’s Charisma modifier) or become staggered for a number of rounds equal to the heritor knight’s Charisma bonus (minimum 1 round). Neutral-aligned creatures are unaffected.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Heritor Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "03ikFB12mLb3A0gg": {
+        "_id": "03ikFB12mLb3A0gg",
+        "name": "Heal a Good Creature",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one good creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "heal",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(@class.unlevel)d6",
+              "types": [
+                "positive"
+              ]
+            }
+          ]
+        }
+      },
+      "k915pqeoZtekmR3X": {
+        "_id": "k915pqeoZtekmR3X",
+        "name": "Harm an Evil Creature",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one evil creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + @class.unlevel + @abilities.cha.mod",
+          "description": "see text"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(@class.unlevel)d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "xGNMfqms": {
+        "_id": "xGNMfqms",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "3"
+    },
+    "tag": "imageOfDivinity"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "wv7wpe9f"
+    },
+    "merritt-pow": {
+      "use": {
+        "03ikFB12mLb3A0gg": {
+          "note": "Also restoration."
+        }
+      }
+    }
+  }
+}

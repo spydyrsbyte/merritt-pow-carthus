@@ -1,0 +1,92 @@
+{
+  "_id": "nq2z6kylJsVO5pP2",
+  "_key": "!items!nq2z6kylJsVO5pP2",
+  "name": "Maneuvers (Soul Hunter)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "oxCXF5rJ7hep0LsS",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stalker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "gMYxpWi5YWJZo3rk": {
+        "_id": "gMYxpWi5YWJZo3rk",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "HoKnsxugLiFqcLrF": {
+        "_id": "HoKnsxugLiFqcLrF",
+        "name": "Recover Maneuvers from the Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "vgRkZ6y2": {
+        "_id": "vgRkZ6y2",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "maneuvers",
+    "showInCombat": true,
+    "description": {
+      "value": "<p>A soul hunter stalker readies his maneuvers as a normal stalker would, but his recovery methods are different. In order for a soul hunter to recover maneuvers, he must either focus on the hunt of his prey or on the memories of past kills as a standard action and recover one expended maneuver. Alternately, the soul hunter may tap into the escaping energy of a soul by using his Soul Claiming ability (see Soul Claiming class feature below), and recover a number of expended maneuvers equal to his Wisdom modifier.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "gMYxpWi5YWJZo3rk": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "HoKnsxugLiFqcLrF": {
+          "recover": "max(1, @initiation)",
+          "note": "Alternately, the soul hunter may tap into the escaping energy of a soul by using his Soul Claiming ability (see Soul Claiming class feature below), and recover a number of expended maneuvers equal to his Wisdom modifier."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "_id": "eCrNJXMQPa6x6lVy",
+  "_key": "!items!eCrNJXMQPa6x6lVy",
+  "name": "Arcane Strike (holy)",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "leBNIOlYCFx9eE4m",
+  "sort": 6017000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "changes": {
+      "nyjwO3zJ": {
+        "_id": "nyjwO3zJ",
+        "formula": "1 + min(4, floor(@item.level / 5))",
+        "target": "wdamage",
+        "type": "untyped"
+      }
+    },
+    "tag": "arcaneStrikeBuff",
+    "description": {
+      "value": "<p>Weapons deal more damage and count as magic.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "group": "arcaneStrike",
+      "attackOptions": {
+        "ability": {
+          "label": "Arcane Striker: holy (evil target)",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "dice": {
+            "count": "2",
+            "size": "6"
+          },
+          "damageTypes": []
+        }
+      }
+    }
+  }
+}

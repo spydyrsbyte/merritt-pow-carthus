@@ -1,0 +1,130 @@
+{
+  "_id": "hE0S70JE8dWylSy4",
+  "_key": "!items!hE0S70JE8dWylSy4",
+  "name": "Purple Paint",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "yFFsKY53XAQQhjsv",
+  "sort": 813000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>The target is Sickened for 1 round. Successive attacks add 1 round to the duration. If the duration exceeds 5 rounds, the target is Nauseated for 1 round. The Nauseated condition cannot be extended. This is a Poison effect.</p><p>At 10th level, you gain access to white paint.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pain Painter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "VYwJzHuvpFRvJUJg": {
+        "_id": "VYwJzHuvpFRvJUJg",
+        "name": "Paint the Target",
+        "sort": 0,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak"
+      },
+      "yjICInI72PvDZuj0": {
+        "_id": "yjICInI72PvDZuj0",
+        "name": "Paint the Target: Another Layer",
+        "sort": 100000,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak"
+      },
+      "iFdDr9jike0DKs4m": {
+        "_id": "iFdDr9jike0DKs4m",
+        "name": "More Than 5 Rounds: Nauseated",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "cCYFKUT9": {
+        "_id": "cCYFKUT9",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "purplePaint"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "t24m5lxw"
+    },
+    "merritt-pow": {
+      "use": {
+        "VYwJzHuvpFRvJUJg": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.l2FBeSUuRFkqOhEE",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "yjICInI72PvDZuj0": {
+          "to": "target",
+          "extend": {
+            "tag": "paintPurplePainttheTarget",
+            "rounds": 1
+          }
+        },
+        "iFdDr9jike0DKs4m": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Ckhi9qtRpGHcKuZV",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

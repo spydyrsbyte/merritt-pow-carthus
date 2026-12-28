@@ -1,0 +1,81 @@
+{
+  "_id": "tIcY5d8AmIu2ZNtE",
+  "_key": "!items!tIcY5d8AmIu2ZNtE",
+  "name": "True spark's guidance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XCg3w3QoHwy2bNo9",
+  "sort": 1008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 10th level, an Ashavic dancer can lure the dead back into their graves. He can target one undead creature within 60 feet each round he maintains this performance—the targeted undead can resist the effects with a successful Will save. If the creature first became undead within the affected area, or if an open grave under the effects of hallow or consecrate is in the area, the undead takes a –4 penalty on this saving throw. On a successful saving throw, the target’s speed is halved for 1 round (this includes all forms of movement such as f ly or swim). If the undead fails its save, it immediately takes 10 points of damage per class level of the Ashavic dancer and is staggered for 1 round, and it takes a –4 penalty on future saving throws against this performance for 24 hours.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Ashavic Dancer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "gTumPmbD2tBm3T7j": {
+        "_id": "gTumPmbD2tBm3T7j",
+        "name": "True Spark's Guidance",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "one undead creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + @class.unlevel + @abilities.cha.mod",
+          "description": "half speed for 1 round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "R1oVY7yK": {
+        "_id": "R1oVY7yK",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "tag": "trueSparksGuidance"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5b2ini0fa73j6iebu0uum6"
+    },
+    "merritt-pow": {
+      "use": {
+        "gTumPmbD2tBm3T7j": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 1
+          },
+          "note": "-4 on the save near the place where the creature became undead or an open hallowed grave."
+        }
+      }
+    }
+  }
+}

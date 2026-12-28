@@ -1,0 +1,134 @@
+{
+  "_id": "NLupv0nV0ZW8OmO8",
+  "_key": "!items!NLupv0nV0ZW8OmO8",
+  "name": "Doll Cremation",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "YVHVW3SXtllHAAGf",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "doll-judgement",
+    "level": 6,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Doll Judgement (Strike)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Initiation Action</strong> Standard action</p>\n<p><strong>Range</strong> medium range</p>\n<p><strong>Target</strong> one animated doll.</p>\n<p><strong>Effect</strong> 20ft radius burst centered on an animated doll</p>\n<p><strong>Duration</strong> Instantaneous.</p>\n<hr>\n<p>When you initiate this maneuver, choose one of your dolls and make a Craft (carpenter) check. The doll immolates itself suffering 1d6 damage per initiator level you possess and transforms  into a swirling orb of destructive power that deals damage equal to how much damage it suffers all creatures within its space and blinds them. A successful Reflex save halves the damage and negates the blindness.</p><p>This sphere persists for 1 round. Any creature that enters the sphere for the first time during this time takes the same damage and must attempt the same Reflex save to avoid blindness. Your other dolls are immune to this effect.</p>",
+      "summary": "Your doll bursts into a fiery explosion"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "KWxNaf0kNIlmCpqG": {
+        "_id": "KWxNaf0kNIlmCpqG",
+        "name": "Initiate",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(@initiator.level)d6",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "20"
+        },
+        "range": {
+          "units": "medium"
+        },
+        "target": {
+          "value": "one animated doll."
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "ref",
+          "dc": "@initiator.dc",
+          "description": "half and negates blinded"
+        }
+      }
+    },
+    "check": {
+      "skill": "craft",
+      "bonus": ""
+    },
+    "effects": {
+      "rYEU5FMV": {
+        "name": "Blinded, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Blinded (Doll Cremation)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "blind"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "c7oax6de"
+    },
+    "merritt-pow": {}
+  }
+}

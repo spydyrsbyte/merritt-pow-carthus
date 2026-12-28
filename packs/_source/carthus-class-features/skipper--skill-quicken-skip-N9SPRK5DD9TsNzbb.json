@@ -1,0 +1,92 @@
+{
+  "_id": "N9SPRK5DD9TsNzbb",
+  "_key": "!items!N9SPRK5DD9TsNzbb",
+  "name": "Quicken Skip",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7n8w61kJJVzslokp",
+  "sort": 6025000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skipper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "cI9UZU1fg9qus4ZV": {
+        "_id": "cI9UZU1fg9qus4ZV",
+        "name": "Skip",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "WAAB0nGo": {
+        "_id": "WAAB0nGo",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "description": {
+      "value": "<p>Once per day, the skipper may use her skip ability as a swift action. The skipper must be 8th level to select this skipping skill.</p>"
+    },
+    "tag": "skillQuickenSkip",
+    "tags": [
+      "Skipping Skills"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "cI9UZU1fg9qus4ZV": {
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Kux1vxRgSBKSIOlA"
+            }
+          ],
+          "note": "Skip distance: [[5 * (@classLevel + 1 - floor(@classLevel / 4))]] feet."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 8,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

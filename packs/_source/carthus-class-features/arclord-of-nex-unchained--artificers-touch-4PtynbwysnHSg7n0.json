@@ -1,0 +1,73 @@
+{
+  "_id": "4PtynbwysnHSg7n0",
+  "_key": "!items!4PtynbwysnHSg7n0",
+  "name": "Artificer’s Touch",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1616OKySnFxrPcbw",
+  "sort": 202000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 2nd level, an Arclord of Nex can expend one use of his hand of the apprentice to use the Artifice domain’s artificer’s touch power, using his caster level as his cleric level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Arclord of Nex Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "hjFVTFoPlZwRXSb1": {
+        "_id": "hjFVTFoPlZwRXSb1",
+        "name": "Artificer's Touch",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "c91PY0J8": {
+        "_id": "c91PY0J8",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "artificersTouch"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5m9h5n00n33j6ir1ilmo0l"
+    },
+    "merritt-pow": {
+      "use": {
+        "hjFVTFoPlZwRXSb1": {
+          "spend": {
+            "tag": "handOfTheApprentice",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

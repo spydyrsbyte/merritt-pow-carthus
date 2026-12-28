@@ -1,0 +1,66 @@
+{
+  "_id": "bvgCRkcYw28lYFq1",
+  "_key": "!items!bvgCRkcYw28lYFq1",
+  "name": "Vanth Wings",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "WNArHJ9E4avVXlim",
+  "sort": 904000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 9th level, a mortal usher gains a 60-foot fly speed with good maneuverability and resistance to cold equal to 10 + his class level. The mortal usher gains a +5 circumstance bonus on Acrobatics checks and on concentration checks attempted while casting a spell.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Mortal Usher"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "J300i401": {
+        "_id": "J300i401",
+        "formula": "max(60, @movement.fly.total)",
+        "target": "flySpeed",
+        "type": "untyped",
+        "operator": "set",
+        "priority": -1
+      },
+      "faEBEP5O": {
+        "_id": "faEBEP5O",
+        "formula": "5",
+        "target": "skill.acrobatics",
+        "type": "circumstance"
+      },
+      "preftzEn": {
+        "_id": "preftzEn",
+        "formula": "5",
+        "target": "concentration",
+        "type": "circumstance"
+      }
+    },
+    "eres": [
+      {
+        "formula": "10 + @class.unlevel",
+        "types": [
+          "cold"
+        ]
+      }
+    ],
+    "tag": "vanthWings"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5k0f4r0i903j6ip5xmqwn2"
+    }
+  }
+}

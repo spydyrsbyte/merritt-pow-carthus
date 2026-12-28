@@ -1,0 +1,241 @@
+{
+  "_id": "365tpYYbBM36Q5jw",
+  "_key": "!items!365tpYYbBM36Q5jw",
+  "name": "Elemental Vortex",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "vriO8eMaOg4CTgmd",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "elemental-flux",
+    "level": 5,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Elemental Flux (Strike)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Prerequisites</strong> Two Elemental Flux maneuvers</p>\n<p><strong>Initiation Action</strong> 1 full round action</p>\n<p><strong>Range</strong> Melee or ranged attack</p>\n<p><strong>Target</strong> creatures in reach</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>A whirling vortex of elemental energy engulfs your foe just as your blade lands. You may make an attack roll and compare it to the ac of any number of creatures within your reach. The attack deals +1d6 points of energy damage per 3 initiator levels you possess and inflicts an addition effect based on your active element.</p><ul><li><strong>Air</strong>:  The target is magnetized, taking a -4 penalty to AC and Reflex Saves until the start of your next turn.</li><li><strong>Earth</strong>: The targets must succeed on a Reflex save or fall prone and the area within your reach becomes difficult terrain for 1 round.</li><li><strong>Fire </strong>If your attack hits, the target must succeed at a Reflex save or gain 4 stacks of Burning and be shaken for as long as they are burning.</li><li><strong>Water</strong>: The target must succeed on a Fortitude save or become Entangled for a number of rounds equal to your initiator modifier or until they spend a standard action to free themselves.</li></ul><p>Saving throws against this strike are DC 15 + your initiation modifier.</p><p><strong>Animus augmentation: </strong>You deal +1d6 energy damage and may treat your reach as 5 feet higher than it is for the purposes of this strike for each Animus you spend on this Augment.</p>",
+      "summary": "Attack all creatures in reach and inflict extra conditions"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "(floor(@initiator.level/3))d6",
+      "damageTypes": [
+        "activeElement"
+      ],
+      "activation": "full",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "@animusCap",
+      "damage": "(@animus)d6",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "zzy3I5G2": {
+        "name": "Air: magnetized",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Air: magnetized",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "changes": {
+              "0JiDrGMo": {
+                "_id": "0JiDrGMo",
+                "formula": "-4",
+                "target": "ac",
+                "type": "untyped"
+              },
+              "xAIzWeUF": {
+                "_id": "xAIzWeUF",
+                "formula": "-4",
+                "target": "ref",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      },
+      "rrIzreOE": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Elemental Vortex)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "QRm1N5p0": {
+        "name": "Burning",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Burning",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Burning: [[4]] stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "0bSfr4D8": {
+        "name": "Shaken",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Shaken (Elemental Vortex)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "shaken"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "pXcv8x67": {
+        "name": "Entangled, rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Entangled (Elemental Vortex)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "conditions": [
+              "entangled"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "BX29rNgC": {
+        "text": "Compare the attack roll with each creature within reach.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvbnkgq02td03hcri2y7d19"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "fu6tmSql": {
+          "always": true,
+          "any": true,
+          "label": "Earth",
+          "element": "earth",
+          "save": {
+            "type": "ref",
+            "dc": "10+5+@initiation",
+            "description": "negates prone"
+          }
+        },
+        "rz6BfH4m": {
+          "always": true,
+          "any": true,
+          "label": "Fire",
+          "element": "fire",
+          "save": {
+            "type": "ref",
+            "dc": "10+5+@initiation",
+            "description": "negates 4 stacks of burning and shaken"
+          }
+        },
+        "ndgDwft8": {
+          "always": true,
+          "any": true,
+          "label": "Water",
+          "element": "water",
+          "save": {
+            "type": "fort",
+            "dc": "10+5+@initiation",
+            "description": "negates entangled"
+          }
+        }
+      }
+    }
+  }
+}

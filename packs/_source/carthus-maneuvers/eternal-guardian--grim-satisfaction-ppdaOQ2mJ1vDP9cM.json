@@ -1,0 +1,175 @@
+{
+  "_id": "ppdaOQ2mJ1vDP9cM",
+  "_key": "!items!ppdaOQ2mJ1vDP9cM",
+  "name": "Grim Satisfaction",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "OchKN6Lutrno5wTM",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "eternal-guardian",
+    "level": 7,
+    "prerequisite": 2,
+    "descriptors": [
+      "fear"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Eternal Guardian (Boost) [fear]</p>\n<p><strong>Level</strong> 7</p>\n<p><strong>Prerequisites</strong> Two Eternal Guardian maneuvers</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>Seeing the fear and resignation in the eyes of your foes spurs you closer to victory. After initiating this boost,  the next creature you hit with an attack until the start of your next turn must make a Will save. If they fail, they cower in fear for one round and you heal hit points equal to twice your initiator level. If the target is cursed, this increases to three times your initiator level. If they succeed, they are still shaken for one round and you only heal HP equal to your initiator level</p>",
+      "summary": "Your next attack may cause the target to cower in fear for one round."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "t3idI4HhFuXq0WWx": {
+        "_id": "t3idI4HhFuXq0WWx",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "save",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        },
+        "save": {
+          "type": "will",
+          "dc": "@initiator.dc",
+          "description": "shaken for 1 round instead"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "TC5VjDiW": {
+        "name": "Cowering, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Cowering (Grim Satisfaction)",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "cowering"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "JjpXB6po": {
+        "name": "Shaken, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Shaken (Grim Satisfaction)",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "shaken"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "MnllJFKC": {
+        "name": "Heal (saved)",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "@initiator",
+        "temporary": "",
+        "buff": {}
+      },
+      "aNMZPc3e": {
+        "name": "Heal (failed save)",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "2*@initiator",
+        "temporary": "",
+        "buff": {}
+      },
+      "d68inaKh": {
+        "name": "Heal (failed save, cursed)",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "3*@initiator",
+        "temporary": "",
+        "buff": {}
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvd5tt9033d03hceplakvwk"
+    },
+    "merritt-pow": {}
+  }
+}

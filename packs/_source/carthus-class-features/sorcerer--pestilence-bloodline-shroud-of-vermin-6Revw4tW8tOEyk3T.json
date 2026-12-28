@@ -1,0 +1,67 @@
+{
+  "_id": "6Revw4tW8tOEyk3T",
+  "_key": "!items!6Revw4tW8tOEyk3T",
+  "name": "Shroud of Vermin",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vprAhKHrtJcVy11S",
+  "sort": 6239000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Sorcerer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 9th level, swarms no longer see you as prey. You can walk among swarms without fear of being harmed by them at all, and by taking a standard action to mentally command a swarm in which you stand, you can direct that swarm’s attacks and movements as long as you have more Hit Dice than the swarm. Even when you aren’t standing amid a swarm, your body crawls with vermin, and their chitinous bodies increase your natural armor bonus by +1. At 11th level, this bonus increases to +2, and at 17th level it increases to +3.</p>"
+    },
+    "changes": {
+      "rp0h8aqw": {
+        "_id": "rp0h8aqw",
+        "formula": "1 + if(gt(@class.unlevel, 10), 1) + if(gte(@class.unlevel, 17), 1)",
+        "target": "nac",
+        "type": "untyped"
+      }
+    },
+    "actions": {
+      "rYAXbL0nknpUWyzW": {
+        "_id": "rYAXbL0nknpUWyzW",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "seeText"
+        },
+        "name": "Command swarm",
+        "range": {
+          "units": "personal"
+        },
+        "sort": 0,
+        "target": {
+          "value": "One swarm you are standing in"
+        },
+        "uses": {}
+      }
+    },
+    "tag": "pestilenceBloodlineShroudOfVermin",
+    "tags": [
+      "Pestilence Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

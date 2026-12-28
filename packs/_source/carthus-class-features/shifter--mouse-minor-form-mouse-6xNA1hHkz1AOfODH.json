@@ -1,0 +1,104 @@
+{
+  "_id": "6xNA1hHkz1AOfODH",
+  "_key": "!items!6xNA1hHkz1AOfODH",
+  "name": "Minor Form (Mouse)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6076000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "LwyOSbky8N8r1xDc": {
+        "_id": "LwyOSbky8N8r1xDc",
+        "name": "Take the Minor Form",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "C38lUrSIU3Oyk9gf": {
+        "_id": "C38lUrSIU3Oyk9gf",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Qii2UaGY": {
+        "_id": "Qii2UaGY",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You gain evasion, as per the rogue class feature. At 12th level, this benefit becomes improved evasion, as per the rogue advanced talent.</p>"
+    },
+    "tag": "mouseMinorFormMouse",
+    "tags": [
+      "Mouse"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "LwyOSbky8N8r1xDc": {
+          "spend": {
+            "tag": "shifterAspect",
+            "cost": 1
+          },
+          "group": {
+            "name": "minorForm",
+            "max": "1 + gte(@classLevel, 9) + gte(@classLevel, 14)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.BHfS27AquC1gAevH",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "C38lUrSIU3Oyk9gf": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.BHfS27AquC1gAevH"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "_id": "LghSpq61ayhm9AKZ",
+  "_key": "!items!LghSpq61ayhm9AKZ",
+  "name": "Madness in the Mind",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "primal-fury",
+    "level": 5,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Boost)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> One attack</p>\n<p><strong>Duration</strong> 3 rounds.</p>\n<hr>\n<p><em>Your heart beats quickly and your eyes turn red as the beast overtakes you!</em></p><p>You send yourself in a terrible rage, but lose track of friend and foe in the process. For 3 rounds you gain the benefits of a @UUID[Compendium.merritt-pow-carthus.carthus-classes.Item.PIewdwVyPEACP1vE]{Barbarian}'s greater rage. Any compulsion effects are suppressed as if you were under <em>protection from evil</em> for the duration. During the duration of this rage you are Confused. At the end of this boost you are not fatigued by the rage.</p><p>If you are struck with a mind-affecting effect during the duration, the enemy caster takes 1d6 points of damage per spell level as backlash damage for contacting your distorted raging mind.</p>",
+      "summary": "Go berserk, gaining even more great bonuses but losing your sense of ally and enemy"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "7S7RCCoQGCkOcoNh": {
+        "_id": "7S7RCCoQGCkOcoNh",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "One attack"
+        },
+        "duration": {
+          "units": "seeText"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "GKg2bZC2": {
+        "name": "Greater rage",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "3*@attributes.hd.total",
+        "buff": {
+          "name": "Greater rage",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "3",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Loses track of friend and foe. Mind-affecting effects deal [[/r 1d6]] per spell level to their caster.</p>"
+            },
+            "changes": {
+              "yQzrKnPb": {
+                "_id": "yQzrKnPb",
+                "formula": "3",
+                "target": "mattack",
+                "type": "untyped"
+              },
+              "753So9eJ": {
+                "_id": "753So9eJ",
+                "formula": "3",
+                "target": "mdamage",
+                "type": "untyped"
+              },
+              "Ge6dalxM": {
+                "_id": "Ge6dalxM",
+                "formula": "3",
+                "target": "twdamage",
+                "type": "untyped"
+              },
+              "s5Sok2iw": {
+                "_id": "s5Sok2iw",
+                "formula": "3",
+                "target": "fort",
+                "type": "untyped"
+              },
+              "vlVyDz9G": {
+                "_id": "vlVyDz9G",
+                "formula": "3",
+                "target": "will",
+                "type": "untyped"
+              },
+              "yCgD2FYX": {
+                "_id": "yCgD2FYX",
+                "formula": "-2",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "amyo0ie0"
+    },
+    "merritt-pow": {}
+  }
+}

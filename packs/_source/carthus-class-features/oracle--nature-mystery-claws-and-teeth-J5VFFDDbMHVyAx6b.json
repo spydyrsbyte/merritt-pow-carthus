@@ -1,0 +1,81 @@
+{
+  "_id": "J5VFFDDbMHVyAx6b",
+  "_key": "!items!J5VFFDDbMHVyAx6b",
+  "name": "Claws and Teeth",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6339000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "g0fuJRxmVzFTxWFc": {
+        "target": "attack",
+        "text": "Claws and Teeth: You must choose a bite, claw, or gore attack."
+      }
+    },
+    "actions": {
+      "A2GNe8GKrKfZoCkh": {
+        "_id": "A2GNe8GKrKfZoCkh",
+        "name": "Claws and Teeth",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "max(1, floor(@class.unlevel / 2))",
+          "units": "round"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @abilities.cha.mod)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a swift action, you gain a natural weapon. The natural weapon lasts for a number of rounds equal to half your oracle level (minimum 1). You must choose a bite, claw, or gore attack. These attacks deal the normal damage for a creature of your size (Pathfinder RPG Bestiary 302). At 5th level, your natural weapon gains a +1 enhancement bonus. This bonus increases by +1 at 10th, 15th, and 20th level. At 11th level, you gain two natural weapons at a time. You can use this ability a number of times per day equal to 3 + your Charisma modifier.</p>"
+    },
+    "tag": "natureMysteryClawsAndTeeth",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.hH7MdVhX2IEP5Kzt"
+        ],
+        "not": []
+      }
+    }
+  }
+}

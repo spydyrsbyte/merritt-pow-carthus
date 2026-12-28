@@ -1,0 +1,106 @@
+{
+  "_id": "Wa3vendNCqimm8vZ",
+  "_key": "!items!Wa3vendNCqimm8vZ",
+  "name": "Maneuvers (Antipaladin)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "exOsA9KXleoPbSdz",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>An antipaladin begins her career with knowledge of six martial maneuvers. The disciplines available to her are Steel Blade, Black Seraph, Cursed Razor, Eternal Guardian, Primal Fury, Piercing Thunder, and Leaden Hyena. The antipaladin's initiation modifier is charisma. See Path of War for how maneuvers work.</p><p>In order for the antipaladin to recover maneuvers he must draw upon the despair of his enemies by slaying a target they have smited. Whenever a creature the antipaladin has successfully used Smite Good on is reduced to 0 or less hit points, they recover a number of maneuvers equal to twice their initiation modifier (minimum 2). Alternately the antipaladin may focus inward and recover a single maneuver as a standard action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Antipaladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "vFu3dim3eaRN5zFl": {
+        "_id": "vFu3dim3eaRN5zFl",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "1VwHi83qeDoDBk9u": {
+        "_id": "1VwHi83qeDoDBk9u",
+        "name": "Recover Maneuvers",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "QSfkaORg": {
+        "_id": "QSfkaORg",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "tag": "maneuvers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kgw3m0da53j6i5qjx9929"
+    },
+    "merritt-pow": {
+      "use": {
+        "vFu3dim3eaRN5zFl": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "1VwHi83qeDoDBk9u": {
+          "recover": "max(2, 2 * @initiation)",
+          "note": "When a creature you smote is reduced to 0 or fewer hit points."
+        }
+      },
+      "disciplines": {
+        "list": [
+          "steel-blade",
+          "black-seraph",
+          "cursed-razor",
+          "eternal-guardian",
+          "primal-fury",
+          "piercing-thunder",
+          "leaden-hyena"
+        ]
+      }
+    }
+  }
+}

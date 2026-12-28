@@ -1,0 +1,84 @@
+{
+  "_id": "iI2j7bNTgW28GB2c",
+  "_key": "!items!iI2j7bNTgW28GB2c",
+  "name": "Host of the Ten Plagues",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6086000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "88JWfu0BxL3Kuf9Y": {
+        "_id": "88JWfu0BxL3Kuf9Y",
+        "name": "Host of the Ten Plagues",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        },
+        "duration": {
+          "value": "max(1, @class.unlevel)",
+          "units": "round"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Once per day, you may turn into a diseased vapor as the gaseous form spell. This condition lasts for a number of rounds equal to your oracle level. While in this form, you may move into the square of another creature and attempt to infect it with filth fever with an immediate onset rather than 1d3 days. The Fort DC to resist this disease is equal to 10 + half your oracle level + your Charisma modifier. At 11th level, you may attempt to inhabit the body of a creature instead of giving it filth fever. To do so, you must enter the target’s square as a gaseous, living infection. If your target fails a Fortitude save, you infect the victim. On your turn, the target takes 1d6+1 Constitution damage each round you are in its body. It can make a Fortitude save each round to attempt to expel you.</p><p>While inside the victim, you cannot be attacked or affected by special abilities or spells, but any effect that cure a diseases or poison’s effect (such as heal, a paladin’s lay on hands or remove disease) forces you to make a Will save, with a failed save expelling you from the victim. When expelled, you enter an empty square adjacent to the victim or the nearest empty square, whichever is closer. You must be at least 7th level to select this revelation.</p>"
+    },
+    "tag": "apocalypseMysteryHostOfTheTenPlagues",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 7,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.35GRb43xSTD9WhhE"
+        ],
+        "not": []
+      }
+    }
+  }
+}

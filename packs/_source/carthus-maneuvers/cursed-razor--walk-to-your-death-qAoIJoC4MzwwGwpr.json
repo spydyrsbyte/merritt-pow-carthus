@@ -1,0 +1,125 @@
+{
+  "_id": "qAoIJoC4MzwwGwpr",
+  "_key": "!items!qAoIJoC4MzwwGwpr",
+  "name": "Walk To Your Death",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+  "folder": "yA29ROidH7wBuhzr",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "rush",
+    "discipline": "cursed-razor",
+    "level": 3,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Cursed Razor (Rush)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Initiation Action</strong> 1 move action</p>\n<p><strong>Range</strong> close range</p>\n<p><strong>Target</strong> one creature</p>\n<p><strong>Duration</strong> instantaneous</p>\n<hr>\n<p>You compel a cursed creature to move 10 feet directly closer towards you. It does this immediately as a free action it can take even when not its turn. The location it moves to cannot be inherently dangerous or this fails, and the movement does not provoke attacks of opportunity any under circumstance (even with abilities that can make AoO's for unusual circumstances). It must then make a will save or have its movement speed reduced by half for 1 round.</p>",
+      "summary": "Opponent moves towards you"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "move",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "DHgb9HYr8I9kA5Vr": {
+        "_id": "DHgb9HYr8I9kA5Vr",
+        "name": "Initiate",
+        "activation": {
+          "type": "move",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 1
+          }
+        },
+        "actionType": "save",
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "will",
+          "dc": "@initiator.dc",
+          "description": "negates half speed"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "1xEyllE1": {
+        "name": "Half speed",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Half speed",
+          "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "changes": {
+              "yNtKjJEU": {
+                "_id": "yNtKjJEU",
+                "formula": "-floor(@attributes.speed.land.base/2)",
+                "target": "landSpeed",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "piibibek"
+    },
+    "merritt-pow": {}
+  }
+}

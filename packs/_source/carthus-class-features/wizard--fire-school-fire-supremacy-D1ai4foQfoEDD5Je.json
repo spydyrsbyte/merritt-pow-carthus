@@ -1,0 +1,67 @@
+{
+  "_id": "D1ai4foQfoEDD5Je",
+  "_key": "!items!D1ai4foQfoEDD5Je",
+  "name": "Fire Supremacy",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ir2x86KzOY7FDTTf",
+  "sort": 6151000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Wizard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You gain resistance 5 to fire. At 10th level, this resistance increases to 10. At 20th level, you gain immunity to fire damage. In addition, whenever you are within 5 feet of a source of flame at least as large as a campfire, you can draw the fire around you for 1 round as a swift action. Anyone striking you with a melee weapon or unarmed strike takes an amount of fire damage equal to 1/2 your wizard level (minimum 1). Weapons with reach avoid this damage.</p>"
+    },
+    "actions": {
+      "LYc8L8vkh6gaXgYC": {
+        "_id": "LYc8L8vkh6gaXgYC",
+        "activation": {
+          "type": "swift",
+          "unchained": {
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "max(1, floor(@class.unlevel / 2))",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "name": "Fire Damage",
+        "sort": 0,
+        "uses": {}
+      }
+    },
+    "eres": [
+      {
+        "formula": "5 * (ceil(@class.unlevel / 10))",
+        "types": [
+          "fire"
+        ]
+      }
+    ],
+    "tag": "fireSchoolFireSupremacy",
+    "tags": [
+      "Fire School"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

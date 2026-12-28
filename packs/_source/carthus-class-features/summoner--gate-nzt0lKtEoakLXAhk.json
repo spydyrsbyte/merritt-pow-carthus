@@ -1,0 +1,73 @@
+{
+  "_id": "nzt0lKtEoakLXAhk",
+  "_key": "!items!nzt0lKtEoakLXAhk",
+  "name": "Gate",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "M3zcov4ci59tY5iy",
+  "sort": 1920000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 19th level, the summoner's summon monster ability can be used to cast gate or summon monster IX.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Summoner"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "HQpJyHaRDoc5SMWj": {
+        "_id": "HQpJyHaRDoc5SMWj",
+        "name": "Gate or Summon Monster IX",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "4ErxJDg9": {
+        "_id": "4ErxJDg9",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "gate"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8koeus0dv73j6i0wluyxb5"
+    },
+    "merritt-pow": {
+      "use": {
+        "HQpJyHaRDoc5SMWj": {
+          "level": 19,
+          "spend": {
+            "tag": "summonMonster",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

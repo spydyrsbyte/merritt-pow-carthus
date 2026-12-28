@@ -1,0 +1,66 @@
+{
+  "_id": "hlgRYh3PIS8RVESR",
+  "_key": "!items!hlgRYh3PIS8RVESR",
+  "name": "Horrific Visage",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vprAhKHrtJcVy11S",
+  "sort": 6079000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Sorcerer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 1st level, you can draw upon your hag ancestor to cause one target to perceive you as having a horrifying appearance. As a standard action, you can force one target within 30 feet to make a Will save (DC 10 + 1/2 your sorcerer level + your Charisma modifier) or be shaken for 1 round for every 2 sorcerer levels you possess (minimum 1 round). This is a mind-affecting, fear-based ability. This fear does not stack with other fear effects. You may use this ability a number of times per day equal to 3 + your Charisma modifier.</p><p>Beginning at 6th level, whenever creatures fail a saving throw against your spell, you may as an immediate action affect them with Horrific Visage power while expending use of it as normal. If multiple creatures have failed a saving throw, you may affect more than one creature by expending a use of Horrific Visage power for each creature that you want to affect.</p>"
+    },
+    "actions": {
+      "eg3tsy7fc1ja1io7": {
+        "_id": "eg3tsy7fc1ja1io7",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "max(1, floor(@class.unlevel / 2))"
+        },
+        "name": null,
+        "range": {
+          "units": "spec",
+          "value": "30"
+        },
+        "sort": 0,
+        "target": {
+          "value": "One creature"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "3 + @abilities.cha.mod",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "accursedBloodlineHorrificVisage",
+    "tags": [
+      "Accursed Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

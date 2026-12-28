@@ -1,0 +1,73 @@
+{
+  "_id": "DRrt6x3rqyfVXpcg",
+  "_key": "!items!DRrt6x3rqyfVXpcg",
+  "name": "Flowing Technique",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vXMKYGDKGdY5RCni",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "gV2GcDBlJGUUn0cX": {
+        "_id": "gV2GcDBlJGUUn0cX",
+        "name": "Flowing Technique",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Jx8CS9mC": {
+        "_id": "Jx8CS9mC",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "flowingTechnique",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Starting at 3rd level, a cutting blur may spend 1 grit or panache point as part of using a boost to enter a new stance as part of the same action.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "gV2GcDBlJGUUn0cX": {
+          "spend": {
+            "tag": "panache",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

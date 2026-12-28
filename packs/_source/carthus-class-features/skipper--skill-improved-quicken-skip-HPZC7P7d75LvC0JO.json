@@ -1,0 +1,92 @@
+{
+  "_id": "HPZC7P7d75LvC0JO",
+  "_key": "!items!HPZC7P7d75LvC0JO",
+  "name": "Improved Quicken Skip",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7n8w61kJJVzslokp",
+  "sort": 6021000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skipper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "9ePnW9fazUJiSIRC": {
+        "_id": "9ePnW9fazUJiSIRC",
+        "name": "Skip",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "X6ojDlsB": {
+        "_id": "X6ojDlsB",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, @abilities.wis.mod)"
+    },
+    "description": {
+      "value": "<p>The skipper can use her skip ability as a swift action a number of times per day equal to her Wisdom modifier. The skipper must have the quicken skip skill and be 16th level.</p>"
+    },
+    "tag": "skillImprovedQuickenSkip",
+    "tags": [
+      "Skipping Skills"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "9ePnW9fazUJiSIRC": {
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Kux1vxRgSBKSIOlA"
+            }
+          ],
+          "note": "Skip distance: [[5 * (@classLevel + 1 - floor(@classLevel / 4))]] feet."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 16,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

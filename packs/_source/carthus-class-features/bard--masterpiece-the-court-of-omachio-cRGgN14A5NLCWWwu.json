@@ -1,0 +1,84 @@
+{
+  "_id": "cRGgN14A5NLCWWwu",
+  "_key": "!items!cRGgN14A5NLCWWwu",
+  "name": "The Court of Omachio",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hiHdPmZqgUpd2Xlb",
+  "sort": 6079000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Bard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "0KalKe5YIgfv3lye": {
+        "_id": "0KalKe5YIgfv3lye",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "see text"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Will (see text)"
+        }
+      }
+    },
+    "scriptCalls": {
+      "TvPVThqe": {
+        "_id": "TvPVThqe",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>The Court of Omachio (Act, Dance)</strong></p><p>You recite a heartfelt soliloquy about the nature of love that leaves onlookers distracted by blissful thoughts.</p><p>Prerequisite: Perform (Act) 16 ranks or Perform (Dance) 16 ranks.</p><p>Cost: Feat or 6th-level bard spell known.</p><p>Effect: You evoke confessions of true love as part of your performance, with your words able to stir even the coldest of hearts. Upon completing the performance, one target within 30 feet becomes overwhelmed by euphoria, as euphoric tranquility, for 1 round per bard level you possess unless it succeeds on a Will saving throw (DC equals 10 + 1/2 your bard level + your Charisma modifier).</p><p>Use: 5 bardic performance rounds.</p><p>Action: 5 full rounds.</p>"
+    },
+    "tag": "masterpieceTheCourtOfOmachio",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "0KalKe5YIgfv3lye": {
+          "spend": {
+            "tag": "bardicPerformance",
+            "cost": 5
+          },
+          "note": "Action: 5 full rounds."
+        }
+      }
+    }
+  }
+}

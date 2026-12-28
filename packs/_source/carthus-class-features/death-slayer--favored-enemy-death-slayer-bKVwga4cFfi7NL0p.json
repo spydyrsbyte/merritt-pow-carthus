@@ -1,0 +1,80 @@
+{
+  "_id": "bKVwga4cFfi7NL0p",
+  "_key": "!items!bKVwga4cFfi7NL0p",
+  "name": "Favored enemy (Death Slayer)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7FTBTq6tELpRimOx",
+  "sort": 208000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 2nd level, a death slayer gains undead as a favored enemy. This ability functions as the ranger class feature of the same name and stacks with similar bonuses from other classes. (This doesn’t increase existing favored enemy bonuses against any other creature types.) At 6th level, the death slayer’s favored enemy bonus against undead increases to +4.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Death Slayer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "EkdvcNYm1pkgcrA5": {
+        "target": "skill.bluff",
+        "text": "+[[2 + 2 * gte(@class.unlevel, 6)]] against undead"
+      },
+      "XPbbcoFKiHLQgR0F": {
+        "target": "skill.perception",
+        "text": "+[[2 + 2 * gte(@class.unlevel, 6)]] against undead"
+      },
+      "1pf4fZDTPm5ikMde": {
+        "target": "skill.senseMotive",
+        "text": "+[[2 + 2 * gte(@class.unlevel, 6)]] against undead"
+      },
+      "djJE2QLdNCUHGQig": {
+        "target": "skill.survival",
+        "text": "+[[2 + 2 * gte(@class.unlevel, 6)]] against undead"
+      },
+      "xakM80V2pPEr1jTC": {
+        "target": "skill.knowledge.arcana",
+        "text": "+[[2 + 2 * gte(@class.unlevel, 6)]] against undead"
+      },
+      "axf2gcnQeWxRpRVR": {
+        "target": "skill.knowledge.religion",
+        "text": "+[[2 + 2 * gte(@class.unlevel, 6)]] against undead"
+      },
+      "yLCmvbL4hDvVPM47": {
+        "target": "skill.knowledge.planes",
+        "text": "+[[2 + 2 * gte(@class.unlevel, 6)]] against undead"
+      }
+    },
+    "abilityType": "ex",
+    "tag": "favoredEnemy"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "y4hs6v8b"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "enemy": {
+          "label": "Favored Enemy: Undead (Death Slayer)",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "attack": "2 + 2 * gte(@classLevel, 6)",
+          "damage": "2 + 2 * gte(@classLevel, 6)",
+          "type": "untyped"
+        }
+      }
+    }
+  }
+}

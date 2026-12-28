@@ -1,0 +1,76 @@
+{
+  "_id": "TcftSRCqUxgaK8Po",
+  "_key": "!items!TcftSRCqUxgaK8Po",
+  "name": "Inner Demon Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "rSwAKTQQmUH4ERlz",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "black-seraph",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [
+      "evil"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Black Seraph (Strike) [evil]</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>By using the black energies within him as a weapon, the disciple may channel it through his mortal form to do devastating damage to his foes, all the while heedless of the damage inflicted upon his body. </p><p>This attack deals +4d6 Profane damage, +1d6 per Initiator Level beyond 4 but you take 1d6 damage, +1d6 damage per 5 Initiator Levels.</p><p>At Initiator Level 8 and 16 all damage dice for this strike increase to d8 and d10 respectively.</p>",
+      "summary": "Attack deals an additional profane damage; initiator suffers damage as well."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(4+max(0,@initiator.level-4))d(6+2*gte(@initiator.level, 8)+2*gte(@initiator.level, 16))",
+      "damageTypes": [
+        "profane"
+      ],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "kBvbuFGm": {
+        "text": "You take [[(1+floor(@initiator.level/5))d(6+2*gte(@initiator.level,8)+2*gte(@initiator.level,16))]] damage.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnv6em4k022a03hchzm3tk33"
+    },
+    "merritt-pow": {}
+  }
+}

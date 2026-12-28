@@ -1,0 +1,96 @@
+{
+  "_id": "PSuNHhoSMEtoF3Sb",
+  "_key": "!items!PSuNHhoSMEtoF3Sb",
+  "name": "Eye of Mahathallah",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "9R6jjM98Pb67VkC4",
+  "sort": 504000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The Dowager of Illusion, the first Queen of the Night to grant her favor to the Erinyes Company, grants sanguine angels keen eyes to pierce all deception. At 5th level, a sanguine angel gains Alertness as a bonus feat and gains a +4 profane bonus on Will saves against illusions. In addition, once per day as a swift action, the sanguine angel can take 1d4 points of Charisma damage to gain the benefits of the <em>true seeing</em> spell for a number of rounds equal to her class level.</p><p><strong>Mystique of Ardad Lili (Ex and Sp)</strong>: Though most sanguine angels care little for seduction, the End of Innocence grants them influence over others regardless. At 7th level, a sanguine angel gains a +4 bonus on Diplomacy and Intimidate checks against targets of the same creature type as the sanguine angel. Once per day, the sanguine angel can use <em>dominate person</em> as a spell-like ability (CL = her character level).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Sanguine Angel"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "FmfCLFd0wYbIAC0C": {
+        "target": "will",
+        "text": "+4 profane against illusions"
+      }
+    },
+    "actions": {
+      "BZgqtuvh8ljIjzc0": {
+        "_id": "BZgqtuvh8ljIjzc0",
+        "name": "True Seeing",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d4",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Se9Fiwdn": {
+        "_id": "Se9Fiwdn",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "eyeOfMahathallah"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ki14i0l5y3j6ilm3j6z5x"
+    },
+    "merritt-pow": {
+      "use": {
+        "BZgqtuvh8ljIjzc0": {
+          "note": "The roll is the Charisma damage you take."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "_id": "1PtToT1JysRAOilp",
+  "_key": "!items!1PtToT1JysRAOilp",
+  "name": "Bones of Stone",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "2RL33b6etHlSqH5L",
+  "sort": 6004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "EjFcNHH7YlMuwmBm": {
+        "_id": "EjFcNHH7YlMuwmBm",
+        "name": "Bones of Stone",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "eyAAP0gY": {
+        "_id": "eyAAP0gY",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "bonesOfStone",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 7th level, as a swift action, a student of stone can spend 1 ki point to gain DR 2/adamantine until the beginning of his next turn. At 10th level, he can spend 1 ki point to gain DR 4/adamantine until his next turn. At 15th level, he can spend 1 ki point to gain DR 6/adamantine until his next turn.</p><p><em>This ability replaces the ki power gained at 6th level.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "EjFcNHH7YlMuwmBm": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

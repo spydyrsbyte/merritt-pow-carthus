@@ -1,0 +1,64 @@
+{
+  "_id": "YjwLXvqM6jWHpdWA",
+  "_key": "!items!YjwLXvqM6jWHpdWA",
+  "name": "Crawling Predator",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5226000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 8th level, you gain a climbing speed equal to your movement speed while bloodraging. In addition, you gain Improved Grapple as a bonus feat. When you pin a creature, you may tie them up with your own silk, removing the need for you to retrieve rope or use a hand to hold the rope. As usual, a tied-up creature is pinned and not helpless. Your spider silk has 6 hit points and can be broken with a DC 25 Strength check. At level 16, the DC to break your spider silk increases by an amount equal to your Constitution modifier.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "changes": {
+      "mTvcJXDL": {
+        "_id": "mTvcJXDL",
+        "formula": "@movement.land.base",
+        "target": "climbSpeed",
+        "type": "base"
+      }
+    },
+    "contextNotes": {
+      "FkWumBZLmBQwSvBx": {
+        "target": "cmb",
+        "text": "Improved Grapple. Silk: 6 hp, break DC [[25 + ifelse(gte(@class.unlevel, 16), @abilities.con.mod, 0)]]."
+      }
+    },
+    "tags": [
+      "8th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.QkAEhKPeDeuwuE4Z"
+        ],
+        "not": []
+      }
+    }
+  }
+}

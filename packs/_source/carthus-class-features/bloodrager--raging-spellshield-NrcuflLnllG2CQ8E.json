@@ -1,0 +1,76 @@
+{
+  "_id": "NrcuflLnllG2CQ8E",
+  "_key": "!items!NrcuflLnllG2CQ8E",
+  "name": "Raging Spellshield",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "R4DYm0KYEOvk0q3U",
+  "sort": 409000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, the bloodrager's magical form has insulated him against magic. By expending a readied counter as an immediate action, the bloodrager may reroll a single saving throw against a spell, spell-like ability, power, or psi-like ability that he just failed.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Bloodrager"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "jFgcLCwo9ovTY4Wv": {
+        "_id": "jFgcLCwo9ovTY4Wv",
+        "name": "Reroll a Failed Save",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "wMnpVU12": {
+        "_id": "wMnpVU12",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "ragingSpellshield"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv7n0qum0qha3j6gqqn89xtd"
+    },
+    "merritt-pow": {
+      "use": {
+        "jFgcLCwo9ovTY4Wv": {
+          "expend": {
+            "types": [
+              "counter"
+            ],
+            "count": 1
+          },
+          "note": "Reroll the saving throw against a spell, spell-like ability, power or psi-like ability."
+        }
+      }
+    }
+  }
+}

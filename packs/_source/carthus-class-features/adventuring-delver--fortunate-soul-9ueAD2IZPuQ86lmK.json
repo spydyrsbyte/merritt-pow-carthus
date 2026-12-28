@@ -1,0 +1,63 @@
+{
+  "_id": "9ueAD2IZPuQ86lmK",
+  "_key": "!items!9ueAD2IZPuQ86lmK",
+  "name": "Fortunate Soul",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "tWX0LR1RvhBI6Fec",
+  "sort": 610000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Once per day at 6th level, the Pathfinder delver can reroll any saving throw he has just attempted. He must choose to use this ability before the results are revealed and must take the second result even if it’s worse. He can use this ability twice per day at 10th level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Adventuring Delver"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "61iNsWM9Sudi3bDT": {
+        "_id": "61iNsWM9Sudi3bDT",
+        "name": "Reroll a Saving Throw",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "gte(@class.unlevel, 6) + gte(@class.unlevel, 10)"
+    },
+    "tag": "fortunateSoul"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5oohv60dv43j6ikch77f8k"
+    }
+  }
+}

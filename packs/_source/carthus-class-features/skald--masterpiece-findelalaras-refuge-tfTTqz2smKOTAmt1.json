@@ -1,0 +1,78 @@
+{
+  "_id": "tfTTqz2smKOTAmt1",
+  "_key": "!items!tfTTqz2smKOTAmt1",
+  "name": "Findelalara's Refuge",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6220000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "TECqvjnEEV12D2Nb": {
+        "_id": "TECqvjnEEV12D2Nb",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "wqRTqwbi": {
+        "_id": "wqRTqwbi",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Findelalara's Refuge (Dance, Oratory)</strong></p><p>Praying to the Guiding Hand for assistance, you invoke shelter from ice and snow.</p><p>Prerequisite: Perform (dance) 10 ranks or Perform (oratory) 10 ranks.</p><p>Cost: Feat or 4th-level bard spell known.</p><p>Effect: This masterpiece can be performed only at or after dusk, or in weather conditions stormy enough to affect visibility. When completed, this masterpiece conjures a frozen shelter. This acts as the hemisphere form of wall of ice centered on you, except that the radius is 20 feet, the hemisphere has a single doorway large enough for a Medium creature, and the shelter lasts until the next sunrise or until you leave the shelter.</p><p>Use: 5 rounds of bardic performance.</p><p>Action: 5 full rounds.</p>"
+    },
+    "tag": "masterpieceFindelalarasRefuge",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "TECqvjnEEV12D2Nb": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 5
+          },
+          "note": "Action: 5 full rounds."
+        }
+      }
+    }
+  }
+}

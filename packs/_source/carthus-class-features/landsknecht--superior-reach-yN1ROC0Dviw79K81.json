@@ -1,0 +1,74 @@
+{
+  "_id": "yN1ROC0Dviw79K81",
+  "_key": "!items!yN1ROC0Dviw79K81",
+  "name": "Superior Reach",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "888hKBm1bZ9t9J4f",
+  "sort": 406000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p> At 4th level, As long as the landsknecht only attacks with a single weapon wielded in one hand during his turn, he increases his melee reach with that weapon by 5 feet.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Landsknecht"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "VRhZZj0lT1aBThLF": {
+        "_id": "VRhZZj0lT1aBThLF",
+        "name": "Fight with One Weapon",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "LCCePleK": {
+        "_id": "LCCePleK",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "superiorReach"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "kj79jelx"
+    },
+    "merritt-pow": {
+      "use": {
+        "VRhZZj0lT1aBThLF": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.bm0yONkuBmT4gFRx"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

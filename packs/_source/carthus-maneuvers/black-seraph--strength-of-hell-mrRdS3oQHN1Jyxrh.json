@@ -1,0 +1,175 @@
+{
+  "_id": "mrRdS3oQHN1Jyxrh",
+  "_key": "!items!mrRdS3oQHN1Jyxrh",
+  "name": "Strength of Hell",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "rSwAKTQQmUH4ERlz",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "black-seraph",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Black Seraph (Boost)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> One round</p>\n<hr>\n<p>By utilizing his bond to the lower planes from his training, the darkness he welcomed as his own, the martial disciple is capable of increasing his power at the cost of defense by bringing forth a momentary burst of hysterical fiendish strength. </p><p>Until next turn, the disciple gains a +2 profane bonus to attack and add an additional 1d6 points of damage to the next attack they make but takes a -2 penalty to ac. These damage dice are increased to d8 while wielding a weapon with two hands.</p><p>For every 6 Initiator Levels, reduce the penalty to AC by 1 (minimum 0) and increase the damage you add by 1d6.</p>",
+      "summary": "Gain +2 profane bonus to attack rolls, add 1d6 points of damage, -2 penalty to AC."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "oZCkjCBLbPV4bfEq": {
+        "_id": "oZCkjCBLbPV4bfEq",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "HT7EXHVo": {
+        "name": "Strength of Hell, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Strength of Hell",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "changes": {
+              "4OAUShYX": {
+                "_id": "4OAUShYX",
+                "formula": "2",
+                "target": "attack",
+                "type": "profane"
+              },
+              "wrMmjuDZ": {
+                "_id": "wrMmjuDZ",
+                "formula": "-max(0,2-floor(@initiator/6))",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      },
+      "WsYFqCxc": {
+        "name": "Strength of Hell: next attack",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Strength of Hell: next attack",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "RbNA6tVk": {
+                  "weaponOnly": true,
+                  "label": "Weapon in one hand",
+                  "dice": {
+                    "count": "(1+floor(@initiator/6))",
+                    "size": "6"
+                  },
+                  "first": true,
+                  "once": true,
+                  "checked": true
+                },
+                "G57Xcpin": {
+                  "weaponOnly": true,
+                  "label": "Weapon in two hands",
+                  "dice": {
+                    "count": "(1+floor(@initiator/6))",
+                    "size": "8"
+                  },
+                  "first": true,
+                  "once": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnv6eamd021s03hc6038izwr"
+    },
+    "merritt-pow": {}
+  }
+}

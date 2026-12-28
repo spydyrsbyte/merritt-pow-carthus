@@ -1,0 +1,55 @@
+{
+  "_id": "jlcPF2kQE7EPFAZf",
+  "_key": "!items!jlcPF2kQE7EPFAZf",
+  "name": "Sneak Attack (Harlequin)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "elCS0F3HX6M6VBaJ",
+  "sort": 303000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>You gain +1d6 of Sneak Attack at 3rd, 6th, and 9th levels. This stacks with existing precision damage you may have.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Harlequin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "sneakAttack"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "j45rzkud"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "sneak": {
+          "label": "Sneak Attack",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "dice": {
+            "count": "ceil(@classLevel / 2)",
+            "size": "6"
+          },
+          "damageTypes": [
+            "precision"
+          ]
+        }
+      }
+    }
+  }
+}

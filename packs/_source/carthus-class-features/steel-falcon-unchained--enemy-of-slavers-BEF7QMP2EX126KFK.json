@@ -1,0 +1,80 @@
+{
+  "_id": "BEF7QMP2EX126KFK",
+  "_key": "!items!BEF7QMP2EX126KFK",
+  "name": "Enemy of Slavers",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DR09CRO5Az9mPlEK",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>From the start, the Steel Falcon focuses much of her training on how to interact with slavers, both in combat and in diplomatic confrontations. A Steel Falcon gains a +2 bonus on Bluff, Knowledge, Perception, Sense Motive, and Survival checks against slavers and slave owners. Likewise, she gains a +2 bonus on weapon attack and damage rolls against them. At 4th level, this bonus increases to +4. This is treated as a favored enemy bonus. If the Steel Falcon has a favored enemy bonus from another class and her target is a slaver as well as a favored enemy of another type, the bonuses do not stack, and she simply uses whichever bonus is higher.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Steel Falcon Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "h5dJydobtKTOHMzN": {
+        "target": "skill.bluff",
+        "text": "+[[2 + 2 * gte(@class.unlevel, 4)]] against slavers"
+      },
+      "sAgSIX4Yf44ASloG": {
+        "target": "skill.perception",
+        "text": "+[[2 + 2 * gte(@class.unlevel, 4)]] against slavers"
+      },
+      "ryN5KVn8ZONAp0CV": {
+        "target": "skill.senseMotive",
+        "text": "+[[2 + 2 * gte(@class.unlevel, 4)]] against slavers"
+      },
+      "LdCtj3I16vRt5dP6": {
+        "target": "skill.survival",
+        "text": "+[[2 + 2 * gte(@class.unlevel, 4)]] against slavers"
+      },
+      "sxFZupcQNEv7Wbh7": {
+        "target": "skill.knowledge.arcana",
+        "text": "+[[2 + 2 * gte(@class.unlevel, 4)]] against slavers"
+      },
+      "6XYPc2AftCcO39S5": {
+        "target": "skill.knowledge.religion",
+        "text": "+[[2 + 2 * gte(@class.unlevel, 4)]] against slavers"
+      },
+      "bjOuyFuG0phLcoCC": {
+        "target": "skill.knowledge.planes",
+        "text": "+[[2 + 2 * gte(@class.unlevel, 4)]] against slavers"
+      }
+    },
+    "tag": "enemyOfSlavers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ior6u050z3j6ipssikre3"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "enemy": {
+          "label": "Enemy of Slavers: slaver or slave owner",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "attack": "2 + 2 * gte(@classLevel, 4)",
+          "damage": "2 + 2 * gte(@classLevel, 4)",
+          "type": "untyped"
+        }
+      }
+    }
+  }
+}

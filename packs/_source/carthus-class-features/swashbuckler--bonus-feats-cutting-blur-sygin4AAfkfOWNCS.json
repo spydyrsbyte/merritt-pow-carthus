@@ -1,0 +1,43 @@
+{
+  "_id": "sygin4AAfkfOWNCS",
+  "_key": "!items!sygin4AAfkfOWNCS",
+  "name": "Bonus Feats (Cutting Blur)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vXMKYGDKGdY5RCni",
+  "sort": 408000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 4th level and every 4 levels thereafter, a swashbuckler gains a bonus feat in addition to those gained from normal advancement. These bonus feats must be selected from those listed as combat feats. Swashbuckler levels are considered fighter levels for the purpose of meeting combat feat prerequisites.</p><p>In addition, upon reaching 4th level and every 4 levels thereafter, a swashbuckler can choose to learn a new bonus feat in place of a bonus feat she has already learned. In effect, the swashbuckler loses the bonus feat in exchange for the new one. The old feat cannot be one that was used as a prerequisite for another feat, prestige class, or other ability. A swashbuckler can only change one feat at any given level, and must choose whether or not to swap the feat at the time she gains a new bonus feat for the level.</p><p><strong>Cutting Blur:</strong> not gained at level 4, 8, 12, 16, 20.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "ow4ai6bb": {
+        "_id": "ow4ai6bb",
+        "formula": "max(0, floor(@class.unlevel / 4) - gte(@class.unlevel, 4) - gte(@class.unlevel, 8) - gte(@class.unlevel, 12) - gte(@class.unlevel, 16) - gte(@class.unlevel, 20))",
+        "target": "bonusFeats",
+        "type": "untyped"
+      }
+    },
+    "tag": "bonusFeats"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kookr0dvs3j6ilgmfhcny"
+    }
+  }
+}

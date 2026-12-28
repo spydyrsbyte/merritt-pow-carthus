@@ -1,0 +1,78 @@
+{
+  "_id": "oQhjlaalMF2MWMlT",
+  "_key": "!items!oQhjlaalMF2MWMlT",
+  "name": "Unlucky Enemy (major)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6061000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "efKgeUo23tqwdMsI": {
+        "target": "attack",
+        "text": "Unlucky Enemy: as an immediate action you can force an adjacent opponent to reroll an attack, saving throw, or skill or ability check it just attempted;"
+      }
+    },
+    "actions": {
+      "TtlC8rIFh6C7rgAf": {
+        "_id": "TtlC8rIFh6C7rgAf",
+        "name": "Unlucky Enemy",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "TRKFFwpU": {
+        "_id": "TRKFFwpU",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 10th level, as an immediate action you can force an adjacent opponent to reroll an attack, saving throw, or skill or ability check it just attempted; it must take the lower of the two rolls. You must declare this after the roll is made but before the result is revealed.</p>"
+    },
+    "tag": "luckUnluckyEnemyMajor",
+    "tags": [
+      "Luck"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "TtlC8rIFh6C7rgAf": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "_id": "B6i1SaIiFJokWTcX",
+  "_key": "!items!B6i1SaIiFJokWTcX",
+  "name": "Greater Resolve",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fbFJaGGzy8RCTQ8k",
+  "sort": 909000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 9th level, a samurai can spend his resolve to negate some of his most grievous wounds. After a critical hit is confirmed against him, the samurai can spend one use of his resolve as an immediate action to treat that critical hit as a normal hit. Effects that only trigger on a critical hit do not trigger when the samurai uses this ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Samurai"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "B5NV5z94eIEItqH1": {
+        "_id": "B5NV5z94eIEItqH1",
+        "name": "Turn a Critical Hit into a Normal Hit",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ejfZBwjI": {
+        "_id": "ejfZBwjI",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "greaterResolve"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8klz230dpy3j6iq71mmczr"
+    },
+    "merritt-pow": {
+      "use": {
+        "B5NV5z94eIEItqH1": {
+          "spend": {
+            "tag": "resolve",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

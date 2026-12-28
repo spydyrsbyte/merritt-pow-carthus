@@ -1,0 +1,82 @@
+{
+  "_id": "InOaVunyyXt1PzdI",
+  "_key": "!items!InOaVunyyXt1PzdI",
+  "name": "Armor of Earth (major)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6034000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "YjD6wCKAXMKFm2yh": {
+        "target": "damage",
+        "text": "Armor of Earth: This doesn't stack with any other damage resistance or reduction."
+      }
+    },
+    "actions": {
+      "CQgv0vHwECtCB9qC": {
+        "_id": "CQgv0vHwECtCB9qC",
+        "name": "Armor of Earth",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "QLgdRxyY": {
+        "_id": "QLgdRxyY",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 10th level, you can touch an ally and harden its armor or clothing. For 1 minute, the ally gains DR 1/—. For every 2 levels beyond 10th, this DR increases by 1 (to a maximum of DR 5/— at 18th level). This doesn’t stack with any other damage resistance or reduction.</p>"
+    },
+    "tag": "earthArmorOfEarthMajor",
+    "tags": [
+      "Earth"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "CQgv0vHwECtCB9qC": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "_id": "OdlWFFD0KoXcDWn4",
+  "_key": "!items!OdlWFFD0KoXcDWn4",
+  "name": "Roar of the Crowd",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "FoFi3gJUaGHplRpO",
+  "sort": 404000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 4th level, the roar of applause spurs a pit fighter on to greater acts of violence and brutality. When fighting a performance combat, the pit fighter can enter a rage (as per the barbarian class ability) during any round in which the crowd’s attitude toward him is helpful. This is in addition to the normal bonuses the crowd’s attitude provides. The pit fighter can maintain his rage each round so long as the crowd’s attitude toward him remains helpful. If the crowd’s attitude ever drops below helpful, the pit fighter’s rage immediately ends (though if he possesses the rage ability from another class, he may expend a round of his rage to continue the effect as normal for that class feature). If, after using this ability, the crowd’s attitude ever drops to unfriendly or hostile, the pit fighter becomes fatigued. He remains fatigued for as long as the crowd remains unfriendly or hostile or until the end of the combat, whichever comes first.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pit Fighter Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "NI5YI8Xn1Yg6IbMh": {
+        "_id": "NI5YI8Xn1Yg6IbMh",
+        "name": "Rage with the Helpful Crowd",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "gKAUxdG4": {
+        "_id": "gKAUxdG4",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "roarOfTheCrowd"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "e6j8vi4d"
+    },
+    "merritt-pow": {
+      "use": {
+        "NI5YI8Xn1Yg6IbMh": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.qondoXXxBu1OUhe4",
+              "level": "1",
+              "values": {
+                "raging": "1",
+                "mighty": "0"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

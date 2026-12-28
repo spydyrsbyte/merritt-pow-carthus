@@ -1,0 +1,88 @@
+{
+  "_id": "kqcy2jGCA4a3bTqN",
+  "_key": "!items!kqcy2jGCA4a3bTqN",
+  "name": "Brutal Assault",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "moClSX6Cmq7pAZsH",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stalker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "tjZvjt3yhFR2pLnC": {
+        "_id": "tjZvjt3yhFR2pLnC",
+        "name": "Brutal Assault",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "max(1, @initiation)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "7JGj3wID": {
+        "_id": "7JGj3wID",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "brutalAssault",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>As a swift action, the brutal slayer can spend a point of ki and target a single creature he can see. He gains the benefit of his brutal strikes ability when making attacks against that creature for a number of rounds equal to his initiation modifier.</p>"
+    },
+    "tags": [
+      "Stalker Art"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "tjZvjt3yhFR2pLnC": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [
+          "Compendium.merritt-pow-carthus.carthus-archetypes.Item.xYhzIKLJ294hkKxf"
+        ],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

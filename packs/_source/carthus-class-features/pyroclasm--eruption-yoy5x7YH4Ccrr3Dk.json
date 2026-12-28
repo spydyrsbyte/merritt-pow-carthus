@@ -1,0 +1,85 @@
+{
+  "_id": "yoy5x7YH4Ccrr3Dk",
+  "_key": "!items!yoy5x7YH4Ccrr3Dk",
+  "name": "Eruption",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "iCjagIXz0wPyxw5G",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Enemies that take fire damage from the Pyroclasm’s Pyroclastic ability are at risk of catching fire. Such creatures must make the regular DC 15 Reflex save to avoid catching fire; the Pyroclasm adds both her Constitution modifier and her class level to this DC. These additions are also added to subsequent rounds’ attempts to put out the fires. This ability can only trigger once per round per creature.</p><p>At 3<sup>rd</sup> level, targets on fire take an extra +1d6 of Fire damage per round while on fire, for a total of 2d6 fire damage. At 5<sup>th</sup> level, the flames from this ability can no longer be put out with water; rolling on the ground or smothering the flames still provides a +4 bonus as normal.</p><p>At 6<sup>th</sup> level, targets on fire take an additional extra +1d6 of Fire damage per round while on fire, for a total of 3d6 fire damage. At 9<sup>th</sup> level, targets on fire take an additional +1d6 of Fire damage per round while on fire, for a total of 4d6 fire damage. At 10<sup>th</sup> level, half of the Fire damage from this ability is Supernatural, and therefore not subject to fire resistance or immunities.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pyroclasm"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "TPzVKSakvHJUMZb6": {
+        "_id": "TPzVKSakvHJUMZb6",
+        "name": "Set a Creature on Fire",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "a creature that took the fire damage"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "15 + @abilities.con.mod + @class.unlevel",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "XmsFGqJW": {
+        "_id": "XmsFGqJW",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "eruption"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "n4xonseg"
+    },
+    "merritt-pow": {
+      "use": {
+        "TPzVKSakvHJUMZb6": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.BRTc0fZ7MEg8jIj3",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "_id": "GNtnYJgoJkCZxFlY",
+  "_key": "!items!GNtnYJgoJkCZxFlY",
+  "name": "Greater Ki Blade",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xhyHLOTcsG0lRLWA",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ULHnLl5j20QIE98G": {
+        "_id": "ULHnLl5j20QIE98G",
+        "name": "Greater Ki Blade",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "VZAE5vuD": {
+        "_id": "VZAE5vuD",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "greaterKiBlade",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When a nokizaru spends a ki point to grants an enhancement bonus to a weapon he is holding using the ki blade trick, these bonuses can be used to add any of the following weapon properties: dancing, flaming, flaming burst, frost, icy burst, keen, shock, shocking burst, speed, or vorpal. Adding these properties consumes an amount of bonus equal to the property’s base price modifier. These properties are added to any the weapon already has, but duplicates do not stack. If the weapon is not magical, at least a +1 enhancement bonus must be added before any other properties can be added. These bonuses and properties are decided when the ki pool point is spent and cannot be changed until the next time the nokizaru uses this ability. A nokizaru must select the ki blade trick before selecting the greater ki blade master trick.</p>"
+    },
+    "tags": [
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ULHnLl5j20QIE98G": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [
+          "Compendium.merritt-pow-carthus.carthus-archetypes.Item.vvL4OwO3TFANMkyc"
+        ],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

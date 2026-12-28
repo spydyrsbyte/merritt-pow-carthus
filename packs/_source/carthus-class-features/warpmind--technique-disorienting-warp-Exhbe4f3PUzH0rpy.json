@@ -1,0 +1,87 @@
+{
+  "_id": "Exhbe4f3PUzH0rpy",
+  "_key": "!items!Exhbe4f3PUzH0rpy",
+  "name": "Disorienting Warp",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "aucYIc64aYkI3Fse",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpmind"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "M2KEKfEjLqNzUejr": {
+        "_id": "M2KEKfEjLqNzUejr",
+        "name": "Knock Prone",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one creature in sight"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "O3xYBQUk": {
+        "_id": "O3xYBQUk",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The warpmind can use her warp ability to reorient a creature without leaving their space, throwing them off balance and causing them to fall. If the target fails the save for the warp, they are not teleported but instead are knocked prone. Creatures who are immune to being knocked prone are not affected by this ability.</p>"
+    },
+    "tag": "techniqueDisorientingWarp",
+    "tags": [
+      "Teletechniques"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "M2KEKfEjLqNzUejr": {
+          "spend": {
+            "tag": "teletechniques",
+            "cost": 1
+          },
+          "note": "For a failed save.",
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Dvl6FsIcl4GDOzLv",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

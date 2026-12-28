@@ -1,0 +1,95 @@
+{
+  "_id": "vnbyKQEl5BeGQ66u",
+  "_key": "!items!vnbyKQEl5BeGQ66u",
+  "name": "Break Stupor",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AWWWuHSaaTrW4SAq",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "6fl2gbjEAftpChOT": {
+        "target": "damage",
+        "text": "Break Stupor: The mesmerist can trigger this trick whenever the subject is under an effect such as the fascinated condition or magical slumber as per the sleep spell that would be ended by the subject taking damage or by an obvious threat."
+      }
+    },
+    "actions": {
+      "rGYzXIi2xDPAjNLj": {
+        "_id": "rGYzXIi2xDPAjNLj",
+        "name": "Implant",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "0CZ8w8FvNuU1Dcy7": {
+        "_id": "0CZ8w8FvNuU1Dcy7",
+        "name": "Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the subject of the trick"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "JuPAmOP9": {
+        "_id": "JuPAmOP9",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The mesmerist can trigger this trick whenever the subject is under an effect such as the fascinated condition or magical slumber as per the sleep spell that would be ended by the subject taking damage or by an obvious threat. The trick sends a momentary phantom threat and sensation of pain, ending the effect. This ability works fast enough to prevent a sleeping creature from falling prone or dropping what it is holding, if the mesmerist uses it immediately. The mesmerist can also trigger the trick if the subject becomes confused as per confusion, but if he does so, the subject attacks the mesmerist on its next turn, as if the mesmerist attacked the subject.</p>"
+    },
+    "tag": "mesmeristTricksBreakStupor",
+    "tags": [
+      "Mesmerist Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "rGYzXIi2xDPAjNLj": {
+          "spend": {
+            "tag": "mesmeristTricks",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

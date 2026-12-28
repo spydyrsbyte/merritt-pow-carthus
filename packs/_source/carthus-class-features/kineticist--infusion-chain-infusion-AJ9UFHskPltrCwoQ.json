@@ -1,0 +1,98 @@
+{
+  "_id": "AJ9UFHskPltrCwoQ",
+  "_key": "!items!AJ9UFHskPltrCwoQ",
+  "name": "Chain Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6109000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "xCV7828xAFBNpKaw": {
+        "target": "attack",
+        "text": "Chain Infusion: When you hit a target with your infused blast, you can attempt a ranged touch attack against an additional target that is within 30 feet of the first."
+      }
+    },
+    "actions": {
+      "aHUHcPc8HAGmRg1S": {
+        "_id": "aHUHcPc8HAGmRg1S",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "3HFKAMC0": {
+        "_id": "3HFKAMC0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> air;<strong> Type</strong> form infusion; <strong>Level</strong> 5; <strong>Burn</strong> 3<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.xnjjIPQZ7hBsE8uB]{electric}<br><strong>Saving Throw</strong> none</p><hr><p>Your electric blast leaps from target to target. When you hit a target with your infused blast, you can attempt a ranged touch attack against an additional target that is within 30 feet of the first. Each additional attack originates from the previous target, which could alter cover and other conditions. Each additional target takes 1d6 fewer points of damage than the last (for example, 3d6 becomes 2d6), and you can’t chain the blast back to a previous target.</p><p>You can continue chaining your blasts until a blast misses or fails to deal damage, or until your blast is reduced to a single damage die.</p>"
+    },
+    "tag": "infusionChainInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "aHUHcPc8HAGmRg1S": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "3",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Ea1EyJTPZ6U4dc9q"
+        ],
+        "not": []
+      }
+    }
+  }
+}

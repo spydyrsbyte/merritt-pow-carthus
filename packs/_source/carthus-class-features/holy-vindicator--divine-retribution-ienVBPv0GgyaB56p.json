@@ -1,0 +1,79 @@
+{
+  "_id": "ienVBPv0GgyaB56p",
+  "_key": "!items!ienVBPv0GgyaB56p",
+  "name": "Divine Retribution",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "IMVMfKWPXETx56Pi",
+  "sort": 1011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 10th level, when a vindicator confirms a critical hit, he may sacrifice a prepared 3rd-level spell or available 3rd-level spell slot to invoke <em>bestow curse </em>upon the target as an immediate action (using the vindicator's caster level). The save DC increases by +2 if his weapon has a ×3 critical multiplier, or by +4 if it is ×4. The vindicator can also use this ability in response to being critically hit, even if the attack incapacitates or kills the vindicator.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Holy Vindicator"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "SeT9SjLsobRnyQDJ": {
+        "_id": "SeT9SjLsobRnyQDJ",
+        "name": "Bestow Curse",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "a foe you critically hit, or that critically hit you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "13 + max(@abilities.wis.mod, @abilities.cha.mod)",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "yWMB7dBm": {
+        "_id": "yWMB7dBm",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "divineRetribution"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5gxqqu111g3j6idqnqpp91"
+    },
+    "merritt-pow": {
+      "use": {
+        "SeT9SjLsobRnyQDJ": {
+          "slot": {
+            "min": "3"
+          },
+          "note": "The DC is 2 higher with a weapon that has a x3 critical multiplier, 4 higher with x4."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "_id": "2xGD6rTanIee0nIv",
+  "_key": "!items!2xGD6rTanIee0nIv",
+  "name": "Wurm's Roar",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "4BV7xvwmF6uHdckQ",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "thrashing-dragon",
+    "level": 7,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Thrashing Dragon (Strike)</p>\n<p><strong>Level</strong> 7</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> cone</p>\n<p><strong>Target</strong> cone</p>\n<p><strong>Duration</strong> Instantaneous, 1d4 rounds</p>\n<hr>\n<p>You make an incredible roar affecting all creatures within aeither a close range cone or a 30ft burst that deals 14d10 damage and shakens all creatures inside for 1d4 rounds. Targets may make a will save for half damage and to not become shaken.</p>",
+      "summary": "Make a tremendous roar affecting a cone or burst."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "v3q8AJeqbse2DzKw": {
+        "_id": "v3q8AJeqbse2DzKw",
+        "name": "Initiate",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "14d10",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "cone",
+          "size": "25+5*floor(@initiator.level / 2)",
+          "origin": {
+            "self": true
+          }
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "cone"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "will",
+          "dc": "@initiator.dc",
+          "description": "half and negates shaken"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "QQGYIFah": {
+        "name": "Shaken, 1d4 rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Shaken (Wurm's Roar)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d4",
+              "end": "initiative"
+            },
+            "conditions": [
+              "shaken"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "ylgLxnUb": {
+        "text": "Or a 30-ft. burst.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "lt2vv1od"
+    },
+    "merritt-pow": {}
+  }
+}

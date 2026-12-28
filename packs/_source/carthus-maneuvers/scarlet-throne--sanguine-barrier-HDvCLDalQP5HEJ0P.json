@@ -1,0 +1,96 @@
+{
+  "_id": "HDvCLDalQP5HEJ0P",
+  "_key": "!items!HDvCLDalQP5HEJ0P",
+  "name": "Sanguine Barrier",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "LAI6FJUwoPt7CChb",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "scarlet-throne",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Scarlet Throne (Counter)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>The focus required in battle allows the disciple to anticipate incoming attacks. The disciple makes a Sense Motive check against the DC of a attack roll targeting them. On a success they gain gain +2 AC, +1 per 5 Initiator Levels and + 1 per 5 you beat the attack roll against the triggering attack.</p><p>At Initiator Level 10, if wielding a one handed weapon and keeping another hand free, you may make an immediate attack back, dealing +1d6 damage per 3 Initiator Levels.</p>",
+      "summary": "Make a Sense Motive check to block an attack."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(floor(@initiator.level/3))d6",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "senseMotive",
+      "bonus": ""
+    },
+    "effects": {
+      "U1XkENmD": {
+        "name": "Armor class on a success (+1 per 5 above)",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Armor class on a success (+1 per 5 above)",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "3S3xZ3aH": {
+                "_id": "3S3xZ3aH",
+                "formula": "2+floor(@initiator/5)",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6md1sm00dz03hcumlf6nm6"
+    },
+    "merritt-pow": {}
+  }
+}

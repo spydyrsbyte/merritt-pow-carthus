@@ -1,0 +1,152 @@
+{
+  "_id": "CYYtk9MoAHbB7n1Y",
+  "_key": "!items!CYYtk9MoAHbB7n1Y",
+  "name": "Destruction",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RVTsOlg9YCljrhWU",
+  "sort": 6113000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Inquisitor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "6WCb11kTvkNfO1OL": {
+        "_id": "6WCb11kTvkNfO1OL",
+        "name": "Pronounce Judgment",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "0wihDhI0DOK3agXc": {
+        "_id": "0wihDhI0DOK3agXc",
+        "name": "Change or Add",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "n6VcnVIFdmlAgPmK": {
+        "_id": "n6VcnVIFdmlAgPmK",
+        "name": "End",
+        "sort": 200000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "AeBJHZuY": {
+        "_id": "AeBJHZuY",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Granted Powers:</strong> You revel in ruin and devastation, and can deliver particularly destructive attacks.</p><p><strong>Domain Spells:</strong> 1st—true strike, 2nd—shatter, 3rd—rage, 4th—inflict critical wounds, 5th—shout, 6th—harm, 7th—disintegrate, 8th—earthquake, 9th—implosion.</p>"
+    },
+    "tag": "groupDestruction",
+    "tags": [
+      "Domain or Inquisition"
+    ],
+    "links": {
+      "supplements": [
+        {
+          "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.YLnZMNszRuTfO9bg",
+          "level": 1,
+          "name": "Destructive Smite"
+        },
+        {
+          "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.iJcuUIlBFs7owsu4",
+          "level": 4,
+          "name": "Unstoppable"
+        },
+        {
+          "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.qcVC6ePJNQuxEscq",
+          "level": 8,
+          "name": "Destructive Aura"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "6WCb11kTvkNfO1OL": {
+          "spend": {
+            "tag": "judgment",
+            "cost": 1
+          },
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 8) + gte(@classLevel, 16)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.3zD086hRdYyJJcB4",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "0wihDhI0DOK3agXc": {
+          "group": {
+            "name": "judgment",
+            "max": "1 + gte(@classLevel, 8) + gte(@classLevel, 16)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.3zD086hRdYyJJcB4",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "n6VcnVIFdmlAgPmK": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.3zD086hRdYyJJcB4"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "_id": "TORoG1fyZ5sRFRzG",
+  "_key": "!items!TORoG1fyZ5sRFRzG",
+  "name": "Malign Melange",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "tpDiEhbcKNVrwD27",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "ironclad-cuisenaire",
+    "level": 6,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Ironclad Cuisenaire (Strike)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> Two Ironclad Cuisenaire Maneuvers</p>\n<p><strong>Initiation Action</strong> Standard</p>\n<p><strong>Range</strong> Melee Attack</p>\n<p><strong>Target</strong> One Creature</p>\n<p><strong>Duration</strong> 1 minute</p>\n<p><strong>Saving Throw</strong> Fort (partial)</p>\n<hr>\n<p><em>&quot;I think, for me, humor needs to be used like a strong spice - sparingly.&quot; -George Murray</em></p><p>As a standard action, you reach into a pouch or pocket with a pinch of hot pepper or other strong spice or mix of spices. Then make a melee touch attack. The target must make a fortitude save or take 2d6 poison damage at the start of each of its turns and be fatigued for 1 minute. The target may spend a standard action coughing to get a new save against this maneuver.</p>",
+      "summary": "Hinder your foes with ground spices"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "rp76szbJaF7gXQGI": {
+        "_id": "rp76szbJaF7gXQGI",
+        "name": "Initiate",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "msak",
+        "touch": true,
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "One Creature"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "fort",
+          "dc": "@initiator.dc",
+          "description": "negates"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "XKh3IdBV": {
+        "name": "Fatigued, 1 minute",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Fatigued (Malign Melange)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "minute",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Takes 2d6 poison damage at the start of each turn. A standard action allows another save.</p>"
+            },
+            "conditions": [
+              "fatigued"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "e0sk9tk2"
+    },
+    "merritt-pow": {}
+  }
+}

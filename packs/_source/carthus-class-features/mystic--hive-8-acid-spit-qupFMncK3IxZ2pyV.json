@@ -1,0 +1,85 @@
+{
+  "_id": "qupFMncK3IxZ2pyV",
+  "_key": "!items!qupFMncK3IxZ2pyV",
+  "name": "Acid Spit",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5240000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 8th level, you can spit out a globule of acid at an enemy as a ranged touch attack. A hit enemy takes 1d6 acid damage for every 2 bloodrager levels you have for 1d3 rounds.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "actions": {
+      "pZP0sPP7fDBtNCcO": {
+        "_id": "pZP0sPP7fDBtNCcO",
+        "sort": 0,
+        "name": "Acid Spit",
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one enemy"
+        },
+        "actionType": "rsak",
+        "touch": true,
+        "ability": {
+          "attack": "dex"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(max(1, floor(@class.unlevel / 2)))d6",
+              "types": [
+                "acid"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "round",
+          "value": "1d3"
+        }
+      }
+    },
+    "tags": [
+      "8th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.MkkjKzcr5YxBxlo8"
+        ],
+        "not": []
+      }
+    }
+  }
+}

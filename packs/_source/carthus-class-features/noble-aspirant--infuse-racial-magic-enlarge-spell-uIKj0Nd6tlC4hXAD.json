@@ -1,0 +1,73 @@
+{
+  "_id": "uIKj0Nd6tlC4hXAD",
+  "_key": "!items!uIKj0Nd6tlC4hXAD",
+  "name": "Infuse Racial Magic (Enlarge Spell)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "v9XxlQCDoZUqcXwq",
+  "sort": 6038000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Noble Aspirant"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "2okr4zjnEASNnUQO": {
+        "_id": "2okr4zjnEASNnUQO",
+        "name": "Apply Enlarge Spell",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "kf3aREed": {
+        "_id": "kf3aREed",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>A noble aspirant who selects this talent gains the ability to enhance her racial spell-like abilities. Select one of the following metamagic feats: Disruptive Spell, Enlarge Spell, Extend Spell, Piercing Spellum, Quicken Spell, or Widen Spell. As a swift action, a noble aspirant can apply the benefits of the selected metamagic feat to one of her racial spell-like abilities (including one that she has gained from a feat that lists “drow” as a prerequisite) as she casts it by expending a number of points from her noble reservoir equal to double the metamagic feat’s level increase (+2 for Disruptive Spell, +8 for Quicken Spell, and so on). This use of her noble reservoir ignores the usual restrictions against applying the benefits of metamagic feats to spell-like abilities. This talent can be selected multiple times. Each time it is chosen, select a different metamagic feat to which it applies.</p>"
+    },
+    "tag": "infuseRacialMagicEnlargeSpell",
+    "tags": [
+      "Infuse Racial Magic",
+      "Noble Talent"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "2okr4zjnEASNnUQO": {
+          "spend": {
+            "tag": "nobleReservoir",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "_id": "sPVTq9MmhcuFq2qY",
+  "_key": "!items!sPVTq9MmhcuFq2qY",
+  "name": "Planar Guide",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "2BEdAV8UlcTcp6OT",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 1st level, the Riftwarden chooses a planar terrain other than the material plane, and gains it as a favored terrain per the ranger’s Favored Terrain ability. If she already has another class with the Favored Terrain feature, then these class levels stack. At 5th level the bonus to this chosen terrain increases by +2. She may change a favored terrain from this ability at the start of each day by attuning herself to a newly selected plane for an hour.</p><p>As a move action, the Riftwarden can grant half her favored terrain bonus to all allies within 30 feet who can see or hear her. This bonus lasts for a number of rounds equal to her primary casting ability modifier (minimum 1). If the Riftwarden is a ranger or other class with the ally bond feature, this move action can be the same action that also grants her favored enemy bonus to the same allies. This bonus does not stack with any favored terrain bonuses possessed by an ally; they use whichever bonus is higher.</p><p><strong>Planar Talents</strong>: At 1st level, and every level thereafter, the Riftwarden may select one of the talents below to reflect how she specializes in dealing with planar threats. While some act as a bastion upon the prime material plane, others are willing and able to pursue an interloper back to from whence it came. Unless otherwise noted, she may only select a planar talent once.</p><ul><li>Counter-Summon (Su): The Riftwarden can ready an action to counter any conjuration (summoning) spell or spell-like ability, including an outsider’s summon ability. She must expend a prepared conjuration (summoning) spell (or spell slot) of an equal level to the effective level of the summon countered. At 5th level, this ability can be used as an immediate action, without the need to ready an action beforehand.</li><li>Counterport (Su): The Riftwarden can ready an action to counterspell a teleportation effect that allows a creature to enter or exit an area within 30 feet of her. She can use Spellcraft to identify a teleportation effect immediately as creatures arrive and can counter the teleportation effect with an identical spell or with any conjuration spell of at least 1 spell level higher; a successful counter returns teleporting creatures to their point of origin. At 5th level, she can use this ability as an immediate action without having to ready beforehand, The Riftwarden must be at least 3rd level and have the Counter-Summon talent to select this talent.</li><li>Gatecrasher (Su): This talent has two functions. <br>Firstly, a Riftwarden may use an immediate action in attempt to close any attempt by an outsider to open a rift, portal or gate by making a Knowledge (planes) check against a DC equal to 5 + the caster level check of the creature that opened the portal. A successful counter results in the opened portal immediately closing again. <br>Secondly, the Riftwarden may attempt to forcibly open a portal, rift or soulgate previously passed through by an outsider; the DC for her Knowledge (planes) check to do this is 30. If the destination is an aligned plane, the DC is reduced by 5 if the alignment of the plane exactly matches that of the Riftwarden, or increases by 5 for each step the alignment is removed. The Riftwarden must be at least 4th level to select this talent.</li><li>Planar Envoy (Ex): The Riftwarden gains a competence bonus equal to her class level on any Bluff, Diplomacy, Intimidate, Knowledge (planes) or Sense Motive checks against creatures native to one of her favored planar terrains.</li><li>Favored Enemy (Ex): the Riftwarden chooses one outsider subtype as a favored enemy (as the ranger class feature). The Riftwarden may choose this talent a second time at 4th level.</li><li>Eradication (Su): The Riftwarden gains a +1 bonus on saving throws against the spells and spell-like, supernatural, and extraordinary abilities of outsiders. In addition, she increases by 1 the save DC and caster level of any spell or spell-like or supernatural ability that she uses against outsiders, or that counters, dispels, or prevents planar travel or teleportation. These bonuses increase to +2 at 4th level.</li><li>Planar Scourge (Su): An extraplanar creature that fails its save against the Riftwarden’s planar channel gains the shaken or sickened, chosen by the Riftwarden, for 1d4 rounds. She may instead choose to halve the damage to make a creature staggered instead. The Riftwarden must be 3rd level to select this talent.</li><li>Planar Survival (Ex): The Riftwarden becomes attuned to the nature of the planes (other than the material plane) that she chosen as her favored terrain and gains immunity to their environmental effects — such as the fires of the Plane of Fire, or the chilling cold of the Paraelemental Plane of Ice, or the greying of apathy and hopelessness of Abaddon. <br>She can attune herself this way for a total number of days equal to her class level after which she may not benefit from this ability for 24h. Because this extraordinary ability is the result of attuning herself to a particular plane, she remains vulnerable to the same sort of damage in other planes where that sort of effect is not part of the natural order. (For example, having the Elemental Plane of Fire as a favored terrain would make her immune to the “normal” fires of the plane, but fire-based attack forms and unusually fiery areas there still affect her. Fires and firey terrain on other planes, including the Material Plane, affect her normally.) The Riftwarden must be 3rd or higher level to select this talent.</li><li>Terrain Mastery (Ex): The Riftwarden chooses one plane to gain terrain mastery (as the horizon walker class feature). A Riftwarden must have the appropriate plane as a favored terrain before gaining terrain mastery with it. She may choose this talent more than once.</li></ul>"
+    },
+    "associations": {
+      "classes": [
+        "Rift Warden Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "pmAmz5mOuG7mbK5m": {
+        "_id": "pmAmz5mOuG7mbK5m",
+        "name": "Guide Your Allies",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "7M7KGSCA": {
+        "_id": "7M7KGSCA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "planarGuide"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "lzfan91w"
+    },
+    "merritt-pow": {
+      "use": {
+        "pmAmz5mOuG7mbK5m": {
+          "to": "allies",
+          "feet": 30,
+          "notSelf": true,
+          "level": "max(1, @resources.favoredTerrainPlanes.value)",
+          "duration": "max(1, max(@abilities.int.mod, @abilities.wis.mod, @abilities.cha.mod))",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.sG7fHTjGwYfkjMd5",
+              "level": "max(1, @resources.favoredTerrainPlanes.value)",
+              "duration": "max(1, max(@abilities.int.mod, @abilities.wis.mod, @abilities.cha.mod))"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

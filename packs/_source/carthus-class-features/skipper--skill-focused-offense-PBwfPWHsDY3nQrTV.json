@@ -1,0 +1,49 @@
+{
+  "_id": "PBwfPWHsDY3nQrTV",
+  "_key": "!items!PBwfPWHsDY3nQrTV",
+  "name": "Focused Offense",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7n8w61kJJVzslokp",
+  "sort": 6015000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skipper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As long as the skipper maintains her psychic focus, she may add her Wisdom modifier to her attack and damage rolls instead of her Strength.</p>"
+    },
+    "tag": "skillFocusedOffense",
+    "tags": [
+      "Skipping Skills"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "focus": {
+          "label": "Focused Offense (Wisdom in place of Strength)",
+          "types": [
+            "mwak"
+          ],
+          "needs": "psionicFocus",
+          "attack": "max(0, @abilities.wis.mod - @abilities.str.mod)",
+          "damage": "max(0, @abilities.wis.mod - @abilities.str.mod)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "_id": "0S7UJD7XfKyJexjs",
+  "_key": "!items!0S7UJD7XfKyJexjs",
+  "name": "Armor Maintenance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ohmt31Qwwd5nda3g",
+  "sort": 6016000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Blacksmith"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ggyZm9Hr5BXOeGck": {
+        "_id": "ggyZm9Hr5BXOeGck",
+        "name": "Perform the Maintenance",
+        "sort": 0,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "you and [[max(1, 1 + @abilities.con.mod)]] allies"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "edZJAjj1": {
+        "_id": "edZJAjj1",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The blacksmith and his allies reduce the armor check penalty of all armor they wear by 1 (minimum 0), and increase the armor bonus of their worn armor (but not shields) by +1. The armor bonus increases by +1 and the armor check penalty is reduced by an additional 1 at 5th level and every 5 levels thereafter. For the purposes of this ability, a standard set of clothing or similar equivalent (such as a wizard’s robes) is treated as light armor with an armor bonus and armor check penalty of 0.</p>"
+    },
+    "tag": "maintenanceArmorMaintenance",
+    "tags": [
+      "Maintenances"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ggyZm9Hr5BXOeGck": {
+          "to": "targets",
+          "selfToo": true,
+          "max": "max(1, 1 + @abilities.con.mod) + 1",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.RudyaePVQueQPpS6",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "_id": "Pvnstcp09ziD63Wv",
+  "_key": "!items!Pvnstcp09ziD63Wv",
+  "name": "Natural Armor Increase",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "yQsmMlgSrqaOfzX6",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>As his skin thickens, a dragon disciple takes on more and more of his progenitor's physical aspect. At 1st, 4th, and 7th level, a dragon disciple gains an increase to the character's existing natural armor (if any), as indicated on Table: Dragon Disciple. These armor bonuses stack.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Dragon Disciple"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "ebi1vin1": {
+        "_id": "ebi1vin1",
+        "formula": "1 + gte(@class.unlevel, 4) + gte(@class.unlevel, 7)",
+        "target": "nac",
+        "type": "untyped"
+      }
+    },
+    "tag": "naturalArmorIncrease"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ar0fh0e9p3j6inp6n0r7z"
+    }
+  }
+}

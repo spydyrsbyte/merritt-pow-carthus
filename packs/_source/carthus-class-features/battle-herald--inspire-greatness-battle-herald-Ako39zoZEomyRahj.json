@@ -1,0 +1,87 @@
+{
+  "_id": "Ako39zoZEomyRahj",
+  "_key": "!items!Ako39zoZEomyRahj",
+  "name": "Inspire Greatness (Battle Herald)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1gIEbf1Xc4vmPHCX",
+  "sort": 404000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 4th level, a battle herald may use her inspiring command ability to inspire greatness (as the 9th-level bardic performance ability). This ability affects one creature at 4th level, two at 7th, and three at 10th.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Battle Herald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "nHsBz8XsCtvmtoEs": {
+        "_id": "nHsBz8XsCtvmtoEs",
+        "name": "Inspire Greatness",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "[[1 + gte(@class.unlevel, 7) + gte(@class.unlevel, 10)]] creatures"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "NbtRZ2AJ": {
+        "_id": "NbtRZ2AJ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "inspireGreatness"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5j3k0z091m3j6irugetfsx"
+    },
+    "merritt-pow": {
+      "use": {
+        "nHsBz8XsCtvmtoEs": {
+          "spend": {
+            "tag": "inspiringCommand",
+            "cost": 1
+          },
+          "to": "targets",
+          "feet": 60,
+          "max": "1 + gte(@classLevel, 7) + gte(@classLevel, 10)",
+          "temporary": {
+            "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.A0GT6ti3jHWUmeKL",
+            "amount": "2d10"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.qWz9GQV7RfX7jPDH"
+            }
+          ],
+          "note": "The Constitution bonus of the target is added twice to the temporary hit points."
+        }
+      }
+    }
+  }
+}

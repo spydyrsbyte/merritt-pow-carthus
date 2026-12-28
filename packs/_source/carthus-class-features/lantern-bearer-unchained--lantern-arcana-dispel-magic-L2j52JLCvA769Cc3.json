@@ -1,0 +1,71 @@
+{
+  "_id": "L2j52JLCvA769Cc3",
+  "_key": "!items!L2j52JLCvA769Cc3",
+  "name": "Lantern Arcana (Dispel Magic)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kYw0vYzmPeTpHzIU",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Lantern Bearer Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "swCr4sUXHlWj8OrG": {
+        "_id": "swCr4sUXHlWj8OrG",
+        "name": "Dispel Magic",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "medium"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "4KjkX3gu": {
+        "_id": "4KjkX3gu",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + gte(@class.unlevel, 5)"
+    },
+    "tag": "lanternArcanaDispelMagic",
+    "description": {
+      "value": "<p>Dispel Magic as a spell-like ability. Caster level: your character level.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "swCr4sUXHlWj8OrG": {
+          "note": "Dispel check: [[1d20 + min(10, @attributes.hd.total)]]"
+        }
+      }
+    }
+  }
+}

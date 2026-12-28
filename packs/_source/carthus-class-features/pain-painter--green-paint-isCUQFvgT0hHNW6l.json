@@ -1,0 +1,101 @@
+{
+  "_id": "isCUQFvgT0hHNW6l",
+  "_key": "!items!isCUQFvgT0hHNW6l",
+  "name": "Green Paint",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "yFFsKY53XAQQhjsv",
+  "sort": 107000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>The target is Entangled for 1 round. Successive attacks add 1 round to the duration.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pain Painter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "aO0wLA9YJhwlqYm8": {
+        "_id": "aO0wLA9YJhwlqYm8",
+        "name": "Paint the Target",
+        "sort": 0,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak"
+      },
+      "n8rDN3HWZ1W760fn": {
+        "_id": "n8rDN3HWZ1W760fn",
+        "name": "Paint the Target: Another Layer",
+        "sort": 100000,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak"
+      }
+    },
+    "scriptCalls": {
+      "U5TLAqTl": {
+        "_id": "U5TLAqTl",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "greenPaint"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "t24m5lxw"
+    },
+    "merritt-pow": {
+      "use": {
+        "aO0wLA9YJhwlqYm8": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.7GSqkJoo1fCdrIqb",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "n8rDN3HWZ1W760fn": {
+          "to": "target",
+          "extend": {
+            "tag": "paintGreenPainttheTarget",
+            "rounds": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "_id": "BRJ0zQRYnQhrHujb",
+  "_key": "!items!BRJ0zQRYnQhrHujb",
+  "name": "Gather Power (Roil Dancer)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "gGnwMXWmH8QPehAf",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "T4PcJJxoOAhPYECR": {
+        "_id": "T4PcJJxoOAhPYECR",
+        "name": "Gather Power",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "ho5J9YG73yKIIoZz": {
+        "_id": "ho5J9YG73yKIIoZz",
+        "name": "Gather Power (move action)",
+        "sort": 100000,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "Uj92h6kC5FZAqU3p": {
+        "_id": "Uj92h6kC5FZAqU3p",
+        "name": "Gather Power (full round)",
+        "sort": 200000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "MPtN0k0N": {
+        "_id": "MPtN0k0N",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "gatherPower",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A roil dancer's power comes from within as well as without. Thus, in order to gather power, a roil dancer must spend points of animus. It costs him 1 point of animus to gather power as a move action, and 2 points of animus to gather power as a full-round action. When the roil dancer gathers power as a move action, he can recover a single expended maneuver. When he gathers power as a full-round action, he can recover a number of expended maneuvers equal to his roil dancer initiation modifier (minimum 2) after gathering power. A roil dancer with the supercharge class feature recovers one additional maneuver when he gathers power (regardless of the action used). He cannot recover a maneuver he initiated since the end of his last turn with this ability, and still recovers maneuvers even if his gather power is interrupted by an opponent.</p><p><em>This ability alters gather power.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ho5J9YG73yKIIoZz": {
+          "recover": 1,
+          "note": "Not a maneuver initiated since the end of your last turn. Supercharge recovers one more.",
+          "animus": 1
+        },
+        "Uj92h6kC5FZAqU3p": {
+          "recover": "max(2, @initiation)",
+          "note": "Not a maneuver initiated since the end of your last turn. Supercharge recovers one more.",
+          "animus": 2
+        }
+      }
+    }
+  }
+}

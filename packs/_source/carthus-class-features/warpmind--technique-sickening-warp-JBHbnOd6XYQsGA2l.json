@@ -1,0 +1,98 @@
+{
+  "_id": "JBHbnOd6XYQsGA2l",
+  "_key": "!items!JBHbnOd6XYQsGA2l",
+  "name": "Sickening Warp",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "aucYIc64aYkI3Fse",
+  "sort": 6015000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpmind"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "7U1SsUWi7QF0dTv0": {
+        "_id": "7U1SsUWi7QF0dTv0",
+        "name": "Sicken the Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the creature you warped"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.int.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "eeHjfPUb": {
+        "_id": "eeHjfPUb",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The warpmind causes those subject to her warp to experience vertigo and dizziness. The warpmind can cause a successful target of her warp ability to become sickened unless it makes a successful Fortitude save (DC 10 + 1/2 the warpmind’s class level + the warpmind’s Intelligence modifier). This effect lasts for 1d6 rounds. The warpmind must be at least 8th level to select this teletechnique.</p>"
+    },
+    "tag": "techniqueSickeningWarp",
+    "tags": [
+      "Teletechniques"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "7U1SsUWi7QF0dTv0": {
+          "spend": {
+            "tag": "teletechniques",
+            "cost": 1
+          },
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.fGpBTyv1UilZexrr",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 8,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

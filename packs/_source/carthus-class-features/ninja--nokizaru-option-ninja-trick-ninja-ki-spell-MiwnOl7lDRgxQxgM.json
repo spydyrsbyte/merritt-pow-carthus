@@ -1,0 +1,87 @@
+{
+  "_id": "MiwnOl7lDRgxQxgM",
+  "_key": "!items!MiwnOl7lDRgxQxgM",
+  "name": "Ki Spell",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xhyHLOTcsG0lRLWA",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "XC0SqPmafVGle6HP": {
+        "_id": "XC0SqPmafVGle6HP",
+        "name": "Ki Spell",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "9XiFmgAw": {
+        "_id": "9XiFmgAw",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "kiSpell",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The nokizaru can use his ki to cast nokizaru spells higher level than his remaining spell slots. By expending one ki point, the nokizaru may cast a 2nd level or higher spell known using a spell slot one level lower than normal.</p>"
+    },
+    "tags": [
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "XC0SqPmafVGle6HP": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [
+          "Compendium.merritt-pow-carthus.carthus-archetypes.Item.vvL4OwO3TFANMkyc"
+        ],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

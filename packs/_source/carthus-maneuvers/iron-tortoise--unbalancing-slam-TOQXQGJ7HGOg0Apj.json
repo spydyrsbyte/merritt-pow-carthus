@@ -1,0 +1,97 @@
+{
+  "_id": "TOQXQGJ7HGOg0Apj",
+  "_key": "!items!TOQXQGJ7HGOg0Apj",
+  "name": "Unbalancing Slam",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "w7fz5y40mfcFhs2F",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "iron-tortoise",
+    "level": 3,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Iron Tortoise (Strike)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature of Intelligence 1 or higher.</p>\n<p><strong>Saving Throw</strong> Will partial</p>\n<hr>\n<p>Make an attack with a shield bash which deals an additional 2d8 damage,  which increases by  1d8 at 9th level and every 3 levels after and the target suffers a -3 penalty to AC until the start of your next turn. This penalty increases by -1 per 6 Initiator Levels you have beyond 6.</p><p>At Initiator Level 12 the bonus damage from this attack increases to +6d8, +1d8 per 2 Initiator Levels beyond 12.</p>",
+      "summary": "Strike reduces targets ac"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((2 + max(0, 1 + floor((@initiator.level - 9) / 3)))*(1-gte(@initiator.level, 12))+(6+floor((@initiator.level-12)/2))*gte(@initiator.level, 12))d8",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "BMY0v26R": {
+        "name": "Unbalancing Slam, until the start of your turn",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Unbalancing Slam",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "changes": {
+              "I7oDzuLo": {
+                "_id": "I7oDzuLo",
+                "formula": "-3-max(0,floor((@initiator-6)/6))",
+                "target": "ac",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "gi7d11l6"
+    },
+    "merritt-pow": {}
+  }
+}

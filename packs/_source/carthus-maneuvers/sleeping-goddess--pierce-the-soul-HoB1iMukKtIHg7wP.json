@@ -1,0 +1,105 @@
+{
+  "_id": "HoB1iMukKtIHg7wP",
+  "_key": "!items!HoB1iMukKtIHg7wP",
+  "name": "Pierce the Soul",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "IY8lKXXqGNltzc7H",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "sleeping-goddess",
+    "level": 7,
+    "prerequisite": 3,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Sleeping Goddess (Strike)</p>\n<p><strong>Level</strong> 7</p>\n<p><strong>Prerequisites</strong> Three Sleeping Goddess maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee or ranged attack</p>\n<p><strong>Target</strong> One creature (see text)</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>You deliver a deadly blow to an enemy with a familiar or similar bond, striking through the mystic ties between master and servant. Make an attack. It deals an additional 7d6 damage, +1d6 damage per 2 Initiator Levels beyond 14 and the target is shaken for a number of rounds equal to your Initiator Modifier. If your target is an animal companion, eidolon, familiar, cohort or other form of minion, or a creature with a telepathic or empathic link with another creature, you can choose to deal this attack’s damage to the creature your target is linked to. The target can make a Will save to negate this transfer of damage, and if it succeeds it takes the strike’s damage as normal (the linked creature does not receive a saving throw against this effect). You automatically know whether or not the target is such a creature when this strike hits but you don’t know the identity of the linked creature. If they’re linked to multiple creatures, the damage is transferred to one of them at random. This transfer works across any distance, but not between planes.</p><p><strong>Augment: </strong>You can augment this maneuver in one or more of the following ways:</p><ul><li>For every power point you spend, this strike deals an additional 1d6 points of damage. For every 2d6 you increase the damage by, the save DC of this strike increases by +1.</li><li>If you expend your psionic focus while initiating this strike, you deal damage to both the target and the linked creature. The target may still make a Will save to negate the damage being dealt to that creature.</li></ul>",
+      "summary": "Your attack deals +7d6 damage and strikes at a creature connected to the target’s mind or spirit, rather than the target."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "(7+max(0,floor((@initiator.level-14)/2)))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "negates the transfer of damage"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "GrDFQxAi": {
+        "name": "Shaken, rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Shaken (Pierce the Soul)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "conditions": [
+              "shaken"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ifl2owx4"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "qv3JlJMp": {
+          "any": true,
+          "label": "Power points",
+          "amount": "@initiator",
+          "dice": {
+            "count": "(@amount)",
+            "size": "6"
+          },
+          "dc": "floor(@amount/2)"
+        }
+      }
+    }
+  }
+}

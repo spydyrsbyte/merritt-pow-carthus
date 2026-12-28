@@ -1,0 +1,123 @@
+{
+  "_id": "Z40C3s81xMcAfL1K",
+  "_key": "!items!Z40C3s81xMcAfL1K",
+  "name": "Quarry (Ranger)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "MHLsM9Ni4MVOH6nK",
+  "sort": 1114000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 11th level, a ranger can, as a standard action, denote one target within his line of sight as his quarry. Whenever he is following the tracks of his quarry, a ranger can take 10 on his Survival skill checks while moving at normal speed, without penalty. In addition, he receives a +2 insight bonus on attack rolls made against his quarry, and all critical threats are automatically confirmed. A ranger can have no more than one quarry at a time and the creature's type must correspond to one of his favored enemy types. He can dismiss this effect at any time as a free action, but he cannot select a new quarry for 24 hours. If the ranger sees proof that his quarry is dead, he can select a new quarry after waiting 1 hour.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Ranger"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "d77hVycPleuPxoUq": {
+        "target": "skill.survival",
+        "text": "Take 10 while moving at normal speed when tracking the quarry; from 19th level take 20."
+      }
+    },
+    "actions": {
+      "nw1pGabmhw579hYh": {
+        "_id": "nw1pGabmhw579hYh",
+        "name": "Choose the Quarry",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one target in sight"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "hL3kFMnMt1DDQtAv": {
+        "_id": "hL3kFMnMt1DDQtAv",
+        "name": "Choose the Quarry (19th level)",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one target in sight"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "BN5BzZGS": {
+        "_id": "BN5BzZGS",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "quarry"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv7lfq480cbt3j6gcrttigj9"
+    },
+    "merritt-pow": {
+      "use": {
+        "nw1pGabmhw579hYh": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.XCFCBy2Dvcrl5fjQ",
+              "unique": true
+            }
+          ]
+        },
+        "hL3kFMnMt1DDQtAv": {
+          "level": 19,
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.XCFCBy2Dvcrl5fjQ",
+              "unique": true
+            }
+          ]
+        }
+      },
+      "attackOptions": {
+        "quarry": {
+          "label": "Quarry",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "target": "quarryTarget",
+          "type": "insight",
+          "attack": "2 + 2 * gte(@classLevel, 19)",
+          "confirm": "40",
+          "note": "critical threats are confirmed automatically"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "_id": "a58THoAnkPvwERDi",
+  "_key": "!items!a58THoAnkPvwERDi",
+  "name": "Improved Warleader",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "UfSBNBNG60EmfN9P",
+  "sort": 1312000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 13th level, the warlord’s excellence in battle has enabled him to utilize the tactical skills of his allies as well as his own with greater speed. The warlord may now use his warleader class feature as a move action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Warlord"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "jD3D9vcjKrEBjd3x": {
+        "_id": "jD3D9vcjKrEBjd3x",
+        "name": "Share a Teamwork Feat",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "max(1, 3 + @abilities.cha.mod)",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "jZMpRQmM": {
+        "_id": "jZMpRQmM",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "improvedWarleader"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cly10d93i0dhc3j6i4oq1gz95"
+    },
+    "merritt-pow": {
+      "use": {
+        "jD3D9vcjKrEBjd3x": {
+          "level": 13,
+          "spend": {
+            "tag": "warleader",
+            "cost": 1
+          },
+          "to": "allies",
+          "feet": 30,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.4BOBRPCO9ATcAMcR",
+              "duration": "3 + @initiation"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

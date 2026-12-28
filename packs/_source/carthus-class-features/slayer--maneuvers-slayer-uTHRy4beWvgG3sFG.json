@@ -1,0 +1,106 @@
+{
+  "_id": "uTHRy4beWvgG3sFG",
+  "_key": "!items!uTHRy4beWvgG3sFG",
+  "name": "Maneuvers (Slayer)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "9fAQg9V9ITi2RvyG",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A slayer begins her career with knowledge of six martial maneuvers. The disciplines available to her are Steel Blade, Leaden Hyena, Steel Serpent, Thrashing Dragon, Piercing Thunder, Tempest Gale, and Solar Wind. The slayer's initiation modifier is Intellegence. See Path of War for how maneuvers work.</p><p>In order for a slayer to regain maneuvers they must strike down a foe that they know how to break. They recover a number of expended maneuvers equal to half their initiation modifier (minimum 1) whenever one of their studied targets are reduced to 0 or fewer hit points. Alternately, the slayer may center themself to recover a single expended maneuver as a standard action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Slayer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "sBgl7WTWtBhDHOHd": {
+        "_id": "sBgl7WTWtBhDHOHd",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "QP0bNNNk77n3jHb5": {
+        "_id": "QP0bNNNk77n3jHb5",
+        "name": "Recover on a Studied Target's Fall",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "RW7RmCEW": {
+        "_id": "RW7RmCEW",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "tag": "maneuvers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kmv2q0dsf3j6iywx5s85j"
+    },
+    "merritt-pow": {
+      "use": {
+        "sBgl7WTWtBhDHOHd": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "QP0bNNNk77n3jHb5": {
+          "recover": "max(1, floor(@initiation / 2))",
+          "note": "When a studied target is reduced to 0 or fewer hit points."
+        }
+      },
+      "disciplines": {
+        "list": [
+          "steel-blade",
+          "leaden-hyena",
+          "steel-serpent",
+          "thrashing-dragon",
+          "piercing-thunder",
+          "tempest-gale",
+          "solar-wind"
+        ]
+      }
+    }
+  }
+}

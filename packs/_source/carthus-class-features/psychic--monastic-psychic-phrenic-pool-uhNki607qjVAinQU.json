@@ -1,0 +1,79 @@
+{
+  "_id": "uhNki607qjVAinQU",
+  "_key": "!items!uhNki607qjVAinQU",
+  "name": "Phrenic Pool (Monastic Psychic)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xU2NYkXPrCRCg6FI",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Psychic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Me4TGfE1SgEJK76t": {
+        "_id": "Me4TGfE1SgEJK76t",
+        "name": "Phrenic Pool",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "yskLRXQl": {
+        "_id": "yskLRXQl",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "phrenicPool",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A monastic psychic does not gain a phrenic pool until 2nd level, whereupon she can use this energy to accomplish amazing feats. By spending 1 point from her phrenic pool, a monastic psychic can give herself a +4 resilience bonus on one Fortitude saving throw she makes that round. In addition, she can spend 1 point to increase her speed by 20 feet for 1 round. Finally, a monastic psychic can spend 1 point from her phrenic pool to give herself a +4 dodge bonus to AC for 1 round. Each of these powers is activated as a swift action, but the bonus on a Fortitude saving throw can also be used as an immediate action. Note that because a monastic psychic does not gain a phrenic pool until 2nd level, she cannot gain phrenic points from her discipline powers until reaching that level.</p><p><em>This ability alters phrenic pool and replaces all instances of phrenic amplification.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Me4TGfE1SgEJK76t": {
+          "spend": {
+            "tag": "phrenicPool",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.eHNBCLb3RjNui7os"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

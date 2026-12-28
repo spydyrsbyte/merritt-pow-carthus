@@ -1,0 +1,160 @@
+{
+  "_id": "wKQGL8m0KdD6ol7d",
+  "_key": "!items!wKQGL8m0KdD6ol7d",
+  "name": "Children of the Night (Cancer Mage)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "z97canfh0qXFCi4V",
+  "sort": 404000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A 4th-level cancer mage commands the lesser creatures of the world and can call forth a swarm of 2d6 Small monstrous spiders or a pack of 4d8 dire rats or a swarm of 10d10 bats, once per day, as a standard action. These creatures arrive in 2d6 rounds and serve the cancer mage (understanding his mental commands) for up to 10 minutes per class level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Cancer Mage"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "fQsWbdLqHTooIy8v": {
+        "_id": "fQsWbdLqHTooIy8v",
+        "name": "Call Spiders (2d6)",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "2d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "value": "10 * @class.unlevel",
+          "units": "minute"
+        }
+      },
+      "VpYX5ZWBQRJH0AxJ": {
+        "_id": "VpYX5ZWBQRJH0AxJ",
+        "name": "Call Dire Rats (4d8)",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "4d8",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "value": "10 * @class.unlevel",
+          "units": "minute"
+        }
+      },
+      "DxLbdFpFcoAQe7rv": {
+        "_id": "DxLbdFpFcoAQe7rv",
+        "name": "Call Bats (10d10)",
+        "sort": 200000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "10d10",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "value": "10 * @class.unlevel",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "rD3djugV": {
+        "_id": "rD3djugV",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "childrenOfTheNight"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clxi4hajc026x3j6iqvx3t5cv"
+    },
+    "merritt-pow": {
+      "use": {
+        "fQsWbdLqHTooIy8v": {
+          "note": "Small monstrous spiders, in [[2d6]] rounds."
+        },
+        "VpYX5ZWBQRJH0AxJ": {
+          "note": "Dire rats, in [[2d6]] rounds."
+        },
+        "DxLbdFpFcoAQe7rv": {
+          "note": "Bats, in [[2d6]] rounds."
+        }
+      }
+    }
+  }
+}

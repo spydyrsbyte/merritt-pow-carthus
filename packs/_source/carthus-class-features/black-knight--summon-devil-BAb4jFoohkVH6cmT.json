@@ -1,0 +1,92 @@
+{
+  "_id": "BAb4jFoohkVH6cmT",
+  "_key": "!items!BAb4jFoohkVH6cmT",
+  "name": "Summon Devil",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1iC2BP5wVruJLMw5",
+  "sort": 6063000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Black Knight"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "7jj2kf4O8nxVLdPD": {
+        "_id": "7jj2kf4O8nxVLdPD",
+        "name": "Summon a Devil",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "hSo6wgDi": {
+        "_id": "hSo6wgDi",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "gte(@class.unlevel, 3) + gte(@class.unlevel, 6) + gte(@class.unlevel, 9)"
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>The Black Knight may use summon monster V as a spell-like ability to summon 1 bearded devil. At 6th level, this spell-like ability is replaced by summon monster VI, allowing him to summon 1d3 bearded devils, or 1 erinyes. And at 9th level, this spell-like ability is replaced by summon monster VII, allowing him to summon 1d4+1 bearded devils, 1d3 erinyes, or 1 bone devil.</p>"
+    },
+    "tag": "summonDevil",
+    "tags": [
+      "Black Knight Discipline",
+      "Discipline of your order",
+      "Discipline of all orders"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "7jj2kf4O8nxVLdPD": {
+          "note": "1 bearded devil; from 6th level 1d3 bearded devils or 1 erinyes; from 9th level 1d4+1 bearded devils, 1d3 erinyes or 1 bone devil."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.0EVdRtvjcQrDwYtF"
+        ],
+        "not": []
+      }
+    }
+  }
+}

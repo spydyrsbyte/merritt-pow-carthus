@@ -1,0 +1,82 @@
+{
+  "_id": "aFwmbOCxqBChHhl2",
+  "_key": "!items!aFwmbOCxqBChHhl2",
+  "name": "Recycle",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "noNI8Ht0IhBkH9sg",
+  "sort": 103000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 1st level, whenever a duelist draws from an empty deck he adds half his class level to the next attack roll or skill check he makes until the end of his turn. This is a luck bonus. At 8th level the duelist also adds ¼ his class level to AC and all saves until the start of his next turn when this happens.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "1kESjKeAgUKRhD6s": {
+        "_id": "1kESjKeAgUKRhD6s",
+        "name": "Drew from an Empty Deck",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "zDD1tiCK": {
+        "_id": "zDD1tiCK",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "recycle"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ql573f6h"
+    },
+    "merritt-pow": {
+      "use": {
+        "1kESjKeAgUKRhD6s": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.YgD43XBMBPtrgygn",
+              "level": "@classLevel"
+            },
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.jxypAzapdaKoBHlm",
+              "level": "@classLevel",
+              "needsLevel": 8
+            }
+          ]
+        }
+      }
+    }
+  }
+}

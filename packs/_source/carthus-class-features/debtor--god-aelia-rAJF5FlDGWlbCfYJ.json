@@ -1,0 +1,101 @@
+{
+  "_id": "rAJF5FlDGWlbCfYJ",
+  "_key": "!items!rAJF5FlDGWlbCfYJ",
+  "name": "Aelia",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "VGO1yKNzLlDHDcVg": {
+        "_id": "VGO1yKNzLlDHDcVg",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "kwQnzp1TTwuuK7T7": {
+        "_id": "kwQnzp1TTwuuK7T7",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "y5vCcMSd": {
+        "_id": "y5vCcMSd",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtAelia",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Sun (Day subdomain)</p><p>1st—endure elements, 2nd—continual flame, 3rd—daylight, 4th—fire shield, 5th—flame strike, 6th—fire seeds, 7th—sunbeam, 8th—sunburst, 9th—prismatic sphere.</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "VGO1yKNzLlDHDcVg": {
+          "refill": {
+            "tag": "debtAelia",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "_id": "tKSCDG7w3dDTbtlB",
+  "_key": "!items!tKSCDG7w3dDTbtlB",
+  "name": "Darkvision (Skyseeker Unchained)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kjopeJOrZmEvHxga",
+  "sort": 103000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 1st level, a Skyseeker grows more comfortable operating in the lightless depths of the dwarven ancestral homelands. He gains darkvision out to a range of 60 feet. If he already has darkvision, the range increases by 30 feet. At 4th level, the range of the Skyseeker’s darkvision increases by an additional 30 feet.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Skyseeker Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "p0UPDBoz": {
+        "_id": "p0UPDBoz",
+        "formula": "max(max(60, @traits.senses.dv.total + 30) + 30 * gte(@class.unlevel, 4), @traits.senses.dv.total)",
+        "target": "sensedv",
+        "type": "untyped",
+        "operator": "set",
+        "priority": -1
+      }
+    },
+    "tag": "darkvision"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "si66ietd"
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "_id": "ZmHRoCqrQuafMoZ3",
+  "_key": "!items!ZmHRoCqrQuafMoZ3",
+  "name": "Blade of the Silver Sea",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "dfBTfzAPdxUxdrFh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "mithral-current",
+    "level": 6,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Mithral Current (Strike)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> Two Mithral Current maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>Your blade ripples and shimmers with a bright silver light as it strikes home and rends the flesh of your enemy. Make a melee attack. If it hits, it deals weapon damage as normal plus an additional 6d10 points of damage. This damage is increased by 1d10 at 14th level and every 2 levels thereafter.</p><p>Iaijutsu: This attack is treated as silver for the purposes of vulnerability and suppresses fast healing or regeneration for a number of rounds equal to your initiator modifier (unless it can’t be suppressed by any damage type such as the Terrasque).</p>",
+      "summary": "Your melee attack deals bonus damage. If you drew your weapon as part of this strike, you're attack is treated as silver and suppress the target’s regeneration and fast healing."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((6 + max(0, 1 + floor((@initiator.level - 14) / 2))))d10",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "7oqO8FWf": {
+        "name": "Iaijutsu: no regeneration",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Iaijutsu: no regeneration",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "@initiation",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Fast healing and regeneration are suppressed.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvlnv0v043p03hcjgw8vota"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "HQm069X0": {
+          "any": true,
+          "label": "Iaijutsu",
+          "attack": "0",
+          "note": "counts as silver"
+        }
+      }
+    }
+  }
+}

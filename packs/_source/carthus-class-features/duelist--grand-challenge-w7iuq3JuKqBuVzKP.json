@@ -1,0 +1,123 @@
+{
+  "_id": "w7iuq3JuKqBuVzKP",
+  "_key": "!items!w7iuq3JuKqBuVzKP",
+  "name": "Grand Challenge",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "HuuuaDeVxsaMBf34",
+  "sort": 507000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Once per day, a Duelist may proclaim a foe a target of her challenge with bold announcement. All her bonus AC from fighting defensively becomes a damage bonus and she gains bonus to attack rolls equal to half of her damage bonus from this ability. Each turn both Duelist and chosen enemy must do actions that will bring duel closer to end (either by killing opponent, reducing him to below 0 HP or forcing him to truly surrender). Any creature attempting to aid or hinder either of the two targets in any way must succeed at a Will save or lose its action instead (DC equal to 10 + Duelist level + her charisma or intelligence modifier). The challenged foe provokes an attack of opportunity from Duelist any time they attempt to move out of her threatened area, even if they take a withdrawal action or 5 foot step and when they attack any creature other than Duelist.</p><table><tr><th><p><strong>Name</strong></p></th><th><p><strong>Replaces</strong></p></th><th><p><strong>Summary</strong></p></th></tr><tr><td><p>Aldori Swordlord</p></td><td><p>prerequisites; Weapon and Armor Proficiency; protector; fake opening; cut from the air</p></td><td></td></tr></table>"
+    },
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "NfKgblVmPUmkOfPG": {
+        "_id": "NfKgblVmPUmkOfPG",
+        "name": "Challenge",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one foe"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "bi2TBnrCS4ac31CG": {
+        "_id": "bi2TBnrCS4ac31CG",
+        "name": "Aid or Hinder",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "a creature that aids or hinders"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + @class.unlevel + max(0, @abilities.int.mod, @abilities.cha.mod)",
+          "description": "Will negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "DgifhGik": {
+        "_id": "DgifhGik",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "grandChallenge"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls6ecpq30kf13j6ijwl42l1r"
+    },
+    "merritt-pow": {
+      "use": {
+        "NfKgblVmPUmkOfPG": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.nGPU41zg2JuZcI4B",
+              "unique": true
+            }
+          ]
+        }
+      },
+      "attackOptions": {
+        "challenge": {
+          "label": "Grand Challenge (fighting defensively)",
+          "types": [
+            "mwak"
+          ],
+          "target": "grandChallenge",
+          "amount": {
+            "min": 1,
+            "max": "20",
+            "label": "dodge bonus given up"
+          },
+          "attack": "floor(@amount / 2)",
+          "damage": "@amount"
+        }
+      }
+    }
+  }
+}

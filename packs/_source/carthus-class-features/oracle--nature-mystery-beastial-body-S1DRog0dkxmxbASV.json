@@ -1,0 +1,90 @@
+{
+  "_id": "S1DRog0dkxmxbASV",
+  "_key": "!items!S1DRog0dkxmxbASV",
+  "name": "Beastial Body",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6342000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "di8qHRfIfEswaGm7": {
+        "_id": "di8qHRfIfEswaGm7",
+        "name": "Beastial Body",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "X8don5NR": {
+        "_id": "X8don5NR",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You can use a standard action to polymorph your lower half (below the waist, similar to a centaur) into an animal-like shape, gaining four legs. The beast which you can transform can vary, but it’s usually great cats, canines, bovids or lizards. While polymorphed, your base land speed increases by +10 feet, your CMD against trip attempts increases by +4, and you gain a +2 racial bonus on Acrobatics and Stealth checks. You can remain in this form for 1 hour per oracle level. This duration doesn’t need to be consecutive.</p>"
+    },
+    "tag": "natureMysteryBeastialBody",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "di8qHRfIfEswaGm7": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.V5Hf6CZmddN4wu5t",
+              "duration": "@classLevel"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.hH7MdVhX2IEP5Kzt"
+        ],
+        "not": []
+      }
+    }
+  }
+}

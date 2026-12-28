@@ -1,0 +1,77 @@
+{
+  "_id": "GJ7PDyfZSnilxSyq",
+  "_key": "!items!GJ7PDyfZSnilxSyq",
+  "name": "Wave Breaker",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "cNNfTZeOYQuUcnsP",
+  "sort": 405000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, a Storm Kindler gains a swim speed equal to twice her base land speed. She can breathe water for a number of hours per day equal to her Storm Kindler level. This time need not be consecutive, but must be spent in 1-hour increments.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Storm Kindler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "eMjuULgW": {
+        "_id": "eMjuULgW",
+        "formula": "max(2 * @movement.land.total, @movement.swim.total)",
+        "target": "swimSpeed",
+        "type": "untyped",
+        "operator": "set",
+        "priority": -1
+      }
+    },
+    "actions": {
+      "6u88GXHNnlJ31J2e": {
+        "_id": "6u88GXHNnlJ31J2e",
+        "name": "Breathe Water for an Hour",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "hour"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "@class.unlevel"
+    },
+    "tag": "waveBreaker"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "d7cdupop"
+    }
+  }
+}

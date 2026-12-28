@@ -1,0 +1,74 @@
+{
+  "_id": "2I1dstBpXnIWDOnB",
+  "_key": "!items!2I1dstBpXnIWDOnB",
+  "name": "Exhilarating Prayer of Grace",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6218000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "9aLEo3o8iIQXM6Ap": {
+        "_id": "9aLEo3o8iIQXM6Ap",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "t57SxUf3": {
+        "_id": "t57SxUf3",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>Exhilarating Prayer of Grace (Dance)</strong></p><p>You lead your audience through a series of stretches and exercises designed to warm the muscles and increase blood circulation.</p><p>Prerequisite: Perform (dance) 4 ranks.</p><p>Cost: Feat or 2nd-level bard spell known.</p><p>Effect: After completing the series of exercises, anyone who observed the performance (including yourself ) gains a circumstance bonus on all Acrobatics checks and to CMD equal to 1/5 of your bard level (minimum +1). This bonus persists for 10 minutes.</p><p>Use: 1 round of bardic performance.</p><p>Action: 3 rounds.</p>"
+    },
+    "tag": "masterpieceExhilaratingPrayerOfGrace",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "9aLEo3o8iIQXM6Ap": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 1
+          },
+          "note": "Action: 3 rounds."
+        }
+      }
+    }
+  }
+}

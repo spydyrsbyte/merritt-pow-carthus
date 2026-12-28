@@ -1,0 +1,104 @@
+{
+  "_id": "7eHYAuBRtjcRNZu5",
+  "_key": "!items!7eHYAuBRtjcRNZu5",
+  "name": "Minor Form (Giant Wasp)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6051000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "DvsIKy3DRC7nAZIz": {
+        "_id": "DvsIKy3DRC7nAZIz",
+        "name": "Take the Minor Form",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "4ZzrMcFddlGvqtiO": {
+        "_id": "4ZzrMcFddlGvqtiO",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "yUdNMAyP": {
+        "_id": "yUdNMAyP",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You gain a +4 bonus on Will saves against mind-affecting affects. This bonus increases to +6 at 8th level and +8 at 15th level.</p>"
+    },
+    "tag": "giantWaspMinorFormGiantWasp",
+    "tags": [
+      "Giant Wasp"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "DvsIKy3DRC7nAZIz": {
+          "spend": {
+            "tag": "shifterAspect",
+            "cost": 1
+          },
+          "group": {
+            "name": "minorForm",
+            "max": "1 + gte(@classLevel, 9) + gte(@classLevel, 14)"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.MZc7rRKszCfve7PI",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "4ZzrMcFddlGvqtiO": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.MZc7rRKszCfve7PI"
+          ]
+        }
+      }
+    }
+  }
+}

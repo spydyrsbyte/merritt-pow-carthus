@@ -1,0 +1,133 @@
+{
+  "_id": "rxg1PfVzKOBbAMky",
+  "_key": "!items!rxg1PfVzKOBbAMky",
+  "name": "Channel Positive Energy",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YzP33doVxi0S7ZHD",
+  "sort": 412000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When a paladin reaches 4th level, she gains the supernatural ability to channel positive energy like a cleric. Using this ability consumes two uses of her lay on hands ability. A paladin uses her level as her effective cleric level when channeling positive energy. This is a Charisma-based ability.</p><p><strong>Spells</strong>: Beginning at 4th level, a paladin gains the ability to cast a small number of divine spells which are drawn from the <u><a href=\"https://www.aonprd.com/Spells.aspx?Class=Paladin\" target=\"_blank\" rel=\"nofollow noopener\">paladin spell list</a></u> presented in Spell Lists. A paladin must choose and prepare her spells in advance.</p><p>To prepare or cast a spell, a paladin must have a Charisma score equal to at least 10 + the spell level. The Difficulty Class for a saving throw against a paladin's spell is 10 + the spell level + the paladin's Charisma modifier.</p><p>Like other spellcasters, a paladin can cast only a certain number of spells of each spell level per day. Her base daily spell allotment is given on Table: Paladin. In addition, she receives bonus spells per day if she has a high Charisma score (see Table: Ability Modifiers and Bonus Spells). When Table: Paladin indicates that the paladin gets 0 spells per day of a given spell level, she gains only the bonus spells she would be entitled to based on her Charisma score for that spell level.</p><p>A paladin must spend 1 hour each day in quiet prayer and meditation to regain her daily allotment of spells. A paladin may prepare and cast any spell on the paladin spell list, provided that she can cast spells of that level, but she must choose which spells to prepare during her daily meditation.</p><p>Through 3rd level, a paladin has no caster level. At 4th level and higher, her caster level is equal to her paladin level – 3.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Paladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "CX2dHvawRfaOxytk": {
+        "_id": "CX2dHvawRfaOxytk",
+        "name": "Heal the Living",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "heal",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2))d6",
+              "types": [
+                "positive"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "30"
+        }
+      },
+      "TeQ4F736Ff03LHsV": {
+        "_id": "TeQ4F736Ff03LHsV",
+        "name": "Harm Undead",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2))d6",
+              "types": [
+                "positive"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "30"
+        }
+      }
+    },
+    "scriptCalls": {
+      "4uJ0Ri7s": {
+        "_id": "4uJ0Ri7s",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "channelPositiveEnergy"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clne4agsw002g03hc3qldv67j"
+    },
+    "merritt-pow": {
+      "use": {
+        "CX2dHvawRfaOxytk": {
+          "spend": {
+            "tag": "layOnHands",
+            "cost": 2
+          }
+        },
+        "TeQ4F736Ff03LHsV": {
+          "spend": {
+            "tag": "layOnHands",
+            "cost": 2
+          }
+        }
+      }
+    }
+  }
+}

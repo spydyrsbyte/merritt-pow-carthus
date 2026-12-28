@@ -1,0 +1,137 @@
+{
+  "_id": "9l6GB5WfyRF00Hic",
+  "_key": "!items!9l6GB5WfyRF00Hic",
+  "name": "Maneuvers (Paladin)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YzP33doVxi0S7ZHD",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A paladin begins her career with knowledge of six martial maneuvers. The disciplines available to her are Steel Blade, Golden Lion, Eternal Guardian, Iron Tortoise, Silver Crane, and either Broken Blade or Piercing Thunder. The paladin's initiation modifier is charisma. See Path of War for how maneuvers work.</p><p>In order for the paladin to recover maneuvers he must draw upon the hope instilled as they crush evil. Whenever a creature the paladin has successfully used Smite Evil on is reduced to 0 or less hit points, they recover a number of maneuvers equal to twice their initiation modifier (minimum 2). Alternately, the paladin  may focus inward and recover a single maneuver as a standard action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Paladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "V7Is1BGNNZnTTHRd": {
+        "_id": "V7Is1BGNNZnTTHRd",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "6MQixTDAbZLHT5GT": {
+        "_id": "6MQixTDAbZLHT5GT",
+        "name": "Recover Maneuvers",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "GETrvgWLuAV7HUE8": {
+        "_id": "GETrvgWLuAV7HUE8",
+        "name": "Choose",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        }
+      }
+    },
+    "scriptCalls": {
+      "655XWFqp": {
+        "_id": "655XWFqp",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      },
+      "pP9Xu5VN": {
+        "_id": "pP9Xu5VN",
+        "name": "Choose",
+        "value": "if (action.name !== \"Choose\") return;\nshared.reject = true;\ngame.modules.get(\"merritt-pow\").api.openChoices(item);",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "tag": "maneuvers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clne4agsw002g03hc3qldv67j"
+    },
+    "merritt-pow": {
+      "use": {
+        "V7Is1BGNNZnTTHRd": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "6MQixTDAbZLHT5GT": {
+          "recover": "max(2, 2 * @initiation)",
+          "note": "When a creature you smote is reduced to 0 or fewer hit points."
+        }
+      },
+      "disciplines": {
+        "list": [
+          "steel-blade",
+          "golden-lion",
+          "eternal-guardian",
+          "iron-tortoise",
+          "silver-crane"
+        ],
+        "choice": [
+          {
+            "count": 1,
+            "options": [
+              "broken-blade",
+              "piercing-thunder"
+            ],
+            "alignment": ""
+          }
+        ]
+      }
+    }
+  }
+}

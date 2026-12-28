@@ -1,0 +1,56 @@
+{
+  "_id": "CLpm84gX668qgTAJ",
+  "_key": "!items!CLpm84gX668qgTAJ",
+  "name": "Ability Boost",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "yQsmMlgSrqaOfzX6",
+  "sort": 202000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>As a dragon disciple gains levels in this prestige class, his ability scores increase as noted on Table: Dragon Disciple. These increases stack and are gained as if through level advancement.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Dragon Disciple"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "lyAKSeHP": {
+        "_id": "lyAKSeHP",
+        "formula": "2 * gte(@class.unlevel, 2) + 2 * gte(@class.unlevel, 4)",
+        "target": "str",
+        "type": "untyped"
+      },
+      "rGwLmuZa": {
+        "_id": "rGwLmuZa",
+        "formula": "2 * gte(@class.unlevel, 6)",
+        "target": "con",
+        "type": "untyped"
+      },
+      "aRs74soW": {
+        "_id": "aRs74soW",
+        "formula": "2 * gte(@class.unlevel, 8)",
+        "target": "int",
+        "type": "untyped"
+      }
+    },
+    "tag": "abilityBoost"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ar0fh0e9p3j6inp6n0r7z"
+    }
+  }
+}

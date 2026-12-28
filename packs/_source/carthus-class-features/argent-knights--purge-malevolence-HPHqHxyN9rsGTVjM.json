@@ -1,0 +1,73 @@
+{
+  "_id": "HPHqHxyN9rsGTVjM",
+  "_key": "!items!HPHqHxyN9rsGTVjM",
+  "name": "Purge Malevolence",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "cGgitRncLynPOwCb",
+  "sort": 404000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, an Argent Knight can attempt to dispel an ongoing spell effect from the necromancy school or one with the death or evil descriptor as part of a melee attack against a creature or object. The Argent Knight must declare the attempt before making the attack, and if he misses, the attempt is wasted. If the attack hits, eligible effects on the target are subject to a targeted <em>dispel magic</em> effect (caster level equal to the Argent Knight's total character level). He can use this ability on any melee attack, but only once per round.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Argent Knights"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "lxonuYxynFYLFsKf": {
+        "_id": "lxonuYxynFYLFsKf",
+        "name": "Dispel on a Hit",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "creature or object hit"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "TSw6aqHk": {
+        "_id": "TSw6aqHk",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "purgeMalevolence"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5h6y7m11ts3j6iqogon52n"
+    },
+    "merritt-pow": {
+      "use": {
+        "lxonuYxynFYLFsKf": {
+          "note": "Dispel check: [[1d20 + @attributes.hd.total]] against 11 + the caster level of the effect."
+        }
+      }
+    }
+  }
+}

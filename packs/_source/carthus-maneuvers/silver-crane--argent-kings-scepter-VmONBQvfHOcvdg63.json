@@ -1,0 +1,107 @@
+{
+  "_id": "VmONBQvfHOcvdg63",
+  "_key": "!items!VmONBQvfHOcvdg63",
+  "name": "Argent King’s Scepter",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "RRMUr5RTzpArVc2n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "silver-crane",
+    "level": 5,
+    "prerequisite": 2,
+    "descriptors": [
+      "Good"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Silver Crane (Strike) [Good]</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Prerequisites</strong> Two Silver Crane maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>The initiator of this strike holds his weapon aloft briefly, allowing it to fill with holy wrath before striking the blazing weapon down with righteous finality. This strike inflicts an additional 8d6 sacred damage which increases by 2d6 at 14th level and every 3 levels after. If your attack hits you heal an amount equal to the sacred damage you dealt and gain a +2 sacred bonus to ac until the start of your next turn.</p><p>At 16th level the sacred bonus to ac increases to +4</p>",
+      "summary": "Make a successful melee attack, inflicts an additional 12d6 points of damage, heals initiator 60 points of damage."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((8 + 2 * max(0, 1 + floor((@initiator.level - 14) / 3))))d6",
+      "damageTypes": [
+        "sacred"
+      ],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "qYMFNPPh": {
+        "name": "Argent King’s Scepter, until the start of your turn",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Argent King’s Scepter",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "changes": {
+              "TI4tMuzk": {
+                "_id": "TI4tMuzk",
+                "formula": "2+2*gte(@initiator, 16)",
+                "target": "ac",
+                "type": "sacred"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "PAbgcMIG": {
+        "text": "You heal as much as the sacred damage dealt.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6nqehv00t403hcn39lgsgi"
+    },
+    "merritt-pow": {}
+  }
+}

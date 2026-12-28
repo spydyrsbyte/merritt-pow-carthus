@@ -1,0 +1,77 @@
+{
+  "_id": "qPxQxUFVjAjTJvzl",
+  "_key": "!items!qPxQxUFVjAjTJvzl",
+  "name": "Maneuvers (Steel Valkyr)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xAx1Tl0vYv9oqDMj",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "vADwjxDi9gbSaYz6": {
+        "_id": "vADwjxDi9gbSaYz6",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "EAkSNcjj": {
+        "_id": "EAkSNcjj",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "maneuvers",
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Maneuvers</strong></p><p>A steel valkyr begins his career with knowledge of three martial maneuvers. The disciplines available to him are Iron Blade, Brutal Crocodile, Golden Lion, Leaden Hyena, and Primal Fury.</p><p>Once the steel valkyr knows a maneuver, he must ready it before he can use it (see Maneuvers Readied, below). A maneuver usable by a steel valkyr is considered an extraordinary ability unless otherwise noted in it or its discipline's description. A steel valkyr's maneuvers are not affected by spell resistance, and he does not provoke attacks of opportunity when he initiates one.</p><p>The steel valkyr learns additional maneuvers at higher levels, as indicated on Table: 6th Level Initiators. The maximum level of maneuvers gained through steel valkyr levels is limited by those listed in that table as well, although this restriction does not apply to maneuvers added to his maneuvers known through other methods, such as prestige classes or the Advanced Study feat. A steel valkyr must meet a maneuver's prerequisite to learn it.</p><p>Upon reaching 4th level, and at every even numbered initiator level thereafter (6th, 8th, 10th, and so on), the steel valkyr can choose to learn a new maneuver in place of one he already knows. In effect, he loses the old maneuver in exchange for the new one. He can choose a new maneuver of any level he likes, as long as he observes the restriction on the highest-level maneuvers he knows; the steel valkyr need not replace the old maneuver with a maneuver of the same level. He can swap only a single maneuver at any given level.</p><p>A steel valkyr's initiation modifier is Charisma, and each steel valkyr level is counted as a full initiator level.</p><p><strong>Maneuvers Readied</strong></p><p>A steel valkyr can ready all three of his maneuvers known at 1st level, and as he advances in level and learns more maneuvers, he is able to ready more, but must still choose which maneuvers to ready. A steel valkyr must always ready his maximum number of maneuvers readied. He readies his maneuvers by practicing weapon drills or practicing his songs for ten minutes. The maneuvers he chooses remain readied until he decides to practice again and change them. The steel valkyr does not need to sleep or rest for any long period of time in order to ready his maneuvers; any time he spends ten minutes meditating, he can change his readied maneuvers.</p><p>A steel valkyr begins an encounter with all his readied maneuvers unexpended, regardless of how many times he might have already used them since he chose them. When he initiates a maneuver, he expends it for the current encounter, so each of his readied maneuvers can be used once per encounter (unless he recovers them, as described below).</p><p>In order for the steel valkyr to recover maneuvers, he must perform a gambit. Alternately, the steel valkyr may channel the power of the primal song to recover a single maneuver as a standard action.</p><p><em>This ability replaces spellcasting</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "disciplines": {
+        "list": [
+          "steel-blade",
+          "brutal-crocodile",
+          "golden-lion",
+          "leaden-hyena",
+          "primal-fury"
+        ]
+      },
+      "use": {
+        "vADwjxDi9gbSaYz6": {
+          "recover": 1,
+          "recoverOnly": true
+        }
+      }
+    }
+  }
+}

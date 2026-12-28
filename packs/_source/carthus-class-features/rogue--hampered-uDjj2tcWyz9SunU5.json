@@ -1,0 +1,77 @@
+{
+  "_id": "uDjj2tcWyz9SunU5",
+  "_key": "!items!uDjj2tcWyz9SunU5",
+  "name": "Hampered",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xz4ermcQZGwBQSLT",
+  "sort": 6010000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Rogue"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "5tRpGNjXFF49LeIB": {
+        "_id": "5tRpGNjXFF49LeIB",
+        "name": "Debilitate the Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "creature that took sneak attack damage"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Q3lybAps": {
+        "_id": "Q3lybAps",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>All of the target’s speeds are reduced by half (to a minimum of 5 feet). In addition, the target cannot take a 5-foot step.</p>"
+    },
+    "tag": "hampered"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "5tRpGNjXFF49LeIB": {
+          "to": "target",
+          "replaces": [],
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.lmeDJDEOgp9ckaAE",
+              "unique": true
+            }
+          ],
+          "note": "A creature has one of these penalties at a time; more sneak attacks add 1 round."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "_id": "1HWvnkR5vnnx0xd0",
+  "_key": "!items!1HWvnkR5vnnx0xd0",
+  "name": "Eldritch Smite (Electricity)",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "m6i24JvEk183hRMb",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "tag": "eldritchSmiteElectricityBuff",
+    "description": {
+      "value": "<p>Extra damage from a burned spell.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "smite": {
+          "always": true,
+          "quiet": true,
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "dice": {
+            "count": "@item.level",
+            "size": "1",
+            "bonus": "@item.level"
+          },
+          "damageTypes": [
+            "electric"
+          ]
+        }
+      }
+    }
+  }
+}

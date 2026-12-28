@@ -1,0 +1,127 @@
+{
+  "_id": "JHdHT3HBpSWtrfic",
+  "_key": "!items!JHdHT3HBpSWtrfic",
+  "name": "Red Zephyr’s Fleetness",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "LAI6FJUwoPt7CChb",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "scarlet-throne",
+    "level": 4,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Scarlet Throne (Boost)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> One round</p>\n<hr>\n<p>The combat focus of a Scarlet Throne disciple lends itself to the analogy of the coiled spring; when necessary, the spring can rapidly unfold and launch with incredible celerity. With this principle adapted to the royal court of battle, the disciple may launch himself with alacrity across the field. The disciple may add 20 ft. to his base speed until his next turn, and his opponents suffer a 20% miss chance when attacking him due to his incredible speed.</p><p>These bonuses Increase to 30 feet and 33% miss chance at Initiator Level 12 and 40 feet and 50% miss chance at Initiator Level 16.</p>",
+      "summary": "Add +20 ft. to your movement for the round and 20% miss chance on incoming attacks."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "NYFe4ePDAX1FN76J": {
+        "_id": "NYFe4ePDAX1FN76J",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "RCOYAvAP": {
+        "name": "Red Zephyr’s Fleetness, until the start of your turn",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Red Zephyr’s Fleetness",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "changes": {
+              "RZtLZTWU": {
+                "_id": "RZtLZTWU",
+                "formula": "20+10*gte(@initiator, 12)+10*gte(@initiator, 16)",
+                "target": "landSpeed",
+                "type": "untyped"
+              }
+            },
+            "contextNotes": {
+              "e0GtlmYV": {
+                "target": "ac",
+                "text": "[[20+13*gte(@initiator,12)+17*gte(@initiator,16)]]% miss chance"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6me1zv00gk03hcijwv9gii"
+    },
+    "merritt-pow": {}
+  }
+}

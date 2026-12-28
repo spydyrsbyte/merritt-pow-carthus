@@ -1,0 +1,95 @@
+{
+  "_id": "FUU1javBzAFMpw7r",
+  "_key": "!items!FUU1javBzAFMpw7r",
+  "name": "Slip Bonds",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "AWWWuHSaaTrW4SAq",
+  "sort": 6025000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "N8MdIgFS3NjcSSM7": {
+        "target": "skill.escapeArtist",
+        "text": "While implanted with this trick, the subject gains a +2 circumstance bonus on Escape Artist checks."
+      }
+    },
+    "actions": {
+      "fz6qLjyrlNtCIZVH": {
+        "_id": "fz6qLjyrlNtCIZVH",
+        "name": "Implant",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one willing creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "u7klWFOMZ2LEgSRp": {
+        "_id": "u7klWFOMZ2LEgSRp",
+        "name": "Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the subject of the trick"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Nx9OANbk": {
+        "_id": "Nx9OANbk",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>While implanted with this trick, the subject gains a +2 circumstance bonus on Escape Artist checks. If the subject becomes grappled, pinned, shackled, or otherwise personally restrained, the mesmerist can trigger the trick and cause the subject to become incorporeal just long enough to slip her bonds (unless they can otherwise restrain an incorporeal creature). This effect doesn’t last long enough for the subject to move through walls or other barriers. If the mesmerist is 12th level, the subject remains incorporeal until the beginning of the mesmerist’s next turn.</p>"
+    },
+    "tag": "mesmeristTricksSlipBonds",
+    "tags": [
+      "Mesmerist Tricks"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "fz6qLjyrlNtCIZVH": {
+          "spend": {
+            "tag": "mesmeristTricks",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

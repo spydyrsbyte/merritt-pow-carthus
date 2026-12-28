@@ -1,0 +1,180 @@
+{
+  "_id": "HMwu2h0vIaZLJepk",
+  "_key": "!items!HMwu2h0vIaZLJepk",
+  "name": "Quicksilver Wave",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "dfBTfzAPdxUxdrFh",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "mithral-current",
+    "level": 6,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Mithral Current (Strike)</p>\n<p><strong>Level</strong> 6</p>\n<p><strong>Prerequisites</strong> Two Mithral Current maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack or close (25 ft. + 5 ft./2 levels)</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>A wave of silver energy leaps from your blade to slash at a distant foe. Make a melee attack. If it hits, it deals weapon damage as normal plus an additional 5d10 damage. This damage improves by 1d10 at 15th and 18th level. </p><p><strong>Iaijutsu</strong>: You may make this strike against a creature within twice your close range instead, even if they’re not within your reach. This attack is still treated as a melee attack. A creature struck must succeed on a Will save or become dazzled and vulnerable to silver until the end of your next turn. Additionally, if you hit you may make a Trip or Bull Rush against the target as a free action. You may use your ranks in Perform(Dance) instead of your base attack bonus to calculate your CMB, this combat maneuver attempt does not provoke attacks of opportunity and you gain a +5 competence bonus to your CMB check, +1 for every 3 Initiator Levels you have beyond 12.</p><p>At Initiator Level 16, a creature you successfully trip or bull rush are additionally Off-Guard until the end of your next turn.</p>",
+      "summary": "Your melee attack deals bonus damage. If you drew your weapon as part of this strike, you can make this attack against a creature within close range, your target must make a Will save or become vulnerable to silver, and you can trip them with a bonus on your CMB check equal to your initiation modifier."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(5+gte(@initiator.level, 15)+gte(@initiator.level, 18))d10",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "iaijutsu: negates dazzled and vulnerability to silver"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "AUmvBQJ0": {
+        "name": "Vulnerable to silver",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Vulnerable to silver",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnEnd"
+            },
+            "description": {
+              "value": "<p>Takes 50% more damage from silver weapons.</p>"
+            }
+          },
+          "flags": {}
+        }
+      },
+      "OFhKAY8O": {
+        "name": "Dazzled, until the end of the next turn",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Dazzled (Quicksilver Wave)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnEnd"
+            },
+            "conditions": [
+              "dazzled"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "bRncdO8c": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Quicksilver Wave)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "DpRjckBF": {
+        "name": "Off-Guard",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Off-Guard",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnEnd"
+            },
+            "description": {
+              "value": "<p>Off-Guard.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "dNcfBJgd": {
+        "text": "Iaijutsu: free trip or bull rush [[1d20+@skills.perform.rank+@abilities.str.mod+5+max(0,floor((@initiator.level-12)/3))]].",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvlns0i043j03hcayvz5bpi"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "7VaB8EuW": {
+          "any": true,
+          "label": "Iaijutsu",
+          "attack": "0",
+          "note": "reaches twice close range"
+        }
+      }
+    }
+  }
+}

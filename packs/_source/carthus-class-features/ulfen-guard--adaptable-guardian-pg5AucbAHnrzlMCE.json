@@ -1,0 +1,103 @@
+{
+  "_id": "pg5AucbAHnrzlMCE",
+  "_key": "!items!pg5AucbAHnrzlMCE",
+  "name": "Adaptable Guardian",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "mCg4EcAnknyrUORL",
+  "sort": 403000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 4th level, the Ulfen Guard can change her chosen ally during a rage as a move action. At 8th level, the Ulfen Guard can change her chosen ally as a swift action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Ulfen Guard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "93NOcJXFMSrCD0fO": {
+        "_id": "93NOcJXFMSrCD0fO",
+        "name": "Change the Chosen Ally",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "P7s44Z2t1xg9fpbs": {
+        "_id": "P7s44Z2t1xg9fpbs",
+        "name": "Change the Chosen Ally (swift)",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "one ally"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "FxGefbcg": {
+        "_id": "FxGefbcg",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "adaptableGuardian"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5nuual09vi3j6intxspytg"
+    },
+    "merritt-pow": {
+      "use": {
+        "93NOcJXFMSrCD0fO": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Mkp71Rnc0CeVVA4a",
+              "unique": true
+            }
+          ]
+        },
+        "P7s44Z2t1xg9fpbs": {
+          "level": 8,
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Mkp71Rnc0CeVVA4a",
+              "unique": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

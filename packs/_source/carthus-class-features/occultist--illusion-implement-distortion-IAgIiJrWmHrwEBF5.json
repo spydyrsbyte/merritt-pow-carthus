@@ -1,0 +1,73 @@
+{
+  "_id": "IAgIiJrWmHrwEBF5",
+  "_key": "!items!IAgIiJrWmHrwEBF5",
+  "name": "Distortion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6052000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ZAmOY73wtSsAYUFR": {
+        "_id": "ZAmOY73wtSsAYUFR",
+        "name": "Distortion",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "LGRgtCAw": {
+        "_id": "LGRgtCAw",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>The implement allows its bearer to distort his form and location, protecting him from harm. As a standard action, the bearer can gain a concealment miss chance equal to 5% for every point of mental focus invested in the implement (to a maximum of 5% + 5% for every 2 occultist levels you possess) until the next time the bearer makes an attack. If this miss chance reaches 50%, it doesn’t increase further, but the bearer gains all the benefits of invisibility. Creatures with see invisibility, true seeing, or similar abilities ignore the miss chance from this ability.</p>"
+    },
+    "tag": "illusionImplementDistortion",
+    "tags": [
+      "Illusion Implement"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ZAmOY73wtSsAYUFR": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

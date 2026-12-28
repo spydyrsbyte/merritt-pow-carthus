@@ -1,0 +1,85 @@
+{
+  "_id": "ydG8DfzXj2EHslyx",
+  "_key": "!items!ydG8DfzXj2EHslyx",
+  "name": "Rain of Stars",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6348000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "g8UiwetT7hqlzoSu": {
+        "_id": "g8UiwetT7hqlzoSu",
+        "name": "Rain of Stars",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "tAJJYtpI": {
+        "_id": "tAJJYtpI",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>As a standard action, A Fuuma ninja can spend a Ki point to launch a barrage of shurikens in a 30 ft. cone against each creature caught in the area of effect. She must make a separate attack roll using her highest base attack bonus against each target’s AC. The ninja must be at least 12th level and have a Flurry of Stars trick to select this trick.</p>"
+    },
+    "tag": "fuumaClanTheShootingStarClanRainOfStars",
+    "tags": [
+      "Clan",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "g8UiwetT7hqlzoSu": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 12,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.qIQ33vG7agh2382U"
+        ],
+        "not": []
+      }
+    }
+  }
+}

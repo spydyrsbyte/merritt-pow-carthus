@@ -1,0 +1,75 @@
+{
+  "_id": "HbUnwMajTnEXt8AX",
+  "_key": "!items!HbUnwMajTnEXt8AX",
+  "name": "Smiting Spell",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "j4HBBWvpcmAILge1",
+  "sort": 405000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 4th level, the silver pyromancer can simulate a paladin's smite evil class ability, but with a single spell. In order to use this ability, the silver pyromancer must spend a swift action that does not provoke to brandish a holy symbol of the Silver Flame in the same turn that he casts a spell. Unless the spell does not require somatic components, this means that the silver pyromancer cannot be wielding anything else, including metamagic rods. Every evil creature targeted by the spell is at a -4 to any appropriate saving throw and the silver pyromancer gains a +8 sacred bonus to any caster level check needed to overcome the spell resistance of any evil creature targeted or overcome any effect created by an evil creature. Lastly, any immunity or resistance that a targeted evil creature(s) has is bypassed.</p><p>This ability can be used once per day. Use of this class ability that results in death of good aligned individuals, regardless of whether the silver pyromancer was aware of their alignment or not, immediately causes a severe violation of the silver pyromancer's code of conduct. This is the one exception about <em>knowingly</em> committing an evil act that binds silver pyromancer tighter than paladins.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Silver Pyromancer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "YvwNMyj0iEIZVe3Y": {
+        "_id": "YvwNMyj0iEIZVe3Y",
+        "name": "Smite with a Spell",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "OHhlztAF": {
+        "_id": "OHhlztAF",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "smitingSpell"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cm0942l2500vz3j6iel7i2qlg"
+    },
+    "merritt-pow": {
+      "use": {
+        "YvwNMyj0iEIZVe3Y": {
+          "note": "Evil targets: -4 on the save, +8 sacred on your caster level checks, their immunities and resistances are bypassed."
+        }
+      }
+    }
+  }
+}

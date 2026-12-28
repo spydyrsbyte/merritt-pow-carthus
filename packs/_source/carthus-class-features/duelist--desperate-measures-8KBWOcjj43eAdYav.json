@@ -1,0 +1,56 @@
+{
+  "_id": "8KBWOcjj43eAdYav",
+  "_key": "!items!8KBWOcjj43eAdYav",
+  "name": "Desperate Measures",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "noNI8Ht0IhBkH9sg",
+  "sort": 812000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 8th level, whenever the duelist has no cards in hand, he gains a +2 luck bonus to attack and damage rolls. </p><table><tr><th><p>Feat</p></th><th><p>Effect</p></th></tr><tr><td><p>Card Play</p></td><td><p>You no longer have readied maneuvers, instead gaining The Deck feature of the gambler. You start combat with 2 cards in hand. At 5th level and every 5 levels after you gain a special card. This feat must be taken at 1st level. <br>Special: If you possess the gambler class and another initiator class you may take this feat after 1st level and you instead add all known maneuvers from the other class to your Deck.</p></td></tr><tr><td><p>Custom Cards</p></td><td><p>Any activatable items you possess are added to your deck. They cant be activated normally but they may be activated 1 step faster when their card is played (standard to move, etc)</p></td></tr><tr><td><p>Extra Special Card</p></td><td><p>Gain two additional Special Cards</p></td></tr><tr><td><p>Ramp Up (MDB)</p></td><td><p>Playing cards costs an amount of mana equal to half their maneuver level (min 1). You start with 1 mana per turn and gain 1 mana per turn every round of combat.</p></td></tr><tr><td><p>Tight Hand (MDB)</p></td><td><p>Your max hand size is 3. If you would draw more than that you instead draw until you have 3 cards in hand.</p></td></tr><tr><th><p>Traits</p></th><th><p>Effect</p></th></tr><tr><td><p>Two Headed Giant </p></td><td><p>You may combine your deck with the deck of any other character who also possesses this trait.</p></td></tr></table>"
+    },
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "desperateMeasures"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "ql573f6h"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "desperate": {
+          "label": "Desperate Measures (no cards in hand)",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "when": {
+            "formula": "eq(@held, 0)",
+            "text": "no cards in hand"
+          },
+          "type": "luck",
+          "attack": "2",
+          "damage": "2",
+          "checked": true
+        }
+      }
+    }
+  }
+}

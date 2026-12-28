@@ -1,0 +1,79 @@
+{
+  "_id": "hezjg4dB73X0V1l7",
+  "_key": "!items!hezjg4dB73X0V1l7",
+  "name": "Enlightened Tutor",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sGKPJwJyVlhybuAE",
+  "sort": 6035000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "aAiiWf9MOJc8FcsO": {
+        "_id": "aAiiWf9MOJc8FcsO",
+        "name": "Rush",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "BCJAr7KI": {
+        "_id": "BCJAr7KI",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When you initiate this rush, you may search your deck for an unexpended maneuver and add it to your hand. You must be 5th level to add this card to your deck.</p>"
+    },
+    "tag": "cardEnlightenedTutor",
+    "tags": [
+      "Professional Gambler",
+      "Special Card"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "aAiiWf9MOJc8FcsO": {
+          "note": "Search the deck for a maneuver and add it to the hand."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 5,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

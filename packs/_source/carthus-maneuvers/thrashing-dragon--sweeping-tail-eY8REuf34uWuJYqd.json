@@ -1,0 +1,125 @@
+{
+  "_id": "eY8REuf34uWuJYqd",
+  "_key": "!items!eY8REuf34uWuJYqd",
+  "name": "Sweeping Tail",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "4BV7xvwmF6uHdckQ",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "thrashing-dragon",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Thrashing Dragon (Strike)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>Within his battle dance, the disciple dips low and sweeps his leg out to knock an opponent down. The disciple makes a trip attempt. This trip attempt does not provoke an attack of opportunity and you gain a +4 insight bonus to the attempt. A creature successfully tripped takes 2d6 damage + your Initiator Modifier from the fall. The insight bonus to attack and the damage increases by +1 and +1d6 respectively at 8th level and every 4 levels after.</p>",
+      "summary": "Make a trip attack against a foe with a +4 bonus to the attempt., inflicts 2d6 + initiation modifier damage."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "KDomUs479PvbFD2d": {
+        "_id": "KDomUs479PvbFD2d",
+        "name": "Initiate",
+        "activation": {
+          "type": "standard",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 2
+          }
+        },
+        "actionType": "mcman",
+        "maneuverType": "trip",
+        "attackBonus": "(4 + max(0, 1 + floor((@initiator.level - 8) / 4)))",
+        "damage": {
+          "parts": [
+            {
+              "formula": "((2 + max(0, 1 + floor((@initiator.level - 8) / 4))))d6+@initiator.mod",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "S0Rj4vle": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Sweeping Tail)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6qnvkg019803hcdnm29nh5"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "_id": "1Qird1YRZALK9dJC",
+  "_key": "!items!1Qird1YRZALK9dJC",
+  "name": "Call to Arms",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kjopeJOrZmEvHxga",
+  "sort": 510000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 5th level, a Skyseeker grows so attuned with the spirits of his ancestors that he can channel them into the physical world to battle his enemies. Once per day as a full-round action, he can summon up to 1d4+1 ghostly dwarven allies, who must appear within 60 feet of the Skyseeker. These dwarves function exactly as an ally produced by the spell <em>spiritual ally</em> (caster level equal to Skyseeker’s character level), except that they always appear as dwarves wielding warhammers and they share the Skyseeker’s favored enemy and favored terrain bonuses (if any). On subsequent turns the Skyseeker can direct a single dwarven ally to move as a swift action, or he can direct multiple allies to move simultaneously as a move action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Skyseeker Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "mhDsQ6xwC6vLJBVU": {
+        "_id": "mhDsQ6xwC6vLJBVU",
+        "name": "Summon Dwarven Allies",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d4 + 1",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "IDkZ0kic": {
+        "_id": "IDkZ0kic",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "callToArms"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "si66ietd"
+    },
+    "merritt-pow": {
+      "use": {
+        "mhDsQ6xwC6vLJBVU": {
+          "note": "The number of spiritual allies; caster level [[@attributes.hd.total]]."
+        }
+      }
+    }
+  }
+}

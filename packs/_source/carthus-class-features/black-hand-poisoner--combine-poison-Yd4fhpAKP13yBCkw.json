@@ -1,0 +1,76 @@
+{
+  "_id": "Yd4fhpAKP13yBCkw",
+  "_key": "!items!Yd4fhpAKP13yBCkw",
+  "name": "Combine Poison",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "zLcRhE8q0qvDteuD",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Black Hand Poisoner"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "bWWFS4N3dr5wPbRk": {
+        "_id": "bWWFS4N3dr5wPbRk",
+        "name": "Combine Two Poisons",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "P6ACCRLb": {
+        "_id": "P6ACCRLb",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>A black hand poisoner can combine two different poisons without reducing their efficacy, applying them to the same weapon, object, or trap. A creature exposed to the poisons must save against both.</p>"
+    },
+    "tag": "combinePoison",
+    "tags": [
+      "Quick Poisoning"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "bWWFS4N3dr5wPbRk": {
+          "spend": {
+            "tag": "toxicTrick",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "_id": "f1YI5c0aSptKIn7d",
+  "_key": "!items!f1YI5c0aSptKIn7d",
+  "name": "Chilling Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6073000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "Tn8hl6vWJEVFXDXe": {
+        "target": "fort",
+        "text": "Chilling Infusion: Burn 3 Associated Blasts blizzard, cold, ice Saving Throw Fortitude negates Your kinetic blast chills your foes to the bone, making their movements sluggish."
+      }
+    },
+    "actions": {
+      "c3k6gQDJ3hFMERTG": {
+        "_id": "c3k6gQDJ3hFMERTG",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Fortitude negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "mDqMhIql": {
+        "_id": "mDqMhIql",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> water;<strong> Type</strong> substance infusion; <strong>Level</strong> 5; <strong>Burn</strong> 3<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.oUfXiYRD49xjMyS4]{blizzard}, @UUID[Compendium.pf1.class-abilities.Item.nCYMi6znklN57vCz]{cold}, @UUID[Compendium.pf1.class-abilities.Item.RgvLW5oLts22HjSv]{ice}<br><strong>Saving Throw</strong> Fortitude negates</p><hr><p>Your kinetic blast chills your foes to the bone, making their movements sluggish. Whenever an infused blast deals cold damage to a foe, that foe is staggered for 1 round.</p>"
+    },
+    "tag": "infusionChillingInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "c3k6gQDJ3hFMERTG": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "3",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.W1NfUZmI0OyVFGs5"
+        ],
+        "not": []
+      }
+    }
+  }
+}

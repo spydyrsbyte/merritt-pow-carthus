@@ -1,0 +1,111 @@
+{
+  "_id": "q1FGZzWbgb64rGJw",
+  "_key": "!items!q1FGZzWbgb64rGJw",
+  "name": "Disciple of Torment",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BZCAbL8cUPY7KqOX",
+  "sort": 6018000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Pain Taster"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "chBSbb8cOKuaOYym": {
+        "_id": "chBSbb8cOKuaOYym",
+        "name": "Perform the Routine",
+        "sort": 0,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      },
+      "umoVXkSBGIXhfeI6": {
+        "_id": "umoVXkSBGIXhfeI6",
+        "name": "Perform as the Second Routine",
+        "sort": 100000,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "vCmnyEFJ": {
+        "_id": "vCmnyEFJ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>By spending an hour eating dirt, rocks, and other indigestible matter, the pain taster gains a +2 enhancement bonus to Constitution for 24 hours. The initial torture session for this routine involves slicing open the abdominal cavity with a blade, and then sewing up the wound.</p>"
+    },
+    "tag": "discipleOfTorment"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "chBSbb8cOKuaOYym": {
+          "group": {
+            "name": "painRoutine"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.abvnXg0E22z1sFQz",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "umoVXkSBGIXhfeI6": {
+          "level": 5,
+          "group": {
+            "name": "painRoutineSecond"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.Qv5tq8Fg0bjgLyVO",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "_id": "G9TSRvOT0nvJwfRB",
+  "_key": "!items!G9TSRvOT0nvJwfRB",
+  "name": "Draconic Mutagen (Green)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xE4piX3bMOUAU1w3",
+  "sort": 6025000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Master Chymist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "eres": [
+      {
+        "formula": "20 * min(1, @dFlags.mutagenicForm.on)",
+        "types": [
+          "acid"
+        ]
+      }
+    ],
+    "actions": {
+      "ArSuribYPVh7goF9": {
+        "_id": "ArSuribYPVh7goF9",
+        "name": "Breath Weapon",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + @class.unlevel + @abilities.int.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "8d8",
+              "types": [
+                "acid"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "cone",
+          "size": "30"
+        }
+      }
+    },
+    "scriptCalls": {
+      "0VH6CoGq": {
+        "_id": "0VH6CoGq",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When the chymist assumes her mutagenic form, she gains dragon-like features—scaly skin, reptilian eyes, and so on, resembling a half-dragon. The chymist chooses one dragon type (see the draconic bloodline) when selecting this advanced mutagen; once selected, this choice cannot be changed and determines her draconic resistances and breath weapon type. The chymist gains resistance 20 to the dragon's energy type. The chymist's breath weapon deals 8d8 points of energy damage (Reflex half, DC 10 + the chymist's class level + the chymist's Intelligence modifier); she may use her breath weapon once per transformation into her mutagenic form. The character must have an effective alchemist level (alchemist level plus master chymist levels) of at least 16, must know the form of the dragon I extract, and must have the feral mutagen discovery or advanced mutagen to select this ability.</p>"
+    },
+    "tag": "draconicMutagenGreen",
+    "tags": [
+      "Draconic Mutagen",
+      "Advanced Mutagen"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ArSuribYPVh7goF9": {
+          "when": {
+            "formula": "@dFlags.mutagenicForm.on",
+            "text": "The mutagenic form is needed."
+          },
+          "note": "Once for each transformation."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "_id": "LJoUWZau7RXguJPo",
+  "_key": "!items!LJoUWZau7RXguJPo",
+  "name": "Knockout",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "WeAQpkEmQFS44gzb",
+  "sort": 415000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 4th level, once per day a brawler can unleash a devastating attack that can instantly knock a target unconscious. She must announce this intent before making her attack roll. If the brawler hits and the target takes damage from the blow, the target must succeed at a Fortitude saving throw (DC = 10 + 1/2 the brawler’s level + the higher of the brawler’s Strength or Dexterity modifier) or fall unconscious for 1d6 rounds. Each round on its turn, the unconscious target may attempt a new saving throw to end the effect as a fullround action that does not provoke attacks of opportunity. Creatures immune to critical hits or nonlethal damage are immune to this ability. At 10th level, the brawler may use this ability twice per day; at 16th level, she may use it three times per day.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Brawler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "ex",
+    "actions": {
+      "bxv7gj0jlxl4mzsv": {
+        "_id": "bxv7gj0jlxl4mzsv",
+        "actionType": "save",
+        "activation": {
+          "type": "attack",
+          "unchained": {
+            "type": "attack"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "1d6"
+        },
+        "name": null,
+        "range": {
+          "units": "touch"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + max(@abilities.dex.mod, @abilities.str.mod)",
+          "description": "Fortitude negates unconscious",
+          "type": "fort"
+        },
+        "sort": 0,
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "1 + if(gte(@class.unlevel, 10), 1) + if(gte(@class.unlevel, 16), 1)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "knockout",
+    "tags": [
+      "Brawler Art"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8khccs0db33j6igi8sga3o"
+    }
+  }
+}

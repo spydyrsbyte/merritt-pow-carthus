@@ -1,0 +1,79 @@
+{
+  "_id": "wJP0GYIdEwUhGS1U",
+  "_key": "!items!wJP0GYIdEwUhGS1U",
+  "name": "Hobbling Strikes",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "oK2g3FNmZFFCz79m",
+  "sort": 6037000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Blacksmith"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "mRopniMvoQYIiDR0": {
+        "_id": "mRopniMvoQYIiDR0",
+        "name": "Hobble the Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "creature damaged by Thunderous Blows"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "79LxfYzk": {
+        "_id": "79LxfYzk",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Whenever the blacksmith successfully deals damage to a creature with thunderous blows, the creature’s base speed is lowered by 5 ft. + 5 ft. per 5 class levels the blacksmith possesses; this ability cannot lower a target’s speed below 5 ft. This penalty lasts for one round plust one additional round at 5th level and every 5 levels thereafter.</p>"
+    },
+    "tag": "insightHobblingStrikes",
+    "tags": [
+      "Smithing Insights"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "mRopniMvoQYIiDR0": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.aDIHh43Wf0ZfxDLR",
+              "level": "@classLevel",
+              "duration": "1 + floor(@classLevel / 5)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

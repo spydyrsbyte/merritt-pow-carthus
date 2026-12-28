@@ -1,0 +1,104 @@
+{
+  "_id": "t86lfp85XpLdYRdy",
+  "_key": "!items!t86lfp85XpLdYRdy",
+  "name": "Accurate Stance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fYWWWnNwlAdF74Zo",
+  "sort": 6009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "nUDIhsio6aESehRh": {
+        "_id": "nUDIhsio6aESehRh",
+        "name": "Enter the Stance",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "hTFjfVPhaZ4O6OUf": {
+        "_id": "hTFjfVPhaZ4O6OUf",
+        "name": "End",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "OEv3HvB7": {
+        "_id": "OEv3HvB7",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The barbarian can focus her strikes. She gains a +1 competence bonus on melee attack rolls and thrown weapon attack rolls. This bonus increases by 1 for every 4 levels the barbarian has. This is a stance rage power.</p>"
+    },
+    "tag": "ragePowersAccurateStance",
+    "tags": [
+      "Rage Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "nUDIhsio6aESehRh": {
+          "needs": {
+            "tag": "inspiredRage",
+            "name": "Inspired Rage"
+          },
+          "group": {
+            "name": "rageStance"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.s351gYdgQau1FL8U",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "hTFjfVPhaZ4O6OUf": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.s351gYdgQau1FL8U"
+          ]
+        }
+      }
+    }
+  }
+}

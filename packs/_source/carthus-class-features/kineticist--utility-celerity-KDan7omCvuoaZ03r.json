@@ -1,0 +1,114 @@
+{
+  "_id": "KDan7omCvuoaZ03r",
+  "_key": "!items!KDan7omCvuoaZ03r",
+  "name": "Celerity",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EmhExrN5fVC6lq5a",
+  "sort": 6277000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "description": {
+      "value": "<p><strong>Element</strong> air; <strong>Type</strong> utility (Sp); <strong>Level</strong> 3; <strong>Burn</strong> 0</p><hr><p>You can galvanize the flow of electricity within your allies to enhance their speed. This acts as @UUID[Compendium.pf1.spells.s9amdo5398alb5p0]{Haste} except it lasts for 1 round.</p><p>You can accept 1 point of burn to increase the duration to 1 round per kineticist level you possess.</p>"
+    },
+    "actions": {
+      "gOtWDSw1qkLJDxAZ": {
+        "_id": "gOtWDSw1qkLJDxAZ",
+        "actionType": "spellsave",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "@class.level"
+        },
+        "name": "Multiple Rounds",
+        "notes": {
+          "footer": [
+            "SR: [[/r 1d20[Base] + @class.level[Caster Level] + @abilities.con.mod[Casting Modifier]]]"
+          ]
+        },
+        "save": {
+          "dc": "10[Base] + 3[Level] + @abilities.con.mod[Con]",
+          "description": "Fortitude negates",
+          "harmless": true,
+          "type": "fort"
+        },
+        "sort": 100000,
+        "target": {
+          "value": "1 ally per level"
+        },
+        "uses": {}
+      },
+      "zp5oc4a05ws5jdze": {
+        "_id": "zp5oc4a05ws5jdze",
+        "actionType": "spellsave",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "round",
+          "value": "1"
+        },
+        "name": "1 Round",
+        "notes": {
+          "footer": [
+            "SR: [[/r 1d20[Base] + @class.level[Caster Level] + @abilities.con.mod[Casting Modifier]]]"
+          ]
+        },
+        "save": {
+          "dc": "10[Base] + 3[Level] + @abilities.con.mod[Con]",
+          "description": "Fortitude negates",
+          "harmless": true,
+          "type": "fort"
+        },
+        "sort": 0,
+        "target": {
+          "value": "1 ally per level"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "utilityCelerity",
+    "tags": [
+      "Utility Wild Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Ea1EyJTPZ6U4dc9q"
+        ],
+        "not": []
+      }
+    }
+  }
+}

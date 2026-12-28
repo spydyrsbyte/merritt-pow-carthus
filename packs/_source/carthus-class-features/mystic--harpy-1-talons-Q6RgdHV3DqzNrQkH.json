@@ -1,0 +1,114 @@
+{
+  "_id": "Q6RgdHV3DqzNrQkH",
+  "_key": "!items!Q6RgdHV3DqzNrQkH",
+  "name": "Talons",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5271000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 1st level, your feet change into a pair of sharp talons. Your footwear melds into your talons and is nonfunctional unless it provides a constant bonus and does not need to be activated. You gain two secondary talon attacks that each deal 1d4 damage (1d3 if you are Small). At 4th level, your talons are considered magic weapons for the purpose of overcoming damage reduction. At 8th level, your talons gain a critical threat range of 19-20. At 12th level, their threat range increases to 18-20.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "actions": {
+      "mtMzMcJFLkKrnDbG": {
+        "_id": "mtMzMcJFLkKrnDbG",
+        "sort": 0,
+        "name": "Talons",
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": ""
+        },
+        "actionType": "mwak",
+        "ability": {
+          "attack": "str",
+          "damage": "str",
+          "critMult": 2,
+          "critRange": 20,
+          "damageMult": 0.5
+        },
+        "attackBonus": "-5",
+        "damage": {
+          "parts": [
+            {
+              "formula": "sizeRoll(1, 4, @size)",
+              "types": [
+                "slashing"
+              ]
+            }
+          ]
+        },
+        "extraAttacks": {
+          "type": "custom",
+          "manual": [
+            {
+              "formula": "0",
+              "name": "Talons 2"
+            }
+          ]
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "notes": {
+          "effect": [
+            "From 4th level these count as magic weapons for overcoming damage reduction."
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "XWQ7VQoM": {
+        "_id": "XWQ7VQoM",
+        "name": "Threat range",
+        "value": "const [used, , rollOptions] = args;\nif (used.item !== item) return;\nconst level = item.$meta.class?.system.level ?? 0;\nconst ranges = item.getFlag(\"merritt-pow\", \"threatRanges\").filter((entry) => entry.level <= level).map((entry) => entry.range);\nif (ranges.length) rollOptions.critical = Math.min(rollOptions.critical ?? 20, ...ranges);",
+        "category": "merritt-qol-custom"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3,
+      "threatRanges": [
+        {
+          "level": 8,
+          "range": 19
+        },
+        {
+          "level": 12,
+          "range": 18
+        }
+      ]
+    },
+    "merritt-qol": {
+      "scriptHooks": {
+        "XWQ7VQoM": {
+          "hook": "pf1.action.attack.configure",
+          "runOn": "user"
+        }
+      }
+    }
+  }
+}

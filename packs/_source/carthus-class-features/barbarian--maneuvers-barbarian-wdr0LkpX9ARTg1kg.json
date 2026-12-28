@@ -1,0 +1,111 @@
+{
+  "_id": "wdr0LkpX9ARTg1kg",
+  "_key": "!items!wdr0LkpX9ARTg1kg",
+  "name": "Maneuvers (Barbarian)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "wRWgyQg1WXijGikZ",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A barbarian begins her career with knowledge of six martial maneuvers. The disciplines available to her are Steel Blade, Broken Blade, Black Seraph, Golden Lion, Piercing Thunder, Primal Fury, and Thrashing Dragon. The barbarians initiation modifier is wisdom. See Path of War for how maneuvers work.</p><p>In order for the barbarian to recover maneuvers, she must draw on the strength of her ancestors as a full-round action. When she does so, she recovers a number of expended maneuvers equal to her initiation modifier (minimum 2), and if she is fatigued as a result of her rage class feature, she can make a Fortitude save (DC 10 + the number of rounds the fatigue would last) to recover from the fatigue. If the barbarian recovers at least 2 maneuvers from this they also recover 1 round of rage. Alternately, the barbarian may focus inward and recover a single maneuver as a standard action.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Barbarian"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "CudhZ6sHZwNdACkV": {
+        "_id": "CudhZ6sHZwNdACkV",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "RjFGvhRRTqsqeHV4": {
+        "_id": "RjFGvhRRTqsqeHV4",
+        "name": "Recover Maneuvers (full round)",
+        "sort": 100000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "RIVMSQpc": {
+        "_id": "RIVMSQpc",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "tag": "maneuvers"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv7m1pcz0iss3j6gx0wt4w2w"
+    },
+    "merritt-pow": {
+      "use": {
+        "CudhZ6sHZwNdACkV": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "RjFGvhRRTqsqeHV4": {
+          "recover": "max(2, @initiation)",
+          "refill": {
+            "tag": "rageRounds",
+            "amount": 1
+          },
+          "note": "If you are fatigued from raging: Fortitude save, DC 10 + the rounds the fatigue would last, ends it. If fewer than 2 maneuvers came back, remove the regained round of rage."
+        }
+      },
+      "disciplines": {
+        "list": [
+          "steel-blade",
+          "broken-blade",
+          "black-seraph",
+          "golden-lion",
+          "piercing-thunder",
+          "primal-fury",
+          "thrashing-dragon"
+        ]
+      }
+    }
+  }
+}

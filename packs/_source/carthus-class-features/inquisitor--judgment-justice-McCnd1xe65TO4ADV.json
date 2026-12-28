@@ -1,0 +1,42 @@
+{
+  "_id": "McCnd1xe65TO4ADV",
+  "_key": "!items!McCnd1xe65TO4ADV",
+  "name": "Justice",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DPaCvMbAmAgPBRgi",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "perm"
+    },
+    "changes": {
+      "4YC4bdJR": {
+        "_id": "4YC4bdJR",
+        "formula": "(1 + floor(@item.level / 5))",
+        "target": "attack",
+        "type": "sacred"
+      },
+      "WJKPNc87": {
+        "_id": "WJKPNc87",
+        "formula": "(1 + floor(@item.level / 5)) * gte(@item.level, 10)",
+        "target": "critConfirm",
+        "type": "sacred"
+      }
+    },
+    "tag": "judgmentJusticeBuff",
+    "description": {
+      "value": "<p>Sacred bonus on attack rolls, doubled on critical confirmation from 10th level.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "group": "judgment"
+    }
+  }
+}

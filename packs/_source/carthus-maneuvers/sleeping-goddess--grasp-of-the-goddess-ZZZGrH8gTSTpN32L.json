@@ -1,0 +1,116 @@
+{
+  "_id": "ZZZGrH8gTSTpN32L",
+  "_key": "!items!ZZZGrH8gTSTpN32L",
+  "name": "Grasp of the Goddess",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "IY8lKXXqGNltzc7H",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "sleeping-goddess",
+    "level": 4,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Sleeping Goddess (Boost)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> One Sleeping Goddess maneuver</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>For a brief moment, you transcend the limits of your physical form, striking beyond the reach of your weapons and reacting with a speed and grace you would not normally have. After initiating this boost, your melee reach increases by 5 feet for one round, and you can make one additional attack of opportunity this round. You gain an additional attack of opportunity and your reach increases by another 5 feet for every 4 Initiator Levels above 8. In addition, at any time during this boost's duration, you may expend your psionic focus as an immediate action to warp the world around you and move to any unoccupied space within your melee reach without provoking attacks of opportunity.</p><p><strong>Augment: </strong>You can augment this maneuver in one or more of the following ways:</p><ul><li><strong>Augment</strong>: 2X PP: You may make another X additional attacks of opportunity each round while under the effect of this boost.</li><li><strong>Augment</strong>: 3X PP: This boost’s effect lasts an extra X rounds.</li></ul>",
+      "summary": "Your reach is increased by 5 feet and you can make an additional attack of opportunity this round."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "bDtXZpyS9OV1A60C": {
+        "_id": "bDtXZpyS9OV1A60C",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "IqHPN6Kb": {
+        "name": "Grasp of the Goddess, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Grasp of the Goddess",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Melee reach +[[5+5*max(0,floor((@initiator-8)/4))]] ft. and [[1+max(0,floor((@initiator-8)/4))]] more attacks of opportunity.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cfek1r5s"
+    },
+    "merritt-pow": {}
+  }
+}

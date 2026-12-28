@@ -1,0 +1,44 @@
+{
+  "_id": "T0Muka6uOstEccAH",
+  "_key": "!items!T0Muka6uOstEccAH",
+  "name": "Expeditious Advance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "t5ok615EX1vCag9V",
+  "sort": 406000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 4th level, a Lion Blade’s land speed is faster than normal for her race by 10 feet. This benefit applies only when she is wearing no armor or light armor and not carrying a heavy load. Apply this bonus before modifying the Lion Blade’s speed because of any load carried or armor worn.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Lion Blade"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "ZdhuqUaW": {
+        "_id": "ZdhuqUaW",
+        "formula": "10 * lte(@armor.type, 2) * lt(@attributes.encumbrance.level, 2)",
+        "target": "landSpeed",
+        "type": "untyped"
+      }
+    },
+    "tag": "expeditiousAdvance"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5joyfb0ggp3j6ixw0kdt60"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "_id": "07bccCHSsxbA29Yx",
+  "_key": "!items!07bccCHSsxbA29Yx",
+  "name": "Improved Third Eye",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1616OKySnFxrPcbw",
+  "sort": 305000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 3rd level, an Arclord can activate his Eye of the Arclord feat as a move action. An Arclord of Nex can expend two uses of his hand of the apprentice ability to add the effect of <em>arcane sight </em>or <em>see invisibility </em>to the benefits of his Eye of the Arclord for 1 minute (or until the duration of the Eye ends, whichever is sooner). He can add both effects by expending four uses of this ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Arclord of Nex Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Hdn7EakOL2hLOLxO": {
+        "_id": "Hdn7EakOL2hLOLxO",
+        "name": "Open the Eye as a Move Action",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "mSxhgFOiVvglIdQ1": {
+        "_id": "mSxhgFOiVvglIdQ1",
+        "name": "Add Arcane Sight",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      },
+      "kR32GfYFUAV6axKM": {
+        "_id": "kR32GfYFUAV6axKM",
+        "name": "Add See Invisibility",
+        "sort": 200000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "sgvueisD": {
+        "_id": "sgvueisD",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "improvedThirdEye"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5m9h5n00n33j6ir1ilmo0l"
+    },
+    "merritt-pow": {
+      "use": {
+        "mSxhgFOiVvglIdQ1": {
+          "spend": {
+            "tag": "handOfTheApprentice",
+            "cost": 2
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.OvYStADAiaLt68XA",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "kR32GfYFUAV6axKM": {
+          "spend": {
+            "tag": "handOfTheApprentice",
+            "cost": 2
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.IlUauoaPIOu1unvm",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

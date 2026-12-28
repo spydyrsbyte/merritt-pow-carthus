@@ -1,0 +1,161 @@
+{
+  "_id": "C7Aibr2MkBIwFV9z",
+  "_key": "!items!C7Aibr2MkBIwFV9z",
+  "name": "Metakinesis",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0fpw5HE2m5xKVqGy",
+  "sort": 507000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, a kineticist gains the ability to alter her kinetic blasts as if with metamagic feats by accepting burn. By accepting 1 point of burn, she can empower her kinetic blast (as if using Empower Spell). At 9th level, by accepting 2 points of burn, she can maximize her kinetic blast as if using Maximize Spell. At 13th level, by accepting 3 points of burn, she can quicken her kinetic blast as if using Quicken Spell.</p><p>At 17th level, by accepting 4 points of burn, the kineticist can use her kinetic blast twice with the same standard action, or swift action if she also uses metakinesis to quicken the blast.</p><p>When she uses a double kinetic blast, all modifications, such as metakinesis and infusions, apply to both of the blasts, but the kineticist needs to pay the burn cost only once.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "9Rdn9K8Ptj63ETvf": {
+        "_id": "9Rdn9K8Ptj63ETvf",
+        "name": "Empower",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "xNI79lJSrzqaU5k7": {
+        "_id": "xNI79lJSrzqaU5k7",
+        "name": "Maximize",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "fmyECxYZPaGAHMb9": {
+        "_id": "fmyECxYZPaGAHMb9",
+        "name": "Quicken",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "B43Uodcwt3p5l3Qr": {
+        "_id": "B43Uodcwt3p5l3Qr",
+        "name": "Twice",
+        "sort": 300000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "cO3vKuPl": {
+        "_id": "cO3vKuPl",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "metakinesis"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clitfel1i000203gcpbmm9kq5"
+    },
+    "merritt-pow": {
+      "use": {
+        "9Rdn9K8Ptj63ETvf": {
+          "refill": {
+            "tag": "burn",
+            "amount": "1"
+          },
+          "nonlethal": "@attributes.hd.total"
+        },
+        "xNI79lJSrzqaU5k7": {
+          "level": 9,
+          "refill": {
+            "tag": "burn",
+            "amount": "2"
+          },
+          "nonlethal": "2 * @attributes.hd.total"
+        },
+        "fmyECxYZPaGAHMb9": {
+          "level": 13,
+          "refill": {
+            "tag": "burn",
+            "amount": "3"
+          },
+          "nonlethal": "3 * @attributes.hd.total"
+        },
+        "B43Uodcwt3p5l3Qr": {
+          "level": 17,
+          "refill": {
+            "tag": "burn",
+            "amount": "4"
+          },
+          "nonlethal": "4 * @attributes.hd.total"
+        }
+      }
+    }
+  }
+}

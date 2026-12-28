@@ -1,0 +1,133 @@
+{
+  "_id": "ay5Y2TvNKCGm0Qhl",
+  "_key": "!items!ay5Y2TvNKCGm0Qhl",
+  "name": "Ki Pool (Harlequin)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "elCS0F3HX6M6VBaJ",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 1st level, you gain a Ki Pool. You have a number of Ki points equal to your Class level + your Charisma modifier. These are refreshed at the beginning of each day. If you already had a Ki pool, levels in Harlequin stack with levels in other classes to determine the size of your Ki pool. As long as you have at least one Ki point, you gain a +5 Insight bonus to Acrobatics checks made to avoid Attacks of Opportunity. You can spend a Ki point as a swift action to do one of the following:</p><ul><li>Gain an extra attack at your highest base attack bonus, made as part of a full attack action. This attack must be made with a weapon with the distracting trait</li></ul><ul><li>Make a Dirty Trick combat maneuver with an Insight bonus equal to your current number of Ki points. This combat maneuver does not provoke attacks of opportunity.</li></ul><ul><li>Gain a +5 bonus to a check made to feint or to demoralize a creature.</li></ul>"
+    },
+    "associations": {
+      "classes": [
+        "Harlequin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "8b3faBNUiE6qqKSM": {
+        "target": "skill.acrobatics",
+        "text": "+5 insight to avoid attacks of opportunity while 1 ki is left"
+      }
+    },
+    "actions": {
+      "Ko3M7cBexPu1PqkN": {
+        "_id": "Ko3M7cBexPu1PqkN",
+        "name": "Extra Attack (distracting weapon)",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "6hfo1QgS7XgvshNi": {
+        "_id": "6hfo1QgS7XgvshNi",
+        "name": "Dirty Trick",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "KEMTEHI4pnjHpjB9": {
+        "_id": "KEMTEHI4pnjHpjB9",
+        "name": "Feint or Demoralize",
+        "sort": 200000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "NCjtuYOv": {
+        "_id": "NCjtuYOv",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, @class.unlevel + @abilities.cha.mod)"
+    },
+    "tag": "kiPool"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "j45rzkud"
+    },
+    "merritt-pow": {
+      "use": {
+        "Ko3M7cBexPu1PqkN": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          },
+          "note": "One more attack at the highest base attack bonus as part of a full attack."
+        },
+        "6hfo1QgS7XgvshNi": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          },
+          "note": "Insight bonus of [[@resources.kiPool.value]] on the check; no attack of opportunity."
+        },
+        "KEMTEHI4pnjHpjB9": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          },
+          "note": "+5 on the check."
+        }
+      }
+    }
+  }
+}

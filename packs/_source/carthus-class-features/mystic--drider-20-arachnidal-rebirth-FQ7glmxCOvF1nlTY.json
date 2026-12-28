@@ -1,0 +1,92 @@
+{
+  "_id": "FQ7glmxCOvF1nlTY",
+  "_key": "!items!FQ7glmxCOvF1nlTY",
+  "name": "Arachnidal Rebirth",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5229000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 20th level, you are reborn as a true arachnid. You gain the benefits of your Arachnid Abdomen ability at all times, even when not bloodraging. Your type changes to Aberration, and you gain spell resistance 35 and darkvision to a range of 120 feet. In addition, you can attempt to share your arachnidal gift with your enemies. This functions as a witch’s forced reincarnation hex, but instead of becoming a random race, the creature’s new body is that of a spider of its original size category with the head of its original form. As with reincarnate, a rebirthed creature can be returned to its original form only through a wish or miracle spell. This ability can be used once per day, and a successful Fortitude save (DC = 10 + your bloodrager level + your Constitution modifier) negates this effect.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "actions": {
+      "gMwHglID9CV5TrV5": {
+        "_id": "gMwHglID9CV5TrV5",
+        "sort": 0,
+        "name": "Share the Gift",
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + @class.unlevel + @abilities.con.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "changes": {
+      "NDVBFhQa": {
+        "_id": "NDVBFhQa",
+        "formula": "max(35, @attributes.sr.total)",
+        "target": "spellResist",
+        "type": "untyped",
+        "operator": "set",
+        "priority": -1
+      },
+      "4on4Cs6d": {
+        "_id": "4on4Cs6d",
+        "formula": "max(120, @traits.senses.dv.total)",
+        "target": "sensedv",
+        "type": "untyped",
+        "operator": "set",
+        "priority": -1
+      }
+    },
+    "tags": [
+      "Capstone (Mystic)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.QkAEhKPeDeuwuE4Z"
+        ],
+        "not": []
+      }
+    }
+  }
+}

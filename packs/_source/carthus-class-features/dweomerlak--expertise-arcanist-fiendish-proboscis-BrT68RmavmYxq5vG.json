@@ -1,0 +1,88 @@
+{
+  "_id": "BrT68RmavmYxq5vG",
+  "_key": "!items!BrT68RmavmYxq5vG",
+  "name": "Fiendish Proboscis",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Fsvm8kvlXS2NSCEW",
+  "sort": 6036000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Dweomerlak"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Hpf5YOtt7IjdPCOA": {
+        "_id": "Hpf5YOtt7IjdPCOA",
+        "name": "Fiendish Proboscis",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "heal",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "eXqEjVgN": {
+        "_id": "eXqEjVgN",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The arcanist can spend 1 point from his arcane reservoir as a standard action to grow a long, articulated proboscis covered with small spiky hairs. The appendage grows from the arcanist’s face and houses a highly flexible, muscular tongue tipped with a cartilaginous barbed quill. The proboscis lasts for 1 round per arcanist level, during which time the arcanist cannot speak or use verbal components. The arcanist can end this exploit’s effects early as a swift action. As a standard action, the arcanist can attack a target with the proboscis’s tongue. This is a primary natural weapon with a 10-foot reach. Attacks with the tongue resolve as a touch attack. If the arcanist uses his tongue and hits a creature capable of casting spells or using spell-like abilities, he drains a portion of the target’s magical ability and adds 1 point to his arcane reservoir (points gained in excess of the reservoir’s maximum are lost). If the arcanist hits a creature that cannot cast spells or use spell-like abilities, the tongue instead drains a portion of the target’s life force dealing 1d6 damage and heals the arcanist of 1d6 points of damage. Regardless of the target’s ability to use magic, the tongue’s unnerving siphoning of magical or life energy causes the struck creature to become sickened for 1 round.</p><p>This ability cannot be used on the arcanist or his allies.</p>"
+    },
+    "tag": "arcanistExploitsFiendishProboscis",
+    "tags": [
+      "Eldritch Expertise"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Hpf5YOtt7IjdPCOA": {
+          "spend": {
+            "tag": "eldritchPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

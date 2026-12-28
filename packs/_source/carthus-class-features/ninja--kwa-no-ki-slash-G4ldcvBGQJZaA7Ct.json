@@ -1,0 +1,70 @@
+{
+  "_id": "G4ldcvBGQJZaA7Ct",
+  "_key": "!items!G4ldcvBGQJZaA7Ct",
+  "name": "Ki Slash",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0JZxcnDNYd017FBg",
+  "sort": 6012000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "wx0zolt06I6aeL5g": {
+        "_id": "wx0zolt06I6aeL5g",
+        "name": "Ki Slash",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "3lYmdYnJ": {
+        "_id": "3lYmdYnJ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "kiSlash",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>A kwa no can learn special maneuvers with her psiblade in place of her usual ninja tricks, using them whenever she attacks with her psiblade by spending 1 point from her ki pool as a free action that can be taken out of her turn to gain one of the following benefits. Any saving throws required have a DC of 10 + 1/2 the kwa no’s ninja level + her Charisma modifier. Any ability that negates critical hits or precision-based damage negates these effects.</p><p><em>This modifies ninja tricks.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "wx0zolt06I6aeL5g": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

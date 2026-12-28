@@ -1,0 +1,56 @@
+{
+  "_id": "AVGUgK1Xe1rPFBtj",
+  "_key": "!items!AVGUgK1Xe1rPFBtj",
+  "name": "Arcane Strike (flaming)",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "leBNIOlYCFx9eE4m",
+  "sort": 6011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "initiative"
+    },
+    "changes": {
+      "L81FZFYP": {
+        "_id": "L81FZFYP",
+        "formula": "1 + min(4, floor(@item.level / 5))",
+        "target": "wdamage",
+        "type": "untyped"
+      }
+    },
+    "tag": "arcaneStrikeBuff",
+    "description": {
+      "value": "<p>Weapons deal more damage and count as magic.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "group": "arcaneStrike",
+      "attackOptions": {
+        "ability": {
+          "label": "Arcane Striker: flaming",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "always": true,
+          "dice": {
+            "count": "1",
+            "size": "6"
+          },
+          "damageTypes": [
+            "fire"
+          ],
+          "quiet": true
+        }
+      }
+    }
+  }
+}

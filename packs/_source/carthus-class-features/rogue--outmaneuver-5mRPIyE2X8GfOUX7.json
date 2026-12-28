@@ -1,0 +1,77 @@
+{
+  "_id": "5mRPIyE2X8GfOUX7",
+  "_key": "!items!5mRPIyE2X8GfOUX7",
+  "name": "Outmaneuver",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xz4ermcQZGwBQSLT",
+  "sort": 6013000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Rogue"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "70FpTxkI5ScS5C5g": {
+        "_id": "70FpTxkI5ScS5C5g",
+        "name": "Debilitate the Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "creature that took sneak attack damage"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "lwluB3w8": {
+        "_id": "lwluB3w8",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The target that possesses all-around vision becomes unable to keep up, losing its immunity to being flanked.</p><p>These penalties do not stack with themselves, but additional attacks that deal sneak attack damage extend the duration by 1 round. A creature cannot suffer from more than one penalty from this ability at a time. If a new penalty is applied, the old penalty immediately ends. Any form of healing applied to a target suffering from one of these penalties also removes the penalty.</p>"
+    },
+    "tag": "outmaneuver"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "70FpTxkI5ScS5C5g": {
+          "to": "target",
+          "replaces": [],
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.iuu2mWkxpeo52eUI",
+              "unique": true
+            }
+          ],
+          "note": "A creature has one of these penalties at a time; more sneak attacks add 1 round."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "_id": "aSKTh61EG3X5Y0Zs",
+  "_key": "!items!aSKTh61EG3X5Y0Zs",
+  "name": "Unlimited Aggression",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "w7fz5y40mfcFhs2F",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "iron-tortoise",
+    "level": 7,
+    "prerequisite": 2,
+    "descriptors": [
+      "Mind-affecting"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Iron Tortoise (Boost) [Mind-affecting]</p>\n<p><strong>Level</strong> 7</p>\n<p><strong>Prerequisites</strong> 2 Iron Tortoise Maneuvers</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> All enemies within close range with an Intelligence score of 3 or higher</p>\n<hr>\n<p>By assuming an aggressive posture and taunting his foes, the Iron Tortoise challenges all foes to face him if they dare. All enemies within close range must make a Will save. If they fail, they must do their best to attempt to attack you on their next turn, including moving to a position it can do so if it otherwise cannot. If there is no possible way for it to attack you on its next turn, it moves as close as possible. </p>",
+      "summary": "By assuming an aggressive posture, force all enemies within 60 ft. to attack you if they fail a Will save."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "yXc8XWmNZS674e0V": {
+        "_id": "yXc8XWmNZS674e0V",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "save",
+        "areaTemplate": {
+          "type": "circle",
+          "size": "25+5*floor(@initiator.level / 2)",
+          "origin": {
+            "self": true
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "All enemies within close range with an Intelligence score of 3 or higher"
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "save": {
+          "type": "will",
+          "dc": "@initiator.dc",
+          "description": "negates"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvj9p0903la03hc6lzodzmx"
+    },
+    "merritt-pow": {}
+  }
+}

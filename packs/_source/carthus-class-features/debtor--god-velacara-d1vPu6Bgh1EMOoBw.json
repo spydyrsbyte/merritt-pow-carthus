@@ -1,0 +1,101 @@
+{
+  "_id": "d1vPu6Bgh1EMOoBw",
+  "_key": "!items!d1vPu6Bgh1EMOoBw",
+  "name": "Velacara",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "Dplk2kCknpqi4PKf": {
+        "_id": "Dplk2kCknpqi4PKf",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "jLU6VfEf5W0W2Hwm": {
+        "_id": "jLU6VfEf5W0W2Hwm",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "8VB5visr": {
+        "_id": "8VB5visr",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtVelacara",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Darkness (Nights subdomain)</p><p>1st—sleep, 2nd—blindness/deafness (only to cause blindness), 3rd—deeper darkness, 4th—shadow conjuration, 5th—summon monster V (summons 1d3 shadows), 6th—nightmare, 7th—power word blind, 8th—greater shadow evocation, 9th—shades</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Dplk2kCknpqi4PKf": {
+          "refill": {
+            "tag": "debtVelacara",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

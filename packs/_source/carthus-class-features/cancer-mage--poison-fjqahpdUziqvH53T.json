@@ -1,0 +1,66 @@
+{
+  "_id": "fjqahpdUziqvH53T",
+  "_key": "!items!fjqahpdUziqvH53T",
+  "name": "Poison",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "z97canfh0qXFCi4V",
+  "sort": 303000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>Once per day per class level beginning at 3rd level, the cancer mage can cast <a href=\"https://www.aonprd.com/SpellDisplay.aspx?ItemName=poison\" target=\"_blank\" rel=\"nofollow noopener\">Poison</a> as a spell like ability. The DC for the target's saving throw is 14 + the cancer mage's Wisdom modifier.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Cancer Mage"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "pkzkIvZfGEWCVRLP": {
+        "_id": "pkzkIvZfGEWCVRLP",
+        "name": "Poison",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one living creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "14 + @abilities.wis.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "@class.unlevel"
+    },
+    "tag": "poison"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clxi4hajc026x3j6iqvx3t5cv"
+    }
+  }
+}

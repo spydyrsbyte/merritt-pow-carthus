@@ -1,0 +1,82 @@
+{
+  "_id": "jIsH89X0LjGR0ils",
+  "_key": "!items!jIsH89X0LjGR0ils",
+  "name": "Turn Aside",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "dWFAG9Wx6A57Y7t7",
+  "sort": 6057000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Psychic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "EsYiqOJj1XdHVwv1": {
+        "_id": "EsYiqOJj1XdHVwv1",
+        "name": "Turn Aside",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "94SAlwz6": {
+        "_id": "94SAlwz6",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You can compress or inflate enough space around you to turn aside ranged attacks. At 5th level, you gain Deflect Arrows as a bonus feat. You can expend 1 point from your phrenic pool as an immediate action to gain a +4 deflection bonus against a single ranged attack.</p>"
+    },
+    "tag": "powerTurnAside",
+    "tags": [
+      "Discipline Powers"
+    ],
+    "links": {
+      "supplements": [
+        {
+          "uuid": "Compendium.pf1.feats.Item.ACEQfonKVqh0fwkK",
+          "level": 5,
+          "name": "Deflect Arrows"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "EsYiqOJj1XdHVwv1": {
+          "spend": {
+            "tag": "phrenicPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

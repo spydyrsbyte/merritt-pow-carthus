@@ -1,0 +1,49 @@
+{
+  "_id": "VD3P1IR3JWoTEpiF",
+  "_key": "!items!VD3P1IR3JWoTEpiF",
+  "name": "Water Supremacy",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ir2x86KzOY7FDTTf",
+  "sort": 6170000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Wizard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You gain a +2 enhancement bonus on Swim skill checks. This bonus increases by +1 for every five wizard levels you possess. In addition, you can hold your breath for a number of rounds equal to four times your Constitution score before you must start making checks to avoid drowning. At 10th level, you gain a swim speed equal to your base speed. At 20th level, whenever you make a Swim skill check, assume the roll resulted in a natural 20.</p>"
+    },
+    "changes": {
+      "AkFyhVCy": {
+        "_id": "AkFyhVCy",
+        "formula": "min(1, floor(@class.unlevel / 10)) * @movement.land.total",
+        "target": "swimSpeed",
+        "type": "untyped"
+      },
+      "RVa7BO1Z": {
+        "_id": "RVa7BO1Z",
+        "formula": "2 + floor(@class.unlevel / 5)",
+        "target": "skill.swim",
+        "type": "enh"
+      }
+    },
+    "tag": "waterSchoolWaterSupremacy",
+    "tags": [
+      "Water School"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

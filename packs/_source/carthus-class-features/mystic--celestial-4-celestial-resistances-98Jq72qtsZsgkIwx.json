@@ -1,0 +1,64 @@
+{
+  "_id": "98Jq72qtsZsgkIwx",
+  "_key": "!items!98Jq72qtsZsgkIwx",
+  "name": "Celestial Resistances",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5084000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 4th level, you gain resistance 5 to acid and cold. At 12th level, these resistances increase to 10.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "eres": [
+      {
+        "formula": "ifelse(gte(@class.unlevel, 12), 10, 5)",
+        "types": [
+          "acid"
+        ]
+      },
+      {
+        "formula": "ifelse(gte(@class.unlevel, 12), 10, 5)",
+        "types": [
+          "cold"
+        ]
+      }
+    ],
+    "tags": [
+      "4th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.DIAYD4dL8pKcYQYJ"
+        ],
+        "not": []
+      }
+    }
+  }
+}

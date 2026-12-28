@@ -1,0 +1,69 @@
+{
+  "_id": "hGvcy9jfURNoQd99",
+  "_key": "!items!hGvcy9jfURNoQd99",
+  "name": "Ki Funnel",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "XugwHt6JxGTYoDvW",
+  "sort": 6045000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stalker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "NJKnIlOD4qQ6E5DB": {
+        "_id": "NJKnIlOD4qQ6E5DB",
+        "name": "Recover on a Critical Hit",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "HCMXGrNt": {
+        "_id": "HCMXGrNt",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "showInCombat": true,
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 12th level, the stalker’s insight allows him to funnel the ki of his foes into his form with his deadly attacks. The character can recover a single expended maneuver when he scores a successful critical hit against a living creature. This ability does not function against constructs, undead, or creatures with under 1/2 HD.</p>"
+    },
+    "tag": "combatInsight12"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "NJKnIlOD4qQ6E5DB": {
+          "recover": 1,
+          "recoverOnly": true
+        }
+      }
+    }
+  }
+}

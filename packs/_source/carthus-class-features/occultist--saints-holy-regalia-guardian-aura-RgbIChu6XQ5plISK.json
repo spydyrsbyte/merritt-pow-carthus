@@ -1,0 +1,103 @@
+{
+  "_id": "RgbIChu6XQ5plISK",
+  "_key": "!items!RgbIChu6XQ5plISK",
+  "name": "Guardian Aura",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "uvKguZBoxPlD9GlW",
+  "sort": 6102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Occultist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "bq3wkkFvqftPPiUf": {
+        "target": "ac",
+        "text": "You and your allies within the aura gain a sacred bonus to AC equal to 1/4 of your occultist level (minimum +1)."
+      }
+    },
+    "actions": {
+      "HCEOfcZ3wUXLr12y": {
+        "_id": "HCEOfcZ3wUXLr12y",
+        "name": "Guardian Aura",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "20"
+        },
+        "target": {
+          "value": "ally"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "20"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "WY41dI8A": {
+        "_id": "WY41dI8A",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>As a full-round action, you can expend 3 points of mental focus to emit a 20-foot-radius aura of protection that lasts for 1 minute. You and your allies within the aura gain a sacred bonus to AC equal to 1/4 of your occultist level (minimum +1). Your speed is reduced to 10 feet while this power is active, but you can dismiss it as a free action.</p>"
+    },
+    "tag": "saintsHolyRegaliaGuardianAura",
+    "tags": [
+      "Focus Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "HCEOfcZ3wUXLr12y": {
+          "spend": {
+            "tag": "mentalFocus",
+            "cost": 3
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.xa5BvIUmQBwqBGzM"
+        ],
+        "not": []
+      }
+    }
+  }
+}

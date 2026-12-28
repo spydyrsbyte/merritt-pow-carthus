@@ -1,0 +1,82 @@
+{
+  "_id": "YlJ2JdmzoMBOhbXB",
+  "_key": "!items!YlJ2JdmzoMBOhbXB",
+  "name": "Zephyr’s Gift (minor)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "GmexCdQVP70eaStr": {
+        "target": "attack",
+        "text": "Zephyr’s Gift: For 1 minute, any attacks made with the weapon take no penalties due to range."
+      }
+    },
+    "actions": {
+      "KqvhFcKz0gxImSOD": {
+        "_id": "KqvhFcKz0gxImSOD",
+        "name": "Zephyr’s Gift",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "C1AaYqTk": {
+        "_id": "C1AaYqTk",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 1st level, you can touch any one ranged weapon and enhance it with the quality of air. For 1 minute, any attacks made with the weapon take no penalties due to range. In addition, making a ranged attack with this weapon doesn’t provoke an attack of opportunity.</p>"
+    },
+    "tag": "airZephyrsGiftMinor",
+    "tags": [
+      "Air"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "KqvhFcKz0gxImSOD": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

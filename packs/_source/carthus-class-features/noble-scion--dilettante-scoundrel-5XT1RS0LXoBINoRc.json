@@ -1,0 +1,69 @@
+{
+  "_id": "5XT1RS0LXoBINoRc",
+  "_key": "!items!5XT1RS0LXoBINoRc",
+  "name": "Dilettante Scoundrel",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "5a31rC2gWfefCnvP",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Noble Scion"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "uses": {
+      "per": "charges",
+      "value": 1,
+      "maxFormula": "4"
+    },
+    "description": {
+      "value": "<p>A noble scion gains a +1d6 sneak attack bonus as per the rogue class ability. If a noble scion gets a sneak attack bonus from another source, the bonuses on damage stack.</p>"
+    },
+    "tag": "dilettanteScoundrel",
+    "tags": [
+      "Dilettante Studies"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "attackOptions": {
+        "sneak": {
+          "label": "Sneak Attack (Dilettante Scoundrel)",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "dice": {
+            "count": "@item.uses.value",
+            "size": "6"
+          },
+          "damageTypes": [
+            "precision"
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": true,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

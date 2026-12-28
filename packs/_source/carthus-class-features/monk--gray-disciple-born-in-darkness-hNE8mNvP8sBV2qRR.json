@@ -1,0 +1,74 @@
+{
+  "_id": "hNE8mNvP8sBV2qRR",
+  "_key": "!items!hNE8mNvP8sBV2qRR",
+  "name": "Born in Darkness",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "R29Uxw9LGvT1xUhF",
+  "sort": 6003000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "FsZMvtDOSIz7hcRf": {
+        "_id": "FsZMvtDOSIz7hcRf",
+        "name": "Born in Darkness",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "y20oYQG3": {
+        "_id": "y20oYQG3",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "bornInDarkness",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 8th level, as a standard action, the gray disciple can radiate darkness (as the spell, except originating from the disciple’s person) for 1 round per level by spending 1 ki point.</p><p><em>This ability replaces the ki power gained at 8th level.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "FsZMvtDOSIz7hcRf": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "_id": "35JFAAZSx2xD5i2J",
+  "_key": "!items!35JFAAZSx2xD5i2J",
+  "name": "Favored Enemy (Magical Beasts)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "v65JekrCzAvf8rJc",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Hinterlander"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "sddAxaucNF7r8tzw": {
+        "target": "skill.bluff",
+        "text": "+[[2 * @item.uses.value]] against magical beasts"
+      },
+      "3TLQBvTy0shJVgFB": {
+        "target": "skill.perception",
+        "text": "+[[2 * @item.uses.value]] against magical beasts"
+      },
+      "4WscfTRWOpSydh49": {
+        "target": "skill.senseMotive",
+        "text": "+[[2 * @item.uses.value]] against magical beasts"
+      },
+      "8NYZ3PtgnmBFDpCT": {
+        "target": "skill.survival",
+        "text": "+[[2 * @item.uses.value]] against magical beasts"
+      }
+    },
+    "actions": {
+      "XM9Nv7NUWTv0VajM": {
+        "_id": "XM9Nv7NUWTv0VajM",
+        "name": "Influence a Magical Beast",
+        "sort": 0,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "2BpERHbE": {
+        "_id": "2BpERHbE",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 1,
+      "maxFormula": "5"
+    },
+    "description": {
+      "value": "<p>The hinterlander can improve the attitude of a magical beast regardless of its Intelligence score. This ability functions like wild empathy, except the hinterlander takes no penalty for attempting this check.</p>"
+    },
+    "tag": "favoredEnemyMagicalBeasts",
+    "tags": [
+      "Favored Enemies"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "XM9Nv7NUWTv0VajM": {
+          "note": "Check: [[1d20 + @classLevel + @abilities.cha.mod]]"
+        }
+      },
+      "attackOptions": {
+        "enemy": {
+          "label": "Favored Enemy: Magical Beasts",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "attack": "2 * @item.uses.value",
+          "damage": "2 * @item.uses.value",
+          "type": "untyped"
+        }
+      }
+    }
+  }
+}

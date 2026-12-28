@@ -1,0 +1,81 @@
+{
+  "_id": "S7LszM8d1lWPFoKE",
+  "_key": "!items!S7LszM8d1lWPFoKE",
+  "name": "Sharpen Weapons",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ohmt31Qwwd5nda3g",
+  "sort": 6024000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Blacksmith"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "mBle0Dwy9eDKFdKC": {
+        "_id": "mBle0Dwy9eDKFdKC",
+        "name": "Perform the Maintenance",
+        "sort": 0,
+        "activation": {
+          "type": "hour"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "you and [[max(1, 1 + @abilities.con.mod)]] allies"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "VPZ534Vv": {
+        "_id": "VPZ534Vv",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The blacksmith and his allies gain a +2 bonus to all damage rolls made with manufactured melee or thrown weapons. This bonus increases by +2 at 5th level and every 5 levels thereafter.</p>"
+    },
+    "tag": "maintenanceSharpenWeapons",
+    "tags": [
+      "Maintenances"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "mBle0Dwy9eDKFdKC": {
+          "to": "targets",
+          "selfToo": true,
+          "max": "max(1, 1 + @abilities.con.mod) + 1",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.H5FD7YdKlT5748PK",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "_id": "uno6ziYcvtYrUTRB",
+  "_key": "!items!uno6ziYcvtYrUTRB",
+  "name": "Rage (Ulfen Guard)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "mCg4EcAnknyrUORL",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>An Ulfen Guard is trained to harness her brutish nature while in combat in the defense of her charge. This works as the barbarian ability of the same name. An Ulfen Guard’s class levels stack with any other classes granting this ability for determining the effects of rage powers and the number of rounds per day the guard can rage.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Ulfen Guard"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "rageRounds",
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "2 * @class.unlevel + (2 + @abilities.con.mod) * (1 - min(1, @classes.barbarian.level))"
+    },
+    "actions": {
+      "dPKbrl8CkxwTvcZX": {
+        "_id": "dPKbrl8CkxwTvcZX",
+        "name": "Start Raging",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "y0BOwZ0Srw9yJZ5y": {
+        "_id": "y0BOwZ0Srw9yJZ5y",
+        "name": "Rage for Another Round",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "LWEfH7ape0QngAIr": {
+        "_id": "LWEfH7ape0QngAIr",
+        "name": "End the Rage",
+        "sort": 200000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv7m1pcz0iss3j6gx0wt4w2w"
+    },
+    "merritt-pow": {
+      "use": {
+        "dPKbrl8CkxwTvcZX": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.qondoXXxBu1OUhe4",
+              "level": "@classLevel + @classes.barbarian.level + 11 * min(1, @dFlags.greaterRageGuard.on)",
+              "values": {
+                "raging": "1",
+                "mighty": "@dFlags.mightyRage.on"
+              }
+            }
+          ],
+          "temporary": {
+            "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.libH0mQApkFCxj1P",
+            "amount": "(2 + gte(@classLevel, 11) + @dFlags.mightyRage.on) * @attributes.hd.total"
+          },
+          "note": "No temporary hit points within 1 minute of the previous rage."
+        },
+        "LWEfH7ape0QngAIr": {
+          "replaces": [
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.qondoXXxBu1OUhe4",
+            "Compendium.merritt-pow-carthus.carthus-class-features.Item.libH0mQApkFCxj1P"
+          ],
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.3I3x1skjXjCsRt3r",
+              "belowLevel": 17
+            }
+          ]
+        }
+      }
+    }
+  }
+}

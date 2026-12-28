@@ -1,0 +1,132 @@
+{
+  "_id": "5VbUyvmjOQQnjLxN",
+  "_key": "!items!5VbUyvmjOQQnjLxN",
+  "name": "Distracting Draft",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "ArXdOsaPxZJzTvW9",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "tempest-gale",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Tempest Gale (Boost)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Line of sight (see text)</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>Your well placed shot can both hurt the enemy and put them of their guard. Make a ranged feint attempt against a creature you can see, using a Sleight of Hand check in place of the normal Bluff check. If your feint is successful, your next ranged attack against that target within one round deals an additional 1d6 points of damage. This damage increases by 1d6 at 8th level and every 4 levels after.</p>",
+      "summary": "Make a Sleight of Hand check in place of Bluff to feint against a creature at range. Your next ranged attack against that target deals extra damage if successful."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "vFOJDtgfzA7lGsbq": {
+        "_id": "vFOJDtgfzA7lGsbq",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "sleightOfHand",
+      "bonus": ""
+    },
+    "effects": {
+      "tpKaLMke": {
+        "name": "Distracting Draft, 1 round",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Distracting Draft",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "pDFJoCVe": {
+                  "label": "Feint succeeded",
+                  "dice": {
+                    "count": "((1 + max(0, 1 + floor((@initiator - 8) / 4))))",
+                    "size": "6"
+                  },
+                  "types": [
+                    "rwak",
+                    "twak"
+                  ],
+                  "first": true,
+                  "once": true,
+                  "checked": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6pygbw012g03hcnre0t97b"
+    },
+    "merritt-pow": {}
+  }
+}

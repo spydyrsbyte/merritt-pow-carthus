@@ -1,0 +1,77 @@
+{
+  "_id": "qA2NCRUhsvBYWcwV",
+  "_key": "!items!qA2NCRUhsvBYWcwV",
+  "name": "Healing Techniques",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ROENyimHfoRnVkvl",
+  "sort": 6055000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "3FmCTuzLeNjHqCwZ": {
+        "_id": "3FmCTuzLeNjHqCwZ",
+        "name": "Healing Techniques",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Z8qDImmX": {
+        "_id": "Z8qDImmX",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The ninja has turned her study of vital areas and pressure points to potentially beneficial use. The ninja gains Heal as a class skill and is always treated as if she had masterwork tools in non-threatening situations. The ninja may spend one ki point to gain a +4 insight bonus to a single heal check.</p>"
+    },
+    "tag": "ninjaTricksHealingTechniques",
+    "tags": [
+      "Ninja Tricks",
+      "Ninja Trick (Ninja)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "3FmCTuzLeNjHqCwZ": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

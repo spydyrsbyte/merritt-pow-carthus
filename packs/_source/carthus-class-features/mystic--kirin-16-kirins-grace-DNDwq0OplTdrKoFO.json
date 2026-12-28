@@ -1,0 +1,64 @@
+{
+  "_id": "DNDwq0OplTdrKoFO",
+  "_key": "!items!DNDwq0OplTdrKoFO",
+  "name": "Kirin's Grace",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5260000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 16th level, when bloodraging, you gain a bonus equal to your Charisma bonus (if any) on all saving throws and to your Armor Class (this includes touch AC).</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "changes": {
+      "BA5aEQ9L": {
+        "_id": "BA5aEQ9L",
+        "formula": "max(0, @abilities.cha.mod)",
+        "target": "allSavingThrows",
+        "type": "untyped"
+      },
+      "4HfMz894": {
+        "_id": "4HfMz894",
+        "formula": "max(0, @abilities.cha.mod)",
+        "target": "ac",
+        "type": "untyped"
+      }
+    },
+    "tags": [
+      "16th-level bloodline power (Bloodstained Scion)"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.Z07YlY3vBeiieznv"
+        ],
+        "not": []
+      }
+    }
+  }
+}

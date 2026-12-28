@@ -1,0 +1,77 @@
+{
+  "_id": "DTQDVGQIl6YlD4iC",
+  "_key": "!items!DTQDVGQIl6YlD4iC",
+  "name": "Serpent Venom",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6086000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "lIUh8QCdfS823Pjd": {
+        "_id": "lIUh8QCdfS823Pjd",
+        "name": "Serpent Venom",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "4",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "FPj8Z5qE": {
+        "_id": "FPj8Z5qE",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Bite—injury; save Fort negates; frequency 1/round for 4 rounds; effect 1d2 Con; cure 1 save.</p>"
+    },
+    "tag": "scalykindSerpentVenom",
+    "tags": [
+      "Scalykind"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "lIUh8QCdfS823Pjd": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

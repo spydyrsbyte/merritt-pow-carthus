@@ -1,0 +1,143 @@
+{
+  "_id": "JUvH9rieZrf1bJoG",
+  "_key": "!items!JUvH9rieZrf1bJoG",
+  "name": "Smite Tyranny",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vTj8ZqEXKm2dyyMk",
+  "sort": 1009000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 10th level, when a rose warden deals sneak attack damage to a lawful or evil target, she can choose to smite tyranny as a free action. The rose warden deals an additional 2 points of damage per sneak attack die rolled to the target. The target must also succeed at a Fortitude saving throw (DC = 20 + the rose warden’s Charisma modifier) or be staggered for 1 round by the blow. A lawful evil target is instead staggered for 1d4 rounds. The rose warden can smite tyranny a number of times per day equal to 3 + her Charisma modifier.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Rumor Warden"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "OjBbDytZ17Dtw6Dr": {
+        "_id": "OjBbDytZ17Dtw6Dr",
+        "name": "Stagger the Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the lawful or evil target"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "20 + @abilities.cha.mod",
+          "description": "negates"
+        }
+      },
+      "HJAjJY1mEyIcilsm": {
+        "_id": "HJAjJY1mEyIcilsm",
+        "name": "Stagger a Lawful Evil Target",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the lawful evil target"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "20 + @abilities.cha.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "8BLmxxTl": {
+        "_id": "8BLmxxTl",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @abilities.cha.mod)"
+    },
+    "tag": "smiteTyranny"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5kbk1o0jwn3j6imw69izh0"
+    },
+    "merritt-pow": {
+      "use": {
+        "OjBbDytZ17Dtw6Dr": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.3L1K31w3s2nawHVO",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "HJAjJY1mEyIcilsm": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.3L1K31w3s2nawHVO",
+              "level": "@classLevel",
+              "duration": "1d4"
+            }
+          ]
+        }
+      },
+      "attackOptions": {
+        "smite": {
+          "label": "Smite Tyranny: sneak attack on a lawful or evil target",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "damage": "2 * floor(@classLevel / 2)",
+          "spend": {
+            "tag": "smiteTyranny",
+            "cost": "1"
+          },
+          "note": "Fortitude or staggered"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "_id": "XUtoujVCzHtPd8Yf",
+  "_key": "!items!XUtoujVCzHtPd8Yf",
+  "name": "Raiment of Righteousness",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "cGgitRncLynPOwCb",
+  "sort": 506000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, once per day as a full-round action, an Argent Knight can transfigure his gear into the Aelian embodiment of virtuous valor. His armor (if metallic) turns silver-gray, gaining the material properties of adamantine. His shield (if he wears one) glows like a torch and gains the <em>blinding</em> special ability in addition to any other special abilities it has. The shield’s <em>blinding </em>ability has a saving throw DC of 19 (21 vs. undead). His cloak (if he wears one) turns bright red, becoming a <em>cloak of resistance +3 </em>in addition to any other properties it has. His sword (if he wields one) gains the holy property. These effects last for 1 minute, and only function while the Argent Knight wields or wears these items. A dropped or removed item ceases granting its abilities, but resumes if returned before the duration expires.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Argent Knights"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "SuNgsrQZ1YXRpvkX": {
+        "_id": "SuNgsrQZ1YXRpvkX",
+        "name": "Transfigure Your Gear",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "KkZbtHlu": {
+        "_id": "KkZbtHlu",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "raimentOfRighteousness"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5h6y7m11ts3j6iqogon52n"
+    },
+    "merritt-pow": {
+      "use": {
+        "SuNgsrQZ1YXRpvkX": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.cPZ14dMXkKBHyQDG",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

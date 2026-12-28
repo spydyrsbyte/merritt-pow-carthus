@@ -1,0 +1,75 @@
+{
+  "_id": "bBbYiJ2K0WTxPhLG",
+  "_key": "!items!bBbYiJ2K0WTxPhLG",
+  "name": "Cleansing Flame",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "vprAhKHrtJcVy11S",
+  "sort": 6067000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Sorcerer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 9th level, twice per day, you can use fire to restore the health of yourself or your allies. As a standard action, you can wreathe your hand in a halo of flame and touch yourself or another creature. The touch heals 2d8 + your character level points of damage. You can also remove one of the following conditions affecting the target: 1d6 points of ability damage, blinded, confused, dazzled, deafened, diseased, exhausted, fatigued, nauseated, poisoned, or sickened. At 20th level, you can use this ability three times per day.</p>"
+    },
+    "actions": {
+      "x84z9moookpa37m9": {
+        "_id": "x84z9moookpa37m9",
+        "actionType": "heal",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "2d8 + @attributes.hd.total",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": null,
+        "range": {
+          "units": "touch"
+        },
+        "sort": 0,
+        "target": {
+          "value": "creature touched"
+        },
+        "uses": {}
+      }
+    },
+    "uses": {
+      "maxFormula": "2 + if(gte(@class.unlevel, 20), 1)",
+      "per": "day",
+      "value": 3
+    },
+    "tag": "solarBloodlineCleansingFlame",
+    "tags": [
+      "Solar Bloodline"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

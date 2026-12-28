@@ -1,0 +1,80 @@
+{
+  "_id": "7yWAmBi7zMVvYAlO",
+  "_key": "!items!7yWAmBi7zMVvYAlO",
+  "name": "Roused Defense",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "52A97b1ukUTFeuIN",
+  "sort": 6013000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Stalwart Defender"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "BHLQRK5UrAFYOgMu": {
+        "_id": "BHLQRK5UrAFYOgMu",
+        "name": "Enter the Stance while Fatigued",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "HRUxFnLf": {
+        "_id": "HRUxFnLf",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>The stalwart defender may enter a defensive stance even if fatigued. While maintaining a defensive stance after using this ability, he is immune to the fatigued condition. Once this stance ends, he is exhausted for 10 minutes per round spent in a defensive stance.</p>"
+    },
+    "tag": "defensivePowersRousedDefense",
+    "tags": [
+      "Defensive Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "BHLQRK5UrAFYOgMu": {
+          "spend": {
+            "tag": "defensiveStance",
+            "cost": 1
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.rpZ4ZafBRCH9rjM3",
+              "level": "@classLevel"
+            }
+          ],
+          "note": "Afterwards exhausted for 10 minutes for each round of the stance."
+        }
+      }
+    }
+  }
+}

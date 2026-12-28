@@ -1,0 +1,88 @@
+{
+  "_id": "9CfhKH63tICPiLdQ",
+  "_key": "!items!9CfhKH63tICPiLdQ",
+  "name": "Gentle Rest (minor)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6078000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "J7jpGYjl4m1lJV2h": {
+        "target": "attack",
+        "text": "Gentle Rest: you can fill a living creature with lethargy by hitting it with a melee touch attack, causing it to become staggered for 1 round."
+      }
+    },
+    "actions": {
+      "tpE4Brv9l43gn2JE": {
+        "_id": "tpE4Brv9l43gn2JE",
+        "name": "Gentle Rest",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak",
+        "duration": {
+          "value": "max(1, @abilities.wis.mod)",
+          "units": "round"
+        },
+        "touch": true,
+        "ability": {
+          "attack": "str",
+          "critMult": 2
+        }
+      }
+    },
+    "scriptCalls": {
+      "O76xSDBI": {
+        "_id": "O76xSDBI",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 1st level, you can fill a living creature with lethargy by hitting it with a melee touch attack, causing it to become staggered for 1 round. If the target is already staggered, it falls asleep for 1 round instead. An undead creature that’s touched is staggered for a number of rounds equal to your Wisdom modifier (minimum 1).</p>"
+    },
+    "tag": "reposeGentleRestMinor",
+    "tags": [
+      "Repose"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "tpE4Brv9l43gn2JE": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

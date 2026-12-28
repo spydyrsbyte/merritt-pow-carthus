@@ -1,0 +1,144 @@
+{
+  "_id": "J6EdDnqG80PoUBwB",
+  "_key": "!items!J6EdDnqG80PoUBwB",
+  "name": "Martyr",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "3rbNjMxBA5E3wo1u",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Scar Seeker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "yYKjZqfvBDFhfizW": {
+        "_id": "yYKjZqfvBDFhfizW",
+        "name": "Heal Allies",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "heal",
+        "damage": {
+          "parts": [
+            {
+              "formula": "(4 + @resources.layOnHands.value)d6 + @class.unlevel",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "30"
+        }
+      },
+      "7xot6PSez0BF4xSw": {
+        "_id": "7xot6PSez0BF4xSw",
+        "name": "Harm Evil Enemies and Expend Lay on Hands",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "evil enemies within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + @class.unlevel + max(@abilities.wis.mod, @abilities.cha.mod)",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(4 + @resources.layOnHands.value)d6 + @class.unlevel",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "areaTemplate": {
+          "type": "circle",
+          "size": "30"
+        }
+      }
+    },
+    "scriptCalls": {
+      "czkrbRPi": {
+        "_id": "czkrbRPi",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>When the scar seeker is brought below 0 hit points, he can expend all his remaining uses of lay on hands (minimum 1) as an immediate action in order to heal his allies and harm evil enemies in a 30-foot radius. He restores or deals an amount of damage equal to 4d6 plus his level, and the damage increases by 1d6 for each use of lay on hands he expends; a creature takes half damage if it succeeds at a Will save (DC = 10 + the scar seeker’s level + his Charisma or Wisdom modifier). The damage dealt by this ability comes from holy power and is not subject to damage reduction, energy immunities, or any energy resistances. The scar seeker must be 5th level in order to select this scar.</p>"
+    },
+    "tag": "enduringScarsMartyr",
+    "tags": [
+      "Enduring Scars"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "7xot6PSez0BF4xSw": {
+          "spend": [
+            {
+              "tag": "enduringScar",
+              "cost": "1"
+            },
+            {
+              "tag": "layOnHands",
+              "cost": "@resources.layOnHands.value"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 5,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

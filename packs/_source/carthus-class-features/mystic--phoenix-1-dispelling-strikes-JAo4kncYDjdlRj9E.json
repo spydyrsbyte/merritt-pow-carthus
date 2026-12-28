@@ -1,0 +1,70 @@
+{
+  "_id": "JAo4kncYDjdlRj9E",
+  "_key": "!items!JAo4kncYDjdlRj9E",
+  "name": "Dispelling Strikes",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5165000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 1st level, when you confirm a critical hit against a target, you can also attempt to dispel the target as if you had cast dispel magic as a bloodrager spell and used the targeted dispel function. You can dispel only a single magical effect per use of this ability, and you can use this ability against a particular creature only once per day. At 8th level, you gain a +2 bonus on your dispel check when using this ability. At 20th level, you can attempt to dispel all magical effects on your target when using this ability.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "actions": {
+      "bco2rZwbG9oYNEx8": {
+        "_id": "bco2rZwbG9oYNEx8",
+        "sort": 0,
+        "name": "Dispel the Target",
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "spec"
+        },
+        "target": {
+          "value": "creature critically hit, once per day"
+        },
+        "actionType": "other"
+      }
+    },
+    "contextNotes": {
+      "SZA0FXdg2Q2sIru7": {
+        "target": "critical",
+        "text": "The target can be dispelled with Dispelling Strikes."
+      }
+    },
+    "scriptCalls": {
+      "tUrtK4pp": {
+        "_id": "tUrtK4pp",
+        "name": "Dispel check",
+        "value": "const level = item.$meta.class?.system.level ?? 0;\nconst roll = await new Roll.defaultImplementation(`1d20 + ${level}${level >= 8 ? \" + 2\" : \"\"}`).evaluate({ allowInteractive: false });\n(shared.templateData.footnotes ??= []).push({ text: game.i18n.format(\"MERRITT_POW.Mystic.CasterLevel\", { total: roll.total }) + ` (${roll.formula})` });",
+        "category": "use"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3
+    }
+  }
+}

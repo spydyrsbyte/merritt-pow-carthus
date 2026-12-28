@@ -1,0 +1,117 @@
+{
+  "_id": "mwwJxAmGaQgzzjd8",
+  "_key": "!items!mwwJxAmGaQgzzjd8",
+  "name": "Comrade’s Bond",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DR09CRO5Az9mPlEK",
+  "sort": 305000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, a Steel Falcon’s love of freedom and hatred of slavery are so great that she evokes similar feelings in her companions. A number of times per day equal to half her level (rounded up) as a move action or as a swift action while full-attacking, she can grant her allies half her enemy of slavers bonus against all appropriate targets in sight; the allies must be within 30 feet and able to see or hear her. This bonus lasts for a number of rounds equal to the Steel Falcon’s Charisma bonus (minimum 1). This bonus does not stack with any favored enemy bonuses her allies have; they use whichever bonus is higher. </p>"
+    },
+    "associations": {
+      "classes": [
+        "Steel Falcon Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "jyVwdcFXuwcW9GET": {
+        "_id": "jyVwdcFXuwcW9GET",
+        "name": "Share the Bonus",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "3VFCgH0tKlVwoc3K": {
+        "_id": "3VFCgH0tKlVwoc3K",
+        "name": "Share the Bonus (during a full attack)",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "2lHFd27G": {
+        "_id": "2lHFd27G",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "ceil(@class.unlevel / 2)"
+    },
+    "tag": "comradesBond"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ior6u050z3j6ipssikre3"
+    },
+    "merritt-pow": {
+      "use": {
+        "jyVwdcFXuwcW9GET": {
+          "to": "allies",
+          "feet": 30,
+          "notSelf": true,
+          "duration": "max(1, @abilities.cha.mod)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.hiEzmY6CWjsYO9vI",
+              "level": "@classLevel",
+              "duration": "max(1, @abilities.cha.mod)"
+            }
+          ]
+        },
+        "3VFCgH0tKlVwoc3K": {
+          "to": "allies",
+          "feet": 30,
+          "notSelf": true,
+          "duration": "max(1, @abilities.cha.mod)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.hiEzmY6CWjsYO9vI",
+              "level": "@classLevel",
+              "duration": "max(1, @abilities.cha.mod)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

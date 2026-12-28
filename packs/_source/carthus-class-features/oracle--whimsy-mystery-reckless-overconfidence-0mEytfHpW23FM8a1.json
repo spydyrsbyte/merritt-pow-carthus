@@ -1,0 +1,82 @@
+{
+  "_id": "0mEytfHpW23FM8a1",
+  "_key": "!items!0mEytfHpW23FM8a1",
+  "name": "Reckless Overconfidence",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6572000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "oVm7GCTJZGiLTTYE": {
+        "_id": "oVm7GCTJZGiLTTYE",
+        "name": "Reckless Overconfidence",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "negates"
+        },
+        "duration": {
+          "value": "max(1, @abilities.cha.mod)",
+          "units": "round"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1 + gte(@class.unlevel, 10)"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You can fill an enemy with so much confidence that your opponent behaves in a foolish manner. You can target an enemy within 30 feet as a standard action. If the enemy fails a Will save, it takes a –4 penalty to its armor class for a number of rounds equal to your Charisma modifier and gains immunity to fear effects. At 7th and 15th level, this penalty increases by an additional –1. You can use this ability once per day. At 10th level, you can use this ability one additional time per day.</p>"
+    },
+    "tag": "whimsyMysteryRecklessOverconfidence",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.sYa1OyINjVa1qQFo"
+        ],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "_id": "tG4QauE8IbAGmucn",
+  "_key": "!items!tG4QauE8IbAGmucn",
+  "name": "Perfect Surprise",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "t5ok615EX1vCag9V",
+  "sort": 407000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 4th level, a Lion Blade can deliver a devastating blow to anyone she catches unaware. Whenever she hits a foe with a sneak attack at the end of a charge or while using Spring Attack, she can make the blow a perfect surprise as an immediate action. The target must succeed at a Fortitude saving throw (DC = 10 + the Lion Blade’s class level + her Intelligence modifier) or fall unconscious for 1 round per Lion Blade level. Once targeted by this ability, a victim is immune to perfect surprise for 24 hours.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Lion Blade"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "kzEKJppPXV9Dh992": {
+        "_id": "kzEKJppPXV9Dh992",
+        "name": "Perfect Surprise",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "a foe hit by a sneak attack at the end of a charge or with Spring Attack"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + @class.unlevel + @abilities.int.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "rFazTRYA": {
+        "_id": "rFazTRYA",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "perfectSurprise"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5joyfb0ggp3j6ixw0kdt60"
+    },
+    "merritt-pow": {
+      "use": {
+        "kzEKJppPXV9Dh992": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.aM6SYSUeME9CGJn4",
+              "level": "@classLevel",
+              "duration": "@classLevel"
+            }
+          ],
+          "note": "The target is immune to this ability for 24 hours."
+        }
+      }
+    }
+  }
+}

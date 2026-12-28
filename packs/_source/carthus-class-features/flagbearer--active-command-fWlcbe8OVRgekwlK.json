@@ -1,0 +1,61 @@
+{
+  "_id": "fWlcbe8OVRgekwlK",
+  "_key": "!items!fWlcbe8OVRgekwlK",
+  "name": "Active Command",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "9ffVSYlnHBAR1rpT",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 1<sup>st</sup> level, as a move action, a Flagbearer can issue a command to an ally (other than himself) within 30 feet who can hear him. That ally gains an extra immediate action or swift action, taken on the Flagbearer’s turn and not altering initiative order. The ally can spend that immediate or swift action doing anything, provided they could normally do that anything in an immediate or swift action. A Flagbearer may not issue multiple Active Commands in the same round (but see Complex Command, below). A Flagbearer can issue an Active Command a number of times per day equal to his Flagbearer level + his Charisma modifier.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Flagbearer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "H5amimDckUosN94j": {
+        "_id": "H5amimDckUosN94j",
+        "name": "Swift or Immediate Action for an Ally",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one ally within 30 ft."
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, @class.unlevel + @abilities.cha.mod)"
+    },
+    "tag": "activeCommand"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clwbotpa0028p3j6ivsj9tedf"
+    }
+  }
+}

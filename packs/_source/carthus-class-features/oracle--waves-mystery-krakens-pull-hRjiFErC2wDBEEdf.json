@@ -1,0 +1,92 @@
+{
+  "_id": "hRjiFErC2wDBEEdf",
+  "_key": "!items!hRjiFErC2wDBEEdf",
+  "name": "Kraken’s Pull",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6553000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "jmawfFZey8T8ez4s": {
+        "_id": "jmawfFZey8T8ez4s",
+        "name": "Kraken’s Pull",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "negates"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "4d6",
+              "types": [
+                "cold"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Once per day you can cause massive tentacles to erupt from the ground, pulling a target creature within 30 feet through a portal leading to the bottom of the ocean if they fail a Reflex saving throw. The save DC is equal to 10 + 1/2 your oracle level + your Charisma modifier. The target can attempt a new saving throw as a full-round action each round to escape which teleports them back onto the square they were taken from. While trapped at the bottom of the sea, the target suffers 4d6 points of cold damage and 4d6 points of pressure damage per round. Creatures who cannot breathe water must also hold their breath or begin to suffocate. You must be at least 15th level to select this revelation.</p>"
+    },
+    "tag": "wavesMysteryKrakensPull",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 15,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.D3BXjwbXORWRLLdG"
+        ],
+        "not": []
+      }
+    }
+  }
+}

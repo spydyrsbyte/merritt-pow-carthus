@@ -1,0 +1,143 @@
+{
+  "_id": "DsMhlVUhdYxeOwj3",
+  "_key": "!items!DsMhlVUhdYxeOwj3",
+  "name": "Basic Pyrokinesis",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "EmhExrN5fVC6lq5a",
+  "sort": 6214000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "description": {
+      "value": "<p><strong>Element</strong> fire; <strong>Type</strong> utility (Sp); <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr><p>You can use your inner flame to reproduce the effects of a @UUID[Compendium.pf1.spells.eg67vvykmv9c6j7h]{Flare}, @UUID[Compendium.pf1.spells.ip9onjfp6nf1vlv9]{Light}, or @UUID[Compendium.pf1.spells.eg2gwmkpoaqljkzu]{Spark} cantrip, except that the light you create with light produces heat like a normal flame; using any of the three abilities ends any previous light effect from this wild talent.</p>"
+    },
+    "actions": {
+      "3h7BA8YxAbGOG29P": {
+        "_id": "3h7BA8YxAbGOG29P",
+        "actionType": "spellsave",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "effect": "burst of light",
+        "name": "Flare",
+        "notes": {
+          "footer": [
+            "SR: [[/r 1d20[Base] + @class.level[Caster Level] + @abilities.con.mod[Casting Modifier]]]"
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "25 + (5 * floor(@class.unlevel / 2))"
+        },
+        "save": {
+          "dc": "10[Base] + 1[Level] + @abilities.con.mod[Con]",
+          "description": "Fortitude negates",
+          "type": "fort"
+        },
+        "sort": 0,
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "JoTxz9Bm04TTIN6m": {
+        "_id": "JoTxz9Bm04TTIN6m",
+        "actionType": "spellsave",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "name": "Spark",
+        "notes": {
+          "footer": [
+            "SR: [[/r 1d20[Base] + @class.level[Caster Level] + @abilities.con.mod[Casting Modifier]]]"
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "25 + (5 * floor(@class.unlevel / 2))"
+        },
+        "save": {
+          "dc": "10[Base] + 1[Level] + @abilities.con.mod[Con]",
+          "description": "Fortitude negates (object)",
+          "type": "fort"
+        },
+        "sort": 200000,
+        "target": {
+          "value": "one Fine object"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "VpdomGqE37HKLK6L": {
+        "_id": "VpdomGqE37HKLK6L",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "minute",
+          "value": "10 * @class.level"
+        },
+        "name": "Light",
+        "range": {
+          "units": "touch"
+        },
+        "sort": 100000,
+        "target": {
+          "value": "object touched"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "tag": "utilityBasicPyrokinesis",
+    "tags": [
+      "Utility Wild Talents"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.vOoDFCJVAFrPmWDC"
+        ],
+        "not": []
+      }
+    }
+  }
+}

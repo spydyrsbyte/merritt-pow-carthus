@@ -1,0 +1,88 @@
+{
+  "_id": "yrhFMYg71vTibkUc",
+  "_key": "!items!yrhFMYg71vTibkUc",
+  "name": "Renewed Vigor",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "wqED5moVvDEcdOdO",
+  "sort": 6086000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Barbarian"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>As a move action, the barbarian heals 1d8 points of damage + her Constitution modifier. For every 4 levels the barbarian has beyond 4th, the amount healed increases by 1d8 (to a maximum of 5d8 at 20th level). This ability can be used only once per combat. The barbarian must be at least 4th level to select this rage power.</p>"
+    },
+    "actions": {
+      "6k7ovkkg20lzer42": {
+        "_id": "6k7ovkkg20lzer42",
+        "actionType": "heal",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(min(5, floor(@class.unlevel / 4)))d8 + @abilities.con.mod",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "img": "systems/pf1/icons/feats/deafening-critical.jpg",
+        "name": null,
+        "range": {
+          "units": "personal"
+        },
+        "sort": 0,
+        "target": {
+          "value": "self"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "uses": {
+      "maxFormula": "1",
+      "per": "combat",
+      "value": 3
+    },
+    "tag": "ragePowersRenewedVigor",
+    "tags": [
+      "Rage Powers"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

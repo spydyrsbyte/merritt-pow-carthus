@@ -1,0 +1,127 @@
+{
+  "_id": "ZCkiHnQcgcajpWGF",
+  "_key": "!items!ZCkiHnQcgcajpWGF",
+  "name": "Maneuvers (Bloodmaven)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "d9YQ4Y2psk4mjFyC",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Antipaladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "cubFSevRBHcwnSDP": {
+        "_id": "cubFSevRBHcwnSDP",
+        "name": "Recover a Maneuver",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "ASqkhn4q6PYQUtvP": {
+        "_id": "ASqkhn4q6PYQUtvP",
+        "name": "Recover Maneuvers from the Trigger",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "w5JJTDpiktkTYjCr": {
+        "_id": "w5JJTDpiktkTYjCr",
+        "name": "Recover on a Claimed Creature's Fall",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "SHFmfuu3": {
+        "_id": "SHFmfuu3",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "maneuvers",
+    "showInCombat": true,
+    "description": {
+      "value": "<p>In order for the bloodmaven to recover maneuvers, he must draw on the despair of his enemies by activating her maven's claim class feature; the bloodmaven recovers a single expended maneuver whenever she a creature she has claimed is reduced to 0 ore less hit points, and she recovers a number of expended maneuvers equal to her bloodmaven initiation modifier (minimum 1) whenever she reduces a creature she has Claimed is reduced to 0 or less hit points.. Alternately, the bloodmaven may focus inward and recover a single maneuver as a standard action.</p><p><em>This ability replaces the how maneuvers are recovered.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "disciplines": {
+        "list": [
+          "steel-blade",
+          "black-seraph",
+          "cursed-razor",
+          "eternal-guardian",
+          "primal-fury",
+          "piercing-thunder",
+          "leaden-hyena"
+        ]
+      },
+      "use": {
+        "cubFSevRBHcwnSDP": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "ASqkhn4q6PYQUtvP": {
+          "recover": "max(1, @initiation)",
+          "note": "In order for the bloodmaven to recover maneuvers, he must draw on the despair of his enemies by activating her maven's claim class feature; the bloodmaven recovers a single expended maneuver whenever she a creature she has claimed is reduced to 0 ore less hit "
+        },
+        "w5JJTDpiktkTYjCr": {
+          "recover": 1,
+          "note": "When a claimed creature is reduced to 0 or fewer hit points by another."
+        }
+      }
+    }
+  }
+}

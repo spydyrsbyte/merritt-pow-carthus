@@ -1,0 +1,177 @@
+{
+  "_id": "pnURhvuS2zMcgKkW",
+  "_key": "!items!pnURhvuS2zMcgKkW",
+  "name": "Seal of Water",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "eh33JPyiJ4UBOCid",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Genie Binder"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "VP2IeV12nEcMbAyW": {
+        "_id": "VP2IeV12nEcMbAyW",
+        "name": "Place the Seal on a Creature",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak",
+        "duration": {
+          "value": "24",
+          "units": "hour"
+        },
+        "touch": true
+      },
+      "W8xxNXaKXMhDtNlN": {
+        "_id": "W8xxNXaKXMhDtNlN",
+        "name": "Bind a Genie",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one genie with the water subtype"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "msak",
+        "save": {
+          "type": "will",
+          "dc": "10 + 2 * @class.unlevel + @abilities.cha.mod",
+          "description": "negates charm monster"
+        },
+        "touch": true
+      },
+      "sGxz2s3PZAioReOR": {
+        "_id": "sGxz2s3PZAioReOR",
+        "name": "Glyph on a Surface",
+        "sort": 200000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "one surface"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "ref",
+          "dc": "10 + 2 * @class.unlevel + @abilities.cha.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(min(10, max(1, floor(@attributes.hd.total / 2))))d8",
+              "types": [
+                "cold"
+              ]
+            }
+          ]
+        }
+      },
+      "DOjhxwGjyheNqjjD": {
+        "_id": "DOjhxwGjyheNqjjD",
+        "name": "Extend the Seal",
+        "sort": 300000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "1WCnLmwt": {
+        "_id": "1WCnLmwt",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "sealOfWater",
+    "description": {
+      "value": "<p>Resistance 10 (20 from 5th level) to the matching energy. Freedom of movement and water breathing.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "VP2IeV12nEcMbAyW": {
+          "spend": {
+            "tag": "bindingPool",
+            "cost": 1
+          },
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.yWLAZLWIcJWGo3oX",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "W8xxNXaKXMhDtNlN": {
+          "spend": {
+            "tag": "bindingPool",
+            "cost": 1
+          }
+        },
+        "sGxz2s3PZAioReOR": {
+          "spend": {
+            "tag": "bindingPool",
+            "cost": 1
+          }
+        },
+        "DOjhxwGjyheNqjjD": {
+          "spend": {
+            "tag": "bindingPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

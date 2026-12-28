@@ -1,0 +1,81 @@
+{
+  "_id": "2Uz3D2W0jBmh6s7Y",
+  "_key": "!items!2Uz3D2W0jBmh6s7Y",
+  "name": "Surprising Strike",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "888hKBm1bZ9t9J4f",
+  "sort": 305000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p> At 3rd level, a landsknecht’s combat prowess is such that he can initiate strikes even with only the barest amount of preparation. Once per day, the landsknecht can use a strike with an initiation action of 1 standard action in place of an attack of opportunity. He can use this ability twice per day at 6th level, and three times per day at 9th level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Landsknecht"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "sgSijEei4PN8lOSI": {
+        "_id": "sgSijEei4PN8lOSI",
+        "name": "Surprising Strike",
+        "sort": 0,
+        "activation": {
+          "type": "aoo"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "q060KkDr": {
+        "_id": "q060KkDr",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "max(1, floor(@class.unlevel / 3))"
+    },
+    "tag": "surprisingStrike"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "kj79jelx"
+    },
+    "merritt-pow": {
+      "use": {
+        "sgSijEei4PN8lOSI": {
+          "initiate": {
+            "types": [
+              "strike"
+            ],
+            "standard": true,
+            "count": 1
+          }
+        }
+      }
+    }
+  }
+}

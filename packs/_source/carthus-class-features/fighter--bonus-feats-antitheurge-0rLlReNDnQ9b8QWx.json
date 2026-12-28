@@ -1,0 +1,43 @@
+{
+  "_id": "0rLlReNDnQ9b8QWx",
+  "_key": "!items!0rLlReNDnQ9b8QWx",
+  "name": "Bonus Feats (Antitheurge)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "v6tufARQXDPlmys7",
+  "sort": 103000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 1st level, and at every even level thereafter, a fighter gains a bonus feat in addition to those gained from normal advancement (meaning that the fighter gains a feat at every level). These bonus feats must be selected from those listed as <u>Combat Feats</u>.</p><p>Upon reaching 4th level, and every four levels thereafter (8th, 12th, and so on), a fighter can choose to learn a new bonus feat in place of a bonus feat he has already learned. In effect, the fighter loses the bonus feat in exchange for the new one. The old feat cannot be one that was used as a prerequisite for another feat, prestige class, or other ability. A fighter can only change one feat at any given level and must choose whether or not to swap the feat at the time he gains a new bonus feat for the level.</p><p><strong>Antitheurge:</strong> not gained at level 2, 6, 8, 16.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Fighter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "yoxm5fp1": {
+        "_id": "yoxm5fp1",
+        "formula": "max(0, 1 + floor(@class.unlevel / 2) - gte(@class.unlevel, 2) - gte(@class.unlevel, 6) - gte(@class.unlevel, 8) - gte(@class.unlevel, 16))",
+        "target": "bonusFeats",
+        "type": "untyped"
+      }
+    },
+    "tag": "bonusFeats"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo3x4y0t000m03hc9aok9dta"
+    }
+  }
+}

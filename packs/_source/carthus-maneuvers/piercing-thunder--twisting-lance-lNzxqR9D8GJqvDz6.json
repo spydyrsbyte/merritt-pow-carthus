@@ -1,0 +1,121 @@
+{
+  "_id": "lNzxqR9D8GJqvDz6",
+  "_key": "!items!lNzxqR9D8GJqvDz6",
+  "name": "Twisting Lance",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "9OVpFK4FxehgP3tG",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "piercing-thunder",
+    "level": 4,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Piercing Thunder (Strike)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> One Piercing Thunder maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>You sweep your enemies’ legs out from under them with the haft of your weapon before following up with a spinning strike its head. During this strike you increase your reach by 5ft then make a trip attempt against a creature within your reach without provoking an attack of opportunity. You gain a +4 competence bonus that increases by 1 at 10th level and every 2 levels after. If you succeed on your trip attempt, you may make a melee attack against your target. If you hit with this attack action, it deals +4d6 damage, which increases by +1d6 at 10th level and every 2 levels after </p><p>At Initiator Level 15, the extra reach from this strike improves to 10 feet, the damage from this attack increases +10d6, which increases by +2d6 at 18th level, and if you successfully trip and hit a creature with the following attack action they must succeed on a fortitude saving throw or be staggered until the start of your next turn.</p>",
+      "summary": "Make a trip attempt with a +4 bonus, and if you succeed, make an attack that deals extra damage."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((4 + max(0, 1 + floor((@initiator.level - 10) / 2)))*(1-gte(@initiator.level, 15))+(10+2*gte(@initiator.level, 18))*gte(@initiator.level, 15))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "fort",
+        "dc": "",
+        "description": "level 15: negates staggered"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "mp5rkiu3": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Twisting Lance)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "qPqdgAn5": {
+        "name": "Staggered, until the start of your turn",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Staggered (Twisting Lance)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "conditions": [
+              "staggered"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "vFahT7oA": {
+        "text": "First trip: [[1d20+@attributes.cmb.total+(4 + max(0, 1 + floor((@initiator.level - 10) / 2)))]]; the attack follows on a success.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvmci7604bp03hczpokki9f"
+    },
+    "merritt-pow": {}
+  }
+}

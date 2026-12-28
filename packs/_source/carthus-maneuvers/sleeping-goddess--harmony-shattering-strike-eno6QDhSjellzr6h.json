@@ -1,0 +1,109 @@
+{
+  "_id": "eno6QDhSjellzr6h",
+  "_key": "!items!eno6QDhSjellzr6h",
+  "name": "Harmony-Shattering Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "IY8lKXXqGNltzc7H",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "sleeping-goddess",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Sleeping Goddess (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>You strike at both your enemy’s body and his spirit, creating a destructive link between them and your allies. Make an attack. This attack deals +1d8 damage per 4 Initiator Levels and the target must make a Will save. If they fail, attacks from your allies against this target deal an additional 1d8 points of psychic damage until the start of your next turn.</p><p><strong>Augment: </strong>You can augment this maneuver in one or more of the following ways:</p><ul><li><strong>Augment: </strong>For every 2 power points you spend, the additional damage your allies deal to the target increases by 1d8.</li><li><strong>Augment: </strong>If you expend your psionic focus while initiating this strike, your target does not get a saving throw against it.</li></ul>",
+      "summary": "Your attack may increase the damage the target takes by your allies by +1d6."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "(floor(@initiator.level/4))d8",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "negates (psionic focus: no save)"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "tEnnNhK3": {
+        "name": "Attacks against the target",
+        "to": "others",
+        "feet": "60",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Attacks against the target",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "efRFlDfN": {
+                  "weaponOnly": true,
+                  "label": "Target of Harmony-Shattering Strike",
+                  "dice": {
+                    "count": "1",
+                    "size": "8"
+                  },
+                  "checked": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notes": {
+      "ziaVhFDx": {
+        "text": "Power points: +1d8 per 2 spent.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "m872o1yw"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "_id": "0ScBDj3THcdA9Gdg",
+  "_key": "!items!0ScBDj3THcdA9Gdg",
+  "name": "Whisked Away",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+  "folder": "tpDiEhbcKNVrwD27",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "boost",
+    "discipline": "ironclad-cuisenaire",
+    "level": 5,
+    "prerequisite": 0,
+    "descriptors": [
+      "Air"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Ironclad Cuisenaire (Boost) [Air]</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Initiation Action</strong> Swift</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> 1 round</p>\n<p><strong>Saving Throw</strong> Fort (negates)</p>\n<hr>\n<p><em>A kitchen is often a whirlwind of activity. For you this is true there as well as the battlefield.</em></p><p>Once initiated, until the end of your next turn, any opponent you strike is also affected by a <a href=\"https://aonprd.com/SpellDisplay.aspx?ItemName=gust%20of%20wind\" target=\"_blank\" rel=\"nofollow noopener\">gust of wind</a> as the spell. </p>",
+      "summary": "Push foes away from you with a gust of wind."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "0qznqLHJc0y5crTR": {
+        "_id": "0qznqLHJc0y5crTR",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "One creature"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "kv15FaCV": {
+        "name": "Whisked Away, until the end of the next turn",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Whisked Away",
+          "img": "icons/skills/melee/maneuver-greatsword-yellow.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnEnd"
+            }
+          },
+          "flags": {
+            "merritt-pow": {
+              "attackOptions": {
+                "onAauOCE": {
+                  "weaponOnly": true,
+                  "always": true,
+                  "save": {
+                    "type": "fort",
+                    "dc": "10+5+@initiation",
+                    "description": "negates"
+                  },
+                  "note": "gust of wind",
+                  "label": "Whisked Away"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "vxd0ullw"
+    },
+    "merritt-pow": {}
+  }
+}

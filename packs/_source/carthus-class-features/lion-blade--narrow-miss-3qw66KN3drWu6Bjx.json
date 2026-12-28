@@ -1,0 +1,84 @@
+{
+  "_id": "3qw66KN3drWu6Bjx",
+  "_key": "!items!3qw66KN3drWu6Bjx",
+  "name": "Narrow Miss",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "t5ok615EX1vCag9V",
+  "sort": 811000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 8th level, a Lion Blade can dodge erratically as a swift action, gaining 20% concealment until her next turn. She can use this ability once per day for every 2 Lion Blade levels she has.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Lion Blade"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "btADLu3Mechc24ef": {
+        "_id": "btADLu3Mechc24ef",
+        "name": "Dodge Erratically",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "lRbtL0EH": {
+        "_id": "lRbtL0EH",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "floor(@class.unlevel / 2)"
+    },
+    "tag": "narrowMiss"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5joyfb0ggp3j6ixw0kdt60"
+    },
+    "merritt-pow": {
+      "use": {
+        "btADLu3Mechc24ef": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.rO5joFKog660YdmI",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

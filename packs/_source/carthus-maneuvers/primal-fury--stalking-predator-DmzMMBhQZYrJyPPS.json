@@ -1,0 +1,115 @@
+{
+  "_id": "DmzMMBhQZYrJyPPS",
+  "_key": "!items!DmzMMBhQZYrJyPPS",
+  "name": "Stalking Predator",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-daggers-paired-orange.webp",
+  "folder": "GDO7Xxd1WMwtpIE2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "stance",
+    "discipline": "primal-fury",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Primal Fury (Stance)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Prerequisites</strong> None</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> 1 hour per initiator level</p>\n<hr>\n<p><em>Every creature leaves a trail—footprints, breath, the twitch of fear. You see them. You smell them. You follow.</em></p><ul><li><strong>Effect (Level 1):</strong> You gain a +2 competence bonus on Perception and Survival checks. You do not suffer penalties for moving at normal speed while tracking.</li><li><strong>Level 5:</strong> Bonus increases to +4. You gain the scent special ability (30 feet).</li><li><strong>Level 10:</strong> You ignore difficult terrain while tracking or moving through natural environments.</li><li><strong>Level 15:</strong> You may pinpoint the square of an invisible creature within 10 feet of you as a move action.</li><li><strong>Level 20:</strong> Gain blindsense 30 feet for the duration of the stance.</li></ul>",
+      "summary": ""
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "HqijUWq8ZaFzYFj5": {
+        "_id": "HqijUWq8ZaFzYFj5",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "seeText"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "changes": {
+      "SHngKzJW": {
+        "_id": "SHngKzJW",
+        "formula": "2+2*gte(@initiator.level, 5)",
+        "target": "skill.perception",
+        "type": "competence"
+      },
+      "ddgl2hT8": {
+        "_id": "ddgl2hT8",
+        "formula": "2+2*gte(@initiator.level, 5)",
+        "target": "skill.survival",
+        "type": "competence"
+      },
+      "rTFkDB6P": {
+        "_id": "rTFkDB6P",
+        "formula": "30*gte(@initiator.level, 5)",
+        "target": "sensesc",
+        "type": "untyped"
+      },
+      "ox6sgGc7": {
+        "_id": "ox6sgGc7",
+        "formula": "30*gte(@initiator.level, 20)",
+        "target": "sensebs",
+        "type": "untyped"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": null
+    },
+    "merritt-pow": {}
+  }
+}

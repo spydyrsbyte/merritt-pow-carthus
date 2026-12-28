@@ -1,0 +1,43 @@
+{
+  "_id": "84Gz03DHAjHSjU7P",
+  "_key": "!items!84Gz03DHAjHSjU7P",
+  "name": "Bonus Feat (Bushi Warlord)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "w2DusuSvwAklspqc",
+  "sort": 103000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>At 1st level and at 6th level, and then every four levels after, the warlord gains a bonus combat feat or teamwork feat of his choosing. The warlord must qualify for the feat before selecting it.</p><p><strong>Bushi Warlord:</strong> not gained at level 1, 6.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Warlord"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "SMDk29PL": {
+        "_id": "SMDk29PL",
+        "formula": "max(0, 1 + max(0, floor((@class.unlevel - 2) / 4)) - gte(@class.unlevel, 1) - gte(@class.unlevel, 6))",
+        "target": "bonusFeats",
+        "type": "untyped"
+      }
+    },
+    "tag": "bonusFeat"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cly10d93i0dhc3j6i4oq1gz95"
+    }
+  }
+}

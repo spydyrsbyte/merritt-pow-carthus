@@ -1,0 +1,71 @@
+{
+  "_id": "YUd9TZdRbvXT1TuD",
+  "_key": "!items!YUd9TZdRbvXT1TuD",
+  "name": "Ki Arrows",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "1oCBjjgGgcjleiAd",
+  "sort": 6008000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "1smTDXCDyQRSdD1B": {
+        "_id": "1smTDXCDyQRSdD1B",
+        "name": "Ki Arrows",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "other"
+      }
+    },
+    "scriptCalls": {
+      "EYvR9J6W": {
+        "_id": "EYvR9J6W",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "kiArrows",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 5th level, a zen archer may spend 1 point from his ki pool as a swift action to change the damage dice of arrows he shoots to that of his unarmed strikes. This lasts until the start of his next turn. For example, a Medium zen archer’s shortbow normally deals 1d6 damage; using this ability, his arrows deal 1d8 damage until the start of his next turn.</p><p><em>This ability replaces purity of body.</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "1smTDXCDyQRSdD1B": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

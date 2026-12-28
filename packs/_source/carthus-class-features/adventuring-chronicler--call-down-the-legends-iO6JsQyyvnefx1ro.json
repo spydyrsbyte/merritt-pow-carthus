@@ -1,0 +1,90 @@
+{
+  "_id": "iO6JsQyyvnefx1ro",
+  "_key": "!items!iO6JsQyyvnefx1ro",
+  "name": "Call Down the Legends",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0lBz5cgJFj65DBlL",
+  "sort": 710000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 7th level, once per day as a full-round action, a Pathfinder chronicler can summon 2d4 5th-level human barbarians, as if she used an iron horn of Valhalla; summoned barbarians are constructs, not actual people (though they seem to be); these summoned barbarians serve her with complete loyalty and gain benefits from rage despite immunity. They arrive with the normal starting equipment for barbarians and attack anyone the chronicler designates. They continue to exist until they or their opponents are slain or until 1 hour has elapsed, whichever comes first.</p><p>Ghost Barbarian 5</p>"
+    },
+    "associations": {
+      "classes": [
+        "Adventuring Chronicler"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "cYpzBqIBFAcFrTDP": {
+        "_id": "cYpzBqIBFAcFrTDP",
+        "name": "Summon Barbarians",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": ""
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "2d4",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "Yaof35JV": {
+        "_id": "Yaof35JV",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "callDownTheLegends"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5olz2o0dlp3j6inayntlcm"
+    },
+    "merritt-pow": {
+      "use": {
+        "cYpzBqIBFAcFrTDP": {
+          "note": "The number of 5th-level human barbarians."
+        }
+      }
+    }
+  }
+}

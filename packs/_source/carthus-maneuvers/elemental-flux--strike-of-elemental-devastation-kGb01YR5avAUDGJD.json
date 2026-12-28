@@ -1,0 +1,401 @@
+{
+  "_id": "kGb01YR5avAUDGJD",
+  "_key": "!items!kGb01YR5avAUDGJD",
+  "name": "Strike of Elemental Devastation",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "vriO8eMaOg4CTgmd",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "elemental-flux",
+    "level": 9,
+    "prerequisite": 4,
+    "descriptors": [
+      "air",
+      "earth",
+      "fire",
+      "force",
+      "water"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Elemental Flux (Strike) [air, earth, fire, force, water]</p>\n<p><strong>Level</strong> 9</p>\n<p><strong>Prerequisites</strong> Four Elemental Flux maneuvers</p>\n<p><strong>Initiation Action</strong> 1 full-round action</p>\n<p><strong>Range</strong> 30 feet</p>\n<p><strong>Target</strong> Up to fie creatures</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>The ultimate expression of elemental power can only be unleashed by a master of the Elemental Flux discipline, and by calling upon the arcane forces of magic as well as the terrific power of the elements, the disciple may crush his opponents under a fierce magical assault. The maneuver creates five distinct blasts of energy, one of each element and one of pure force. These blasts may be fired at the same or different targets, as long as each target is within 30 feet of you. Each blast requires a ranged touch attack to hit, deals double your level in damage, and has one of the following effects if it hits:</p><ul><li><strong>Air</strong>: Target must pass a Will save or become Dazed for 1 round and Deafened for 1 minute.</li><li><strong>Earth</strong>: Target must pass a Fortitude save or become entangled and anchored for 1d3 rounds.</li><li><strong>Fire</strong>: Target must pass a Will save or become Panicked for 1d3 rounds.</li><li><strong>Force</strong>: Target must pass a Reflex save or become prone and Staggered for 1d3 rounds.</li><li><strong>Water</strong>: Target must pass a Fortitude save or become Nauseated for 1d3 rounds.</li></ul><p><strong>Animus augmentation: </strong>For each blast, you may spend up to three points of animus to increase its initial damage by 10 per point of animus spent and its save DC (if any) by +1 per point of animus spent. You may spend any number of animus points to augment this strike, regardless of your level. However, each blast must be augmented separately, and you cannot spend more than three points per blast. The blasts of this strike are otherwise immutable; you cannot use abilities such as the mystic’s elemental attunement class feature to change the damage types dealt.</p>",
+      "summary": "You fire five elemental rays, each dealing energy damage and an effect based on the element of the ray."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "full",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "3",
+      "damage": "10*@animus",
+      "dc": "@animus"
+    },
+    "actions": {
+      "XgWDwCqi1ntSJYjP": {
+        "_id": "XgWDwCqi1ntSJYjP",
+        "name": "Air",
+        "activation": {
+          "type": "full",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 3
+          }
+        },
+        "actionType": "rsak",
+        "touch": true,
+        "damage": {
+          "parts": [
+            {
+              "formula": "2*@initiator.level",
+              "types": [
+                "electric"
+              ]
+            }
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "Up to fie creatures"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      },
+      "YuRQp1HCyUqCLBq2": {
+        "_id": "YuRQp1HCyUqCLBq2",
+        "name": "Earth",
+        "activation": {
+          "type": "full",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 3
+          }
+        },
+        "actionType": "rsak",
+        "touch": true,
+        "damage": {
+          "parts": [
+            {
+              "formula": "2*@initiator.level",
+              "types": [
+                "acid"
+              ]
+            }
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "Up to fie creatures"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      },
+      "b9JKY77reD1H8iph": {
+        "_id": "b9JKY77reD1H8iph",
+        "name": "Fire",
+        "activation": {
+          "type": "full",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 3
+          }
+        },
+        "actionType": "rsak",
+        "touch": true,
+        "damage": {
+          "parts": [
+            {
+              "formula": "2*@initiator.level",
+              "types": [
+                "fire"
+              ]
+            }
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "Up to fie creatures"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      },
+      "tv5xues2Hvg6HysP": {
+        "_id": "tv5xues2Hvg6HysP",
+        "name": "Force",
+        "activation": {
+          "type": "full",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 3
+          }
+        },
+        "actionType": "rsak",
+        "touch": true,
+        "damage": {
+          "parts": [
+            {
+              "formula": "2*@initiator.level",
+              "types": [
+                "force"
+              ]
+            }
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "Up to fie creatures"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      },
+      "6aUOb5U5OoLdGmCH": {
+        "_id": "6aUOb5U5OoLdGmCH",
+        "name": "Water",
+        "activation": {
+          "type": "full",
+          "cost": 1,
+          "unchained": {
+            "type": "action",
+            "cost": 3
+          }
+        },
+        "actionType": "rsak",
+        "touch": true,
+        "damage": {
+          "parts": [
+            {
+              "formula": "2*@initiator.level",
+              "types": [
+                "cold"
+              ]
+            }
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "Up to fie creatures"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "KPHqCA7J": {
+        "name": "Dazed, 1 round",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Dazed (Strike of Elemental Devastation)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "dazed"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "sL4ZM6sM": {
+        "name": "Deafened, 1 minute",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Deafened (Strike of Elemental Devastation)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "minute",
+              "value": "1",
+              "end": "initiative"
+            },
+            "conditions": [
+              "deaf"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "ApjjQKwG": {
+        "name": "Entangled, 1d3 rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Entangled (Strike of Elemental Devastation)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d3",
+              "end": "initiative"
+            },
+            "conditions": [
+              "entangled"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "bKh6IgAN": {
+        "name": "Panicked, 1d3 rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Panicked (Strike of Elemental Devastation)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d3",
+              "end": "initiative"
+            },
+            "conditions": [
+              "panicked"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "8bXJtOtb": {
+        "name": "Force",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Force",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d3",
+              "end": "initiative"
+            },
+            "conditions": [
+              "prone",
+              "staggered"
+            ]
+          },
+          "flags": {}
+        }
+      },
+      "yUbwi6Ih": {
+        "name": "Nauseated, 1d3 rounds",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Nauseated (Strike of Elemental Devastation)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1d3",
+              "end": "initiative"
+            },
+            "conditions": [
+              "nauseated"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "EIEepBuB": {
+        "text": "Air: @Save[will;dc=@initiator.dc]. Earth: @Save[fort;dc=@initiator.dc]. Fire: @Save[will;dc=@initiator.dc]. Force: @Save[ref;dc=@initiator.dc]. Water: @Save[fort;dc=@initiator.dc].",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvboywa02v403hccx9a3dn4"
+    },
+    "merritt-pow": {}
+  }
+}

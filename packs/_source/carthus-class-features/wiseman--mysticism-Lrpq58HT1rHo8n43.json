@@ -1,0 +1,90 @@
+{
+  "_id": "Lrpq58HT1rHo8n43",
+  "_key": "!items!Lrpq58HT1rHo8n43",
+  "name": "Mysticism",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "FxP2fDxYxzGPGKga",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A Wiseman adds his Class level to levels he has in Monk to determine his Unarmed Strike damage, any bonuses to speed he may receive from class levels, the effects of his Flurry of Blows, and the number of Ki Points he receives each day. If he has no Monk levels, he gains the Unarmed Strike damage and speed bonuses of a Monk of his Wiseman level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Wiseman"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "sPxXIJ7X": {
+        "_id": "sPxXIJ7X",
+        "formula": "(10 * floor((@class.unlevel + @classes.monk.level) / 3) - 10 * floor(@classes.monk.level / 3)) * eq(@armor.type, 0) * lt(@attributes.encumbrance.level, 1)",
+        "target": "landSpeed",
+        "type": "untyped"
+      }
+    },
+    "contextNotes": {
+      "ZgRwL2RuJ2t9HNH7": {
+        "target": "effect",
+        "text": "Flurry of Blows as a monk of level [[(@class.unlevel + @classes.monk.level)]]."
+      }
+    },
+    "actions": {
+      "bXN9n6LfmvHOVDS9": {
+        "_id": "bXN9n6LfmvHOVDS9",
+        "name": "Unarmed Strike",
+        "sort": 0,
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "mwak",
+        "damage": {
+          "parts": [
+            {
+              "formula": "sizeRoll(ceil((@class.unlevel + @classes.monk.level) / 11), 6 + floor((@class.unlevel + @classes.monk.level) / 4) % 3 * 2, @size)",
+              "types": [
+                "bludgeoning"
+              ]
+            }
+          ]
+        },
+        "ability": {
+          "attack": "str",
+          "damage": "str",
+          "critMult": 2,
+          "critRange": 20
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "floor((@class.unlevel + @classes.monk.level) / 2) - floor(@classes.monk.level / 2) + max(0, @abilities.wis.mod) * (1 - min(1, @classes.monk.level))"
+    },
+    "tag": "kiPool"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cm0hj2ufu001803hbttalb38v"
+    }
+  }
+}

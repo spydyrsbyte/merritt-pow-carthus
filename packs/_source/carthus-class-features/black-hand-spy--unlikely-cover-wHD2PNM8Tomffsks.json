@@ -1,0 +1,78 @@
+{
+  "_id": "wHD2PNM8Tomffsks",
+  "_key": "!items!wHD2PNM8Tomffsks",
+  "name": "Unlikely Cover",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fnRBzGZNkYyhhJ9y",
+  "sort": 304000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 3rd level, the black network spy may designate a number of cover identities equal to her Charisma bonus (minimum one) as &quot;unlikely covers.&quot; In such a cover identity, she is disguised as someone drastically different from herself—a member of the opposite sex or a different race, or someone with a very different body shape. She may need to spend the time to establish new cover identities if she does not have any appropriate identities available. While she operates in an unlikely cover, her normal bonuses on Disguise, Bluff, and Gather Information checks for a cover identity are doubled (to +8 on Disguise checks, +4 on Bluff and Gather Information checks, and +2 per 2 extra ranks on checks made with the cover identity's Craft or Profession skill). Furthermore, the DC for Spot checks made to penetrate her disguise increases by 4.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Black Hand Spy"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "G5qVWGPrDN8o7wLG": {
+        "_id": "G5qVWGPrDN8o7wLG",
+        "name": "Operate in an Unlikely Cover",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "gDuElfwq": {
+        "_id": "gDuElfwq",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "unlikelyCover"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5dkxpl0mi13j6ivssvuwe3"
+    },
+    "merritt-pow": {
+      "use": {
+        "G5qVWGPrDN8o7wLG": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.4Deo2pml7GQGoPDN",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

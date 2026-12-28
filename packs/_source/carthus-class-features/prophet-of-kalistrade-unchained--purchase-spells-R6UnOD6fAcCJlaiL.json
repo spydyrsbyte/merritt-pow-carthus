@@ -1,0 +1,139 @@
+{
+  "_id": "R6UnOD6fAcCJlaiL",
+  "_key": "!items!R6UnOD6fAcCJlaiL",
+  "name": "Purchase Spells",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "2GInL0zoEm1UVb02",
+  "sort": 204000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>Starting at 2nd level, a prophet of Kalistrade can cast spells not normally available to him by expending a certain amount of gold. A prophet of Kalistrade can spontaneously cast any 1st-level spell he knows or has prepared today—even if he has expended all of his spells for that day—by sacrificing 500 gp worth of currency (gp, sp, and so on) or gems. If the spell has a material component cost, it is added to the base cost of this ability. Currency or gems used in this way must be on the prophet’s person, and goods other than standard currency or precious gems cannot be sacrificed to use this ability. Casting a spell in this way does not expend any of the prophet’s uses of spells for that day, and once sacrificed, the currency spent to use this ability cannot be retrieved in any way—the money has effectively disappeared forever.</p><p>At 3rd level, the prophet of Kalistrade can cast a 2nd level spell he knows by sacrificing 1,500 gp. At 4th level, he can cast a 3rd-level spell by sacrificing 3,000 gp. At 5th level, he can cast a 4th-level spell by sacrificing 5,000 gp.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Prophet of Kalistrade Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "hJqBZUq6HCFC8mzD": {
+        "_id": "hJqBZUq6HCFC8mzD",
+        "name": "Cast a 1st-Level Spell for 500 gp",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "Q9fMxsDhjcBNScLZ": {
+        "_id": "Q9fMxsDhjcBNScLZ",
+        "name": "Cast a 2nd-Level Spell for 1,500 gp",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "DsWBA3aPvxDhenh8": {
+        "_id": "DsWBA3aPvxDhenh8",
+        "name": "Cast a 3rd-Level Spell for 3,000 gp",
+        "sort": 200000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "QTiSSBrxiTEHsJrq": {
+        "_id": "QTiSSBrxiTEHsJrq",
+        "name": "Cast a 4th-Level Spell for 5,000 gp",
+        "sort": 300000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "RvUpsY3p": {
+        "_id": "RvUpsY3p",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "purchaseSpells"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5l8lwh0noh3j6imqx68crz"
+    },
+    "merritt-pow": {
+      "use": {
+        "Q9fMxsDhjcBNScLZ": {
+          "level": 3
+        },
+        "DsWBA3aPvxDhenh8": {
+          "level": 4
+        },
+        "QTiSSBrxiTEHsJrq": {
+          "level": 5
+        }
+      }
+    }
+  }
+}

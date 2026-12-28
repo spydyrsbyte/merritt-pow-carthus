@@ -1,0 +1,98 @@
+{
+  "_id": "gfhFm7mSPjGoCoe2",
+  "_key": "!items!gfhFm7mSPjGoCoe2",
+  "name": "Doll Face",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "l1PWdSbm0UMY1BtU",
+  "sort": 6004000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Monk"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "088kDqDSPvECchGU": {
+        "target": "skill.intimidate",
+        "text": "A scarred monk with a doll face does not gain the bonus on Disguise checks but does gain a +4 bonus on Intimidate checks."
+      }
+    },
+    "actions": {
+      "Jd8pI5G03Py6QYUO": {
+        "_id": "Jd8pI5G03Py6QYUO",
+        "name": "Doll Face",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.wis.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ezvvzJ1G": {
+        "_id": "ezvvzJ1G",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "dollFace",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When acquiring a new face with the face collector mortification (see below), the scarred monk can spend an additional 2 ki points to perform an eerie blood ritual that gives the stolen flesh the appearance of aged ceramic. When the face is stitched to her flesh, the monk gains the appearance of an aged porcelain doll, complete with cracked and peeling paint and a glassy, unblinking stare. A scarred monk with a doll face does not gain the bonus on Disguise checks but does gain a +4 bonus on Intimidate checks. Once per hour, the scarred monk can cause the doll face to shift and appear as the face of a lost loved one or friend of a single viewer within 30 feet—that targeted individual must succeed at a Will save (DC = 10 + 1/2 the scarred monk’s monk level + the scarred monk’s Wisdom modifier) or become nauseated with fear for a number of rounds equal to the number of mortifications the scarred monk has. This is a mind-affecting fear effect. Unlike a face of flesh, a doll face ages and cracks, falling off and restoring the scarred monk’s true and deformed face after 24 hours. A scarred monk must have the face collector mortification to take this mortification.</p>"
+    },
+    "tags": [
+      "Mortification"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Jd8pI5G03Py6QYUO": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "_id": "znlXQ9CMVFCJzXs6",
+  "_key": "!items!znlXQ9CMVFCJzXs6",
+  "name": "Claws",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "RKs0L54gCugm6aql",
+  "sort": 5208000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "associations": {
+      "classes": [
+        "Mystic"
+      ]
+    },
+    "description": {
+      "value": "<p>At 1st level, you grow claws while bloodraging. These claws are treated as natural weapons, allowing you to make two claw attacks as a full attack, using your full base attack bonus. These attacks deal 1d6 points of damage each (1d4 if you are Small) plus your Strength modifier. At 4th level, these claws are considered magic weapons for the purpose of overcoming damage reduction. At 8th level, the damage increases to 1d8 points (1d6 if you are Small). At 12th level, the critical threat range for these claws increases to 19–20.</p>"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "disabled": true,
+    "actions": {
+      "Fm60EMteYwbx3baw": {
+        "_id": "Fm60EMteYwbx3baw",
+        "sort": 0,
+        "name": "Claws",
+        "activation": {
+          "type": "attack"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": ""
+        },
+        "actionType": "mwak",
+        "ability": {
+          "attack": "str",
+          "damage": "str",
+          "critMult": 2,
+          "critRange": 20
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "sizeRoll(1, ifelse(gte(@class.unlevel, 8), 8, 6), @size)",
+              "types": [
+                "slashing"
+              ]
+            }
+          ]
+        },
+        "extraAttacks": {
+          "type": "custom",
+          "manual": [
+            {
+              "formula": "0",
+              "name": "Claws 2"
+            }
+          ]
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "notes": {
+          "effect": [
+            "From 4th level these count as magic weapons for overcoming damage reduction."
+          ]
+        }
+      }
+    },
+    "scriptCalls": {
+      "7rDz3PK1": {
+        "_id": "7rDz3PK1",
+        "name": "Threat range",
+        "value": "const [used, , rollOptions] = args;\nif (used.item !== item) return;\nconst level = item.$meta.class?.system.level ?? 0;\nconst ranges = item.getFlag(\"merritt-pow\", \"threatRanges\").filter((entry) => entry.level <= level).map((entry) => entry.range);\nif (ranges.length) rollOptions.critical = Math.min(rollOptions.critical ?? 20, ...ranges);",
+        "category": "merritt-qol-custom"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "whileAnimus": 3,
+      "threatRanges": [
+        {
+          "level": 12,
+          "range": 19
+        }
+      ]
+    },
+    "merritt-qol": {
+      "scriptHooks": {
+        "7rDz3PK1": {
+          "hook": "pf1.action.attack.configure",
+          "runOn": "user"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "_id": "9BwPNosRJAcgIYP4",
+  "_key": "!items!9BwPNosRJAcgIYP4",
+  "name": "Smoke Screen",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "eE2dSfXy5UKTRk98",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "burning-citadel",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Burning Citadel (Counter)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> Instant</p>\n<hr>\n<p>When you are targeted by an attack (before the attack is rolled) you may initiate this counter to take create a smoke screen and gain 20% miss chance against the triggering attack. This counter can be used against touch attacks. After initiating this maneuver you suffer 1 stack of immolation.</p><p>At Initiator Level 8, this improves to a 33% miss chance and 2 stacks of immolation, and at Initiator Level 16 to a 50% miss chance and 3 stacks of immolation instead.</p>",
+      "summary": "Gain concealment against an attack and immolate yourself"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "GVszTvSTf0no0lmF": {
+        "_id": "GVszTvSTf0no0lmF",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "j8779ULO": {
+        "name": "Smoke Screen, this turn",
+        "to": "self",
+        "feet": "",
+        "auto": true,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Smoke Screen",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "contextNotes": {
+              "IKOk17e9": {
+                "target": "ac",
+                "text": "[[20+13*gte(@initiator,8)+17*gte(@initiator,16)]]% miss chance against the triggering attack"
+              }
+            }
+          },
+          "flags": {}
+        }
+      },
+      "rcK8nFRO": {
+        "name": "Immolation (you)",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Immolation (you)",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "description": {
+              "value": "<p>Immolation: [[1+gte(@initiator, 8)+gte(@initiator, 16)]] stacks.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "uwwjakdw"
+    },
+    "merritt-pow": {}
+  }
+}

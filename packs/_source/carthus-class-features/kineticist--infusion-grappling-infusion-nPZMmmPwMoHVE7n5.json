@@ -1,0 +1,96 @@
+{
+  "_id": "nPZMmmPwMoHVE7n5",
+  "_key": "!items!nPZMmmPwMoHVE7n5",
+  "name": "Grappling Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6088000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "5jnedgrgsuwpceNQ": {
+        "target": "cmb",
+        "text": "If the blast is already grappling an opponent, it receives a +5 bonus on its combat maneuver check to maintain the grapple, as normal."
+      }
+    },
+    "actions": {
+      "MagzuHPsMWGL8B9t": {
+        "_id": "MagzuHPsMWGL8B9t",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "O1NN5UDD": {
+        "_id": "O1NN5UDD",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> universal; <strong>Type</strong> substance infusion; <strong>Level</strong> 5; <strong>Burn</strong> 3<br><strong>Associated Blasts</strong> any<br><strong>Saving Throw</strong> none</p><hr><p>Your @UUID[Compendium.pf1.class-abilities.Item.8NiRshjuex4BcHjO]{cloud}, @UUID[Compendium.pf1.class-abilities.Item.xPUMFfx5o8hCa1M0]{deadly earth}, or @UUID[Compendium.pf1.class-abilities.Item.GUWkXys0fsFEx33D]{wall} blast grows tendrils that hold your enemies in place. Whenever a creature takes damage from the infused blast, you can attempt a combat maneuver check to have the blast grapple that opponent. Your bonus on this check is equal to 2 + your kineticist level + your Constitution modifier (treat the blast as a Huge creature). The blast only grapples opponents; it can’t perform other functions of grapple maneuvers such as pinning or moving the opponent.</p><p>If the blast is already grappling an opponent, it receives a +5 bonus on its combat maneuver check to maintain the grapple, as normal. You can use this infusion only if you also use the cloud, deadly earth, or wall form infusion.</p>"
+    },
+    "tag": "infusionGrapplingInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "MagzuHPsMWGL8B9t": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "3",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

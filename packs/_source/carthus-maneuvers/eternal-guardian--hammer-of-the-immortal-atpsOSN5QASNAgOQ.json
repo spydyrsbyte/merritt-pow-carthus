@@ -1,0 +1,113 @@
+{
+  "_id": "atpsOSN5QASNAgOQ",
+  "_key": "!items!atpsOSN5QASNAgOQ",
+  "name": "Hammer of the Immortal",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "OchKN6Lutrno5wTM",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "eternal-guardian",
+    "level": 8,
+    "prerequisite": 3,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Eternal Guardian (Strike)</p>\n<p><strong>Level</strong> 8</p>\n<p><strong>Prerequisites</strong> Three Eternal Guardian maneuvers</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> Every threatened opponent</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>You act as both hammer and anvil, striking your enemies with furious skill that breaks their lines and their spirits. Make a melee attack roll and compare it to the AC of each opponent you threaten. The attack deals an additional 8d6 damage which is increased by 1d6 at 18th and 20th level. Additionally the targets take a -4 penalty to their ac and CMB until the start of your next turn. Additionally you may make a combat maneuver attack against each of these targets as a free action that does not provoke attacks of opportunity.</p>",
+      "summary": "You attack every opponent you threaten, dealing bonus damage and inflicting a –4 penalty to their AC and CMD. Then, you make a combat maneuver attempt against each target hit."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(8+gte(@initiator.level, 18)+gte(@initiator.level, 20))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "QHVCs57F": {
+        "name": "Hammer of the Immortal, until the start of your turn",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Hammer of the Immortal",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "turnStart"
+            },
+            "changes": {
+              "d0KEcwqG": {
+                "_id": "d0KEcwqG",
+                "formula": "-4",
+                "target": "ac",
+                "type": "untyped"
+              },
+              "Ohf07ca7": {
+                "_id": "Ohf07ca7",
+                "formula": "-4",
+                "target": "cmb",
+                "type": "untyped"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "zbmlPhRX": {
+        "text": "Compare the attack roll with each threatened opponent.",
+        "type": "footer"
+      },
+      "QNtU0yd6": {
+        "text": "Free combat maneuver against each: [[1d20+@attributes.cmb.total]].",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvd6219033y03hc4gba5qo1"
+    },
+    "merritt-pow": {}
+  }
+}

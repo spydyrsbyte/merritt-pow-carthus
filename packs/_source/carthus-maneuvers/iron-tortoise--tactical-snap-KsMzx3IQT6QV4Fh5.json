@@ -1,0 +1,96 @@
+{
+  "_id": "KsMzx3IQT6QV4Fh5",
+  "_key": "!items!KsMzx3IQT6QV4Fh5",
+  "name": "Tactical Snap",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "w7fz5y40mfcFhs2F",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "iron-tortoise",
+    "level": 2,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Iron Tortoise (Strike)</p>\n<p><strong>Level</strong> 2</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<hr>\n<p>The turtle, when it on it’s back, is helpless to defend itself and is immobilized unless it can right itself. The disciple of this discipline learns to use this inspirational creature’s weakness as a potent weapon by making a low and powerful strike that may knock his opponent prone. As part of this maneuver, the initiator makes a single melee attack. The attack deals an additional 1d8 damage for every 4 initiator levels you possess and if this attack is successful, he may initiate a free trip attempt with a +2 competence bonus against his opponent that does not provoke an attack of opportunity. This bonus increases by 1 at 4th level and every 4 levels after.</p>",
+      "summary": "Melee attack allows a free trip attempt."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "(max(1,floor(@initiator.level/4)))d8",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "ADp29f5A": {
+        "name": "Prone",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Prone (Tactical Snap)",
+          "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "perm"
+            },
+            "conditions": [
+              "prone"
+            ]
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "ZbNsREf4": {
+        "text": "Free trip attempt: [[1d20+@attributes.cmb.total+(2 + max(0, 1 + floor((@initiator.level - 4) / 4)))]]",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvj8kd303ig03hcp1hl2l42"
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "_id": "pbiEktU9qFfM1m5A",
+  "_key": "!items!pbiEktU9qFfM1m5A",
+  "name": "Sword Against Injustice",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xjCGrbE4mDJ1t8Ec",
+  "sort": 302000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 3rd level, a crusader may use his power to judge the guilty and absolve the innocent. As a standard action he may announce he is bringing his god's judgment upon a target who is accused of a crime, lie, or other affront to justice; the crusader makes a melee attack with his sword against the target as part of this judgment. If the target is innocent of what he is accused, the attack stops just short of striking him, as if hitting an invisible wall; if the target is guilty, the attack automatically hits with a flash of white light. This attack requires no attack roll and cannot critically hit. If the target is protected by an effect that inhibits divinations (such as <em>mind blank</em>), the attack bounces off the target with an unpleasant metallic hiss, like quenching a red-hot blade in water. The crusader may use this ability once per day; each additional use beyond the first drains him, causing him to become fatigued. He cannot use this class ability if he is exhausted. He may expend a use of channel energy or lay on hands while activating this ability to prevent fatigue. Sometimes people wrongly accused of great crimes beg for the intercession of a holy crusader, knowing this power will exonerate them.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Holy Champion"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "bdPlTrsVbGj56N6W": {
+        "_id": "bdPlTrsVbGj56N6W",
+        "name": "Judge the Accused",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one accused creature"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      },
+      "ofz5DGymj2AareP9": {
+        "_id": "ofz5DGymj2AareP9",
+        "name": "Judge Again: Fatigued",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one accused creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "HrqVFtCBIkEbUxu1": {
+        "_id": "HrqVFtCBIkEbUxu1",
+        "name": "Judge Again (channel energy)",
+        "sort": 200000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one accused creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "KfWmiREo0nsSNRD1": {
+        "_id": "KfWmiREo0nsSNRD1",
+        "name": "Judge Again (lay on hands)",
+        "sort": 300000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "melee"
+        },
+        "target": {
+          "value": "one accused creature"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "zzOv3OmB": {
+        "_id": "zzOv3OmB",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "swordAgainstInjustice"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5o15fy0aoh3j6igoyfaq9q"
+    },
+    "merritt-pow": {
+      "use": {
+        "ofz5DGymj2AareP9": {
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.XFmBNCpq6iFSDPH9"
+            }
+          ]
+        },
+        "HrqVFtCBIkEbUxu1": {
+          "spend": {
+            "tag": "channelEnergy",
+            "cost": 1
+          }
+        },
+        "KfWmiREo0nsSNRD1": {
+          "spend": {
+            "tag": "layOnHands",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

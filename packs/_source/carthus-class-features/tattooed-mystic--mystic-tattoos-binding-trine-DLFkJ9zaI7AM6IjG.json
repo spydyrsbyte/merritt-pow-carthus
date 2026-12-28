@@ -1,0 +1,90 @@
+{
+  "_id": "DLFkJ9zaI7AM6IjG",
+  "_key": "!items!DLFkJ9zaI7AM6IjG",
+  "name": "Binding Trine",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YK3KOb5ar8RzqQft",
+  "sort": 6005000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Tattooed Mystic"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "azWALDREkYAo4zOE": {
+        "_id": "azWALDREkYAo4zOE",
+        "name": "Bind a Hostile Spell",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "YPn4NvSs": {
+        "_id": "YPn4NvSs",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 1,
+      "maxFormula": "4"
+    },
+    "description": {
+      "value": "<p>This triangular design allows the mystic to transform a hostile spell affecting him into a magical tattoo, similar to a reservoir tattoo (Inner Sea Magic 16). When the mystic fails a saving throw against a spell of 3rd level or lower that targets only him, he gets a chance to identify it with a Spellcraft check (DC 15 + spell level). If he succeeds at this check, he can sacrifice a prepared spell or spell slot of equal or higher level as an immediate action to bind the spell, suppressing its effects and suspending its duration for a number of rounds equal to his level. Only spells with a duration longer than instantaneous can be bound this way, and only one spell can be held at a time. While bound, the spell can be dispelled or removed as normal. The maximum spell level this tattoo can bind increases by 2 each time it’s selected, to a maximum of 9th level.</p>"
+    },
+    "tag": "mysticTattoosBindingTrine",
+    "tags": [
+      "Mystic Tattoos"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "azWALDREkYAo4zOE": {
+          "slot": {
+            "min": "1"
+          },
+          "note": "Spellcraft DC 15 + spell level first. The spell is at most of level [[min(9, 1 + 2 * @item.uses.value)]], and the slot of at least its level."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": true,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

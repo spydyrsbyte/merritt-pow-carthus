@@ -1,0 +1,95 @@
+{
+  "_id": "pU3uTe4suDgiQqHe",
+  "_key": "!items!pU3uTe4suDgiQqHe",
+  "name": "Blackest Night",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xectnk7fAZuBpqbw",
+  "sort": 6418000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Oracle"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "r10vJ3ju3Hx3OVPS": {
+        "_id": "r10vJ3ju3Hx3OVPS",
+        "name": "Blackest Night",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "half"
+        },
+        "damage": {
+          "parts": [
+            {
+              "formula": "(@class.unlevel)d8",
+              "types": [
+                "cold",
+                "negative"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "value": "max(1, @abilities.cha.mod)",
+          "units": "round"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "1"
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>You conjure an area of intense shadows, the mixture of darkness and negative energy ravaging creatures within. You can create one 10-foot cube of darkness per oracle level. These cubes can be arranged in any pattern you desire, but each cube must be adjacent to another and one must be adjacent to you. Any creature caught in the darkness when you use this ability takes 1d8 points of cold damage per oracle level plus an additional 1d8 points of negative energy damage as the destructive darkness tears at them. A Fortitude save halves both damages. In addition, the area becomes pitch black after the initial burst, treating the entire area as if under the effects of banish light. The banish light effect lasts for a number of rounds equal to your Charisma modifier, but the damage only occurs once (when the shadows are created). At 15th level, both damage increases to 2d6. You can use this ability once per day. You must be at least 11th level to select this revelation.</p>"
+    },
+    "tag": "shadowMysteryBlackestNight",
+    "tags": [
+      "Revelations"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 11,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.4f29NQnIGySKmRhF"
+        ],
+        "not": []
+      }
+    }
+  }
+}

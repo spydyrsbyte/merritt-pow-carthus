@@ -1,0 +1,74 @@
+{
+  "_id": "tNzW2MmyMo6FH9F5",
+  "_key": "!items!tNzW2MmyMo6FH9F5",
+  "name": "The Quickening Pulse",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "BUEA72Hd12rFDDRM",
+  "sort": 6260000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "wLIu7T5WnAv85zCy": {
+        "_id": "wLIu7T5WnAv85zCy",
+        "name": "Perform",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "IxDg2sy0": {
+        "_id": "IxDg2sy0",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p><strong>The Quickening Pulse (Percussion, Wind)</strong></p><p>Your driving notes cause unnatural heart rates in your opponents.</p><p>Prerequisite: Perform (percussion) 7 ranks or Perform (wind) 7 ranks.</p><p>Cost: Feat or 3rd-level bard spell known.</p><p>Effect: You create a musical tempo that first mirrors your enemies’ heartbeats, and then quickens them to dangerous levels. When you complete the performance, all enemies within 30 feet who can hear your performance must save or take 1d6 points of damage as their pounding heart causes them to sweat blood. Creatures that are immune to critical hits are unaffected by this ability.</p><p>Each round that you continue the performance adds another round to the bleed effect. Abilities that extend the duration of a bardic performance (such as Lingering Performance) affect this masterpiece.</p><p>Use: 1 bardic performance round per round of bleed.</p><p>Action: 1 standard action.</p>"
+    },
+    "tag": "masterpieceTheQuickeningPulse",
+    "tags": [
+      "Masterpieces"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "wLIu7T5WnAv85zCy": {
+          "spend": {
+            "tag": "ragingSong",
+            "cost": 1
+          },
+          "note": "Action: 1 standard action."
+        }
+      }
+    }
+  }
+}

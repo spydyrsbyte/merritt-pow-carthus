@@ -1,0 +1,125 @@
+{
+  "_id": "rt1LGWzoJTC8cF8x",
+  "_key": "!items!rt1LGWzoJTC8cF8x",
+  "name": "Glyphic Eclipse",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "AzG5FvS4KKRlZR55",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "abjurant-champion",
+    "level": 3,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Abjurant Champion (Counter)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> close range</p>\n<p><strong>Target</strong> You or an ally</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>You can initiate this counter in response to you or an ally making a saving throw against an mind-effecting ability. Make a Linguistics check against the DC of the spell. On a success, gain a +2 Insight bonus on your saving throw, +1 per 5 linguistics ranks, +1 per 5 you beat the save DC</p><p>You gain a +2 bonus on the linguistics check for each full round of combat that has elapsed prior to using this maneuver, this bonus resets when you recover the maneuver.</p>",
+      "summary": "If you or an ally would be required to make a save against a Mind-Affecting effect you may instead roll a linguistics check and use the result to gain a bonus to the check. You gain +2 for every round of combat it has been."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "07dzqk33KWkuPiAE": {
+        "_id": "07dzqk33KWkuPiAE",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "You or an ally"
+        },
+        "duration": {
+          "units": "inst"
+        }
+      }
+    },
+    "check": {
+      "skill": "linguistics",
+      "bonus": ""
+    },
+    "effects": {
+      "4KGF4XQV": {
+        "name": "Insight bonus",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Insight bonus",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "turn",
+              "end": "turnEnd"
+            },
+            "changes": {
+              "b0PlTtBI": {
+                "_id": "b0PlTtBI",
+                "formula": "2",
+                "target": "allSavingThrows",
+                "type": "insight"
+              }
+            }
+          },
+          "flags": {}
+        }
+      }
+    },
+    "notes": {
+      "xYS2bTFG": {
+        "text": "Your own bonus with Linguistics ranks: +[[2+floor(@skills.linguistics.rank/5)]], +1 per 5 above the DC.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "al37ur3n"
+    },
+    "merritt-pow": {}
+  }
+}

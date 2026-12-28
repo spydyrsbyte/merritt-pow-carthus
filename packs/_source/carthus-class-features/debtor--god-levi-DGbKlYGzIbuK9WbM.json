@@ -1,0 +1,101 @@
+{
+  "_id": "DGbKlYGzIbuK9WbM",
+  "_key": "!items!DGbKlYGzIbuK9WbM",
+  "name": "Levi",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "pHyl0SaY0bEeLbxB",
+  "sort": 6030000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Debtor"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ULBzesPSBD96cyio": {
+        "_id": "ULBzesPSBD96cyio",
+        "name": "Accept a Debt",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "mj5BMGUEyjmKts9l": {
+        "_id": "mj5BMGUEyjmKts9l",
+        "name": "Pay Off a Debt",
+        "sort": 100000,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "3e4QSBgi": {
+        "_id": "3e4QSBgi",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "charges",
+      "value": 0,
+      "maxFormula": "9"
+    },
+    "tag": "debtLevi",
+    "description": {
+      "value": "<p><strong>Domain:</strong> Destruction</p><p>1st—true strike, 2nd—shatter, 3rd—rage, 4th—inflict critical wounds, 5th—shout, 6th—harm, 7th—disintegrate, 8th—earthquake, 9th—implosion</p>"
+    },
+    "tags": [
+      "Gods"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ULBzesPSBD96cyio": {
+          "refill": {
+            "tag": "debtLevi",
+            "amount": 1
+          }
+        }
+      }
+    }
+  }
+}

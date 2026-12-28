@@ -1,0 +1,146 @@
+{
+  "_id": "5CN135JSJ4pOlvvh",
+  "_key": "!items!5CN135JSJ4pOlvvh",
+  "name": "Mutagen",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Swdek9ZSMSVbUdpt",
+  "sort": 6106000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Alchemist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "S5LFVM7Vz8cy3vKs": {
+        "_id": "S5LFVM7Vz8cy3vKs",
+        "name": "Drink: Strength",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "10 * @class.unlevel",
+          "units": "minute"
+        }
+      },
+      "DmpwH4w4gLjBHYvz": {
+        "_id": "DmpwH4w4gLjBHYvz",
+        "name": "Drink: Dexterity",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "10 * @class.unlevel",
+          "units": "minute"
+        }
+      },
+      "SEDDzpBd7KhE90GJ": {
+        "_id": "SEDDzpBd7KhE90GJ",
+        "name": "Drink: Constitution",
+        "sort": 200000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "10 * @class.unlevel",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "jXaJ2ugG": {
+        "_id": "jXaJ2ugG",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "mutagen",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>This discovery gives the alchemist the mutagen class ability. (This discovery exists so alchemist archetypes who have variant mutagens, such as the mindchemist, can learn how to make standard mutagens.)</p>"
+    },
+    "tags": [
+      "Discoveries"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "S5LFVM7Vz8cy3vKs": {
+          "group": {
+            "name": "mutagen"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.OSqPoqnNUPLXIqSK",
+              "duration": "10 * @classLevel"
+            }
+          ]
+        },
+        "DmpwH4w4gLjBHYvz": {
+          "group": {
+            "name": "mutagen"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.iqhTetCAzx44WAtS",
+              "duration": "10 * @classLevel"
+            }
+          ]
+        },
+        "SEDDzpBd7KhE90GJ": {
+          "group": {
+            "name": "mutagen"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.iDxYDe5mcXg2mNsB",
+              "duration": "10 * @classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

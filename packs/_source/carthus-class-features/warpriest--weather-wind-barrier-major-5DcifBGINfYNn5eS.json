@@ -1,0 +1,82 @@
+{
+  "_id": "5DcifBGINfYNn5eS",
+  "_key": "!items!5DcifBGINfYNn5eS",
+  "name": "Wind Barrier (major)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6110000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "GVnbqfEsZ45qXJrr": {
+        "target": "attack",
+        "text": "Wind Barrier: This acts as a wind wall on all sides of your square, protects you with feather fall, and doesn't interfere with your ranged attacks."
+      }
+    },
+    "actions": {
+      "QCVebSDJiE2uiC7s": {
+        "_id": "QCVebSDJiE2uiC7s",
+        "name": "Wind Barrier",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        }
+      }
+    },
+    "scriptCalls": {
+      "SKU6npnE": {
+        "_id": "SKU6npnE",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 10th level, you can create a barrier of fast winds around yourself for 1 minute. This acts as a wind wall on all sides of your square, protects you with feather fall, and doesn’t interfere with your ranged attacks.</p>"
+    },
+    "tag": "weatherWindBarrierMajor",
+    "tags": [
+      "Weather"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "QCVebSDJiE2uiC7s": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

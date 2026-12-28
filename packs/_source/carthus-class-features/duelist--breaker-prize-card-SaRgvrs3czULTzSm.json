@@ -1,0 +1,72 @@
+{
+  "_id": "SaRgvrs3czULTzSm",
+  "_key": "!items!SaRgvrs3czULTzSm",
+  "name": "Prize Card",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "PfWiZktnib3Um8uX",
+  "sort": 6043000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ByXCVAnOupgClGUp": {
+        "_id": "ByXCVAnOupgClGUp",
+        "name": "Draw a Card",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Pf3ANYQT": {
+        "_id": "Pf3ANYQT",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Whenever you reduce a creature of at least half your CR to 0 hit points or knock such a creature unconscious from nonlethal damage, draw a card.</p>"
+    },
+    "tag": "breakerPrizeCard",
+    "tags": [
+      "Razor Cards"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ByXCVAnOupgClGUp": {
+          "draw": "1"
+        }
+      }
+    }
+  }
+}

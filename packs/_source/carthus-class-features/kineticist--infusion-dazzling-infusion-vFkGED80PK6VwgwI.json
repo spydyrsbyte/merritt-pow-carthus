@@ -1,0 +1,105 @@
+{
+  "_id": "vFkGED80PK6VwgwI",
+  "_key": "!items!vFkGED80PK6VwgwI",
+  "name": "Dazzling Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6076000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "vDyZ4CgeKQdRWvXV": {
+        "target": "will",
+        "text": "Dazzling Infusion: Burn 1 Associated Blasts blue flame, fire, plasma, positive, verdant Saving Throw Will negates Your kinetic blast shines brightly, making it harder for your foes to see."
+      }
+    },
+    "actions": {
+      "ecXAlzcm3UBaOwo8": {
+        "_id": "ecXAlzcm3UBaOwo8",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "targets of the blast"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.con.mod",
+          "description": "Will negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "3FWhOOlX": {
+        "_id": "3FWhOOlX",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> fire, wood; <strong>Type</strong> substance infusion; <strong>Level</strong> 1; <strong>Burn</strong> 1<br><strong>Associated Blasts</strong> @UUID[Compendium.pf1.class-abilities.Item.EigExN26IFgDVJgS]{blue flame}, @UUID[Compendium.pf1.class-abilities.Item.EE6S0y5Cv5hahL4V]{fire}, @UUID[Compendium.pf1.class-abilities.Item.Yt771fPXLUJjbsil]{plasma}, @UUID[Compendium.pf1.class-abilities.Item.slnExrWBqj4EAvWg]{positive}, @UUID[Compendium.pf1.class-abilities.Item.NmJtPUtpCehLUcQh]{verdant}<br><strong>Saving Throw</strong> Will negates</p><hr><p>Your kinetic blast shines brightly, making it harder for your foes to see. If your blast hits a foe (and penetrates SR if applicable), that foe must succeed at a Will save or be dazzled for 1 minute, whether or not it takes damage from the blast. You can reduce the blast’s damage by half to increase the DC of this save by 2.</p>"
+    },
+    "tag": "infusionDazzlingInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "ecXAlzcm3UBaOwo8": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "1",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 0,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.vOoDFCJVAFrPmWDC",
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.3ZlEC46nM5VHbIyT"
+        ],
+        "not": []
+      }
+    }
+  }
+}

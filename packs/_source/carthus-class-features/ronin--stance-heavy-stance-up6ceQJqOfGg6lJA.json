@@ -1,0 +1,79 @@
+{
+  "_id": "up6ceQJqOfGg6lJA",
+  "_key": "!items!up6ceQJqOfGg6lJA",
+  "name": "Heavy Stance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "3nZqpGrlwy13sRUj",
+  "sort": 6012000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ronin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "JnxXd2ZcC1eqtjKB": {
+        "_id": "JnxXd2ZcC1eqtjKB",
+        "name": "Heavy Strike",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the creature struck"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "jaryueKr": {
+        "_id": "jaryueKr",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The Ronin puts his weight behind the thrust, nearly throwing himself off-balance in order to get as much of his body in the attack as possible. If the attack hits and deals damage, the creature struck is Staggered for rounds equal to the number of dice in the Ronin’s Sudden Strike.</p>"
+    },
+    "tag": "stanceHeavyStance",
+    "tags": [
+      "Stance"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "JnxXd2ZcC1eqtjKB": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.brxyCjkXsdQ9b6Ts",
+              "level": "ceil(@classLevel / 2)",
+              "duration": "ceil(@classLevel / 2)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

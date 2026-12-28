@@ -1,0 +1,140 @@
+{
+  "_id": "5ijq86naQVLZsKkp",
+  "_key": "!items!5ijq86naQVLZsKkp",
+  "name": "Maneuvers (Ambush Hunter)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "X5BCopsPV7uoSwGv",
+  "sort": 6006000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ranger"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "YSgf1jBrHCc683uB": {
+        "_id": "YSgf1jBrHCc683uB",
+        "name": "Choose",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "Z8R8rc3HP698qVDQ": {
+        "_id": "Z8R8rc3HP698qVDQ",
+        "name": "Recover a Maneuver",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "NdLJgIpVa1puGshA": {
+        "_id": "NdLJgIpVa1puGshA",
+        "name": "Recover Maneuvers",
+        "sort": 200000,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "dQn5xp2v": {
+        "_id": "dQn5xp2v",
+        "name": "Choose",
+        "value": "if (action.name !== \"Choose\") return;\nshared.reject = true;\ngame.modules.get(\"merritt-pow\").api.openChoices(item);",
+        "category": "use"
+      },
+      "IaQJxtne": {
+        "_id": "IaQJxtne",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "maneuvers",
+    "showInCombat": true,
+    "description": {
+      "value": "<p><strong>Maneuvers</strong></p><p>An ambush hunter begins his career with knowledge of three martial maneuvers. The disciplines available to him are Golden Lion and Primal Fury.</p><p>Once the ambush hunter knows a maneuver, he must ready it before he can use it (see Maneuvers Readied, below). A maneuver usable by ambush hunters is considered an extraordinary ability unless otherwise noted in it or its discipline's description. An ambush hunter's maneuvers are not affected by spell resistance, and he does not provoke attacks of opportunity when he initiates one.</p><p>The ambush hunter learns additional maneuvers at higher levels, as indicated on Table: 6th Level Initiators. The maximum level of maneuvers gained through ambush hunter levels is limited by those listed in that table as well, although this restriction does not apply to maneuvers added to his maneuvers known through other methods, such as prestige classes or the Advanced Study feat. An ambush hunter must meet a maneuver's prerequisite to learn it.</p><p>Upon reaching 4th level, and at every even numbered initiator level thereafter (6th, 8th, 10th, and so on), the ambush hunter can choose to learn a new maneuver in place of one he already knows. In effect, he loses the old maneuver in exchange for the new one. He can choose a new maneuver of any level he likes, as long as he observes the restriction on the highest-level maneuvers he knows; the ambush hunter need not replace the old maneuver with a maneuver of the same level. He can swap only a single maneuver at any given level. An ambush hunter's initiation modifier is Wisdom, and each ambush hunter level is counted as a full initiator level.</p><p><strong>Maneuvers Readied</strong></p><p>An ambush hunter can ready all three of his maneuvers known at 1st level, and as he advances in level and learns more maneuvers, he is able to ready more, but must still choose which maneuvers to ready. An ambush hunter must always ready his maximum number of maneuvers readied. He readies his maneuvers by meditating or observing his animal companion for ten minutes. The maneuvers he chooses remain readied until he decides to practice again and change them. The ambush hunter does not need to sleep or rest for any long period of time in order to ready his maneuvers; any time he spends ten minutes meditating, he can change his readied maneuvers.</p><p>An ambush hunter begins an encounter with all his readied maneuvers unexpended, regardless of how many times he might have already used them since he chose them. When he initiates a maneuver, he expends it for the current encounter, so each of his readied maneuvers can be used once per encounter (unless he recovers them, as described below).</p><p>In order for the ambush hunter to recover maneuvers, he must blend into the shadows and position himself to strike. As a full-round action, the ambush hunter and his animal companion gain the ability to use the Stealth skill while being observed for one round, then each can make a Stealth check to hide and move up to their speed. When he does so, he recovers a number of expended maneuvers equal to his ambush hunter initiation modifier (minimum 2). The ambush hunter and his animal companion do not take a penalty on their Stealth checks from moving while using this ability. Alternately, the ambush hunter may take a moment to reassess his prey, recovering a single maneuver as a standard action.</p><p><em>This ability replaces orisons, spells, and martial path</em></p>"
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "disciplines": {
+        "list": [
+          "steel-blade",
+          "golden-lion",
+          "primal-fury"
+        ],
+        "choice": [
+          {
+            "count": 1,
+            "options": [
+              "broken-blade",
+              "iron-tortoise",
+              "piercing-thunder",
+              "scarlet-throne",
+              "solar-wind",
+              "tempest-gale",
+              "thrashing-dragon"
+            ],
+            "alignment": ""
+          }
+        ]
+      },
+      "use": {
+        "Z8R8rc3HP698qVDQ": {
+          "recover": 1,
+          "recoverOnly": true
+        },
+        "NdLJgIpVa1puGshA": {
+          "recover": "max(2, @initiation)"
+        }
+      }
+    }
+  }
+}

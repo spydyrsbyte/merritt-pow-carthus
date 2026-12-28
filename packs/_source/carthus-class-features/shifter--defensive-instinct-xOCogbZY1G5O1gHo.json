@@ -1,0 +1,56 @@
+{
+  "_id": "xOCogbZY1G5O1gHo",
+  "_key": "!items!xOCogbZY1G5O1gHo",
+  "name": "Defensive Instinct",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "DESutHBBvQoE52E5",
+  "sort": 205000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 2nd level, when unarmored, not using a shield, unencumbered, and conscious, the shifter adds her Wisdom bonus (if any) to her AC and CMD. If she is wearing nonmetal armor or using a nonmetal shield, she instead adds half her Wisdom bonus to her AC (minimum 0). In addition, the shifter gains a +1 bonus to her AC and CMD at 4th level. This bonus increases by 1 for every 4 shifter levels thereafter (up to a maximum of +5 at 20th level).</p><p>These bonuses to AC apply even against touch attacks and when the shifter is flatfooted. She loses these bonuses when she is immobilized or helpless. These bonuses do not stack with the monk AC bonus class feature.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "changes": {
+      "7JxoKu8I": {
+        "_id": "7JxoKu8I",
+        "formula": "(max(0, @abilities.wis.mod) + floor(@class.unlevel / 4)) * eq(@armor.type, 0) * lt(@attributes.encumbrance.level, 1)",
+        "target": "ac",
+        "type": "untyped"
+      },
+      "IcLlc41Y": {
+        "_id": "IcLlc41Y",
+        "formula": "(max(0, @abilities.wis.mod) + floor(@class.unlevel / 4)) * eq(@armor.type, 0) * lt(@attributes.encumbrance.level, 1)",
+        "target": "cmd",
+        "type": "untyped"
+      }
+    },
+    "contextNotes": {
+      "UzWs1L45Gm9x8r2A": {
+        "target": "ac",
+        "text": "In nonmetal armor or with a nonmetal shield: half the Wisdom bonus."
+      }
+    },
+    "tag": "defensiveInstinct"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kmgvp0dr93j6if719jy2o"
+    }
+  }
+}

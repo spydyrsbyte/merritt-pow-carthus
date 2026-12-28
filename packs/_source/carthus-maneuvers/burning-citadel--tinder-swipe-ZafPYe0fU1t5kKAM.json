@@ -1,0 +1,68 @@
+{
+  "_id": "ZafPYe0fU1t5kKAM",
+  "_key": "!items!ZafPYe0fU1t5kKAM",
+  "name": "Tinder Swipe",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "eE2dSfXy5UKTRk98",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "burning-citadel",
+    "level": 3,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Burning Citadel (Strike)</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous (see text)</p>\n<hr>\n<p>Make a melee attack against an enemy, if it hits, it deals damage as normal plus 3d6 fire damage. In addition, the target must make a will save or have their fire resistance reduced by 2 for every stack of immolation they possess. This effect lasts until the end of combat, and may stack with multiple applications of this maneuver. The damage from this maneuver is increased by 1d6 at 9th level and every 3 levels after</p>",
+      "summary": "Strike a foe to reduce their fire resistance"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((3 + max(0, 1 + floor((@initiator.level - 9) / 3))))d6",
+      "damageTypes": [
+        "fire"
+      ],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "will",
+        "dc": "",
+        "description": "negates the loss of 2 fire resistance per stack of immolation"
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "bpnikeb7"
+    },
+    "merritt-pow": {}
+  }
+}

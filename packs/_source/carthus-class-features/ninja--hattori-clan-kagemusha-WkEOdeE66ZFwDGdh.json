@@ -1,0 +1,76 @@
+{
+  "_id": "WkEOdeE66ZFwDGdh",
+  "_key": "!items!WkEOdeE66ZFwDGdh",
+  "name": "Kagemusha",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "fQ7Y6qxUaCyqUmpY",
+  "sort": 6351000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ninja"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "7i9OO3k8lY5FPPzw": {
+        "_id": "7i9OO3k8lY5FPPzw",
+        "name": "Kagemusha",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "4t5qfxCu": {
+        "_id": "4t5qfxCu",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>A Hattori ninja can spend a point of Ki to cast Darkness as a spell-like ability, using her ninja level as her effective caster level. Additionally, beginning at 10th level, she can see through magical darkness created by herself.</p>"
+    },
+    "tag": "hattoriClanKagemusha",
+    "tags": [
+      "Hattori Clan"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "7i9OO3k8lY5FPPzw": {
+          "spend": {
+            "tag": "kiPool",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

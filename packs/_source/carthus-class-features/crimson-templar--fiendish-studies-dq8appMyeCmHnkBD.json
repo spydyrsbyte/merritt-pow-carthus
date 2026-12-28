@@ -1,0 +1,126 @@
+{
+  "_id": "dq8appMyeCmHnkBD",
+  "_key": "!items!dq8appMyeCmHnkBD",
+  "name": "Fiendish Studies",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "hHCQNquv4cAvc0RD",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>As a move action, a crimson templar can study an outsider with the evil subtype he can see. The crimson templar then gains a +2 bonus on Bluff, Disguise, Intimidate, Knowledge, Perception, Sense Motive, Stealth, and Survival checks against that outsider, and a +2 bonus on weapon attack rolls and weapon damage rolls against it. The DCs of crimson templar class abilities against that opponent increase by 2. A crimson templar can maintain these bonuses against only one evil outsider at a time; these bonuses remain in effect until either the outsider is dead or the crimson templar studies a new evil outsider.</p><p>If a crimson templar deals sneak attack damage to an evil outsider, he can study that target as an immediate action, allowing him to apply his fiendish studies bonuses against that target (including to the weapon damage roll). At 2nd level, a crimson templar can study an evil outsider as a move or swift action.</p><p>At 5th and 10th levels, the bonuses on weapon attack rolls, damage rolls, and skill checks and to the DCs of crimson templar abilities against an evil outsider increase by 2. In addition, at 5th level and 10th levels, the crimson templar is able to maintain these bonuses against an additional evil outsider at the same time. The crimson templar can end these bonuses as a free action, allowing him to study another target.</p><p>The bonuses from fiendish studies stack with any bonuses gained from the slayer’s studied target ability or a ranger’s favored enemy ability.</p><p><strong>Obedience</strong>: At 1st level, a crimson templar gains Deific Obedience as a bonus feat. If the crimson templar already has this feat, he instead gains a bonus combat feat.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Crimson Templar"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "mqClUvDbgdapNlEa": {
+        "target": "skill.bluff",
+        "text": "+2 against the target of Fiendish Studies"
+      },
+      "NH2TSGLpaakf2AaA": {
+        "target": "skill.disguise",
+        "text": "+2 against the target of Fiendish Studies"
+      },
+      "Mpd1zomfYi69g2g6": {
+        "target": "skill.intimidate",
+        "text": "+2 against the target of Fiendish Studies"
+      },
+      "sKusT3u12gnXWcOv": {
+        "target": "skill.knowledge.planes",
+        "text": "+2 against the target of Fiendish Studies"
+      },
+      "tLSIR7hQs6WLSwbG": {
+        "target": "skill.knowledge.religion",
+        "text": "+2 against the target of Fiendish Studies"
+      },
+      "tMYXsq6sWsVSCXEH": {
+        "target": "skill.perception",
+        "text": "+2 against the target of Fiendish Studies"
+      },
+      "n7RBktxFEqbujoDp": {
+        "target": "skill.senseMotive",
+        "text": "+2 against the target of Fiendish Studies"
+      },
+      "JrAAb8rgNs86Bx19": {
+        "target": "skill.stealth",
+        "text": "+2 against the target of Fiendish Studies"
+      },
+      "H1rubHgBfQ3Pf9Qr": {
+        "target": "skill.survival",
+        "text": "+2 against the target of Fiendish Studies"
+      }
+    },
+    "actions": {
+      "5GQOwsqEO5PnKEe8": {
+        "_id": "5GQOwsqEO5PnKEe8",
+        "name": "Study an Evil Outsider",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "an outsider with the evil subtype"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "WhtSjwjv": {
+        "_id": "WhtSjwjv",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "fiendishStudies"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5ckz8i0k8l3j6i0ovkrm77"
+    },
+    "merritt-pow": {
+      "use": {
+        "5GQOwsqEO5PnKEe8": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.eUUTspcFsDMcETLm",
+              "unique": true
+            }
+          ]
+        }
+      },
+      "attackOptions": {
+        "study": {
+          "label": "Fiendish Studies",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "target": "fiendishStudies",
+          "attack": "2",
+          "damage": "2"
+        }
+      }
+    }
+  }
+}

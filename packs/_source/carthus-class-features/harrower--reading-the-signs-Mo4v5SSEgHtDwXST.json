@@ -1,0 +1,73 @@
+{
+  "_id": "Mo4v5SSEgHtDwXST",
+  "_key": "!items!Mo4v5SSEgHtDwXST",
+  "name": "Reading the Signs",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "wi5YQDycQsE9Zz8m",
+  "sort": 610000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>When a 6th-level Harrower draws cards from any deck of cards in order to either activate a class ability (such as Harrow casting) or to activate a magic item function, she may draw an extra card and choose one to ignore and shuffle back into the deck. The Harrower may not use this ability when performing a harrowing, but may use it when performing her Harrow casting or spirit deck abilities. She can also use this ability when drawing cards from magical decks, such as a deck of many things. She may use this ability at will, but must wait 1d4 rounds between each use.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Harrower"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "RZPlwSARBuG1NwTb": {
+        "_id": "RZPlwSARBuG1NwTb",
+        "name": "Draw an Extra Card",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "z6iLmKVO": {
+        "_id": "z6iLmKVO",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "readingTheSigns"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5gv8jt10z43j6i4k7371zd"
+    },
+    "merritt-pow": {
+      "use": {
+        "RZPlwSARBuG1NwTb": {
+          "note": "Again after [[1d4]] rounds."
+        }
+      }
+    }
+  }
+}

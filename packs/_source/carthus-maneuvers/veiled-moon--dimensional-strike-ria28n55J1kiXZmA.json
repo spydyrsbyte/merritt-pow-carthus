@@ -1,0 +1,72 @@
+{
+  "_id": "ria28n55J1kiXZmA",
+  "_key": "!items!ria28n55J1kiXZmA",
+  "name": "Dimensional Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "zk0nVYARtBRTjuU6",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "veiled-moon",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Veiled Moon (Strike)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee or ranged attack</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>By shifting slightly between two worlds, the disciple confuses the senses of his foe so he may land his attack more easily. Make an attack action against the target as if it was Flat-footed. This attack’s damage increases by deals an additional 1d6 damage which increases by 1d6 for every 3 initiator levels you posses.</p><p>At Initiator Level 8 the bonus damage from this attack improves to 4d6, +1d6 per 2 Initiator Levels beyond 8.</p>",
+      "summary": "For a brief moment, the disciple becomes difficult to perceive; resolving the attack against the target as if they were flat-footed."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "any",
+      "attackBonus": "",
+      "damage": "((1+floor(@initiator.level/3))*(1-gte(@initiator.level, 8))+(4+floor((@initiator.level-8)/2))*gte(@initiator.level, 8))d6",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "notes": {
+      "SzmHTPVh": {
+        "text": "Resolves against the flat-footed armor class.",
+        "type": "footer"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6rca5801jw03hccqyc2081"
+    },
+    "merritt-pow": {}
+  }
+}

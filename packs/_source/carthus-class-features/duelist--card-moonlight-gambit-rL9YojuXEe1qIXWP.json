@@ -1,0 +1,83 @@
+{
+  "_id": "rL9YojuXEe1qIXWP",
+  "_key": "!items!rL9YojuXEe1qIXWP",
+  "name": "Moonlight Gambit",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "sGKPJwJyVlhybuAE",
+  "sort": 6024000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Duelist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "MS8MNfLE8WNh2RIq": {
+        "_id": "MS8MNfLE8WNh2RIq",
+        "name": "Counter",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "kzr6I9mn": {
+        "_id": "kzr6I9mn",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>You may initiate this counter when you are targeted with an attack (but before the attack is rolled). You may discard any number of cards, for each card discarded you gain +4 to ac until the end of the attackers turn (or until the end of their attack if they are attacking off-turn)</p>"
+    },
+    "tag": "cardMoonlightGambit",
+    "tags": [
+      "Professional Gambler",
+      "Special Card"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "MS8MNfLE8WNh2RIq": {
+          "amount": {
+            "min": 1,
+            "max": "@held",
+            "label": "cards"
+          },
+          "expend": {
+            "count": "@amount"
+          },
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.TLtQuXGhybEh2XDh",
+              "level": "@amount"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

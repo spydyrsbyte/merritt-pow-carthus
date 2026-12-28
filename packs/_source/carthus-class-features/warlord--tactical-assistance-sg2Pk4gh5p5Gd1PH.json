@@ -1,0 +1,91 @@
+{
+  "_id": "sg2Pk4gh5p5Gd1PH",
+  "_key": "!items!sg2Pk4gh5p5Gd1PH",
+  "name": "Tactical Assistance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "UfSBNBNG60EmfN9P",
+  "sort": 810000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 8th level, the warlord’s gift for helping his allies in combat improves. The character may use the aid another action for any single ally within 30-ft. of his position as a move action, and when he successfully uses the aid another action, it affects all allies within 30 feet.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Warlord"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "NJbbxOyHO30BuyDM": {
+        "_id": "NJbbxOyHO30BuyDM",
+        "name": "Aid Another",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "allies within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Zx5mAhaH": {
+        "_id": "Zx5mAhaH",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "tacticalAssistance"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cly10d93i0dhc3j6i4oq1gz95"
+    },
+    "merritt-pow": {
+      "use": {
+        "NJbbxOyHO30BuyDM": {
+          "to": "allies",
+          "feet": 30,
+          "notSelf": true,
+          "choose": [
+            {
+              "name": "Attack",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.47as6l1UltJ0YA8q"
+                }
+              ]
+            },
+            {
+              "name": "Armor Class",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.iCD8YMbGU55Ls8Xd"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

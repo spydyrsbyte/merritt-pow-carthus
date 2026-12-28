@@ -1,0 +1,106 @@
+{
+  "_id": "juiFdn69Tqxw3TnW",
+  "_key": "!items!juiFdn69Tqxw3TnW",
+  "name": "Strategic Protection",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "kkborf9zFvGnzBb2",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>As a swift or move action, a sacred sentinel can establish a magic aura that protects one or more of her allies. When she establishes her aura, she selects a number of allies up to her Charisma bonus that she can see and that are within 30 feet. As long as these allies remain within 30 feet of the sacred sentinel, they gain a +3 bonus to their CMDs and on Constitution checks to stabilize when dying. The bonus increases to +4 at 3rd level and to +6 at 5th level. The radius of this aura increases by 15 feet at each of these levels. The bonuses from strategic protection last until the beginning of the sacred sentinel’s next turn.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Sacred Sentinel Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "haitcU5y8tDwdyoc": {
+        "_id": "haitcU5y8tDwdyoc",
+        "name": "Protect Your Allies (swift)",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "30 + 15 * gte(@class.unlevel, 3) + 15 * gte(@class.unlevel, 5)"
+        },
+        "target": {
+          "value": "[[max(1, @abilities.cha.mod)]] allies"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "fFmhNjEaU1BASoCL": {
+        "_id": "fFmhNjEaU1BASoCL",
+        "name": "Protect Your Allies (move)",
+        "sort": 100000,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "30 + 15 * gte(@class.unlevel, 3) + 15 * gte(@class.unlevel, 5)"
+        },
+        "target": {
+          "value": "[[max(1, @abilities.cha.mod)]] allies"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "qgeNnIFF": {
+        "_id": "qgeNnIFF",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "strategicProtection"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5lia4v0p3v3j6iiqagj636"
+    },
+    "merritt-pow": {
+      "use": {
+        "haitcU5y8tDwdyoc": {
+          "to": "targets",
+          "max": "max(1, @abilities.cha.mod)",
+          "feet": "30 + 15 * gte(@classLevel, 3) + 15 * gte(@classLevel, 5)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pMc6O9tjhsYcukCw",
+              "level": "@classLevel"
+            }
+          ]
+        },
+        "fFmhNjEaU1BASoCL": {
+          "to": "targets",
+          "max": "max(1, @abilities.cha.mod)",
+          "feet": "30 + 15 * gte(@classLevel, 3) + 15 * gte(@classLevel, 5)",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.pMc6O9tjhsYcukCw",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

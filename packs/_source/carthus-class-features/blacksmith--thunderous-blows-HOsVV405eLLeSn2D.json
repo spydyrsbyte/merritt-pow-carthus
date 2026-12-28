@@ -1,0 +1,51 @@
+{
+  "_id": "HOsVV405eLLeSn2D",
+  "_key": "!items!HOsVV405eLLeSn2D",
+  "name": "Thunderous Blows",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "118vO2Edm2sCaCLq",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Starting at 1st level, the blacksmith learns to root themself like an anvil, channeling all their momentum into powerful crushing blows. When the blacksmith makes an attack with a melee weapon on her turn after not moving from her space during her turn, she deals an additional 1d6 points of damage. This bonus damage increases by 1d6 at 4th level and every 4 levels thereafter. The number of extra damage dice from Thunderous Blows is doubled against constructs and objects.</p><p>To gain this benefit, the blacksmith must remain stationary for the entire turn—she cannot take a 5-foot step, use any ability or effect that moves her, or otherwise change her position. After making such an attack, her base speed is reduced to 0 until the start of her next turn, and she is prevented from moving even through forced movement of her own choice (but not from external effects such as bull rush or teleportation).</p>"
+    },
+    "associations": {
+      "classes": [
+        "Blacksmith"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "tag": "thunderousBlows"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clntzutnz000203hccpednw2c"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "blows": {
+          "label": "Thunderous Blows (you did not move this turn)",
+          "types": [
+            "mwak"
+          ],
+          "dice": {
+            "count": "1 + floor(@classLevel / 4)",
+            "size": "6"
+          },
+          "note": "speed 0 until the start of your next turn; double dice against constructs and objects"
+        }
+      }
+    }
+  }
+}

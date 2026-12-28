@@ -1,0 +1,121 @@
+{
+  "_id": "SOBcwCNfERaA2Cyk",
+  "_key": "!items!SOBcwCNfERaA2Cyk",
+  "name": "Dread Bomb",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Swdek9ZSMSVbUdpt",
+  "sort": 6022000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Alchemist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "description": {
+      "value": "<p>Your anguish bombs are tainted with fear and dread. Creatures who take damage from your anguish bombs become frightened for 1d6 rounds. A target that succeeds at a Will saving throw is instead shaken for a single round.</p><p>An alchemist must be 6th level and have the anguish bomb class feature or the anguish bomb discovery before selecting this discovery.</p>"
+    },
+    "actions": {
+      "E1yhjW4ZKP3BcPoF": {
+        "_id": "E1yhjW4ZKP3BcPoF",
+        "ability": {
+          "attack": "dex",
+          "critMult": 2,
+          "critRange": 20,
+          "damage": "cha",
+          "damageMult": 1
+        },
+        "actionType": "twak",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "areaTemplate": {
+          "size": "5",
+          "type": "circle"
+        },
+        "conditionals": {
+          "AXD43qRho0VLiIhP": {
+            "_id": "AXD43qRho0VLiIhP",
+            "modifiers": {
+              "8dPOnJ0PXQ4dFyaj": {
+                "_id": "8dPOnJ0PXQ4dFyaj",
+                "damageType": [
+                  "nonlethal"
+                ],
+                "formula": "floor(@class.unlevel / 2)",
+                "subTarget": "allDamage",
+                "target": "damage"
+              }
+            },
+            "name": "Was thrower damaged in past 24 hours?"
+          }
+        },
+        "damage": {
+          "nonCritParts": [
+            {
+              "formula": "(ceil(@class.unlevel / 2) - 1)d6",
+              "types": [
+                "nonlethal"
+              ]
+            }
+          ],
+          "parts": [
+            {
+              "formula": "1d6",
+              "types": [
+                "nonlethal"
+              ]
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "img": "systems/pf1/icons/items/inventory/bomb.jpg",
+        "name": "Throw",
+        "range": {
+          "units": "ft",
+          "value": "20"
+        },
+        "save": {
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.cha.mod",
+          "description": "Will halves damage in splash area and see text",
+          "type": "will"
+        },
+        "sort": 0,
+        "splash": true,
+        "touch": true,
+        "uses": {}
+      }
+    },
+    "tag": "discoveriesDreadBomb",
+    "tags": [
+      "Discoveries"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-qol": {
+      "needs": {
+        "level": 6,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

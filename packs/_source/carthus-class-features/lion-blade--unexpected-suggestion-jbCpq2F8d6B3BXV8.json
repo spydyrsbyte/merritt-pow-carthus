@@ -1,0 +1,66 @@
+{
+  "_id": "jbCpq2F8d6B3BXV8",
+  "_key": "!items!jbCpq2F8d6B3BXV8",
+  "name": "Unexpected Suggestion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "t5ok615EX1vCag9V",
+  "sort": 304000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 3rd level, once per day, a Lion Blade can use <em>suggestion</em> on a flat-footed target. Her caster level is equal to her Lion Blade level. The save DC is equal to 10 + 1/2 the Lion Blade’s ranks in Bluff + her Intelligence modifier.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Lion Blade"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "0FaQOAOcm47FSgCB": {
+        "_id": "0FaQOAOcm47FSgCB",
+        "name": "Suggestion",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "one flat-footed creature"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "will",
+          "dc": "10 + floor(@skills.bluff.rank / 2) + @abilities.int.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 1,
+      "maxFormula": "1"
+    },
+    "tag": "unexpectedSuggestion"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5joyfb0ggp3j6ixw0kdt60"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "_id": "AHRFAVTmodG9YBEW",
+  "_key": "!items!AHRFAVTmodG9YBEW",
+  "name": "City Sight",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "R9gj512tt4EGtdWK",
+  "sort": 6015000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Witch"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "abilityType": "su",
+    "description": {
+      "value": "<p>The witch curses a target with the simple vision of urban mortals. On a failed Fortitude save, the subject loses the use of darkvision, greensight, low-light vision, see in darkness, and other visual abilities beyond simple sight, but not nonvisual means of perception like blindsight, scent, or tremorsense. This effect lasts 1 minute. At 8th level, this effect lasts for 10 minutes instead. Whether or not the creature succeeds at the saving throw, it can’t be the target of this hex again for 1 day.</p>"
+    },
+    "actions": {
+      "5oqllgs77gc4s3k4": {
+        "_id": "5oqllgs77gc4s3k4",
+        "activation": {
+          "type": "standard",
+          "unchained": {
+            "cost": 2,
+            "type": "action"
+          }
+        },
+        "duration": {
+          "units": "minute",
+          "value": "ifelse(gte(@class.level, 8), 10, 1)"
+        },
+        "name": null,
+        "sort": 0,
+        "target": {
+          "value": "one creature"
+        },
+        "uses": {}
+      }
+    },
+    "tag": "hexesCitySight",
+    "tags": [
+      "Hexes"
+    ]
+  },
+  "effects": [],
+  "flags": {}
+}

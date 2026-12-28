@@ -1,0 +1,55 @@
+{
+  "_id": "nY5UzuRwsNwI4NUE",
+  "_key": "!items!nY5UzuRwsNwI4NUE",
+  "name": "Crusader",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Ntt2GWFFlY6nHUAl",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>Whatever his faults, a Low Templar is a skilled warrior against the demon hordes of the Worldwound. At 1st level, a Low Templar gains a +1 bonus on all weapon attack rolls and weapon damage rolls against chaotic evil outsiders. He also gains an equal bonus on all Will saving throws against the abilities of chaotic evil outsiders. At 3rd level, these bonuses increase to +2. The bonus increases to +3 at 5th level.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Low Templar Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "hMC69rqQgaigPhYT": {
+        "target": "will",
+        "text": "+[[1 + gte(@class.unlevel, 3) + gte(@class.unlevel, 5)]] against abilities of chaotic evil outsiders"
+      }
+    },
+    "tag": "crusader"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5oljr70dkm3j6ibixg99pm"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "ce": {
+          "label": "Crusader: chaotic evil outsider",
+          "types": [
+            "mwak",
+            "rwak"
+          ],
+          "attack": "1 + gte(@classLevel, 3) + gte(@classLevel, 5)",
+          "damage": "1 + gte(@classLevel, 3) + gte(@classLevel, 5)"
+        }
+      }
+    }
+  }
+}

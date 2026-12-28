@@ -1,0 +1,89 @@
+{
+  "_id": "rjZA8F6bCOy4RyxJ",
+  "_key": "!items!rjZA8F6bCOy4RyxJ",
+  "name": "Silver Knight’s Blade",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "RRMUr5RTzpArVc2n",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "silver-crane",
+    "level": 3,
+    "prerequisite": 1,
+    "descriptors": [
+      "Good"
+    ],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Silver Crane (Strike) [Good]</p>\n<p><strong>Level</strong> 3</p>\n<p><strong>Prerequisites</strong> One Silver Crane Maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> Melee attack</p>\n<p><strong>Target</strong> One creature</p>\n<hr>\n<p>Those graced with the blessings of the Silver Crane are both terrors to their foes and heroes to their fellows. This strike inflicts an additional 3d6 points of sacred damage and heals an equal amount of damage to either the initiator or to a single ally within close range of the martial disciple. The damage/healing of this maneuver increases by 1d6 at 8th level and every 2 levels after.</p><p>At Initiator Level 12, improve this damage (and healing) to 8d6 + 2d6 holy damage per 3 Initiator Levels beyond 12</p>",
+      "summary": "Attack for extra damage and heal an equal amount."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "",
+      "damage": "((3 + max(0, 1 + floor((@initiator.level - 8) / 2)))*(1-gte(@initiator.level, 12))+(8+2*floor((@initiator.level-12)/3))*gte(@initiator.level, 12))d6",
+      "damageTypes": [
+        "sacred"
+      ],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "CCdDjSUF": {
+        "name": "Heal yourself",
+        "to": "self",
+        "feet": "",
+        "auto": false,
+        "healing": "((3 + max(0, 1 + floor((@initiator - 8) / 2)))*(1-gte(@initiator, 12))+(8+2*floor((@initiator-12)/3))*gte(@initiator, 12))d6",
+        "temporary": "",
+        "buff": {}
+      },
+      "he6cT9Dz": {
+        "name": "Heal an ally",
+        "to": "target",
+        "feet": "",
+        "auto": false,
+        "healing": "((3 + max(0, 1 + floor((@initiator - 8) / 2)))*(1-gte(@initiator, 12))+(8+2*floor((@initiator-12)/3))*gte(@initiator, 12))d6",
+        "temporary": "",
+        "buff": {}
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clo6nlwjn00rk03hcshq9f1js"
+    },
+    "merritt-pow": {}
+  }
+}

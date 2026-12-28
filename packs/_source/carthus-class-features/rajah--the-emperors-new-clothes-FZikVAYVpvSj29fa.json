@@ -1,0 +1,152 @@
+{
+  "_id": "FZikVAYVpvSj29fa",
+  "_key": "!items!FZikVAYVpvSj29fa",
+  "name": "The Emperor's New Clothes",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Z98aMA7WCfcQxGyH",
+  "sort": 6028000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Rajah"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "UIoyaw6GPpD0Lior": {
+        "_id": "UIoyaw6GPpD0Lior",
+        "name": "Mending (servants)",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "WAtyGKBGE59OlyEq": {
+        "_id": "WAtyGKBGE59OlyEq",
+        "name": "Conjure Clothes (servants)",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "Rtn76Y1lEWFbHDYb": {
+        "_id": "Rtn76Y1lEWFbHDYb",
+        "name": "Alter Clothes (servants)",
+        "sort": 200000,
+        "activation": {
+          "type": "minute"
+        },
+        "range": {
+          "units": "touch"
+        },
+        "target": {
+          "value": "the wearer"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "dauUTmWY": {
+        "_id": "dauUTmWY",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>Your unseen servants gain mending as an at will as a spell-like ability. They can also conjure and alter clothing to suit your needs.</p><p>Conjuring clothes takes a standard action, and these clothes fit perfectly, and are always clean and mended unless you specifically designate otherwise. These clothes do not grant you any additional abilities or benefits, and you may dismiss clothing conjured using this ability as a free action. Your servants may have a number of sets of clothing up to your Charisma modifier at a time, using this ability additional times beyond this limit first requires dismissing a set of clothing.</p><p>If your servants spend at least one minute altering a set of clothes, the wearer of those clothes gains a +2 circumstance bonus to one of the following skills of your choice upon being altered: Bluff, Disguise, Diplomacy, or Intimidate. You may dismiss the effects of these alterations as a free action. Your unseen servants may not have more sets of clothing altered than your Charisma modifier at one time, using this ability additional times beyond this limit first requires dismissing the alterations upon a set of clothing. Whenever a creature wears armor over a set of clothing conjured by or altered by your servants, the wearer may choose to have their armor have its shape and appearance altered to appear as that set of clothes, as per the glamered special ability. The wearer of the armor and clothes and dismiss or reactivate this effect as a standard action. Your servants can alter a set of clothing as part of conjuring it by increasing the time to conjure them to one minute; such clothes count against the maximum limits of both abilities. As the clothing conjured or altered by your servants is obviously spell-like under close inspection, conjured clothing nor the materials it is made of are worth anything when trying to sell it and altered clothing is not increased in value due to the effects of the alteration.</p><p>If clothes conjured using this ability enter an anti-magic field or similar effect, they are not dispelled. However, the benefits granted by altered clothes are lost in such an area.</p>"
+    },
+    "tag": "theEmperorsNewClothes",
+    "tags": [
+      "Heraldry"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "Rtn76Y1lEWFbHDYb": {
+          "to": "target",
+          "selfToo": true,
+          "limit": "max(1, @initiation)",
+          "choose": [
+            {
+              "name": "Bluff",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.s3CVruRJDu11vKCk",
+                  "values": {
+                    "blf": 2
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Disguise",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.s3CVruRJDu11vKCk",
+                  "values": {
+                    "dis": 2
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Diplomacy",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.s3CVruRJDu11vKCk",
+                  "values": {
+                    "dip": 2
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Intimidate",
+              "buffs": [
+                {
+                  "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.s3CVruRJDu11vKCk",
+                  "values": {
+                    "int": 2
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

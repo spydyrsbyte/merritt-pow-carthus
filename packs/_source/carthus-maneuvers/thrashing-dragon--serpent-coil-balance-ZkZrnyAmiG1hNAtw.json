@@ -1,0 +1,109 @@
+{
+  "_id": "ZkZrnyAmiG1hNAtw",
+  "_key": "!items!ZkZrnyAmiG1hNAtw",
+  "name": "Serpent Coil Balance",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/maneuver-daggers-paired-orange.webp",
+  "folder": "4BV7xvwmF6uHdckQ",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "stance",
+    "discipline": "thrashing-dragon",
+    "level": 1,
+    "prerequisite": 0,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Thrashing Dragon (Stance)</p>\n<p><strong>Level</strong> 1</p>\n<p><strong>Prerequisites</strong> None</p>\n<p><strong>Initiation Action</strong> 1 swift action</p>\n<p><strong>Range</strong> Personal</p>\n<p><strong>Target</strong> You</p>\n<p><strong>Duration</strong> 1 hour per initiator level</p>\n<hr>\n<p><em>Your center is chaos. Your balance is motion. Whether flipping from a rooftop or spinning through a collapse, you move like a whip in a hurricane\\u2014never falling, only landing.</em></p><ul><li><strong>Effect (Level 1):</strong> You gain a +2 competence bonus on Acrobatics and Escape Artist checks. When using Acrobatics to reduce falling damage, you may choose to reduce an additional 1d6 points of falling damage for every 10 points your check exceeds DC 15.</li><li><strong>Level 5:</strong> Bonus increases to +4. You may stand from prone as a swift action without provoking attacks of opportunity. You are no longer treated as flat-footed while balancing or climbing.</li><li><strong>Level 10:</strong> You may attempt an Acrobatics check to gain a climb speed equal to the result of your check (rounded down to the nearest multiple of 5 feet), to a maximum equal to your base land speed. This climb speed lasts until the end of your turn.</li><li><strong>Level 15:</strong> Once per minute, when you fail a Reflex save, you may attempt an Acrobatics check (DC = original save DC + 5). If successful, you are treated as though you had succeeded on the save.</li><li><strong>Level 20:</strong> You are treated as having freedom of movement against effects that impede your movement due to terrain, grappling, or restraints while this stance is active.</li></ul>",
+      "summary": ""
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "swift",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "XDBXkfHAkUYJO0Qq": {
+        "_id": "XDBXkfHAkUYJO0Qq",
+        "name": "Initiate",
+        "activation": {
+          "type": "swift",
+          "cost": 1,
+          "unchained": {
+            "type": "swift",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "You"
+        },
+        "duration": {
+          "units": "seeText"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {},
+    "contextNotes": {
+      "nnjH5KFx": {
+        "target": "ref",
+        "text": "Level 15: once per minute, a failed save becomes a success with an Acrobatics check against the DC + 5"
+      }
+    },
+    "changes": {
+      "HBsq8r0S": {
+        "_id": "HBsq8r0S",
+        "formula": "2+2*gte(@initiator.level, 5)",
+        "target": "skill.acrobatics",
+        "type": "competence"
+      },
+      "fZz45SKc": {
+        "_id": "fZz45SKc",
+        "formula": "2+2*gte(@initiator.level, 5)",
+        "target": "skill.escapeArtist",
+        "type": "competence"
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": null
+    },
+    "merritt-pow": {}
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "_id": "oMRvr5HATD1ee5Lr",
+  "_key": "!items!oMRvr5HATD1ee5Lr",
+  "name": "Back to the Grave (major)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "odFGjHc8tWlIt5Gt",
+  "sort": 6079000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Warpriest"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "s02Nzlq5kwtE5X9Z": {
+        "target": "damage",
+        "text": "Back to the Grave: Undead take an amount of damage equal to half the amount healed, and can attempt the normal saving throw to halve this damage."
+      }
+    },
+    "actions": {
+      "1VskXjmAdQWvw1Up": {
+        "_id": "1VskXjmAdQWvw1Up",
+        "name": "Back to the Grave",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "j7HsaxHw": {
+        "_id": "j7HsaxHw",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>At 10th level, when using channel energy to heal living creatures, you can take a swift action on that same turn to also deal damage to undead creatures (as your channel energy ability). Undead take an amount of damage equal to half the amount healed, and can attempt the normal saving throw to halve this damage.</p>"
+    },
+    "tag": "reposeBackToTheGraveMajor",
+    "tags": [
+      "Repose"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "1VskXjmAdQWvw1Up": {
+          "spend": {
+            "tag": "blessings",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

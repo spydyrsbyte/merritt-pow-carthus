@@ -1,0 +1,66 @@
+{
+  "_id": "aQXOoDGVdSkm1PRk",
+  "_key": "!items!aQXOoDGVdSkm1PRk",
+  "name": "Leaping Strike",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/hand-grip-sword-strike-orange.webp",
+  "folder": "9OVpFK4FxehgP3tG",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "strike",
+    "discipline": "piercing-thunder",
+    "level": 4,
+    "prerequisite": 1,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Piercing Thunder (Strike)</p>\n<p><strong>Level</strong> 4</p>\n<p><strong>Prerequisites</strong> One Piercing Thunder maneuver</p>\n<p><strong>Initiation Action</strong> 1 standard action</p>\n<p><strong>Range</strong> close range</p>\n<p><strong>Target</strong> One creature</p>\n<p><strong>Duration</strong> Instantaneous</p>\n<hr>\n<p>In a daring feat of acrobatics, you leap high into the air and descend with the force of a lightning bolt. Make an attack roll to jump with a DC equal to the AC of a creature within close range. </p><ul><li>If you succeed you immediately jump towards to a square adjacent to the target (even if its further than your jump could normally take you) and make a melee attack against the target, gaining a bonus to hit equal to your initiation modifier. The attack deals an additional 6d6 damage which increases by 2d6 at 12th level and every 3 levels after. The jump from this strike does not provoke attacks of opportunity from your target, but does provoke attacks of opportunity as normal from any other creatures that threaten you at any point during your jump as normal.</li></ul><ul><li>If you fail you may still use the result of your acrobatics check to jump as close to the target as your jump check would allow, counting you as having a running start.</li></ul><p>At Initiator Level 15, the range of this strike increases to Medium range, the bonus damage increases to +45 damage, +3 damage per Initiator Level beyond 15 and your jump no longer provokes attacks of opportunity from anyone.</p>",
+      "summary": "Make an acrobatics check to jump next to your target and attack them for extra damage"
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "melee",
+      "attackBonus": "@initiator.mod",
+      "damage": "((6 + 2 * max(0, 1 + floor((@initiator.level - 12) / 3)))*(1-gte(@initiator.level, 15)))d6+3*@initiator.level*gte(@initiator.level, 15)",
+      "damageTypes": [],
+      "activation": "standard",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {},
+    "check": {
+      "skill": "acrobatics",
+      "bonus": ""
+    },
+    "effects": {}
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvmcdpi04bd03hc8lshqzpy"
+    },
+    "merritt-pow": {}
+  }
+}

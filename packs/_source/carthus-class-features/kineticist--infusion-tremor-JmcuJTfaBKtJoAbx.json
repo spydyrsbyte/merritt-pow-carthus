@@ -1,0 +1,98 @@
+{
+  "_id": "JmcuJTfaBKtJoAbx",
+  "_key": "!items!JmcuJTfaBKtJoAbx",
+  "name": "Tremor",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6066000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "N8KCaPWOiVewM3wM": {
+        "target": "attack",
+        "text": "Tremor: This infusion doesn't allow you to attack creatures above the ground if you are burrowing or to ignore total cover provided by factors other than burrowing."
+      }
+    },
+    "actions": {
+      "iZvsvqKcQSsms0Ru": {
+        "_id": "iZvsvqKcQSsms0Ru",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "9g2uz5Gm": {
+        "_id": "9g2uz5Gm",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Element(s) earth; Type form infusion; Level 5; Burn 3</p><p>Associated Blasts earth, fossilized, ravaging nature, tundra</p><p>Saving Throw none</p><p>You send a tremor through the ground or other solid surface with which you are in contact, allowing you to affect a burrowing or incorporeal creature within that same surface with a normal kinetic blast. This infusion doesn’t allow you to attack creatures above the ground if you are burrowing or to ignore total cover provided by factors other than burrowing.</p>"
+    },
+    "tag": "infusionTremor",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "iZvsvqKcQSsms0Ru": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "3",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 10,
+        "repeat": false,
+        "requires": [],
+        "any": [
+          "Compendium.merritt-pow-carthus.carthus-class-features.Item.9X9q7rSigakvfmxt"
+        ],
+        "not": []
+      }
+    }
+  }
+}

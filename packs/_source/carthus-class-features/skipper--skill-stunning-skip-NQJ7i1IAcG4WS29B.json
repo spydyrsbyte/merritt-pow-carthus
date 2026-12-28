@@ -1,0 +1,99 @@
+{
+  "_id": "NQJ7i1IAcG4WS29B",
+  "_key": "!items!NQJ7i1IAcG4WS29B",
+  "name": "Stunning Skip",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "7n8w61kJJVzslokp",
+  "sort": 6028000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Skipper"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "0VxeATkdrxb1Tw5Z": {
+        "_id": "0VxeATkdrxb1Tw5Z",
+        "name": "Stun the Target",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the creature hit after skipping"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "save",
+        "save": {
+          "type": "fort",
+          "dc": "10 + floor(@class.unlevel / 2) + @abilities.wis.mod",
+          "description": "negates"
+        }
+      }
+    },
+    "scriptCalls": {
+      "JqySxuhK": {
+        "_id": "JqySxuhK",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>By channeling tranquilizing psychic energy into her skip, a skipper may stun a foe with her teleportation. When attacking a foe after skipping, she may expend her psychic focus to stun a target. The target must make a Fortitude save (DC 10 + ½ the skipper’s class level + the skipper’s Wisdom modifier) or become stunned for 1 round (until just before her next turn).</p><p>This skipping skill also counts as the Stunning Fist feat for the purposes of fulfilling prerequisites or for effects and abilities that modify or use the feat. The skipper must be 4th level to select this skipping skill.</p>"
+    },
+    "tag": "skillStunningSkip",
+    "tags": [
+      "Skipping Skills"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "0VxeATkdrxb1Tw5Z": {
+          "ends": "psionicFocus",
+          "needs": {
+            "tag": "psionicFocus",
+            "name": "Psychic Focus"
+          },
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.iMqawSfajOkdUC4x",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

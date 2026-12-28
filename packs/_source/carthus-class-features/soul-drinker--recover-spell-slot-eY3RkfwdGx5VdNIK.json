@@ -1,0 +1,78 @@
+{
+  "_id": "eY3RkfwdGx5VdNIK",
+  "_key": "!items!eY3RkfwdGx5VdNIK",
+  "name": "Recover Spell Slot",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "jxv65SSI5T0CCmb0",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Soul Drinker"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "m9abjSeLjv5fHmzq": {
+        "_id": "m9abjSeLjv5fHmzq",
+        "name": "Recover a Spell or Slot",
+        "sort": 0,
+        "activation": {
+          "type": "full",
+          "unchained": {
+            "cost": 3,
+            "type": "action"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ecBWtglQ": {
+        "_id": "ecBWtglQ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>As a full-round action, a souldrinker can expend a number of points from her soul pool equal to double the spell level of a cast spell or expended spell slot in order to regain that spell or slot as if it had not been used.</p>"
+    },
+    "tag": "recoverSpellSlot"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "m9abjSeLjv5fHmzq": {
+          "amount": {
+            "min": 1,
+            "max": "max(1, floor(@resources.soulPool.value / 2))",
+            "label": "spell level"
+          },
+          "spend": {
+            "tag": "soulPool",
+            "cost": "2 * @amount"
+          }
+        }
+      }
+    }
+  }
+}

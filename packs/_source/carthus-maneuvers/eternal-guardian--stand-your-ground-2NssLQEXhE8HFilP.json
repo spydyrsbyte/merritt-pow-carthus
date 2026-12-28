@@ -1,0 +1,116 @@
+{
+  "_id": "2NssLQEXhE8HFilP",
+  "_key": "!items!2NssLQEXhE8HFilP",
+  "name": "Stand Your Ground",
+  "type": "merritt-pow.maneuver",
+  "img": "icons/skills/melee/shield-block-gray-orange.webp",
+  "folder": "OchKN6Lutrno5wTM",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "counter",
+    "discipline": "eternal-guardian",
+    "level": 5,
+    "prerequisite": 2,
+    "descriptors": [],
+    "description": {
+      "value": "<p><strong>Discipline</strong> Eternal Guardian (Counter)</p>\n<p><strong>Level</strong> 5</p>\n<p><strong>Prerequisites</strong> Two Eternal Guardian maneuvers</p>\n<p><strong>Initiation Action</strong> 1 immediate action</p>\n<p><strong>Range</strong> close range</p>\n<p><strong>Target</strong> You and one ally</p>\n<p><strong>Duration</strong> 1 round</p>\n<hr>\n<p>You and your ally stand together to defend your position, strengthened by supernatural resolve. When you initiate this counter, choose an ally within close range. For one round, you and that ally each take only half the damage you would otherwise take. Damage that is redirected (such as by the <em>shield other </em>spell or the share pain power) or intentionally taken (such as by strike of the steadfast legion) is not reduced.</p><p>At Initiator Level 20, you may apply this effect to the target ally, yourself and one more ally within close range of your choice.</p>",
+      "summary": "You and an ally take half damage from attacks and effects for one round."
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "strike": {
+      "weapon": "",
+      "attackBonus": "",
+      "damage": "",
+      "damageTypes": [],
+      "activation": "immediate",
+      "attacks": "",
+      "fullAttack": false,
+      "sameBonus": false,
+      "multiplier": "",
+      "replacesDamage": false,
+      "touch": false,
+      "skill": "",
+      "save": {
+        "type": "",
+        "dc": "",
+        "description": ""
+      }
+    },
+    "animus": {
+      "minPoints": 1,
+      "maxPoints": "",
+      "damage": "",
+      "dc": ""
+    },
+    "actions": {
+      "vOjDFVZovyawTHsE": {
+        "_id": "vOjDFVZovyawTHsE",
+        "name": "Initiate",
+        "activation": {
+          "type": "immediate",
+          "cost": 1,
+          "unchained": {
+            "type": "immediate",
+            "cost": 1
+          }
+        },
+        "actionType": "other",
+        "range": {
+          "units": "close"
+        },
+        "target": {
+          "value": "You and one ally"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "check": {
+      "skill": "",
+      "bonus": ""
+    },
+    "effects": {
+      "mLNB8NtQ": {
+        "name": "Stand Your Ground, 1 round",
+        "to": "allies",
+        "feet": "25+5*floor(@initiator / 2)",
+        "auto": false,
+        "healing": "",
+        "temporary": "",
+        "buff": {
+          "name": "Stand Your Ground",
+          "img": "icons/skills/melee/shield-block-gray-orange.webp",
+          "type": "buff",
+          "system": {
+            "subType": "temp",
+            "duration": {
+              "units": "round",
+              "value": "1",
+              "end": "initiative"
+            },
+            "description": {
+              "value": "<p>Takes half damage.</p>"
+            }
+          },
+          "flags": {}
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clnvd53of032d03hc4qnm8hnr"
+    },
+    "merritt-pow": {}
+  }
+}

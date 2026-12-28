@@ -1,0 +1,78 @@
+{
+  "_id": "BgFHPinyOJ3TiaCy",
+  "_key": "!items!BgFHPinyOJ3TiaCy",
+  "name": "Deadly Stance",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "3nZqpGrlwy13sRUj",
+  "sort": 6011000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Ronin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "jFWYoVFmZAV5Y1xd": {
+        "_id": "jFWYoVFmZAV5Y1xd",
+        "name": "Deadly Strike",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "seeText"
+        },
+        "target": {
+          "value": "the creature struck"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "srThOBuF": {
+        "_id": "srThOBuF",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>The Ronin aims for an important artery, organ, or component. If the attack hits and deals damage, the target takes Bleed damage equal to the Ronin’s class level. This damage applies even if the creature is normally immune to bleed damage, and is stopped only when the creature is healed by an outside force (including a Heal check or equivalent skill check).</p>"
+    },
+    "tag": "stanceDeadlyStance",
+    "tags": [
+      "Stance"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "jFWYoVFmZAV5Y1xd": {
+          "to": "target",
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.KbAFDuj4eAKoFP9v",
+              "level": "@classLevel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

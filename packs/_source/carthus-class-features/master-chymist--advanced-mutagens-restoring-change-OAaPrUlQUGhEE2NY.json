@@ -1,0 +1,74 @@
+{
+  "_id": "OAaPrUlQUGhEE2NY",
+  "_key": "!items!OAaPrUlQUGhEE2NY",
+  "name": "Restoring Change",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "qHgIuEEPQxjCTpdM",
+  "sort": 6017000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Master Chymist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "1e8cNBDwNsHMXIow": {
+        "_id": "1e8cNBDwNsHMXIow",
+        "name": "Heal while Changing",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "7iHQMeid": {
+        "_id": "7iHQMeid",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When the chymist assumes her mutagenic form or returns to her normal form from her mutagenic form, she heals a number of hit points equal to 1d8 + her character level.</p>"
+    },
+    "tag": "advancedMutagensRestoringChange",
+    "tags": [
+      "Advanced Mutagens",
+      "Advanced Mutagen"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "1e8cNBDwNsHMXIow": {
+          "healing": "1d8 + @attributes.hd.total"
+        }
+      }
+    }
+  }
+}

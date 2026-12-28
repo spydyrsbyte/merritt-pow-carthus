@@ -1,0 +1,40 @@
+{
+  "_id": "umB4O6AhfWGEHZVl",
+  "_key": "!items!umB4O6AhfWGEHZVl",
+  "name": "Guarded by an Ulfen Guard",
+  "type": "buff",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "mCg4EcAnknyrUORL",
+  "sort": 6002000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "temp",
+    "duration": {
+      "units": "round",
+      "value": "1",
+      "end": "turnStart"
+    },
+    "changes": {
+      "NLzXxopq": {
+        "_id": "NLzXxopq",
+        "formula": "1 + gte(@item.level, 5) + gte(@item.level, 10)",
+        "target": "ac",
+        "type": "dodge"
+      },
+      "PXHUGTTR": {
+        "_id": "PXHUGTTR",
+        "formula": "1 + gte(@item.level, 5) + gte(@item.level, 10)",
+        "target": "ref",
+        "type": "dodge"
+      }
+    },
+    "tag": "guardedByAnUlfenGuardBuff",
+    "description": {
+      "value": "<p>Dodge bonus to Armor Class and Reflex saves.</p>"
+    }
+  },
+  "effects": [],
+  "flags": {}
+}

@@ -1,0 +1,100 @@
+{
+  "_id": "WjQRyvm9KDLdaJZO",
+  "_key": "!items!WjQRyvm9KDLdaJZO",
+  "name": "Focused Blast Infusion",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "NSQnwmlvrg7lNAI6",
+  "sort": 6097000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Kineticist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "contextNotes": {
+      "GreEAV2DcF9q4ubM": {
+        "target": "attack",
+        "text": "You gain a +1 enhancement bonus on your attack roll with the blast and your caster level check to overcome spell resistance."
+      },
+      "1od2OAzZgJDiJdA4": {
+        "target": "cl",
+        "text": "You gain a +1 enhancement bonus on your attack roll with the blast and your caster level check to overcome spell resistance."
+      }
+    },
+    "actions": {
+      "KrliZANGc2icZmZT": {
+        "_id": "KrliZANGc2icZmZT",
+        "name": "Add to a Blast",
+        "sort": 0,
+        "activation": {
+          "type": "nonaction",
+          "unchained": {
+            "type": "nonaction"
+          }
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "XWzhmhGD": {
+        "_id": "XWzhmhGD",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p><strong>Element</strong> universal; <strong>Type</strong> form infusion; <strong>Level</strong> 2; <strong>Burn</strong> 2<br><strong>Associated Blasts</strong> any<br><strong>Saving Throw</strong> none</p><hr><p>You focus your blast in a concentrated attack. You gain a +1 enhancement bonus on your attack roll with the blast and your caster level check to overcome spell resistance. You can increase the burn cost of this infusion by 2 to increase the enhancement bonus by 1, to a maximum of +5 for 10 burn. You can reduce your blast’s total damage by half to reduce the burn cost of this infusion by half as well.</p>"
+    },
+    "tag": "infusionFocusedBlastInfusion",
+    "tags": [
+      "Infusions"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "KrliZANGc2icZmZT": {
+          "refill": {
+            "tag": "burn",
+            "amount": "@amount"
+          },
+          "amount": {
+            "min": 0,
+            "max": "2",
+            "label": "burn"
+          },
+          "nonlethal": "@amount * @attributes.hd.total"
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

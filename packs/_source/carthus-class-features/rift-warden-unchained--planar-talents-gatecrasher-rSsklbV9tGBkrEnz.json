@@ -1,0 +1,100 @@
+{
+  "_id": "rSsklbV9tGBkrEnz",
+  "_key": "!items!rSsklbV9tGBkrEnz",
+  "name": "Gatecrasher",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YDs0UTE17BRyFBFW",
+  "sort": 6007000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Rift Warden Unchained"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "5bFYkO4CVSy0h9Xx": {
+        "_id": "5bFYkO4CVSy0h9Xx",
+        "name": "Close a Portal",
+        "sort": 0,
+        "activation": {
+          "type": "immediate"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "sDPtYUn6sIa5ijHp": {
+        "_id": "sDPtYUn6sIa5ijHp",
+        "name": "Open a Portal Again",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "af0qIWAj": {
+        "_id": "af0qIWAj",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "abilityType": "su",
+    "description": {
+      "value": "<p>This talent has two functions.</p><p>Firstly, a Riftwarden may use an immediate action in attempt to close any attempt by an outsider to open a rift, portal or gate by making a Knowledge (planes) check against a DC equal to 5 + the caster level check of the creature that opened the portal. A successful counter results in the opened portal immediately closing again.</p><p>Secondly, the Riftwarden may attempt to forcibly open a portal, rift or soulgate previously passed through by an outsider; the DC for her Knowledge (planes) check to do this is 30. If the destination is an aligned plane, the DC is reduced by 5 if the alignment of the plane exactly matches that of the Riftwarden, or increases by 5 for each step the alignment is removed. The Riftwarden must be at least 4th level to select this talent.</p>"
+    },
+    "tag": "planarTalentsGatecrasher",
+    "tags": [
+      "Planar Talents",
+      "Planar Talent"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "5bFYkO4CVSy0h9Xx": {
+          "note": "Knowledge (planes) DC 5 + the caster level check of the creature that opened it."
+        },
+        "sDPtYUn6sIa5ijHp": {
+          "note": "Knowledge (planes) DC 30; -5 if the alignment of the plane matches yours, +5 for each step away."
+        }
+      }
+    },
+    "merritt-qol": {
+      "needs": {
+        "level": 4,
+        "repeat": false,
+        "requires": [],
+        "any": [],
+        "not": []
+      }
+    }
+  }
+}

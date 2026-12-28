@@ -1,0 +1,98 @@
+{
+  "_id": "QWSByM81KCeq4Ke2",
+  "_key": "!items!QWSByM81KCeq4Ke2",
+  "name": "Destroyer of Tyranny",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "xjCGrbE4mDJ1t8Ec",
+  "sort": 201000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 2nd level, a crusader can shatter the oppressive influence of others. Any creature targeted by a crusader’s channel positive energy ability or lay on hands gains a new saving throw against any ongoing charm or compulsion effect upon him. At the GM’s discretion, this can also allow the target a new saving throw against effects brought on by the power of belief, intimidation, or trickery, even if not actually a charm or compulsion.</p><p>A crusader under one of these effects can expend a use of channel energy or lay on hands to attempt another saving throw against the effect; he can do this once per round as a swift action, and may use this ability even if doing so is contrary to the charm or compulsion effect; for example, a crusader charmed to defend an enemy against his own allies can use this ability to break the effect and turn on the enemy who charmed him. The crusader may indirectly benefit from this ability; for example, if the aforementioned enemy asks the crusader to heal him with channel energy, all creatures in the area (including the crusader) may attempt new saving throws against the controlling effects.</p><p>Base Training</p><p>At 3rd level, an Holy Champion must choose a class she belonged to before adding the prestige class to be her base class. She adds a level to her base class to determine what class features she gains; such as improving sneak attack or gaining Evasion, <u>but not for improving spellcasting</u>.<br>She still retains the Hit Dice, base attack bonus, saving throw bonuses, and skill ranks of the prestige class, but gains all other class features of her base class as well as those of the Inheritor’s Crusader prestige class.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Holy Champion"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "0CZB85cBBT572xmO": {
+        "_id": "0CZB85cBBT572xmO",
+        "name": "Free Yourself (channel energy)",
+        "sort": 0,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "dlEGEoUlYhFBDfP3": {
+        "_id": "dlEGEoUlYhFBDfP3",
+        "name": "Free Yourself (lay on hands)",
+        "sort": 100000,
+        "activation": {
+          "type": "swift"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "yUZFFCDj": {
+        "_id": "yUZFFCDj",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "destroyerOfTyranny"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5o15fy0aoh3j6igoyfaq9q"
+    },
+    "merritt-pow": {
+      "use": {
+        "0CZB85cBBT572xmO": {
+          "spend": {
+            "tag": "channelEnergy",
+            "cost": 1
+          },
+          "note": "A new saving throw against one charm or compulsion."
+        },
+        "dlEGEoUlYhFBDfP3": {
+          "spend": {
+            "tag": "layOnHands",
+            "cost": 1
+          },
+          "note": "A new saving throw against one charm or compulsion."
+        }
+      }
+    }
+  }
+}

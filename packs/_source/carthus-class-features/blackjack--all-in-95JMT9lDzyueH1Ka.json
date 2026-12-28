@@ -1,0 +1,71 @@
+{
+  "_id": "95JMT9lDzyueH1Ka",
+  "_key": "!items!95JMT9lDzyueH1Ka",
+  "name": "All-In",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "Y7XFbGY8FMTxvfe4",
+  "sort": 101000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 1st level, the Blackjack can declare two different actions that rely on different types of rolls or checks, such as attacking a creature (an attack roll) or sneaking past the same creature (a Stealth check). As a standard action, the Blackjack then uses a random method to choose one of the declared activities, such as flipping a coin, rolling a die, or drawing a harrow card. The specific method doesn’t matter as long as there is an equal chance of either activity being chosen. If the Blackjack then performs the chosen activity within the next round, she gains a luck bonus on the roll type required for that activity—attack rolls with a specific weapon, a specific skill check, a specific ability check, or a specific saving throw—equal to half her character level (minimum +1) for 1 minute. If the Blackjack performs any other action (whether declared or not) in the round after using this ability, she becomes shaken for 1 minute instead. The Blackjack can use this ability a number of times per day equal to 3 + her Charisma modifier.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Blackjack"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "w1w5borBplrO68yL": {
+        "_id": "w1w5borBplrO68yL",
+        "name": "Go All-In",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "1d2",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "max(1, 3 + @abilities.cha.mod)"
+    },
+    "tag": "allIn"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "riprqo19"
+    }
+  }
+}

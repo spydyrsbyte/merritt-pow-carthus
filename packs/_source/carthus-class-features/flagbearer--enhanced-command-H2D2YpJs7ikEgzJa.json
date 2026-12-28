@@ -1,0 +1,98 @@
+{
+  "_id": "H2D2YpJs7ikEgzJa",
+  "_key": "!items!H2D2YpJs7ikEgzJa",
+  "name": "Enhanced Command",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "9ffVSYlnHBAR1rpT",
+  "sort": 506000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "ex",
+    "description": {
+      "value": "<p>At 5<sup>th</sup> level, a Flagbearer can issue move, swift, or immediate actions with his Active Command ability. The use of the ability remains a move action. He can also issue a standard action with that ability, but the action to activate Active Command becomes a standard action if he does so.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Flagbearer"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "W078lgvGTsGd3akL": {
+        "_id": "W078lgvGTsGd3akL",
+        "name": "Move, Swift or Immediate Action",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one ally within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      },
+      "9MDWro6FVi2xvu7l": {
+        "_id": "9MDWro6FVi2xvu7l",
+        "name": "Standard Action",
+        "sort": 100000,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "one ally within 30 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "ZaRFMXRU": {
+        "_id": "ZaRFMXRU",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "enhancedCommand"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clwbotpa0028p3j6ivsj9tedf"
+    },
+    "merritt-pow": {
+      "use": {
+        "W078lgvGTsGd3akL": {
+          "spend": {
+            "tag": "activeCommand",
+            "cost": 1
+          }
+        },
+        "9MDWro6FVi2xvu7l": {
+          "spend": {
+            "tag": "activeCommand",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}

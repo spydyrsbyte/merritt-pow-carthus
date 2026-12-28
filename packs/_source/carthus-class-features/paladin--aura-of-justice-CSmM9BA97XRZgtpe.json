@@ -1,0 +1,85 @@
+{
+  "_id": "CSmM9BA97XRZgtpe",
+  "_key": "!items!CSmM9BA97XRZgtpe",
+  "name": "Aura of Justice",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "YzP33doVxi0S7ZHD",
+  "sort": 1116000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>At 11th level, a paladin can expend two uses of her smite evil ability to grant the ability to smite evil to all allies within 10 feet, using her bonuses. Allies must use this smite evil ability by the start of the paladin's next turn and the bonuses last for 1 minute. Using this ability is a free action. Evil creatures gain no benefit from this ability.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Paladin"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "zrJB1r8rpPaUnwvG": {
+        "_id": "zrJB1r8rpPaUnwvG",
+        "name": "Grant Smite Evil",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "ft",
+          "value": "10"
+        },
+        "target": {
+          "value": "allies within 10 ft."
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "scriptCalls": {
+      "XhsC2sAu": {
+        "_id": "XhsC2sAu",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "tag": "auraOfJustice"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clne4agsw002g03hc3qldv67j"
+    },
+    "merritt-pow": {
+      "use": {
+        "zrJB1r8rpPaUnwvG": {
+          "spend": {
+            "tag": "smiteEvil",
+            "cost": 2
+          },
+          "to": "allies",
+          "feet": 10,
+          "notSelf": true,
+          "buffs": [
+            {
+              "uuid": "Compendium.merritt-pow-carthus.carthus-class-features.Item.qgBtejZ12YZNeRWu",
+              "values": {
+                "bonus": "max(0, @abilities.cha.mod)"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "_id": "c0WfkSv2zBiGHjHR",
+  "_key": "!items!c0WfkSv2zBiGHjHR",
+  "name": "Living Caldera",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "iCjagIXz0wPyxw5G",
+  "sort": 206000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "sp",
+    "description": {
+      "value": "<p>At 2<sup>nd</sup> level, a Pyroclasm can activate a <em>Fire Shield </em>(warm shield only) as a spell-like ability. This ability functions at a caster level equal to her total character level. This ability can be used once per day at 2<sup>nd</sup> level, plus an additional time per day for every even level in Pyroclasm she gains. At 10<sup>th</sup> level, this ability can be activated any number of times per day, and does not have a limit on duration- it lasts until the Pyroclasm chooses to deactivate it as a free action, or until dispelled.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Pyroclasm"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "ATaeeAGoKIna9B66": {
+        "_id": "ATaeeAGoKIna9B66",
+        "name": "Fire Shield (warm)",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        },
+        "duration": {
+          "value": "@attributes.hd.total",
+          "units": "round"
+        }
+      },
+      "ZkOFfvkSKs7SmL9c": {
+        "_id": "ZkOFfvkSKs7SmL9c",
+        "name": "Dismiss",
+        "sort": 100000,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        }
+      }
+    },
+    "uses": {
+      "per": "day",
+      "value": 3,
+      "maxFormula": "floor(@class.unlevel / 2) + 95 * gte(@class.unlevel, 10)"
+    },
+    "tag": "livingCaldera"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "n4xonseg"
+    }
+  }
+}

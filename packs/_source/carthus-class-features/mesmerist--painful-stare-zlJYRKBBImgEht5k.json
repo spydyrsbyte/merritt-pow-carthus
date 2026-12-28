@@ -1,0 +1,91 @@
+{
+  "_id": "zlJYRKBBImgEht5k",
+  "_key": "!items!zlJYRKBBImgEht5k",
+  "name": "Painful Stare",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "3TvbikB5NP61038y",
+  "sort": 106000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "abilityType": "su",
+    "description": {
+      "value": "<p>When an attack that deals damage hits the target of a mesmerist’s hypnotic stare, the mesmerist can cause the target to take an amount of additional damage equal to 1/2 the mesmerist’s class level (minimum 1). The mesmerist can use this ability as a free action, and can use it even if it isn’t his turn. If the mesmerist uses this ability to increase his own damage, the additional damage increases by 1d6 points for every 3 class levels the mesmerist possesses. This damage is precision damage and is not multiplied on a critical hit. A mesmerist can trigger this ability only once per round, but a single creature can take damage from multiple mesmerists’ painful stares in a round.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Mesmerist"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "PlYKhoGM6jzKBD0z": {
+        "_id": "PlYKhoGM6jzKBD0z",
+        "name": "Extra Damage",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "ft",
+          "value": "30"
+        },
+        "target": {
+          "value": "the target of the stare"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "actionType": "other",
+        "damage": {
+          "parts": [
+            {
+              "formula": "max(1, floor(@class.unlevel / 2))",
+              "types": [
+                "untyped"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "tag": "painfulStare"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "clv8kkinl0dly3j6i27uzwvv5"
+    },
+    "merritt-pow": {
+      "attackOptions": {
+        "painful": {
+          "label": "Painful Stare (once per round)",
+          "types": [
+            "mwak",
+            "rwak",
+            "msak",
+            "rsak"
+          ],
+          "target": "hypnoticStare",
+          "first": true,
+          "checked": true,
+          "damage": "max(1, floor(@classLevel / 2))",
+          "dice": {
+            "count": "floor(@classLevel / 3)",
+            "size": "6"
+          },
+          "damageTypes": [
+            "precision"
+          ]
+        }
+      }
+    }
+  }
+}

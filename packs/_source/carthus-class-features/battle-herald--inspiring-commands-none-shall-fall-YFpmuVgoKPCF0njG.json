@@ -1,0 +1,83 @@
+{
+  "_id": "YFpmuVgoKPCF0njG",
+  "_key": "!items!YFpmuVgoKPCF0njG",
+  "name": "None Shall Fall",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "C3ojQE539TmdGt6Y",
+  "sort": 6021000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Battle Herald"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "HptbZc4UA9D4fZ5M": {
+        "_id": "HptbZc4UA9D4fZ5M",
+        "name": "Issue the Command",
+        "sort": 0,
+        "activation": {
+          "type": "move"
+        },
+        "range": {
+          "units": "ft",
+          "value": "60"
+        },
+        "target": {
+          "value": "up to [[1 + floor((@class.unlevel - 1) / 3)]] allies"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "1",
+          "units": "round"
+        }
+      }
+    },
+    "scriptCalls": {
+      "9U9AIPsB": {
+        "_id": "9U9AIPsB",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>A number of allies equal to the battle herald's inspiring command bonus heal 1d6 points of damage. Targeted allies who are poisoned may attempt a new poison saving throw with a bonus equal to the battle herald's inspiring command bonus; a failed save has no additional effect, but a successful save counts toward curing the poison. This healing is not positive energy and can heal undead creatures.</p>"
+    },
+    "tag": "inspiringCommandsNoneShallFall",
+    "tags": [
+      "Inspiring Commands"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "HptbZc4UA9D4fZ5M": {
+          "spend": {
+            "tag": "inspiringCommand",
+            "cost": 1
+          },
+          "to": "targets",
+          "feet": 60,
+          "max": "1 + floor((@classLevel - 1) / 3)",
+          "selfToo": false,
+          "healing": "1d6",
+          "note": "Poisoned allies: a new save with +[[1 + floor((@classLevel - 1) / 3)]]."
+        }
+      }
+    }
+  }
+}

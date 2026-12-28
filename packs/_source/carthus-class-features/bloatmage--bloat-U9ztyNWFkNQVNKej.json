@@ -1,0 +1,77 @@
+{
+  "_id": "U9ztyNWFkNQVNKej",
+  "_key": "!items!U9ztyNWFkNQVNKej",
+  "name": "Bloat",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "0hmGW7K68THN69MP",
+  "sort": 102000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "description": {
+      "value": "<p>A bloatmage can exert herself as a free action to instantly gain extra blood points, but doing so puts her at risk of a dangerous collapse. At 1st level, the bloatmage can bloat once per combat to gain 1d4 points. At 4th, she can bloat twice per combat, and the die roll becomes 1d8. At 8th, she can bloat three times per combat, and the roll becomes 1d12. This ability may not be used outside of combat.</p>"
+    },
+    "associations": {
+      "classes": [
+        "Bloatmage"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "DH2o9VvVXg3xMdAs": {
+        "_id": "DH2o9VvVXg3xMdAs",
+        "name": "Bloat",
+        "sort": 0,
+        "activation": {
+          "type": "free"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "1"
+        }
+      }
+    },
+    "scriptCalls": {
+      "Pya4M5je": {
+        "_id": "Pya4M5je",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "uses": {
+      "per": "combat",
+      "value": 1,
+      "maxFormula": "1 + gte(@class.unlevel, 4) + gte(@class.unlevel, 8)"
+    },
+    "tag": "bloat"
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow-carthus": {
+      "resource": "cls5j3rn409263j6i5udqtoau"
+    },
+    "merritt-pow": {
+      "use": {
+        "DH2o9VvVXg3xMdAs": {
+          "refill": {
+            "tag": "bloodPool",
+            "amount": "1d4 * lt(@classLevel, 4) + 1d8 * gte(@classLevel, 4) * lt(@classLevel, 8) + 1d12 * gte(@classLevel, 8) + @resources.swollenAndSupercharged.value * gte(@classLevel, 5)"
+          }
+        }
+      }
+    }
+  }
+}

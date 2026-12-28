@@ -1,0 +1,77 @@
+{
+  "_id": "V0JI8Gzx58Zzlf0H",
+  "_key": "!items!V0JI8Gzx58Zzlf0H",
+  "name": "Major Form (Tiger)",
+  "type": "feat",
+  "img": "icons/sundries/books/book-embossed-gold-green.webp",
+  "folder": "ZBPnzphLRqscanMg",
+  "sort": 6116000,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "subType": "classFeat",
+    "associations": {
+      "classes": [
+        "Shifter"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Carthus"
+      }
+    ],
+    "actions": {
+      "l3M33nAevUuV4Rgf": {
+        "_id": "l3M33nAevUuV4Rgf",
+        "name": "Take the Major Form",
+        "sort": 0,
+        "activation": {
+          "type": "standard"
+        },
+        "range": {
+          "units": "personal"
+        },
+        "target": {
+          "value": "you"
+        },
+        "uses": {
+          "cost": "0"
+        },
+        "duration": {
+          "value": "@class.unlevel",
+          "units": "hour"
+        }
+      }
+    },
+    "scriptCalls": {
+      "cwxltWcJ": {
+        "_id": "cwxltWcJ",
+        "name": "Use the feature",
+        "value": "await game.modules.get(\"merritt-pow\").api.useFeature({ item, actor, action, token, shared });",
+        "category": "use"
+      }
+    },
+    "description": {
+      "value": "<p>Your shape changes to that of a dire tiger. While in this form, you gain a base speed of 40 feet, low-light vision, scent (30 feet), a bite attack (2d6 damage), two claw attacks (2d4 damage), the grab ability with both your bite and claw attacks, and pounce. At 8th level, you gain a +4 racial bonus on Stealth checks. At 15th level, you gain the rake attack with your back claw attacks (dealing additional damage equal to that of your claw attack).</p>"
+    },
+    "tag": "tigerMajorFormTiger",
+    "tags": [
+      "Tiger"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "merritt-pow": {
+      "use": {
+        "l3M33nAevUuV4Rgf": {
+          "level": 4,
+          "spend": {
+            "tag": "wildShape",
+            "cost": 1
+          }
+        }
+      }
+    }
+  }
+}
